@@ -20,8 +20,10 @@ Change this folder only when ilkem says ShiKanji, kanji or the Japanese app. ilk
   `shikanji-vN`). Never read or write ShiHanzi's (`moka.v1`, `moka2.v1`, `moka-`/`moka2-` caches): all three apps
   are on the same website address, so they share the browser's storage.
 - A change ilkem asks for in ShiHanzi does not automatically go here, and the other way round. Ask if unsure.
-- Accounts are off (`const ACCOUNTS = false` in `index.html`). Turning them on needs a new Supabase table
-  (`saves_kanji`) and redirect address. **Ask ilkem before any Supabase change.**
+- Accounts are on since 0.2.0 (`const ACCOUNTS = true` in `index.html`): the same Supabase project and logins as
+  ShiHanzi, but ShiKanji's saves sit in their own table `saves_kanji` (`tools/cloud/schema-shikanji.sql`), with its own
+  sign-in storage (`shikanji-auth`). Delete account removes the shared login, so ShiHanzi's online progress goes too;
+  the texts say so. **Ask ilkem before any Supabase change.** Never test with ilkem's own Google login.
 
 ## How the code is laid out
 

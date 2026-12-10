@@ -16747,7 +16747,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.1.0';
+const APP_VERSION = '0.2.0';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -16884,10 +16884,10 @@ function devSheet() {
      account signs in, before anything syncs. A save that never belonged to an account joins the first one that signs in. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
-/* ShiKanji: accounts are switched off until ilkem has approved its own table (saves_kanji) and sign-in address in Supabase.
-   Off: no sign-in page, no account rows, nothing is sent; progress lives on this device (Export backup still works).
-   On: everything below works as in ShiHanzi. */
-const ACCOUNTS = false;
+/* ShiKanji 0.2.0: accounts are on (ilkem, 2026-12-10: "Yes, set up"). The same Supabase project and logins as ShiHanzi, its own
+   table saves_kanji (tools/cloud/schema-shikanji.sql). The switch stays: false = no sign-in page, no account rows, nothing is
+   sent, progress lives on this device only. */
+const ACCOUNTS = true;
 const CLOUD = (() => {
   const KEYC = 'shikanji.cloud';   // moka2: its own sync state
   let st = {};   // { user: { id, email, name }, owner: the account this device's save belongs to, rev, dirty, at: last change here, syncedAt, err }
@@ -17263,7 +17263,7 @@ function resetSheet(email) {
 function deleteSheet() {
   openSheet(`<h3>Delete your account?</h3>
     <p class="muted" style="margin:-6px 0 12px">This deletes your account and your words, decks, streak and XP, online and on this device. It can’t be undone.</p>
-    <p class="muted" style="margin:0 0 22px">ShiHanzi2 uses the same account, so its online save is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
+    <p class="muted" style="margin:0 0 22px">ShiHanzi uses the same account, so your Chinese progress online is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
     <p class="acct-err" id="delErr" role="alert"></p>
     <div class="row-btns"><button class="btn btn-ghost" data-act="close-sheet">Cancel</button><button class="btn btn-seal" id="delYes">Delete account</button></div>`, sh => {
     const yes = sh.querySelector('#delYes'), err = sh.querySelector('#delErr');
@@ -17496,7 +17496,7 @@ const OB_FOR = [['exam', '試', 'The JLPT exam', 'Words from the exam lists, pla
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'how1', 'how2', 'how3', 'how4', 'goal', 'chart', ...(ACCOUNTS ? ['pay', 'save'] : [])];   // ShiKanji: no paywall preview and no sign-in page while accounts are off   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
+const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'how1', 'how2', 'how3', 'how4', 'goal', 'chart', ...(ACCOUNTS ? ['save'] : [])];   // ShiKanji: the sign-in page ends the first-run pages; no paywall preview (nothing is sold)   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
 const OB_PROG = { sys: .06, why: .12, level: .24, plan: .34, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
@@ -18144,7 +18144,8 @@ async function obClick(e) {
     return;
   }
   if (step === 'sys') { if (!O.sys) return; b.disabled = true; const ok = await setSys(O.sys, true); b.disabled = false; if (ok && S.ob === O) obGo(obNext()); return; }   // everything after this is in your Chinese
-  const nx = obNext(); if (!nx) { obFinish(O.how || 'done'); return; }   // ShiKanji: the plan is the last page while accounts are off
+  const nx = obNext(); if (!nx || nx === 'save' && !obSaveAsk()) { obFinish(O.how || 'done'); return; }   // ShiKanji: the plan is the last page when accounts are off, or you are signed in already
+  if (nx === 'save') O.how = O.how || 'done';
   obGo(nx);
 }
 
