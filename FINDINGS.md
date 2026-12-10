@@ -1,0 +1,13 @@
+# Findings
+
+Things seen while working that were out of scope. Newest first.
+
+| Date | Where | Severity | What | Suggested fix | Status |
+|---|---|---|---|---|---|
+| 2026-12-10 | `index.html` (lessons, map, comics, coins, Wrapped code) | low | ShiHanzi code that ShiKanji never shows is still in the file (about a third of it), with Chinese text inside. It makes the page heavier to load. | Cut it out feature by feature, testing after each. | open |
+| 2026-12-10 | `dict/sentences.tsv` | low | Example sentences have no kana reading (last column empty), so a sentence shows no furigana. | Write `tools/build_sentence_readings.py` (janome, checked against JMdict). | open |
+| 2026-12-10 | `dict/jlpt.tsv` | low | A few basic words are missing from the JLPT lists (父, 母, 顔, 野球, 失礼, 専門, 迷う), so they have no level. | Add them by hand in `tools/build_data.py`. | open |
+| 2026-12-10 | `dict/ja-en.tsv` | low | One reading per dictionary entry: 四 is し only (no よん), 七 しち only, 描く えがく only. | Keep every common reading as its own row. | open |
+| 2026-12-10 | `index.html` font links | low | Fonts load from Google Fonts and Fontshare. ShiHanzi serves them from its own site at publish time. | Port ShiHanzi's `tools/build-site.mjs` and `tools/fonts.mjs` and its Pages workflow. | open |
+| 2026-12-10 | `index.html` `ACCOUNTS` | medium | No accounts: progress lives on one device only. | New Supabase table `saves_kanji` and redirect address, then `ACCOUNTS = true`. Needs ilkem's OK. | waiting for ilkem |
+| 2026-12-10 | `index.html` share cards (`scMount`, streak card) | low | The shareable streak picture was not restyled or tested for ShiKanji. | Restyle in indigo and test. | open |

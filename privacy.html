@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>ShiKanji privacy</title>
+<link rel="icon" href="icons/favicon-64.png">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&f[]=chillax@600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F4EEE3; --card:#FCF9F3; --ink:#1E1A15; --ink-2:#4A433A; --muted:#978C7C; --line:#E3D8C6; --seal:#B23A2C; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.6 Satoshi, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+  header img { width: 44px; height: 44px; }
+  header a { font: 600 22px Chillax, system-ui, sans-serif; color: var(--ink); text-decoration: none; }
+  h1 { font: 600 30px/1.15 Chillax, system-ui, sans-serif; margin: 0 0 6px; }
+  .date { color: var(--muted); margin: 0 0 28px; }
+  h2 { font: 600 19px Chillax, system-ui, sans-serif; margin: 30px 0 6px; }
+  p, li { color: var(--ink-2); }
+  ul { padding-left: 20px; }
+  a { color: var(--seal); }
+  .card { background: var(--card); border-radius: 16px; padding: 4px 20px; box-shadow: 0 0 0 1px rgba(120,95,60,.08); }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icons/seal.svg" alt=""><a href="./">ShiKanji</a></header>
+  <h1>Privacy</h1>
+  <p class="date">Last updated 10 December 2026</p>
+
+  <div class="card">
+    <p>ShiKanji has no accounts. Your words, decks and progress are saved on your device only. A few features, such as checking your handwriting, use other companies’ services. They are listed below.</p>
+  </div>
+
+  <h2>Saved on your device</h2>
+  <p>ShiKanji keeps your decks, cards, word bank, reading, streak, XP and settings in your browser’s own storage, so it works offline. Nothing is sent to ShiKanji. If you clear your browser’s data or change phone, your progress is gone unless you saved a copy with <b>Export backup</b> in the menu.</p>
+  <p>ShiKanji uses no cookies for tracking or ads, so there is nothing to accept.</p>
+
+  <h2>What ShiKanji does not do</h2>
+  <ul>
+    <li>No ads, and no selling or sharing your data with anyone.</li>
+    <li>No tracking across other websites.</li>
+  </ul>
+
+  <h2>Other services the app uses</h2>
+  <p>These services receive what is listed here and, like any website you visit, can see your device’s internet address.</p>
+  <ul>
+    <li><b>Handwriting:</b> when ShiKanji checks or looks up a kanji you draw, the lines you drew are sent to Google’s handwriting reader.</li>
+    <li><b>Typing in romaji:</b> what you type in the dictionary or when adding a word is sent to Google Input Tools to find the Japanese.</li>
+    <li><b>Voices:</b> text is read by your device’s own Japanese voice. If that doesn’t work, the text may be sent to Google Translate to be read aloud. Some browsers’ own voices also work online.</li>
+    <li><b>Fonts and app files:</b> fonts load from Google Fonts and Fontshare, and some app files from jsDelivr (and cdnjs when you open the activity log). The website itself is hosted by GitHub.</li>
+  </ul>
+  <p>Google and GitHub are companies in the United States, so what goes to them leaves Europe.</p>
+
+  <h2>The activity log</h2>
+  <p>The activity log is a tool for testing the app. It is off unless you switch it on. It can include what you do in the app, what you draw and any notes you add. It stays on your device unless you share it or connect a GitHub key. With a key, the log is uploaded to a private GitHub store belonging to the maker of ShiKanji.</p>
+
+  <h2>Your rights</h2>
+  <p>Your data is on your own device: <b>Export backup</b> gives you a copy, and clearing the site’s data in your browser removes it. For anything else, ask (see Questions below). You can also complain to the data protection authority where you live.</p>
+
+  <h2>Questions</h2>
+  <p>Email <a href="mailto:shihanzi.app@gmail.com">shihanzi.app@gmail.com</a>. When you write or send a report, ShiKanji’s maker receives your email address and your message, and uses them only to help you. A report also names the app version and your device’s system. You see all of it before you send it.</p>
+  <p>You can also ask on the app’s page on GitHub: <a href="https://github.com/ilkegits/shikanji/issues">github.com/ilkegits/shikanji/issues</a>, where anyone can read it. More help: <a href="support.html">Support</a>.</p>
+</main>
+</body>
+</html>
