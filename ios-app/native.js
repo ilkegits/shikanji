@@ -148,6 +148,10 @@ LocalNotifications.addListener('localNotificationActionPerformed', e => {
 const Widget = ANDROID ? registerPlugin('Widget') : null;
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
+/* the reading under the word, in Latin letters (2026-12-12, ilkem: "instead of the katakana pls put romaji"): the app's own
+   romaji() (index.html), so たべる・ショク shows as taberu · shoku, spelled as the app spells it everywhere */
+const wReading = d => { const k = d.py || (/^[\u3040-\u30FF\s]+$/.test(d.h || '') ? d.h : '');   // a word in kana alone: its romaji (コーヒー koohii)
+  return typeof romaji === 'function' && k ? romaji(k).replace(/\s*[・･]\s*/g, ' · ') : d.py || ''; };
 async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
   days = (Array.isArray(days) ? days : [days]).filter(d => d?.h && d.day);
   const key = JSON.stringify(days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]]));
@@ -155,7 +159,8 @@ async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [mean
   wShown = key;
   try {
     const out = [];
-    for (const d of days) {
+    for (const day of days) {
+      const d = { ...day, py: wReading(day) };
       const pk = d.h + '|' + d.py + '|' + (d.en || []).join(';');
       if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d)).toDataURL('image/png').split(',')[1]);
       out.push({ day: d.day, h: d.h, p: d.p || '', e: d.e || '', lv: d.lv || 0, rev: !!d.rev, png: wPics.get(pk) });
