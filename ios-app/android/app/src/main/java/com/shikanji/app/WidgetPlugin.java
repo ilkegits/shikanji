@@ -121,7 +121,11 @@ public class WidgetPlugin extends Plugin {
         String which = call.getString("which", "word");
         Class<?> widget = "streakSmall".equals(which) ? StreakWidget.Small.class : "streakWide".equals(which) ? StreakWidget.Wide.class : WordWidget.class;
         JSObject r = new JSObject();
-        r.put("asked", m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), widget), null, null));
+        boolean asked = false;
+        // Android asks only for an app on the screen: from the background it throws, which would close the whole app
+        try { asked = m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), widget), null, null); }
+        catch (IllegalStateException e) { asked = false; }
+        r.put("asked", asked);
         call.resolve(r);
     }
 }
