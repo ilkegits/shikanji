@@ -2,7 +2,7 @@
    - The app page itself: try the internet first (so updates arrive), fall back to the saved copy.
    - Fonts, libraries, icons, stroke data: use the saved copy, fetch once if missing.
    - Typing lookups are never cached here (the app caches them itself). */
-const CACHE = 'shikanji-v4';   // ShiKanji's own caches (never touches ShiHanzi's moka- / moka2- caches on the same site)
+const CACHE = 'shikanji-v5';   // ShiKanji's own caches (never touches ShiHanzi's moka- / moka2- caches on the same site)
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/logo.svg', './icons/seal.svg', './mascots/shi-shi.svg',
   'https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js'];
 

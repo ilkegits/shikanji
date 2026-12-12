@@ -52,7 +52,8 @@ Data is built by `tools/build_data.py` from open sources kept outside the repo (
 
 ## Design
 
-Japan, not China: indigo (`--seal`) on cool white paper, the red sun (`--sun`) used sparingly. Since 0.3.0 Japanese
+Japan, not China: indigo (`--seal`) on cool white paper, the red sun (`--sun`) used sparingly. Shi Shi's mane is
+cherry blossom pink everywhere (`#FFB7CD`, line `#B8507A`, horn `#FF9DBB`), never ShiHanzi's gold. Since 0.3.0 Japanese
 is set in Noto Sans JP everywhere (ShiHanzi's one-font look; Klee One is gone), letters in Satoshi. Titles are
 English only, no Japanese label beside them. No lanterns in red and gold, no red envelopes, no 福. Calm and
 grown-up, XP only (no coins), no badges. ilkem's design rules from ShiHanzi apply here too. Lines that arrive from
@@ -61,7 +62,9 @@ ShiHanzi carry warm beige and seal red: turn them into the cool greys, indigo an
 Writing: the kana of a word is printed, the learner writes only the kanji. Words with no kanji are flashcards only.
 
 Readings: standard Japanese, kana first, always. Furigana (small kana over the kanji) comes from `ruby()` /
-`furi()`; Test shows it on the choices. Romaji is a helper beside the kana, never instead of it: `romaji()` /
+`furi()`. Since 0.3.1 a Furigana switch (`db.prefs.furi`, `furiOn()`, on by default) sits on the Practise sheet and
+in the menu: on, the kana show over the kanji on a flashcard's question side and on the Test's question and choices;
+off, the plain word shows and the reading comes with the answer (the Test's cards then offer Reveal furigana). Romaji is a helper beside the kana, never instead of it: `romaji()` /
 `PYR()`, switched by the Romaji row in the menu (`db.prefs.romaji`), on by default only for N5 beginners.
 Read-aloud timing counts kana beats (`sylLen`), not characters.
 
