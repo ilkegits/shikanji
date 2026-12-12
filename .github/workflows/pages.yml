@@ -1,0 +1,39 @@
+# Publishes the website (https://ilkegits.github.io/shikanji/) from main: the repo's files, with every font served from
+# the site itself instead of Google Fonts / Fontshare (tools/build-site.mjs, tools/fonts.mjs).
+# The Fontshare fonts (Satoshi, Chillax) may be self-hosted but not handed out, so they are never committed to this
+# public repo: they are fetched here, at publish time, from fontshare.com.
+# Needs Settings > Pages > Source: "GitHub Actions" (until then, Pages keeps publishing main as it is, with the font links).
+name: Website
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/build-site.mjs _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

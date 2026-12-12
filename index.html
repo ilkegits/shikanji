@@ -17659,7 +17659,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.3.5';
+const APP_VERSION = '0.3.6';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -17807,6 +17807,20 @@ function devSheet() {
      Now st.owner always names the account this device's save belongs to, and swap() changes the whole save when another
      account signs in, before anything syncs. A save that never belonged to an account joins the first one that signs in. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
+/* Continue with Google without Supabase's address (0.3.6, from ShiHanzi 3.45.305 and 3.45.307). Google's page names the place its
+   answer goes back to, and with Supabase's own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google
+   itself (Google Cloud project shicards, web client, the same one as ShiHanzi) and Supabase is handed Google's signed token
+   (signInWithIdToken). The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it.
+   ilkem: Google should show shihanzi.vercel.app, never the GitHub address. So Google's answer comes back to the website's hand-over
+   page (moka2 site/auth/), which passes it on, unread, to the app that asked. The state's first letter says which: k is ShiKanji's
+   web app, a a phone app */
+const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shikanji.google';
+const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.vercel.app/auth/';   // (a phone app's own pages are on localhost too)
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const googleAsk = async (nonce, state) => 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: G_WEB, redirect_uri: G_BACK,
+  response_type: 'id_token', scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
 /* ShiKanji 0.2.0: accounts are on (ilkem, 2026-12-10: "Yes, set up"). The same Supabase project and logins as ShiHanzi, its own
    table saves_kanji (tools/cloud/schema-shikanji.sql). The switch stays: false = no sign-in page, no account rows, nothing is
@@ -17829,7 +17843,16 @@ const CLOUD = (() => {
   };
   addEventListener('storage', e => { if (e.key === KEYC && st.owner) moved(); });
   addEventListener('pageshow', e => { if (e.persisted) moved(); });
-  const back = /[?&](code|error)=/.test(location.search);   // just came back from Google's sign-in page
+  // just came back from Google's sign-in page: its answer is after the # (id_token, or error when it was closed). Read and
+  // taken off the address at once, before the app reads the # as a page to open
+  const gBack = (() => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.has('state') || !h.has('id_token') && !h.has('error')) return null;
+    let want = null; try { want = JSON.parse(sessionStorage.getItem(G_KEY)); sessionStorage.removeItem(G_KEY); } catch (_) {}
+    history.replaceState(history.state, '', location.pathname + location.search + '#/');
+    return { token: h.get('id_token'), error: h.get('error'), nonce: want?.nonce, ok: !!want && want.state === h.get('state') };
+  })();
+  const back = !!gBack || /[?&](code|error)=/.test(location.search);   // (?code: Supabase's own Google sign-in, before 0.3.6)
   let sb = null, busy = null, timer = 0, sent = null;
   if (!st.dirty) sent = JSON.stringify(db);   // what start-up made of the last synced save (filled-in defaults) is not a change of yours
   const paint = () => { const e = $('#acctSub'), f = $('#acctSync'); if (e) e.textContent = line(); if (f) f.textContent = status(); if (typeof paintSide === 'function') paintSide(); };
@@ -17988,6 +18011,12 @@ const CLOUD = (() => {
       if (!st.user && !back) return;
       try {
         await lib();
+        let gErr = '';
+        if (gBack) {
+          if (!gBack.ok || !gBack.token) gErr = gBack.error || 'not this sign-in';
+          else { const r = await sb.auth.signInWithIdToken({ provider: 'google', token: gBack.token, nonce: gBack.nonce }); if (r.error) gErr = r.error.message; }
+          if (gErr) LOG.add('cloud-error', { what: 'google', msg: String(gErr).slice(0, 120) });
+        }
         const { data: { session }, error } = await sb.auth.getSession();
         // 3.45.152: the sign-in is still stored, it just couldn't be renewed (no internet): you are still signed in. Being
         // signed out now means being locked out, so opening the app offline must not do it
@@ -17996,13 +18025,13 @@ const CLOUD = (() => {
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
         await signedIn(session.user, first);
-        if (back && !cloudLock) toast('Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
+        if (back && !cloudLock) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
     async google() {
-      await lib();
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-      if (error) throw error;
+      const nonce = rndHex(), state = 'k-' + rndHex();
+      sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
+      location.assign(await googleAsk(nonce, state));
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
     async native(how) {
@@ -18011,12 +18040,13 @@ const CLOUD = (() => {
       if (how === 'apple') {
         const a = await NAT.apple(); if (!a) return false;
         name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
-      } else {
-        const o = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: NAT.back, skipBrowserRedirect: true } });
-        if (o.error) throw o.error;
-        const url = await NAT.web(o.data.url); if (!url) return false;
-        const code = new URL(url).searchParams.get('code'); if (!code) throw new Error('no code came back');
-        r = await sb.auth.exchangeCodeForSession(code);
+      } else {   // Google's page over the app; its answer comes back through the website's hand-over page to the app's own address
+        const nonce = rndHex(), state = 'a-' + rndHex();
+        const url = await NAT.web(await googleAsk(nonce, state)); if (!url) return false;
+        const h = new URLSearchParams(url.split('#')[1] || '');
+        if (h.get('error') === 'access_denied') return false;
+        if (h.get('state') !== state || !h.get('id_token')) throw new Error('no token came back');
+        r = await sb.auth.signInWithIdToken({ provider: 'google', token: h.get('id_token'), nonce });
       }
       if (r.error) throw r.error;
       let user = r.data.user;
@@ -18309,8 +18339,9 @@ function deleteSheet() {
 /* ---------- support, privacy and reports ----------
    Also reachable from the sign-in page: someone who can't get in needs them most. In the iPhone and iPad app a web page
    opens in Safari's own page over the app (ios-app/native.js). */
-const SITE = 'https://ilkegits.github.io/shikanji/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
-const webPage = page => open(SITE + page, '_blank', 'noopener');
+// 0.3.6 (ilkem: "it's the same privacy"): one privacy page and one support page for all the apps, on the website; ?app=kanji tells it which app sent you
+const SITE = 'https://shihanzi.vercel.app/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
+const webPage = page => open(SITE + page + '?app=kanji', '_blank', 'noopener');
 const LEGAL = `<div class="ob-legal"><button data-act="support">Support</button><button data-act="privacy">Privacy</button><button data-act="report">Report a problem</button></div>`;
 const REPORT_KINDS = ['Wrong word or meaning', 'Offensive or harmful', 'Copyright', 'Something is broken', 'Something else'];
 /* The report is an email the person sees and sends, so nothing is collected behind their back and they can get an answer.
@@ -19793,8 +19824,9 @@ function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notificati
       <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
-const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, 'Billed every month', ''], ['year', 'Yearly', PP.perMonth, `${PP.year} a year`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
-  .map(([k, t, pr, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>/mo</em></b><small>${esc(sub)}</small><i class="r">${PF_CK}</i></button>`).join('');
+// from ShiHanzi 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
+const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''], ['year', 'Yearly', PP.year, '/yr', `Only ${PP.perMonth} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${esc(sub)}</small><i class="r">${PF_CK}</i></button>`).join('');
 const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
 const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
 const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch

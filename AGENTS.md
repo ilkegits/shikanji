@@ -3,7 +3,7 @@
 ShiKanji is ilkem's second app: ShiHanzi for Japanese kanji. It started as a copy of ShiHanzi's code
 (`C:\Users\ilkem\moka2`, version 3.45.244) on 2026-12-10 and now lives on its own.
 
-**Last brought level with ShiHanzi: 3.45.301 (moka2 commit `d246e66`), in ShiKanji 0.3.0 on 2026-12-12.** To bring
+**Last brought level with ShiHanzi: 3.45.307 (moka2 commit `5196c62`), in ShiKanji 0.3.6 on 2026-12-12.** To bring
 newer ShiHanzi work over, merge three copies of `index.html` with `git merge-file --diff3`: ShiHanzi at the last
 synced commit (the base), ShiHanzi now, and ShiKanji now. Then settle the clashes, re-apply the Japanese rules below
 to every newly arrived line, and update the commit named here.
@@ -25,6 +25,13 @@ Change this folder only when ilkem says ShiKanji, kanji or the Japanese app. ilk
   `shikanji-vN`). Never read or write ShiHanzi's (`moka.v1`, `moka2.v1`, `moka-`/`moka2-` caches): all three apps
   are on the same website address, so they share the browser's storage.
 - A change ilkem asks for in ShiHanzi does not automatically go here, and the other way round. Ask if unsure.
+- Continue with Google (0.3.6, as ShiHanzi 3.45.307): the app asks Google itself and Google's answer comes back through
+  the website's hand-over page `https://shihanzi.vercel.app/auth/` (moka2 `site/auth/`), so Google's page names
+  shihanzi.vercel.app. ShiKanji's sign-ins carry a state that starts with `k-`; the hand-over page sends those here.
+  The Google client and Supabase's Google settings are ShiHanzi's; ShiKanji keeps its own `shikanji.google` note.
+- Privacy and Support (0.3.6): one page each for all the apps, on the website (`shihanzi.vercel.app/privacy.html?app=kanji`,
+  `support.html?app=kanji`, in moka2 `site/`). `privacy.html` and `support.html` here only forward there. The credits the
+  data and font licences ask for stay on this site in `credits.html`.
 - Accounts are on since 0.2.0 (`const ACCOUNTS = true` in `index.html`): the same Supabase project and logins as
   ShiHanzi, but ShiKanji's saves sit in their own table `saves_kanji` (`tools/cloud/schema-shikanji.sql`), with its own
   sign-in storage (`shikanji-auth`). Delete account removes the shared login, so ShiHanzi's online progress goes too;
@@ -54,7 +61,8 @@ Data is built by `tools/build_data.py` from open sources kept outside the repo (
 
 Japan, not China: indigo (`--seal`) on cool white paper, the red sun (`--sun`) used sparingly. Shi Shi's mane is
 cherry blossom pink everywhere (`#FFB7CD`, line `#B8507A`, horn `#FF9DBB`), never ShiHanzi's gold. Since 0.3.0 Japanese
-is set in Noto Sans JP everywhere (ShiHanzi's one-font look; Klee One is gone), letters in Satoshi. Titles are
+is set in Noto Sans JP everywhere (ShiHanzi's one-font look; Klee One is gone), letters in Satoshi. A new Google font
+must be added to `tools/fonts.mjs` (with its licence checked) or the Website build fails. Titles are
 English only, no Japanese label beside them. No lanterns in red and gold, no red envelopes, no 福. Calm and
 grown-up, XP only (no coins), no badges. ilkem's design rules from ShiHanzi apply here too. Lines that arrive from
 ShiHanzi carry warm beige and seal red: turn them into the cool greys, indigo and sun red used here.
@@ -81,7 +89,11 @@ When a change is finished and verified, commit it and push it live. Do not ask f
 2. Commit with explicit paths, message style `v0.N.N: what changed`.
 3. Push `main` through gh:
    `git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main`
-4. Wait until `gh api repos/ilkegits/shikanji/pages/builds/latest` reports `built` for the pushed commit, then
-   confirm the live `version.json` shows the new version.
+4. The **Website** workflow (`.github/workflows/pages.yml`, since 0.3.6) publishes each push: it serves every font from
+   the site itself (`tools/build-site.mjs`, `tools/fonts.mjs`), not from Google Fonts or Fontshare. The repo keeps the
+   font links, so `index.html` still opens from a folder; Fontshare's fonts may be self-hosted but never committed (this
+   repo is public). Wait until that workflow's run for the pushed commit succeeds
+   (`gh api "repos/ilkegits/shikanji/actions/runs?head_sha=<sha>"`), then confirm the live `version.json` shows the new
+   version. To test the published form locally: `node tools/build-site.mjs _site` and serve `_site`.
 
 Still ask before force-pushes, rewriting history, Supabase changes, or publishing anywhere other than this repo.

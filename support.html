@@ -4,90 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex">
 <title>ShiKanji support</title>
-<meta name="description" content="Help with ShiKanji: signing in, syncing, backups, sound, writing kanji and deleting your account.">
 <link rel="icon" href="icons/favicon-64.png">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&f[]=chillax@600&display=swap" rel="stylesheet">
-<style>
-  :root { --paper:#F4EEE3; --card:#FCF9F3; --ink:#1E1A15; --ink-2:#4A433A; --muted:#978C7C; --line:#E3D8C6; --seal:#B23A2C; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16.5px/1.6 Satoshi, system-ui, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 64px; }
-  header { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
-  header img { width: 44px; height: 44px; }
-  header a { font: 600 22px Chillax, system-ui, sans-serif; color: var(--ink); text-decoration: none; }
-  h1 { font: 600 30px/1.15 Chillax, system-ui, sans-serif; margin: 0 0 6px; }
-  .date { color: var(--muted); margin: 0 0 28px; }
-  h2 { font: 600 19px Chillax, system-ui, sans-serif; margin: 34px 0 8px; }
-  p, li { color: var(--ink-2); }
-  ul { padding-left: 20px; }
-  a { color: var(--seal); }
-  .card { background: var(--card); border-radius: 16px; padding: 4px 20px; box-shadow: 0 0 0 1px rgba(120,95,60,.08); }
-  details { background: var(--card); border-radius: 14px; margin: 10px 0; box-shadow: 0 0 0 1px rgba(120,95,60,.08); }
-  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--muted); font-weight: 400; }
-  details[open] summary::after { content: '–'; }
-  details > div { padding: 0 18px 6px; }
-  details p { margin: 0 0 12px; }
-  .foot { margin-top: 40px; color: var(--muted); font-size: 14.5px; }
-</style>
+<link rel="canonical" href="https://shihanzi.vercel.app/support.html?app=kanji">
+<!-- 0.3.6: ShiHanzi, ShiKanji and ShiHangul share one support page, on the website. This page only forwards there. -->
+<meta http-equiv="refresh" content="0; url=https://shihanzi.vercel.app/support.html?app=kanji">
+<script>location.replace('https://shihanzi.vercel.app/support.html?app=kanji');</script>
+<style>body { margin: 0; padding: 40px 20px; background: #fff; color: #1C1A19; font: 400 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; } a { color: #27408B; }</style>
 </head>
 <body>
-<main>
-  <header><img src="icons/seal.svg" alt=""><a href="./">ShiKanji</a></header>
-  <h1>Support</h1>
-  <p class="date">Help with ShiKanji</p>
-
-  <div class="card">
-    <p><b>Something not working, or an idea?</b> Email <a href="mailto:shihanzi.app@gmail.com">shihanzi.app@gmail.com</a>. Or write on the app’s page on GitHub: <a href="https://github.com/ilkegits/shikanji/issues/new">open a new question</a>. Say which device you use (iPhone, Android, computer) and, if you can, your version of ShiKanji. You find it in the menu under <b>Check for updates</b>.</p>
-    <p>Questions on GitHub can be seen by anyone, so never write your password or other private details there.</p>
-  </div>
-
-  <h2>Your account</h2>
-  <details><summary>Why do I need an account?</summary><div>
-    <p>Your account keeps your decks, word bank and progress safe online, so nothing is lost if you change or lose your phone, and the same progress is on all your devices. The account is free.</p>
-  </div></details>
-  <details><summary>I already use ShiHanzi. Do I need a new account?</summary><div>
-    <p>No. ShiKanji and ShiHanzi share accounts: sign in the same way as in ShiHanzi. Each app keeps its own words and progress.</p>
-  </div></details>
-  <details><summary>I forgot my password</summary><div>
-    <p>On the sign-in screen, type your email address and tap <b>Forgot password?</b> You get an email with a 6-digit code: type it into the app and choose a new password. The email comes from ShiHanzi, the shared account. Check your spam folder if it doesn’t arrive within a few minutes.</p>
-  </div></details>
-  <details><summary>My progress isn’t on my other device</summary><div>
-    <p>Sign in with the same account on both, the same way each time (the same email, or the same Google account). Progress is saved online when you are connected; open the app on the other device while online and it catches up.</p>
-  </div></details>
-  <details id="delete"><summary>How do I delete my account?</summary><div>
-    <p>Sign in to ShiKanji. Open the menu, tap <b>Delete account</b> and confirm. Your account, its online progress and ShiKanji’s progress on that device are deleted for good, right away. This also deletes your online progress in ShiHanzi, because the two apps share accounts.</p>
-    <p>To keep a copy of your words, tap <b>Export backup</b> in the menu first.</p>
-  </div></details>
-  <details><summary>How do I keep a copy of my decks?</summary><div>
-    <p>In the menu, <b>Export backup</b> saves all your decks and your word bank as a file. <b>Import backup</b> puts such a file back. Importing replaces everything on that device.</p>
-  </div></details>
-
-  <h2 id="report">Report something</h2>
-  <p>You can report a wrong word, reading or meaning, something offensive or harmful, a copyright problem or a fault. In the app, open the menu and tap <b>Report a problem</b>. In a story, the link is at the end. You can also report a problem from the sign-in page, or email the address above.</p>
-  <p>For a copyright or other legal report, say what it is about, where it is in the app, and why it shouldn’t be there.</p>
-
-  <h2>Using ShiKanji</h2>
-  <details><summary>I can’t hear the words</summary><div>
-    <p>On iPhone, check that the switch for silent mode is off and the volume is up. Your device’s own Japanese voice is used first; if your device has no Japanese voice, add one in your device’s settings (on iPhone: Settings, Accessibility, Spoken Content, Voices).</p>
-  </div></details>
-  <details><summary>Handwriting checks or typing in romaji don’t work</summary><div>
-    <p>These two need the internet. Flashcards and reading work offline.</p>
-  </div></details>
-  <details><summary>Why do I only write the kanji of a word?</summary><div>
-    <p>The kana of a word (the べる of 食べる) is printed for you, and you write the kanji. Kanji are the part that takes practice; words written only in kana are practised as flashcards.</p>
-  </div></details>
-
-  <h2>Privacy</h2>
-  <p>What ShiKanji keeps, where, and how to remove it: <a href="privacy.html">Privacy</a>.</p>
-
-  <h2>Fonts and other people’s work</h2>
-  <p>ShiKanji uses the fonts Klee One, Shippori Mincho, Noto Sans JP, Yuji Syuku and Baloo 2 (SIL Open Font License), and Satoshi and Chillax from Fontshare by Indian Type Foundry (ITF Free Font License).</p>
-  <p>Words and meanings come from JMdict and kanji from KANJIDIC2, both by the Electronic Dictionary Research and Development Group (CC BY-SA 4.0). JLPT levels follow Jonathan Waller’s lists (tanos.co.uk, CC BY). Example sentences come from Tatoeba (CC BY 2.0 FR). Stroke orders come from AnimCJK (Arphic Public License and LGPL), shown with Hanzi Writer. Which kana belongs to which kanji comes from JmdictFurigana (CC BY-SA 4.0).</p>
-
-  <p class="foot">ShiKanji · <a href="./">Open the app</a> · <a href="privacy.html">Privacy</a></p>
-</main>
+<p>ShiKanji’s support page is on the ShiHanzi website: <a href="https://shihanzi.vercel.app/support.html?app=kanji">shihanzi.vercel.app/support.html</a></p>
 </body>
 </html>
