@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ShiKanji</string>
+    <string name="title_activity_main">ShiKanji</string>
+    <string name="package_name">com.shikanji.app</string>
+    <string name="custom_url_scheme">com.shikanji.app</string>
+    <string name="widget_name">Kanji of the day</string>
+    <string name="widget_about">A new kanji every day, under gold foil until you scratch it</string>
+    <string name="widget_streak_small_name">Streak</string>
+    <string name="widget_streak_small_about">Your day streak, with Shi Shi</string>
+    <string name="widget_streak_wide_name">Streak and this week</string>
+    <string name="widget_streak_wide_about">Your day streak and the days you practised this week</string>
+</resources>

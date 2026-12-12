@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A streak widget (StreakWidget.java): one picture, kept in its own shape and centred whatever space the home screen
+     gives it. The picture brings its own round corners; around it the wallpaper shows. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_streak_wide_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_streak_wide_empty" />
+</FrameLayout>

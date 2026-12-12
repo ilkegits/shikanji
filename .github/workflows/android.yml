@@ -1,0 +1,103 @@
+# Builds the Android app (ios-app/android) on GitHub's Linux computer, starts it in an Android phone emulator, runs
+# ios-app/selftest.js and takes screenshots. Nothing is sent to Google Play. The app itself is never offered as a
+# download: Fontshare's licence allows its fonts inside the app, but not handed out as files. Screenshots and the log are
+# kept; the app file is kept only locked with a password (the APK_KEY secret), for ilkem's own phone.
+name: Android app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios-app/**', '!ios-app/ios/**', '!ios-app/simulator.sh', '!ios-app/*.md', 'tools/fonts.mjs', '.github/workflows/android.yml']
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            ios-app/android/**/*.gradle
+            ios-app/android/gradle/wrapper/gradle-wrapper.properties
+            ios-app/package-lock.json
+      - run: npm ci
+      - name: Test version builds (the app as people get it, plus the self-test)
+        env:
+          SHI_SELFTEST: '1'
+        run: |
+          npm run sync:android
+          # a finished app keeps the page's console to itself; the test version must show it, the check reads it
+          node -e "const f='android/app/src/main/assets/capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.loggingBehavior='production';fs.writeFileSync(f,JSON.stringify(c))"
+          cd android && bash ./gradlew assembleRelease --no-daemon -q
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/selftest.apk"
+      - name: Let the emulator use the computer's own processor (KVM)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run it in an Android phone emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          # plain Android ("default"), not the one with Google's services ("google_apis"): on 2026-12-05 every emulator
+          # with Google's services (Android 13, 14, 15 and 16) froze within two minutes of starting, eight times out of
+          # eight; the plain one ran through. It has no voice engine, so the voice check only reports
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_7
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          working-directory: ios-app
+          script: bash android.sh "$RUNNER_TEMP/selftest.apk" "$RUNNER_TEMP/result/phone"
+      - name: Why the emulator stopped, if it did
+        if: failure()
+        run: |
+          df -h / | tail -1; free -m | sed -n 2p; uptime
+          pgrep -a qemu | cut -c1-120 || echo "no emulator process left"
+          "$ANDROID_HOME"/platform-tools/adb devices -l || true
+          ls -la /tmp/android-runner 2>/dev/null | tail -5 || true
+          sudo dmesg | grep -iE 'qemu|emulator|out of memory|oom|segfault|killed process|kvm|I/O error|no space' | tail -30 || true
+      - name: Version people will get builds (app file and Google Play bundle)
+        if: success() || failure()
+        run: |
+          npm run sync:android
+          ! grep -q selftest www/index.html
+          ! grep -q loggingBehavior android/app/src/main/assets/capacitor.config.json
+          cd android && bash ./gradlew assembleRelease bundleRelease --no-daemon -q
+          ! unzip -l app/build/outputs/apk/release/app-release.apk | grep -q selftest
+          du -h app/build/outputs/apk/release/app-release.apk app/build/outputs/bundle/release/app-release.aab
+          "$ANDROID_HOME"/build-tools/"$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)"/aapt2 dump badging app/build/outputs/apk/release/app-release.apk | grep -E "^package|^sdkVersion|^targetSdkVersion|^uses-permission|^application-label:"
+      - name: Lock the app file with a password, for ilkem's phone
+        env:
+          APK_KEY: ${{ secrets.APK_KEY }}
+        if: env.APK_KEY != ''
+        run: |
+          mkdir -p "$RUNNER_TEMP/locked"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:APK_KEY -in android/app/build/outputs/apk/release/app-release.apk -out "$RUNNER_TEMP/locked/shikanji.apk.enc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-check
+          path: ${{ runner.temp }}/result
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-app-locked
+          path: ${{ runner.temp }}/locked
+          retention-days: 2
+          if-no-files-found: ignore

@@ -1,0 +1,25 @@
+{
+  "appId": "com.shikanji.app",
+  "appName": "ShiKanji",
+  "webDir": "www",
+  "backgroundColor": "#27408B",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": true
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "presentationOptions": [
+        "banner",
+        "list",
+        "sound"
+      ],
+      "smallIcon": "ic_stat_seal",
+      "iconColor": "#27408B"
+    },
+    "SystemBars": {
+      "style": "LIGHT",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

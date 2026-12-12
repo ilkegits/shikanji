@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The shine over the widget's gold, one picture for each moment of the sweep (made by ios-app/widget-before.mjs; don't
+     edit by hand). The spinner in widget_word.xml runs the level from 0 to 10000 every 3.6 seconds. -->
+<level-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/transparent" android:minLevel="0" android:maxLevel="1068" />
+    <item android:drawable="@drawable/widget_shine_01" android:minLevel="1069" android:maxLevel="1117" />
+    <item android:drawable="@drawable/widget_shine_02" android:minLevel="1118" android:maxLevel="1166" />
+    <item android:drawable="@drawable/widget_shine_03" android:minLevel="1167" android:maxLevel="1214" />
+    <item android:drawable="@drawable/widget_shine_04" android:minLevel="1215" android:maxLevel="1263" />
+    <item android:drawable="@drawable/widget_shine_05" android:minLevel="1264" android:maxLevel="1312" />
+    <item android:drawable="@drawable/widget_shine_06" android:minLevel="1313" android:maxLevel="1360" />
+    <item android:drawable="@drawable/widget_shine_07" android:minLevel="1361" android:maxLevel="1409" />
+    <item android:drawable="@drawable/widget_shine_08" android:minLevel="1410" android:maxLevel="1457" />
+    <item android:drawable="@drawable/widget_shine_09" android:minLevel="1458" android:maxLevel="1506" />
+    <item android:drawable="@drawable/widget_shine_10" android:minLevel="1507" android:maxLevel="1555" />
+    <item android:drawable="@drawable/widget_shine_11" android:minLevel="1556" android:maxLevel="1603" />
+    <item android:drawable="@drawable/widget_shine_12" android:minLevel="1604" android:maxLevel="1652" />
+    <item android:drawable="@drawable/widget_shine_13" android:minLevel="1653" android:maxLevel="1700" />
+    <item android:drawable="@drawable/widget_shine_14" android:minLevel="1701" android:maxLevel="1749" />
+    <item android:drawable="@drawable/widget_shine_15" android:minLevel="1750" android:maxLevel="1798" />
+    <item android:drawable="@drawable/widget_shine_16" android:minLevel="1799" android:maxLevel="1846" />
+    <item android:drawable="@drawable/widget_shine_17" android:minLevel="1847" android:maxLevel="1895" />
+    <item android:drawable="@drawable/widget_shine_18" android:minLevel="1896" android:maxLevel="1943" />
+    <item android:drawable="@drawable/widget_shine_19" android:minLevel="1944" android:maxLevel="1992" />
+    <item android:drawable="@drawable/widget_shine_20" android:minLevel="1993" android:maxLevel="2041" />
+    <item android:drawable="@drawable/widget_shine_21" android:minLevel="2042" android:maxLevel="2089" />
+    <item android:drawable="@drawable/widget_shine_22" android:minLevel="2090" android:maxLevel="2138" />
+    <item android:drawable="@drawable/widget_shine_23" android:minLevel="2139" android:maxLevel="2187" />
+    <item android:drawable="@drawable/widget_shine_24" android:minLevel="2188" android:maxLevel="2235" />
+    <item android:drawable="@drawable/widget_shine_25" android:minLevel="2236" android:maxLevel="2284" />
+    <item android:drawable="@drawable/widget_shine_26" android:minLevel="2285" android:maxLevel="2332" />
+    <item android:drawable="@drawable/widget_shine_27" android:minLevel="2333" android:maxLevel="2381" />
+    <item android:drawable="@drawable/widget_shine_28" android:minLevel="2382" android:maxLevel="2430" />
+    <item android:drawable="@drawable/widget_shine_29" android:minLevel="2431" android:maxLevel="2478" />
+    <item android:drawable="@android:color/transparent" android:minLevel="2479" android:maxLevel="10000" />
+</level-list>

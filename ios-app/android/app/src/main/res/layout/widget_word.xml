@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Word of the day widget (WordWidget.java): one square picture, kept square and centred whatever shape the home
+     screen gives its space. The picture brings its own round corners; around it the wallpaper shows.
+     Over the gold, while the day's word is still under it, a band of light sweeps across now and then (3.45.206): a
+     spinner, the one thing on a widget that moves by itself, whose picture is the sweep (drawable/widget_shine.xml). A
+     spinner keeps its picture square and centred too, so the light stays on the card. It takes no taps; they reach the
+     picture under it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_before" />
+
+    <ProgressBar
+        android:id="@+id/widget_shine"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/widget_shine"
+        android:indeterminateDuration="3600"
+        android:indeterminateOnly="true"
+        android:interpolator="@android:anim/linear_interpolator"
+        android:maxHeight="2000dp"
+        android:maxWidth="2000dp"
+        android:minHeight="0dp"
+        android:minWidth="0dp" />
+</FrameLayout>

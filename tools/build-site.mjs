@@ -9,7 +9,7 @@ import { Fonts } from './fonts.mjs';
 
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || '_site');
-const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', '_site', '__pycache__']);
+const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', '_site', '__pycache__', 'ios-app']);   // ios-app: the Android app's own files, not part of the website
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
