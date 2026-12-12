@@ -3,6 +3,11 @@
 ShiKanji is ilkem's second app: ShiHanzi for Japanese kanji. It started as a copy of ShiHanzi's code
 (`C:\Users\ilkem\moka2`, version 3.45.244) on 2026-12-10 and now lives on its own.
 
+**Last brought level with ShiHanzi: 3.45.301 (moka2 commit `d246e66`), in ShiKanji 0.3.0 on 2026-12-12.** To bring
+newer ShiHanzi work over, merge three copies of `index.html` with `git merge-file --diff3`: ShiHanzi at the last
+synced commit (the base), ShiHanzi now, and ShiKanji now. Then settle the clashes, re-apply the Japanese rules below
+to every newly arrived line, and update the commit named here.
+
 ## Which app ilkem means
 
 | App | Folder | Repo | Live at |
@@ -47,12 +52,22 @@ Data is built by `tools/build_data.py` from open sources kept outside the repo (
 
 ## Design
 
-Japan, not China: indigo (`--seal`) on cool white paper, the red sun (`--sun`) used sparingly, Klee One for kanji,
-Shippori Mincho for Japanese captions. No lanterns in red and gold, no red envelopes, no 福. Calm and grown-up,
-XP only (no coins), no badges. ilkem's design rules from ShiHanzi apply here too.
+Japan, not China: indigo (`--seal`) on cool white paper, the red sun (`--sun`) used sparingly. Since 0.3.0 Japanese
+is set in Noto Sans JP everywhere (ShiHanzi's one-font look; Klee One is gone), letters in Satoshi. Titles are
+English only, no Japanese label beside them. No lanterns in red and gold, no red envelopes, no 福. Calm and
+grown-up, XP only (no coins), no badges. ilkem's design rules from ShiHanzi apply here too. Lines that arrive from
+ShiHanzi carry warm beige and seal red: turn them into the cool greys, indigo and sun red used here.
 
 Writing: the kana of a word is printed, the learner writes only the kanji. Words with no kanji are flashcards only.
-Standard Japanese; readings in kana, never romaji on cards.
+
+Readings: standard Japanese, kana first, always. Furigana (small kana over the kanji) comes from `ruby()` /
+`furi()`; Test shows it on the choices. Romaji is a helper beside the kana, never instead of it: `romaji()` /
+`PYR()`, switched by the Romaji row in the menu (`db.prefs.romaji`), on by default only for N5 beginners.
+Read-aloud timing counts kana beats (`sylLen`), not characters.
+
+Owner tools (backup, updates, dev menu, activity log) show only on a device opened once through
+`https://ilkegits.github.io/shikanji/#owner`. ShiHanzi's Plus and paywall code is in the file but asleep here
+(`store()` gives nothing on the web, so everything is free).
 
 ## Ship without asking
 
