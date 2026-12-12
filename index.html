@@ -5052,20 +5052,27 @@ const PYN = () => 'Reading';
 /* Romaji (0.3.0). ShiHanzi shows pinyin, letters anyone can read, next to every character. Kana are not that for someone who
    is only starting, so ShiKanji can put the reading in Latin letters next to the kana (たべる · taberu) on cards, in decks,
    the word bank and Test. On for N5 learners until they switch it off in the menu, off for everyone else; the furigana over
-   the kanji stays either way. Spelled as the kana are typed (とうきょう = toukyou), so every letter pair still points at one
-   kana and nothing has to be unlearned; ー repeats the vowel before it (コーヒー = koohii), っ doubles the next consonant */
+   the kanji stays either way. 0.4.3 (ilkem picked it over the typed spelling toukyou / koohii): Hepburn, as textbooks and
+   dictionaries print it, a long vowel with a line over it: とうきょう Tōkyō → tōkyō, おかあさん okāsan, コーヒー kōhī (ー puts the
+   line on the vowel before it); いい stays ii and えい stays ei (oishii, sensei), as in textbooks; っ doubles the next
+   consonant (gakkō, matcha). A verb's own う after its kanji is not a long vowel (思う omou, 吸う suu): hz, the word as
+   written, tells. Boxes you type into still take the typed spelling (koohii), which is what a phone keyboard makes */
 const ROMA_T = { あ: 'a', い: 'i', う: 'u', え: 'e', お: 'o', か: 'ka', き: 'ki', く: 'ku', け: 'ke', こ: 'ko', さ: 'sa', し: 'shi', す: 'su', せ: 'se', そ: 'so',
   た: 'ta', ち: 'chi', つ: 'tsu', て: 'te', と: 'to', な: 'na', に: 'ni', ぬ: 'nu', ね: 'ne', の: 'no', は: 'ha', ひ: 'hi', ふ: 'fu', へ: 'he', ほ: 'ho',
   ま: 'ma', み: 'mi', む: 'mu', め: 'me', も: 'mo', や: 'ya', ゆ: 'yu', よ: 'yo', ら: 'ra', り: 'ri', る: 'ru', れ: 're', ろ: 'ro', わ: 'wa', ゐ: 'i', ゑ: 'e', を: 'o', ん: 'n',
   が: 'ga', ぎ: 'gi', ぐ: 'gu', げ: 'ge', ご: 'go', ざ: 'za', じ: 'ji', ず: 'zu', ぜ: 'ze', ぞ: 'zo', だ: 'da', ぢ: 'ji', づ: 'zu', で: 'de', ど: 'do',
   ば: 'ba', び: 'bi', ぶ: 'bu', べ: 'be', ぼ: 'bo', ぱ: 'pa', ぴ: 'pi', ぷ: 'pu', ぺ: 'pe', ぽ: 'po', ゔ: 'vu', ぁ: 'a', ぃ: 'i', ぅ: 'u', ぇ: 'e', ぉ: 'o', ゃ: 'ya', ゅ: 'yu', ょ: 'yo', ゎ: 'wa' };
 const ROMA_F = { ふ: 'f', ゔ: 'v', て: 't', で: 'd', う: 'w', し: 'sh', ち: 'ch', じ: 'j', と: 't', ど: 'd' };   // ファ fa, ティ ti, ウィ wi, シェ she …
-function romaji(kana) {
-  const k = [...toHira(kana || '')]; let out = '', dbl = false;
+const ROMA_LONG = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
+const ROMA_LEN = { a: 'あ', u: 'う', e: 'え', o: 'うお' };   // the vowel after a syllable that makes it long (い after i does not)
+function romaji(kana, hz) {
+  const k = [...toHira(kana || '')], verbU = /\p{Script=Han}う$/u.test(hz || ''); let out = '', dbl = false;
   for (let i = 0; i < k.length; i++) {
     const c = k[i], n = k[i + 1]; let r;
     if (c === 'っ') { dbl = true; continue; }
-    if (c === 'ー') { const v = /[aiueo]$/.exec(out); if (v) out += v[0]; continue; }
+    if (c === 'ー') { out = out.replace(/[aiueo]$/, v => ROMA_LONG[v]); continue; }
+    const v = /[aiueo]$/.exec(out)?.[0];
+    if (v && i && !dbl && ROMA_LEN[v]?.includes(c) && !(n && 'ぁぃぅぇぉゃゅょ'.includes(n)) && !(verbU && c === 'う' && i === k.length - 1)) { out = out.slice(0, -1) + ROMA_LONG[v]; continue; }
     if (n && 'ゃゅょ'.includes(n) && c !== 'い' && ROMA_T[c]?.endsWith('i')) { const b = ROMA_T[c].slice(0, -1); r = /^(sh|ch|j)$/.test(b) ? b + ROMA_T[n][1] : b + ROMA_T[n]; i++; }
     else if (n && 'ぁぃぅぇぉ'.includes(n) && ROMA_F[c]) { r = ROMA_F[c] + ROMA_T[n]; i++; }
     else if (c === 'ん') r = n && /^[aiueoy]/.test(ROMA_T[n] || '') ? 'n’' : 'n';
@@ -5077,9 +5084,9 @@ function romaji(kana) {
   return out;
 }
 const romaOn = () => db.prefs.romaji ?? ((S.ob ? obLv() : db.prefs.ob?.level || 1) === 1);
-const romaOf = (hz, p) => { const k = p || hz || ''; return romaOn() && KANA.test(k) && !HAN.test(k) ? romaji(k) : ''; };
+const romaOf = (hz, p) => { const k = p || hz || ''; return romaOn() && KANA.test(k) && !HAN.test(k) ? romaji(k, hz) : ''; };
 /* the reading line of a word: its kana, and the romaji after it when that is on. A word written in kana alone has no
-   second reading to show, so with romaji on its line is the romaji (ありがとう: arigatou) */
+   second reading to show, so with romaji on its line is the romaji (ありがとう: arigatō) */
 const PYR = (hz, p) => { const k = PY(hz, p) || '', r = romaOf(hz, p); return !r ? k : !k || toHira(k) === toHira(hz || '') ? r : `${k} · ${r}`; };
 /* furigana for a word on a card or a row: the kana over each kanji, split by the JLPT list's own column when the word is on it */
 /* 0.3.1 (ilkem: "before they start the test or deck ... a button where they can turn off furigana. Some users want to learn
@@ -9006,7 +9013,7 @@ const KC = [
     W: [['ありがとう', 'thank you'], ['おはよう', 'good morning'], ['こんにちは', 'hello'], ['すし', 'sushi'], ['ねこ', 'cat'], ['いぬ', 'dog'], ['ともだち', 'friend'], ['がっこう', 'school'], ['でんしゃ', 'train'], ['おいしい', 'tasty']] },
 
   { k: 'k1', s: 'k', t: 'Vowels', sub: 'ア イ ウ エ オ', g: 'ア',
-    intro: ['Five vowels, sharp lines', 'Katakana is written with straight, sharp strokes. It is used for words from other languages, like コーヒー, koohii, coffee, and for foreign names. It starts with five vowels: a, i, u, e, o.', ['ア', 'イ', 'ウ', 'エ', 'オ']],
+    intro: ['Five vowels, sharp lines', 'Katakana is written with straight, sharp strokes. It is used for words from other languages, like コーヒー, kōhī, coffee, and for foreign names. It starts with five vowels: a, i, u, e, o.', ['ア', 'イ', 'ウ', 'エ', 'オ']],
     L: [['ア', 'a', 'like the a in “father”', 'An axe: a sharp hook with a handle.', 'アイス', 'ice cream'],
       ['イ', 'i', 'like the ee in “see”', 'A person leaning on a post.', 'イルカ', 'dolphin'],
       ['ウ', 'u', 'like the oo in “moon”, lips relaxed', 'A dash on top of a little hut.', 'ウサギ', 'rabbit'],
@@ -9063,7 +9070,7 @@ const KC = [
     after: [['Four that look alike', 'シ and ン: the long stroke sweeps up, from the bottom. ツ and ソ: it comes down, from the top. シ and ツ have two dashes, ソ and ン one.', ['シ', 'ツ', 'ソ', 'ン']]] },
   { k: 'k6', s: 'k', t: 'Dots, small letters, the long line', sub: 'ガ パ · ー · ファ ティ', g: 'パ',
     pages: [['Two dots make it voiced', 'Two small dots ( ゛) turn k into g, s into z, t into d and h into b. A small circle ( ゜) on the h row makes p.', ['カ', 'ガ', 'ハ', 'パ']],
-      ['A line for a long sound', 'Katakana writes a long vowel with a line, ー: コーヒー is koohii, coffee.', ['コーヒー', 'ケーキ']],
+      ['A line for a long sound', 'Katakana writes a long vowel with a line, ー: コーヒー is kōhī, coffee.', ['コーヒー', 'ケーキ']],
       ['Small letters', 'A small ャ, ュ or ョ joins the letter before into one sound: キャ is kya. A small ッ is a beat of silence: ベッド is beddo, bed.', ['キャ', 'シュ', 'ベッド']],
       ['New sounds for new words', 'Small ァ ィ ゥ ェ ォ make sounds Japanese did not have before: ファ fa, ティ ti, ウィ wi.', ['ファ', 'ティ', 'ウィ']]],
     B: ['ガ', 'ギ', 'グ', 'ゴ', 'ザ', 'ジ', 'ズ', 'ゾ', 'ダ', 'デ', 'ド', 'バ', 'ビ', 'ブ', 'ベ', 'ボ', 'パ', 'ピ', 'プ', 'ペ', 'ポ', 'キャ', 'シュ', 'チョ', 'ファ', 'ティ', 'シェ'] },
@@ -18113,7 +18120,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.2';
+const APP_VERSION = '0.4.3';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });

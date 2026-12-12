@@ -1,1 +1,1 @@
-{"version": "0.4.2", "notes": "ShiKanji on Android, with home-screen widgets: Kanji of the day (gold with 漢 engraved in it; scratch it on the home screen; the reading in romaji) and two streak widgets. The website is unchanged."}
+{"version": "0.4.3", "notes": "Romaji now as textbooks print it (Hepburn): a long vowel gets a line over it, so とうきょう is tōkyō, コーヒー kōhī, がっこう gakkō; sensei and oishii stay as they are. Typing boxes still take the typed spelling (koohii)."}

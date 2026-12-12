@@ -149,9 +149,9 @@ const Widget = ANDROID ? registerPlugin('Widget') : null;
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
 /* the reading under the word, in Latin letters (2026-12-12, ilkem: "instead of the katakana pls put romaji"): the app's own
-   romaji() (index.html), so たべる・ショク shows as taberu · shoku, spelled as the app spells it everywhere */
+   romaji() (index.html), so たべる・ショク shows as taberu · shoku and がっこう as gakkō, spelled as the app spells it everywhere */
 const wReading = d => { const k = d.py || (/^[\u3040-\u30FF\s]+$/.test(d.h || '') ? d.h : '');   // a word in kana alone: its romaji (コーヒー koohii)
-  return typeof romaji === 'function' && k ? romaji(k).replace(/\s*[・･]\s*/g, ' · ') : d.py || ''; };
+  return typeof romaji === 'function' && k ? romaji(k, d.h).replace(/\s*[・･]\s*/g, ' · ') : d.py || ''; };
 async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
   days = (Array.isArray(days) ? days : [days]).filter(d => d?.h && d.day);
   const key = JSON.stringify(days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]]));
