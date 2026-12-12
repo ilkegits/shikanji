@@ -26,10 +26,12 @@ create policy "read own save"   on public.saves_kanji for select to authenticate
 create policy "add own save"    on public.saves_kanji for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "change own save" on public.saves_kanji for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.saves_kanji from anon;
+revoke all on public.saves_kanji from authenticated;   -- Supabase's default also gives truncate, which row rules don't cover
 grant select, insert, update on public.saves_kanji to authenticated;
 
 -- "Delete account" uses ShiHanzi's delete_me() (already there); deleting the account removes this row too (on delete cascade)
 
--- a save may be at most 5 MB, so one account can't fill the free plan's 500 MB
+-- a save may be at most 1 MB stored (was 5 MB until 2026-12-12), so a few fake accounts can't fill the free plan's 500 MB.
+-- The biggest real ShiHanzi save then was 68 KB stored. Raise it here and in the live database if a real save nears it.
 alter table public.saves_kanji drop constraint if exists saves_kanji_size;
-alter table public.saves_kanji add constraint saves_kanji_size check (pg_column_size(data) < 5000000);
+alter table public.saves_kanji add constraint saves_kanji_size check (pg_column_size(data) < 1000000);
