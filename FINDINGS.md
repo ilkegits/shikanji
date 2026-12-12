@@ -4,6 +4,8 @@ Things seen while working that were out of scope. Newest first.
 
 | Date | Where | Severity | What | Suggested fix | Status |
 |---|---|---|---|---|---|
+| 2026-12-12 | `index.html` word bank, empty text | low | The empty word bank says "Tick them in an JLPT level below" ("an" should be "a"; the text came from "an HSK level"). | Change "an" to "a". | open |
+| 2026-12-12 | `index.html` Dictionary search box | low | On a phone the hint "Write below, or type kana or romaji" is too long for the box and shows cut off at the start ("ite below, or type kana or romaji"). | Shorten the hint (for example "Write, or type kana or romaji"). | open |
 | 2026-12-12 | `index.html` read-aloud (`sylLen`, `RD.cps`) | low | The story Listen marking now paces itself by kana beats, but was only run without a Japanese voice (the test browser has none). The pace on a real phone voice is unproven. | Listen to one story on a phone; tune the start speed (7.2 beats a second) from the activity log. | open |
 | 2026-12-12 | `index.html:948` `.side` | low | The rule for the old side drawer (`.side{position:absolute;…transform:translateX(105%)}`) also catches `.list-btn .side`, so the small arrows at the right of menu rows are pushed off screen. Same in ShiHanzi. The Romaji switch avoids it with its own class `.sw-side`. | Rename the drawer's class, or reset position and transform for `.list-btn .side`. | open |
 | 2026-12-12 | `index.html` big buttons | low | Indigo buttons still carry ShiHanzi's reddish glow underneath (seen under "Continue with email" and "I finished this story"). | Change the red shadow colour to an indigo one. | open |
