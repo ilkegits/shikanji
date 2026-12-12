@@ -1515,20 +1515,45 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .acct-code{text-align:center;font-size:22px;letter-spacing:.3em}
 .acct-code::placeholder{font-size:16px;letter-spacing:0}
 .acct-form[hidden]{display:none}
-.otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:2px 0 4px;cursor:text}
+.otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:0;cursor:text}
 .otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent}
-.otp i{display:grid;place-items:center;height:56px;border-radius:12px;background:var(--card);box-shadow:var(--ring);font:600 24px/1 Satoshi,system-ui,sans-serif;font-style:normal;color:var(--ink);transition:box-shadow .15s}
-.otp i:empty::after{content:'';width:12px;height:2px;border-radius:2px;background:var(--line,#DDD)}
-.otp i.on{box-shadow:0 0 0 2px var(--ink)}
-.otp-again{margin:8px 0 0;text-align:center;font-size:14.5px;line-height:1.9;color:var(--muted)}
-.otp-again button{font:inherit;font-weight:600;color:var(--seal);min-height:36px}
-.otp-again button:disabled{color:var(--muted);opacity:.7}
-.otp-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:13px;color:var(--muted)}
-.otp-note svg{width:16px;height:16px;flex:none}
-.acct-conf{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:var(--fill,#F4F1EE);font-size:15px;color:var(--ink)}
-.acct-conf span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.acct-conf i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--jade);color:#fff}
-.acct-conf i svg{width:14px;height:14px;stroke-width:3}
+.otp i{display:grid;place-items:center;aspect-ratio:5/6;border-radius:14px;border:1.5px solid #DEDAD5;background:#fff;font:600 26px/1 Satoshi,system-ui,sans-serif;font-style:normal;color:var(--ink);transition:border-color .15s}
+.otp i:empty::after{content:'';width:14px;height:2.5px;border-radius:2px;background:#D6D1CB}
+.otp i.on{border:2px solid var(--ink)}
+.otp.bad i{border-color:#E0283A}
+#acv{position:fixed;inset:0;z-index:80;background:#fff;overflow-y:auto;overscroll-behavior:contain;animation:acvIn .24s ease both}
+#acv.off{animation:acvOut .24s ease both}
+@keyframes acvIn{from{opacity:0;transform:translateX(24px)}}
+@keyframes acvOut{to{opacity:0;transform:translateX(-24px)}}
+.acv-in{max-width:460px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 56px) 28px calc(env(safe-area-inset-bottom) + 32px)}
+.acv-seal{display:block;width:52px;height:52px;margin:0 0 36px}
+#acv h1{margin:0 0 10px;font:700 34px/1.12 Satoshi,system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.acv-sub{margin:0 0 28px;font-size:17px;line-height:1.5;color:#7D766E}
+.acv-sub b{color:var(--ink);font-weight:700;overflow-wrap:anywhere}
+#acv form{display:grid;gap:14px}
+.acv-err{min-height:0;margin:-4px 0 0 4px;font-size:14.5px;color:#D2402F}
+.acv-err:empty{display:none}
+.acv-go{height:58px;border-radius:16px;background:#FF3040;color:#fff;font:700 17px Satoshi,system-ui,sans-serif;transition:background .15s,color .15s}
+.acv-go:disabled{opacity:1;background:#ECEAE8;color:#8C8680}
+.acv-go:not(:disabled):active{transform:translateY(1px)}
+.acv-again{margin:26px 0 0;text-align:center;font-size:15.5px;line-height:2.1;color:#7D766E}
+.acv-again button{font:inherit;font-weight:700;color:var(--ink);min-height:40px}
+.acv-again button:disabled{opacity:1;color:#9C968F}
+.acv-note{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;font-size:14px;color:#7D766E}
+.acv-note svg{width:17px;height:17px;flex:none}
+.acv-link{display:block;margin:30px auto 0;min-height:44px;padding:0 12px;font:600 16px Satoshi,system-ui,sans-serif;color:var(--ink-2)}
+.acv-mail{display:flex;align-items:center;gap:14px;height:58px;padding:0 18px;margin:0 0 26px;border-radius:16px;background:#F5F4F2;font-size:16.5px;color:var(--ink)}
+.acv-mail>svg{flex:none;color:#7D766E}
+.acv-mail span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acv-mail i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--jade);color:#fff;flex:none}
+.acv-mail i svg{width:15px;height:15px;stroke-width:3}
+.acv-label{margin:0 0 -4px;font-weight:600;font-size:15.5px;color:var(--ink)}
+.acv-field{display:flex;align-items:center;gap:12px;height:58px;padding:0 18px;border-radius:16px;border:1.5px solid #DEDAD5;background:#fff;transition:border-color .15s}
+.acv-field:focus-within{border-color:var(--ink)}
+.acv-field.bad{border-color:#D2402F}
+.acv-field>svg{width:22px;height:22px;flex:none;color:#7D766E}
+.acv-field input{flex:1;min-width:0;height:100%;border:0;outline:none;background:none;font:400 17px Satoshi,system-ui,sans-serif;color:var(--ink)}
+.acv-field input::placeholder{color:#B3ADA6}
 .acct-err{min-height:18px;margin:-2px 4px 0;font-size:13.5px;color:var(--bad)}
 .acct-err:empty{min-height:0;margin:0}
 .acct-who{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:var(--ring);margin-bottom:14px}
@@ -17634,7 +17659,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.3.3';
+const APP_VERSION = '0.3.4';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -18015,6 +18040,7 @@ const CLOUD = (() => {
       await signedIn(r.data.user, true);
       return 'ok';
     },
+    async drop() { await lib(); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); LOG.add('cloud-code-dropped'); },
     async resendCode(email) { await lib(); const { error } = await sb.auth.resend({ type: 'signup', email }); if (error) throw error; LOG.add('cloud-code-sent', { why: 'again' }); },
     // the code is right: the account is real and signed in online, but the app takes it over only in finish() (after the name)
     async confirm(email, token) {
@@ -18146,20 +18172,29 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     };
   });
 }
-/* 0.3.3 (ilkem, from ShiHanzi 3.45.303, after Mila's sign-up): new email account, step 2. Six boxes for the code from the email; Continue turns on
-   at six digits. Resend waits 60 s (Supabase's own wait between two emails to one address). Then the name page. */
+/* 0.3.3 (ilkem, from ShiHanzi 3.45.303, after Mila's sign-up): new email account, step 2, as a full page (ilkem: "full screen, just like the
+   inspo ... looks more professional"), over everything including the sign-in page. Six boxes for the code from the email;
+   Continue turns on at six digits. Resend waits 60 s (Supabase's own wait between two emails to one address). */
+function acctPage(html, mount) {
+  closeSheet(true); $('#acv')?.remove();
+  const pg = document.createElement('div'); pg.id = 'acv'; pg.setAttribute('role', 'dialog'); pg.setAttribute('aria-modal', 'true');
+  pg.innerHTML = `<div class="acv-in"><img class="acv-seal" src="icons/seal.svg" alt="ShiKanji">${html}</div>`;
+  document.body.appendChild(pg); LOG.add('page-open', pg.querySelector('h1')?.textContent || '');
+  mount(pg); return pg;
+}
+const acctPageOff = () => { const pg = $('#acv'); if (!pg) return; pg.classList.add('off'); setTimeout(() => pg.remove(), 260); };
 function codeSheet(email) {
-  openSheet(`<h3 class="acct-h">Check your inbox</h3>
-    <p class="muted acct-p">Enter the 6-digit code we sent to <b>${esc(email)}</b>.</p>
-    <form class="acct-form" id="cfForm" novalidate>
-      <label class="otp no-drag"><input id="cfCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" enterkeyhint="go">${'<i></i>'.repeat(6)}</label>
-      <p class="acct-err" id="cfErr" role="alert"></p>
-      <button class="btn btn-primary wide" id="cfGo" type="submit" disabled>Continue</button>
-      <p class="otp-again">Didn’t get it? Check spam, or<br><button type="button" id="cfAgain" disabled>Resend code</button></p>
-      <p class="otp-note">${I.clock}The code expires in 1 hour. Never share it.</p>
-      <button class="acct-link" id="cfBack" type="button">Use a different email</button>
-    </form>`, sh => {
-    const inp = sh.querySelector('#cfCode'), boxes = [...sh.querySelectorAll('.otp i')], go = sh.querySelector('#cfGo'), err = sh.querySelector('#cfErr'), again = sh.querySelector('#cfAgain');
+  acctPage(`<h1>Check your inbox</h1>
+    <p class="acv-sub">Enter the 6-digit code we sent to <b>${esc(email)}</b>.</p>
+    <form id="cfForm" novalidate>
+      <label class="otp"><input id="cfCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" enterkeyhint="go">${'<i></i>'.repeat(6)}</label>
+      <p class="acv-err" id="cfErr" role="alert"></p>
+      <button class="acv-go" id="cfGo" type="submit" disabled>Continue</button>
+    </form>
+    <p class="acv-again">Didn’t get it? Check spam, or<br><button type="button" id="cfAgain" disabled>Resend code</button></p>
+    <p class="acv-note">${I.clock}The code expires in 1 hour. Never share it.</p>
+    <button class="acv-link" id="cfBack" type="button">Use a different email</button>`, pg => {
+    const inp = pg.querySelector('#cfCode'), boxes = [...pg.querySelectorAll('.otp i')], go = pg.querySelector('#cfGo'), err = pg.querySelector('#cfErr'), again = pg.querySelector('#cfAgain');
     const paint = () => {
       inp.value = inp.value.replace(/\D/g, '').slice(0, 6);
       const v = inp.value, at = document.activeElement === inp ? Math.min(v.length, 5) : -1;
@@ -18170,55 +18205,53 @@ function codeSheet(email) {
     const count = () => { clearInterval(tick); left = 60; again.disabled = true; again.textContent = 'Resend code (60s)';
       tick = setInterval(() => { if (!again.isConnected) return clearInterval(tick); if (--left > 0) again.textContent = `Resend code (${left}s)`; else { clearInterval(tick); again.disabled = false; again.textContent = 'Resend code'; } }, 1000); };
     count();
-    inp.oninput = () => { err.textContent = ''; paint(); };
+    inp.oninput = () => { err.textContent = ''; pg.querySelector('.otp').classList.remove('bad'); paint(); };
     inp.onfocus = inp.onblur = paint; inp.onkeyup = inp.onclick = paint;
-    setTimeout(() => inp.focus(), 250);
+    setTimeout(() => inp.focus(), 60);
     again.onclick = async () => {
       again.disabled = true; err.textContent = '';
       try { await CLOUD.resendCode(email); count(); toast('A new code is on its way'); }
       catch (x) { again.disabled = false; err.textContent = /rate|seconds|security/i.test(String(x?.message)) ? 'Wait a minute, then send it again' : navigator.onLine ? 'Couldn’t send the email. Try again' : 'You’re offline. Connect and try again'; }
     };
-    sh.querySelector('#cfBack').onclick = () => acctSheet(false, true);
-    sh.querySelector('#cfForm').onsubmit = async e => {
+    pg.querySelector('#cfBack').onclick = () => { clearInterval(tick); acctPageOff(); acctSheet(false, true); };
+    pg.querySelector('#cfForm').onsubmit = async e => {
       e.preventDefault(); if (inp.value.length < 6) return;
       err.textContent = ''; go.disabled = true; go.innerHTML = '<span class="spin"></span>';
       try { const user = await CLOUD.confirm(email, inp.value); clearInterval(tick); nameStep(user, email); }
       catch (x) {
         const m = String(x?.message || '');
         err.textContent = /expired|invalid|token|otp/i.test(m) ? 'That code is wrong or too old. Check it, or send a new one' : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again';
-        go.textContent = 'Continue'; paint(); inp.focus(); inp.select();
+        pg.querySelector('.otp').classList.add('bad'); go.textContent = 'Continue'; paint(); inp.focus(); inp.select();
       }
     };
   });
 }
-/* New email account, step 3 (ilkem): only the first name, so nobody has to find it in Profile later. Closing the pop-up
-   still finishes the sign-in, just without a name. */
+/* New email account, step 3 (ilkem): only the first name, so nobody has to find it in Profile later. The email is already
+   confirmed here; Use a different email signs that account out on this device and goes back to the email form. */
 function nameStep(user, email) {
-  let done = false;
-  const finish = async first => {
-    if (done) return; done = true;
-    try { await CLOUD.finish(user, first); paintAcct(); if (!cloudLock) toast(first ? `Welcome, ${first}. Your progress now syncs` : 'Account made. Your progress now syncs'); }
-    catch (_) { toast(navigator.onLine ? 'Sign-in didn’t finish. Sign in with your email and password' : 'You’re offline. Connect and sign in again'); }
-  };
-  openSheet(`<h3 class="acct-h">What’s your name?</h3>
-    <p class="muted acct-p">Just your first name. It shows on your profile.</p>
-    <div class="acct-conf"><span>${esc(email)}</span><i aria-label="Email confirmed">${I.check}</i></div>
-    <form class="acct-form" id="nsForm" novalidate>
-      <input class="input" id="nsIn" placeholder="First name" value="${esc(db.prefs.name || '')}" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" aria-label="First name">
-      <p class="acct-err" id="nsErr" role="alert"></p>
-      <button class="btn btn-primary wide" id="nsGo" type="submit">Continue</button>
-    </form>`, sh => {
-    const inp = sh.querySelector('#nsIn'), go = sh.querySelector('#nsGo');
-    S.onSheetClose = () => finish('');
-    const ok = () => { go.disabled = !inp.value.trim(); };
-    inp.oninput = () => { sh.querySelector('#nsErr').textContent = ''; ok(); }; ok();
-    setTimeout(() => inp.focus(), 250);
-    sh.querySelector('#nsForm').onsubmit = e => {
+  acctPage(`<h1>What’s your name?</h1>
+    <p class="acv-sub">Just your first name. It shows on your profile. Your email stays private.</p>
+    <div class="acv-mail">${MAIL_ICON}<span>${esc(email)}</span><i aria-label="Email confirmed">${I.check}</i></div>
+    <form id="nsForm" novalidate>
+      <label class="acv-label" for="nsIn">Your name</label>
+      <div class="acv-field">${I.user || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c.8-3.9 3.9-6 7.5-6s6.7 2.1 7.5 6"/></svg>'}<input id="nsIn" placeholder="First name" value="${esc(db.prefs.name || '')}" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="done"></div>
+      <p class="acv-err" id="nsErr" role="alert"></p>
+      <button class="acv-go" id="nsGo" type="submit">Create account</button>
+    </form>
+    <button class="acv-link" id="nsBack" type="button">Use a different email</button>`, pg => {
+    const inp = pg.querySelector('#nsIn'), go = pg.querySelector('#nsGo'), err = pg.querySelector('#nsErr'), box = pg.querySelector('.acv-field');
+    let touched = false;
+    const ok = () => { const v = !!inp.value.trim(); go.disabled = !v; box.classList.toggle('bad', touched && !v); err.textContent = touched && !v ? 'Enter your name' : ''; };
+    inp.oninput = () => { touched = true; ok(); }; inp.onblur = () => { if (inp.value) touched = true; ok(); }; ok();
+    setTimeout(() => inp.focus(), 60);
+    pg.querySelector('#nsBack').onclick = async () => { await CLOUD.drop(); acctPageOff(); acctSheet(false, true); };
+    pg.querySelector('#nsForm').onsubmit = async e => {
       e.preventDefault();
       const first = inp.value.trim().replace(/\s+/g, ' ').split(' ')[0];
-      if (!first) { sh.querySelector('#nsErr').textContent = 'Type your first name'; return; }
+      if (!first) { touched = true; ok(); inp.focus(); return; }
       go.disabled = true; go.innerHTML = '<span class="spin"></span>';
-      S.onSheetClose = null; finish(first).then(() => closeSheet());
+      try { await CLOUD.finish(user, first); acctPageOff(); paintAcct(); if (!cloudLock) toast(`Welcome, ${first}. Your progress now syncs`); }
+      catch (_) { go.disabled = false; go.textContent = 'Create account'; err.textContent = navigator.onLine ? 'That didn’t work. Try again' : 'You’re offline. Connect and try again'; }
     };
   });
 }
