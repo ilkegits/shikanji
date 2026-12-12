@@ -24,8 +24,31 @@ function line(c, text, y, font, px, colour, base = 'middle', em = 0) {   // one 
   spaced(c, 0, s);
 }
 
+/* The app's sign, cut into the gold as an engraver would: the floor of the cut a shade deeper than the foil, still with the
+   foil's fine lines; light falls from the top left, so the cut's upper-left walls are in shadow, its lower-right walls catch
+   the light, and the foil's lip just below and right of the cut shines. cy: the middle of the grid */
+const SIGN = '漢', SIGN_FONT = '900 76px "Noto Sans JP",sans-serif', CORNER_FONT = '900 22px "Noto Sans JP",sans-serif';
+function engrave(c, ch, font, cy) {
+  c.font = font; c.textBaseline = 'alphabetic'; c.textAlign = 'center';
+  const m = c.measureText(ch), y = cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  const k = c.getTransform().a, px = c.canvas.width;
+  const layer = () => { const cv = document.createElement('canvas'); cv.width = cv.height = px; const x = cv.getContext('2d');
+    x.scale(k, k); x.font = font; x.textBaseline = 'alphabetic'; x.textAlign = 'center'; return [cv, x]; };
+  c.fillStyle = 'rgba(255,248,222,.8)'; c.fillText(ch, 100 + .9, y + 1.1);          // the lit lip
+  const [cut, x] = layer(), [rest, r] = layer();
+  let g = x.createLinearGradient(0, y - m.actualBoundingBoxAscent, 0, y);            // the floor
+  g.addColorStop(0, '#B57A18'); g.addColorStop(1, '#D29A34'); x.fillStyle = g; x.fillText(ch, 100, y);
+  x.globalCompositeOperation = 'source-atop'; x.strokeStyle = 'rgba(110,64,0,.16)'; x.lineWidth = 1; x.beginPath();
+  for (let i = 0; i < 400; i += 5 * Math.SQRT2) { x.moveTo(i, 0); x.lineTo(0, i); } x.stroke();
+  r.fillRect(0, 0, 200, 200); r.globalCompositeOperation = 'destination-out'; r.fillText(ch, 100, y);   // all but the sign
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  for (const [o, blur, colour] of [[2.2, 2.4, 'rgba(84,46,0,.85)'], [-1.1, 1, 'rgba(255,236,170,.75)']]) {   // the walls
+    x.shadowColor = colour; x.shadowBlur = blur * k; x.shadowOffsetX = x.shadowOffsetY = o * k; x.drawImage(rest, 0, 0); }
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cut, 0, 0); c.restore();
+}
+
 export async function widgetBefore(px = 480) {
-  await Promise.all([document.fonts.load('800 78px "Baloo 2"', '?'), document.fonts.load('700 12px Satoshi', 'Tap')]);
+  await Promise.all([document.fonts.load(SIGN_FONT, SIGN), document.fonts.load('700 12px Satoshi', 'Tap')]);
   const [cv, c] = sheet(px);
   // the foil: the app's gold (.hdx-foil), fine lines, one band of light
   let g = c.createLinearGradient(0, 0, 200, 200);
@@ -39,10 +62,9 @@ export async function widgetBefore(px = 480) {
   const grid = (o, colour) => { c.strokeStyle = colour; c.setLineDash([]); c.beginPath(); c.roundRect(36 + o, 36 + o, 128, 128, 10); c.stroke();
     c.setLineDash([5, 5]); c.beginPath(); c.moveTo(100 + o, 36 + o); c.lineTo(100 + o, 164 + o); c.moveTo(36 + o, 100 + o); c.lineTo(164 + o, 100 + o); c.stroke(); c.setLineDash([]); };
   grid(1, 'rgba(255,255,255,.45)'); grid(0, 'rgba(122,74,0,.3)');
-  // the app's question mark (.tk-q), centred on the grid by its own shape
-  c.font = '800 78px "Baloo 2",' + UI; c.textBaseline = 'alphabetic';
-  const m = c.measureText('?'), y = 101 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
-  for (const [ox, oy, colour] of [[-1, -1, 'rgba(255,255,255,.6)'], [1.5, 1.5, '#A86A0C'], [0, 0, '#F4C14E']]) { c.fillStyle = colour; c.fillText('?', 100 + ox, y + oy); }
+  // the app's own script, 漢, engraved into the foil, so a home screen with ShiHanzi's 汉 and ShiHangul's 한 beside it shows
+  // which gold is which (2026-12-12, ilkem picked option B of five in HANZI/widget-design/app-tell-apart, "graved in")
+  engrave(c, SIGN, SIGN_FONT, 101);
   line(c, 'Kanji of the day', 14, '700 #px ' + UI, 11.5, GOLD_INK, 'top', .01);
   line(c, 'Tap to scratch', 186, '700 #px ' + UI, 12.5, GOLD_INK, 'bottom', .01);
   return cv;
@@ -68,9 +90,12 @@ export function widgetShine(x, px = 160) {
 const PY = 20, EN = 17;
 export async function widgetAfter(w, px = 480) {
   const n = [...w.h].length, f = n === 1 ? 80 : n === 2 ? 60 : Math.floor(144 / n);
-  await Promise.all([document.fonts.load(`400 ${f}px "Noto Sans JP"`, w.h), document.fonts.load(`500 ${PY}px Satoshi`, 'a'), document.fonts.load(`500 ${PY}px "Noto Sans JP"`, w.py || 'a'), document.fonts.load(`500 ${EN}px Chillax`, 'tea')]);
+  await Promise.all([document.fonts.load(`400 ${f}px "Noto Sans JP"`, w.h), document.fonts.load(`500 ${PY}px Satoshi`, 'a'), document.fonts.load(`500 ${PY}px "Noto Sans JP"`, w.py || 'a'), document.fonts.load(`500 ${EN}px Chillax`, 'tea'),
+    document.fonts.load(CORNER_FONT, SIGN)]);
   const [cv, c] = sheet(px);
   c.fillStyle = CARD; c.fillRect(0, 0, 200, 200);
+  // the gold's sign, kept faintly in the corner once it's scratched off (option B)
+  c.font = CORNER_FONT; c.fillStyle = 'rgba(39,64,139,.2)'; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(SIGN, 186, 13); c.textAlign = 'center';
   // laid out as the card's column is: the character's line, 8 down the pinyin's, 3 down the English, the lot centred
   const pyH = w.py ? PY * 1.25 : -8, enH = EN * 1.3, top = (200 - (1.05 * f + 8 + pyH + 3 + enH)) / 2, pyTop = top + 1.05 * f + 8, enTop = pyTop + pyH + 3;
   c.font = `400 ${f}px ${HZ}`; c.textBaseline = 'alphabetic'; c.fillStyle = INK; spaced(c, n > 1 ? .08 : 0, f);

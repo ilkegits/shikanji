@@ -15,7 +15,7 @@ const BROWSER = process.env.BROWSER || ['C:/Program Files (x86)/Microsoft/Edge/A
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(existsSync);
 if (!BROWSER) throw new Error('no Edge or Chrome found: set BROWSER to one');
 const PAGE = `<!doctype html><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;900&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500&display=swap" rel="stylesheet">`;
 const SAMPLES = [{ h: '食', py: 'たべる・ショク', en: ['eat', 'food'] }, { h: '水', py: 'みず・スイ', en: ['water'] }, { h: '友達', py: 'ともだち', en: ['friend'] },
@@ -73,7 +73,7 @@ try {
   await sleep(1500);
   await run((await readFile(path.join(HERE, 'widget-art.js'), 'utf8')).replace(/^export /gm, '') + '\n;window.widgetBefore = widgetBefore; window.widgetAfter = widgetAfter; window.widgetShine = widgetShine; 1');
   const png = async js => Buffer.from((await run(`(async () => (await ${js}).toDataURL('image/png').split(',')[1])()`)), 'base64');
-  const missing = await run(`(async () => { await widgetBefore(); const no = []; for (const f of ['800 78px "Baloo 2"', '700 12px Satoshi']) if (!document.fonts.check(f)) no.push(f); return no.join(', '); })()`);
+  const missing = await run(`(async () => { await widgetBefore(); const no = []; for (const [f, t] of [[SIGN_FONT, SIGN], ['700 12px Satoshi', 'Tap']]) if (!document.fonts.check(f, t)) no.push(f); return no.join(', '); })()`);
   if (missing) throw new Error('fonts did not load: ' + missing);
   const out = path.join(HERE, 'android/app/src/main/res/drawable-nodpi/widget_before.png');
   await writeFile(out, await png('widgetBefore(480)')); console.log('wrote', out);
