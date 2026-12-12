@@ -1515,6 +1515,20 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .acct-code{text-align:center;font-size:22px;letter-spacing:.3em}
 .acct-code::placeholder{font-size:16px;letter-spacing:0}
 .acct-form[hidden]{display:none}
+.otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:2px 0 4px;cursor:text}
+.otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;caret-color:transparent}
+.otp i{display:grid;place-items:center;height:56px;border-radius:12px;background:var(--card);box-shadow:var(--ring);font:600 24px/1 Satoshi,system-ui,sans-serif;font-style:normal;color:var(--ink);transition:box-shadow .15s}
+.otp i:empty::after{content:'';width:12px;height:2px;border-radius:2px;background:var(--line,#DDD)}
+.otp i.on{box-shadow:0 0 0 2px var(--ink)}
+.otp-again{margin:8px 0 0;text-align:center;font-size:14.5px;line-height:1.9;color:var(--muted)}
+.otp-again button{font:inherit;font-weight:600;color:var(--seal);min-height:36px}
+.otp-again button:disabled{color:var(--muted);opacity:.7}
+.otp-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 0;font-size:13px;color:var(--muted)}
+.otp-note svg{width:16px;height:16px;flex:none}
+.acct-conf{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:var(--fill,#F4F1EE);font-size:15px;color:var(--ink)}
+.acct-conf span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-conf i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--jade);color:#fff}
+.acct-conf i svg{width:14px;height:14px;stroke-width:3}
 .acct-err{min-height:18px;margin:-2px 4px 0;font-size:13.5px;color:var(--bad)}
 .acct-err:empty{min-height:0;margin:0}
 .acct-who{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:var(--ring);margin-bottom:14px}
@@ -4788,6 +4802,7 @@ const I = {
   folder: ic('<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2.2 2.4h7.2A2.5 2.5 0 0 1 21 9.9v7.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>'),
   font: ic('<path d="M3 19L8.6 5h1.3L15.5 19"/><path d="M5.2 14h8.1"/><circle cx="18.2" cy="16.3" r="2.7"/><path d="M20.9 13.2V19"/>'),   // 3.45.168 Font
   pen: ic('<path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/>'),
+  clock: ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
   decks: ic('<rect x="8" y="3.5" width="11.5" height="14.5" rx="2"/><path d="M4.5 7.5v10a3 3 0 0 0 3 3h8"/>'),
   learn: ic('<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'),
   map: ic('<path d="M3.5 6.5L9 4.5l6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>'),
@@ -17619,7 +17634,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.3.2';
+const APP_VERSION = '0.3.3';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -17984,13 +17999,32 @@ const CLOUD = (() => {
       await signedIn(user, true);
       return true;
     },
+    /* 0.3.3 (ilkem, from ShiHanzi 3.45.303): a new email account is only made once its 6-digit code, sent from the ShiHanzi Gmail, is typed back
+       ('code'). Signing in to an account whose code was never typed sends a fresh code the same way. */
     async email(email, password, create) {
       await lib();
       const r = create ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
-      if (r.error) throw r.error;
-      if (!r.data.session) return 'check-email';
+      if (r.error) {
+        if (!create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email }).catch(() => {}); LOG.add('cloud-code-sent', { why: 'sign-in' }); return 'code'; }
+        throw r.error;
+      }
+      if (!r.data.session) {
+        if (create && !r.data.user?.identities?.length) throw new Error('already registered');   // Supabase hides that the email is taken: no identity
+        LOG.add('cloud-code-sent', { why: 'new' }); return 'code';
+      }
       await signedIn(r.data.user, true);
       return 'ok';
+    },
+    async resendCode(email) { await lib(); const { error } = await sb.auth.resend({ type: 'signup', email }); if (error) throw error; LOG.add('cloud-code-sent', { why: 'again' }); },
+    // the code is right: the account is real and signed in online, but the app takes it over only in finish() (after the name)
+    async confirm(email, token) {
+      await lib();
+      const v = await sb.auth.verifyOtp({ email, token, type: 'email' }); if (v.error) throw v.error;
+      LOG.add('cloud-code-ok'); return v.data.user;
+    },
+    async finish(user, first) {
+      if (first) { const u = await sb.auth.updateUser({ data: { full_name: first } }).catch(() => null); if (u && !u.error) user = u.data.user; db.prefs.name = first; save(); }
+      await signedIn(user, true);
     },
     // Forgot password (v4.51): the email carries a 6-digit code, typed back into the app, so it works on any device and
     // inside the installed app (a link would open the browser instead)
@@ -18101,13 +18135,90 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       err.textContent = ''; go.disabled = true; go.innerHTML = '<span class="spin"></span>';
       try {
         const r = await CLOUD.email(em, p, create);
-        if (r === 'check-email') { err.textContent = 'Check your email and tap the link to finish'; return; }
+        if (r === 'code') { codeSheet(em); return; }
         closeSheet(); paintAcct(); toast(create ? 'Account made. Your progress now syncs' : 'Signed in. Your progress now syncs');
       } catch (x) {
         const m = String(x?.message || '');
         err.textContent = /invalid login/i.test(m) ? 'That email and password don’t match' : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
+          : /rate limit|seconds|security/i.test(m) ? 'An email was just sent. Wait a minute, then try again'
           : /password/i.test(m) ? m : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again';
       } finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
+    };
+  });
+}
+/* 0.3.3 (ilkem, from ShiHanzi 3.45.303, after Mila's sign-up): new email account, step 2. Six boxes for the code from the email; Continue turns on
+   at six digits. Resend waits 60 s (Supabase's own wait between two emails to one address). Then the name page. */
+function codeSheet(email) {
+  openSheet(`<h3 class="acct-h">Check your inbox</h3>
+    <p class="muted acct-p">Enter the 6-digit code we sent to <b>${esc(email)}</b>.</p>
+    <form class="acct-form" id="cfForm" novalidate>
+      <label class="otp no-drag"><input id="cfCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-label="6-digit code" enterkeyhint="go">${'<i></i>'.repeat(6)}</label>
+      <p class="acct-err" id="cfErr" role="alert"></p>
+      <button class="btn btn-primary wide" id="cfGo" type="submit" disabled>Continue</button>
+      <p class="otp-again">Didn’t get it? Check spam, or<br><button type="button" id="cfAgain" disabled>Resend code</button></p>
+      <p class="otp-note">${I.clock}The code expires in 1 hour. Never share it.</p>
+      <button class="acct-link" id="cfBack" type="button">Use a different email</button>
+    </form>`, sh => {
+    const inp = sh.querySelector('#cfCode'), boxes = [...sh.querySelectorAll('.otp i')], go = sh.querySelector('#cfGo'), err = sh.querySelector('#cfErr'), again = sh.querySelector('#cfAgain');
+    const paint = () => {
+      inp.value = inp.value.replace(/\D/g, '').slice(0, 6);
+      const v = inp.value, at = document.activeElement === inp ? Math.min(v.length, 5) : -1;
+      boxes.forEach((b, i) => { b.textContent = v[i] || ''; b.classList.toggle('on', i === at); });
+      go.disabled = v.length < 6;
+    };
+    let left = 60, tick;
+    const count = () => { clearInterval(tick); left = 60; again.disabled = true; again.textContent = 'Resend code (60s)';
+      tick = setInterval(() => { if (!again.isConnected) return clearInterval(tick); if (--left > 0) again.textContent = `Resend code (${left}s)`; else { clearInterval(tick); again.disabled = false; again.textContent = 'Resend code'; } }, 1000); };
+    count();
+    inp.oninput = () => { err.textContent = ''; paint(); };
+    inp.onfocus = inp.onblur = paint; inp.onkeyup = inp.onclick = paint;
+    setTimeout(() => inp.focus(), 250);
+    again.onclick = async () => {
+      again.disabled = true; err.textContent = '';
+      try { await CLOUD.resendCode(email); count(); toast('A new code is on its way'); }
+      catch (x) { again.disabled = false; err.textContent = /rate|seconds|security/i.test(String(x?.message)) ? 'Wait a minute, then send it again' : navigator.onLine ? 'Couldn’t send the email. Try again' : 'You’re offline. Connect and try again'; }
+    };
+    sh.querySelector('#cfBack').onclick = () => acctSheet(false, true);
+    sh.querySelector('#cfForm').onsubmit = async e => {
+      e.preventDefault(); if (inp.value.length < 6) return;
+      err.textContent = ''; go.disabled = true; go.innerHTML = '<span class="spin"></span>';
+      try { const user = await CLOUD.confirm(email, inp.value); clearInterval(tick); nameStep(user, email); }
+      catch (x) {
+        const m = String(x?.message || '');
+        err.textContent = /expired|invalid|token|otp/i.test(m) ? 'That code is wrong or too old. Check it, or send a new one' : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again';
+        go.textContent = 'Continue'; paint(); inp.focus(); inp.select();
+      }
+    };
+  });
+}
+/* New email account, step 3 (ilkem): only the first name, so nobody has to find it in Profile later. Closing the pop-up
+   still finishes the sign-in, just without a name. */
+function nameStep(user, email) {
+  let done = false;
+  const finish = async first => {
+    if (done) return; done = true;
+    try { await CLOUD.finish(user, first); paintAcct(); if (!cloudLock) toast(first ? `Welcome, ${first}. Your progress now syncs` : 'Account made. Your progress now syncs'); }
+    catch (_) { toast(navigator.onLine ? 'Sign-in didn’t finish. Sign in with your email and password' : 'You’re offline. Connect and sign in again'); }
+  };
+  openSheet(`<h3 class="acct-h">What’s your name?</h3>
+    <p class="muted acct-p">Just your first name. It shows on your profile.</p>
+    <div class="acct-conf"><span>${esc(email)}</span><i aria-label="Email confirmed">${I.check}</i></div>
+    <form class="acct-form" id="nsForm" novalidate>
+      <input class="input" id="nsIn" placeholder="First name" value="${esc(db.prefs.name || '')}" maxlength="24" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" aria-label="First name">
+      <p class="acct-err" id="nsErr" role="alert"></p>
+      <button class="btn btn-primary wide" id="nsGo" type="submit">Continue</button>
+    </form>`, sh => {
+    const inp = sh.querySelector('#nsIn'), go = sh.querySelector('#nsGo');
+    S.onSheetClose = () => finish('');
+    const ok = () => { go.disabled = !inp.value.trim(); };
+    inp.oninput = () => { sh.querySelector('#nsErr').textContent = ''; ok(); }; ok();
+    setTimeout(() => inp.focus(), 250);
+    sh.querySelector('#nsForm').onsubmit = e => {
+      e.preventDefault();
+      const first = inp.value.trim().replace(/\s+/g, ' ').split(' ')[0];
+      if (!first) { sh.querySelector('#nsErr').textContent = 'Type your first name'; return; }
+      go.disabled = true; go.innerHTML = '<span class="spin"></span>';
+      S.onSheetClose = null; finish(first).then(() => closeSheet());
     };
   });
 }
