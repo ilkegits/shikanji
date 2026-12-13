@@ -1,1 +1,1 @@
-{"version": "0.4.3", "notes": "Romaji now as textbooks print it (Hepburn): a long vowel gets a line over it, so とうきょう is tōkyō, コーヒー kōhī, がっこう gakkō; sensei and oishii stay as they are. Typing boxes still take the typed spelling (koohii)."}
+{"version": "0.4.4", "notes": "New Story time card on the Decks page: no picture, it opens the story. The story's first sentence runs off the edge with the words you already know marked, furigana over the kanji while the Furigana switch is on, the story's minutes in the corner, and the title by the Read now button."}

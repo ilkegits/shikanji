@@ -4701,29 +4701,25 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .rv-dm .rv-ln.new .dm{animation:rvUp 1s cubic-bezier(.3,1.3,.5,1) var(--d) both}
 @keyframes rvUp{0%{transform:translateX(7px) rotate(-58deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-8deg)}86%{transform:rotate(4deg)}100%{transform:none}}
 .hd-review.done .rv-lns{bottom:12px;top:auto}
-/* Story time: a paperback with its paper band.
-   0.3.2 (ilkem: "it does need some reworking. Maybe make the read now button red or blue"): the band is the app's indigo (was
-   yellow with a black button) and carries one sun-red Read now button on the left, where the Kanji of the day has its button;
-   pink Shi Shi peeks over his open book on the right, resting on the band (was a bare red dot); the cover is the story's
-   title in the app's one face with its English under it. The cut-off first sentence and the hairline frame are gone */
-.hd-bunko{--hd:#fff;display:flex;flex-direction:column;min-height:var(--hd-h,154px);padding:0;border-radius:18px;background:#fff;color:var(--ink);
+/* Story time, 0.4.4 (ilkem picked look C, "First line", of five in HANZI/storytime-options): no picture, the card opens the
+   story. Its first sentence runs off the right edge, your own words marked in the app's colour with a dotted line, furigana over the kanji while the Furigana switch is on;
+   the title and its English sit by the one button, the story's minutes top right */
+.hd-first{--hd:#fff;display:block;min-height:var(--hd-h,154px);padding:0;border-radius:18px;background:#fff;color:var(--ink);
   box-shadow:0 0 0 1px rgba(60,78,115,.12),0 18px 30px -18px rgba(20,35,70,.55),0 2px 6px -3px rgba(20,35,70,.3)}
-.nv-cover{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:13px 128px 12px 16px;min-width:0}
-.hd-bunko .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
-.hd-bunko .hd-meta{margin:0}
-.hd-bunko .hd-meta span{background:var(--seal-soft);color:var(--seal)}
-.nv-title{margin-top:7px;font:800 25px/1.2 var(--hanzi);letter-spacing:.02em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nv-title.long{font-size:20px;letter-spacing:0}
-.nv-en{margin-top:3px;font:500 14.5px/1.3 var(--ui);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nv-obi{position:relative;display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 128px 10px 12px;background:var(--seal);color:#F6F8FF;
-  background-image:radial-gradient(circle at 50% 100%,transparent 9px,rgba(255,255,255,.09) 9px 10px,transparent 10px 14px,rgba(255,255,255,.09) 14px 15px,transparent 15px 19px,rgba(255,255,255,.09) 19px 20px,transparent 20px);background-size:40px 20px;background-position:0 100%}
-.nv-obi .tk-go{flex:none;align-self:auto;color:#fff;background:linear-gradient(#EC4C40,var(--sun) 62%);text-shadow:0 1px 0 rgba(120,20,12,.35);
-  box-shadow:inset 0 -3px 0 rgba(120,20,12,.38),inset 0 2px 0 rgba(255,255,255,.22),0 10px 16px -10px rgba(8,14,40,.9)}
-.nv-obi .tk-go:active{transform:translateY(2px);box-shadow:inset 0 -1px 0 rgba(120,20,12,.38),0 6px 10px -8px rgba(8,14,40,.9)}
-.nv-shi{position:absolute;right:10px;bottom:2px;width:112px;height:112px;pointer-events:none}
-.nv-shi .shi-read{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgba(10,18,50,.35))}
-.hd-bunko.back{background:linear-gradient(0deg,#27408B 58px,#fff 58px)}
-@media (max-width:359px){.nv-cover{padding:12px 108px 10px 12px}.nv-title{font-size:21px}.nv-obi{padding-right:108px}.nv-shi{width:96px;height:96px;right:6px}}
+.fl-top{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.hd-first .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
+.fl-min{font:600 12.5px/1 var(--ui);color:var(--muted)}
+.fl-line{position:absolute;left:16px;right:0;top:40px;padding-bottom:6px;white-space:nowrap;overflow:hidden;font:500 21px/1.5 var(--hanzi);color:var(--ink);
+  -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 97%);mask-image:linear-gradient(90deg,#000 72%,transparent 97%)}
+.fl-line.furi{top:38px;line-height:1.75}
+.fl-line rt{font:600 9.5px/1 var(--hanzi);letter-spacing:-.03em;color:var(--seal)}
+.fl-line .fl-me{color:var(--seal);font-weight:700;background:radial-gradient(circle,var(--seal) 1px,transparent 1.4px) 0 100%/5px 3px repeat-x;padding-bottom:4px}
+.fl-line.plain{top:46px;font:500 17px/1.3 var(--ui);color:var(--ink-2)}
+.fl-foot{position:absolute;left:16px;right:14px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fl-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fl-t b{font:700 15px/1.15 var(--hanzi);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-t span{font:600 12.5px/1.1 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-foot .tk-go{flex:none;align-self:auto}
 /* ShiKanji 0.4.0: the kana course. Hiragana letters in indigo, katakana in sun red; the rest is the app's quiet grey and white */
 .kc-les.kc-h,.kc.kc-h{--kc:var(--seal)}.kc-les.kc-k,.kc.kc-k{--kc:var(--sun)}
 .kc-tile{display:inline-flex;align-items:center;gap:2px;padding:14px 20px;border-radius:26px;background:var(--card);box-shadow:var(--ring),0 16px 32px -22px rgba(20,35,70,.45)}
@@ -11647,18 +11643,24 @@ function hdSinkReview() {   // back from a review round with nothing left: the d
   H.revSunk = true; save();
   if (hdOrder()[0] === 'review') setTimeout(() => { if ($('#hdStack .front.hd-review')) hdRotate(1); }, 1400 + hdRvNew * 220);
 }
+function storyFirstLine(s) {   // the story's opening, as the Story time card shows it: your own words marked, furigana if switched on
+  const on = furiOn(), out = [];
+  for (const l of storyTokens(s).slice(0, 2)) for (const t of l) {
+    if (READ_PUNCT.test(t.h)) { out.push(esc(t.h)); continue; }
+    const w = on && HAN.test(t.h) && t.p ? ruby(t.h, t.p) : esc(t.h);
+    out.push(bankHas(t.h) ? `<span class="fl-me">${w}</span>` : w);
+  }
+  return out.join('');
+}
 function HotdStoryCard() {
-  const s = db.readCur, H = db.hotd, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now', zh = s ? s.zh : 'シシの話';
-  /* ShiKanji (ilkem: the story card is "very Chinese coded, like the color and everything, and the layout"): a Japanese paperback
-     (文庫本) lying on the page: a plain white cover with its title, and the paper band (帯) bookshops wrap round the bottom,
-     which carries the button. 0.3.2: the band is indigo with a red button, and Shi Shi reads on the right */
-  let art = ''; try { art = shiReads(s ? coverChars(s) : undefined); } catch (_) {}
-  return `<section class="hd-card rev hd-bunko${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="nv-cover"><div class="hd-lbl">Story time${hdDone(H) ? `<div class="hd-meta"><span>Today’s kanji ${esc(H.h)} ✓</span></div>` : ''}</div>
-      <div class="nv-title${[...zh].length > 7 ? ' long' : ''}" lang="ja">${esc(zh)}</div>
-      <div class="nv-en">${s ? esc(s.en) : 'A short story with your words'}</div></div>
-    <div class="nv-obi"><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div>
-    <span class="nv-shi" aria-hidden="true">${art}</span></section>`;
+  const s = db.readCur, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now';
+  /* 0.4.4: look C, "First line" (see the CSS): the story's opening line instead of a picture, the title by the button */
+  let line = ''; try { line = s ? storyFirstLine(s) : ''; } catch (_) {}
+  return `<section class="hd-card rev hd-first${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
+    <div class="fl-top"><span class="hd-lbl">Story time</span>${s?.len ? `<span class="fl-min">${s.len} min</span>` : ''}</div>
+    ${line ? `<div class="fl-line${furiOn() ? ' furi' : ''}" lang="ja" aria-hidden="true">${line}</div>` : '<div class="fl-line plain">A short story with your words</div>'}
+    <div class="fl-foot"><div class="fl-t"><b lang="ja">${esc(s ? s.zh : 'シシの話')}</b><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></div>
+      <button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
@@ -18120,7 +18122,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.3';
+const APP_VERSION = '0.4.4';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
