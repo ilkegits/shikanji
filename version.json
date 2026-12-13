@@ -1,1 +1,1 @@
-{"version": "0.4.4", "notes": "New Story time card on the Decks page: no picture, it opens the story. The story's first sentence runs off the edge with the words you already know marked, furigana over the kanji while the Furigana switch is on, the story's minutes in the corner, and the title by the Read now button."}
+{"version": "0.4.5", "notes": "Flip cards: the two arrows and the Shuffle button under the card are gone. Tap the card to turn it, say how well you knew it, and the next card comes."}
