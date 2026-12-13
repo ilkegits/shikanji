@@ -10830,9 +10830,12 @@ function shelfState() {
    first time the card was on screen, so everyone starts on card No. 1 */
 const RC_N = 10, RC_XP = 50;
 /* moka2: XP. Your total is everything the reading card's 利是 have given; the 利是 moment counts it up as it opens */
-/* 3.45.27: decks and writing earn XP too, kept per day in db.days[day].xp: a card you go through earns 1 (Forgot), 2 (Almost)
-   or 3 (Knew it; writing: right first time 3, wrong 1), and going through to the end of a round earns 10 more */
-const XP_G = [1, 2, 3], XP_ROUND = 10;
+/* 3.45.27: decks and writing earn XP too, kept per day in db.days[day].xp. Writing: right first time 3, wrong 1 (the app checks
+   it); going through to the end of a round earns 10 more.
+   0.4.10 (ilkem): a flip card earns XP_FLIP whichever button you press, once per card in a round. You grade a flip card
+   yourself, so paying more for Knew it (it was 1/2/3) nudged people to press it for words they did not know, and the word
+   then came back too late. A forgotten card asked again at the end earns nothing more, so Forgot does not pay extra either */
+const XP_FLIP = 2, XP_ROUND = 10;
 const xpRc = () => Object.values(db.rc?.open || {}).reduce((a, x) => a + (x.xp || 0), 0);
 const xpTotal = () => xpRc() + Object.values(db.days || {}).reduce((a, x) => a + (x?.xp || 0), 0);
 function xpAdd(n, R) {   // R: the round (S.study or S.write), which keeps its own count for the bar and the end page
@@ -14364,9 +14367,9 @@ function gradeFlip(g) {
   const st = S.study, d = curDeck(), c = cardById(d, st.order[st.i]); if (!c) return;
   st.gT = performance.now();
   if (!c.srs && !st.fresh.includes(c.id)) st.fresh.push(c.id);
-  if (!(c.id in st.graded)) freeUse('cards');
+  const once = !(c.id in st.graded); if (once) freeUse('cards');
   srsGrade(c, g); st.graded[c.id] = g; noteDeck(d, c.id);
-  sbHit(st, g > 0); xpAdd(XP_G[g], st); sbPaint(st, (st.i + 1) / st.order.length);   // 3.45.27
+  sbHit(st, g > 0); xpAdd(once ? XP_FLIP : 0, st); sbPaint(st, (st.i + 1) / st.order.length);   // the same XP for every grade
   LOG.add('card-grade', { hz: c.hanzi, said: ['forgot', 'almost', 'knew it'][g], back: whenLabel(c.srs.due) });
   if (g === 0 && st.order.filter(id => id === c.id).length < 2) st.order.push(c.id);   // forgotten: asked once more at the end
   if (st.i + 1 >= st.order.length) return finishFlip();
@@ -18293,7 +18296,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.9';
+const APP_VERSION = '0.4.10';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19821,7 +19824,7 @@ function tryClick(e, el) {
   if (a === 'grade') {
     const g = +b.dataset.g; T.grade = g; haptic(g === 2 ? [12, 50, 24] : 24);
     el.querySelectorAll('#tlGrades .gbtn').forEach(x => { x.disabled = true; x.style.opacity = x === b ? 1 : .35; });
-    sbHit(T, g > 0); if (g > 0) { T.xp += [1, 2, 3][g]; T.xpUp = true; chime(); }
+    sbHit(T, g > 0); T.xp += XP_FLIP; T.xpUp = true; if (g > 0) chime();   // the same XP for every grade, as in decks
     T.k++; tryBar(el); T.k--;   // 3.45.261: the bar answers the grade at once (at 5 in a row: the blaze and its sparks), as tryRight does
     const h = el.querySelector('#tlHint'); if (h) h.textContent = ['It comes back again soon, until it sticks.', 'It comes back tomorrow.', 'It comes back in 3 days. Shi Shi waits until just before you’d forget.'][g];
     setTimeout(() => { if (S.ob === O && TRY_STEPS[T.k] === 'meet2') tryGo(el); }, 1700);
