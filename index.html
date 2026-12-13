@@ -458,6 +458,13 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .gr-note{padding-bottom:30px}
 .gr-note rt{font:500 .5em/1 var(--hanzi);letter-spacing:0;color:var(--muted)}
 .gr-eye{font-size:14px;font-weight:600;color:var(--seal)}
+.gr-eyerow{display:flex;align-items:center;justify-content:space-between;gap:12px}   /* 0.4.12 the Romaji switch on a note, as ShiHangul's */
+.gr-rosw{display:flex;align-items:center;gap:8px;flex:none;padding:4px 0;font:600 13px/1 var(--ui);color:var(--muted)}
+.gr-rosw .switch{transform:scale(.8);transform-origin:right center;margin-left:-4px}
+.gr-cro,.gr-lro{display:block;margin-top:2px;font:500 12.5px/1.3 var(--ui);color:var(--muted);letter-spacing:0}
+.gr-th .gr-cro{font-weight:600;font-size:11.5px}
+.gr-lad i .gr-lro{font-size:11.5px;color:var(--seal);opacity:.7}
+.gr-slot .gr-sro{display:block;font:500 11px/1.3 var(--ui);opacity:.7}
 .gr-h1{margin:6px 0 8px;font:700 34px/1.08 var(--ui);letter-spacing:-.02em}
 .gr-h1.long{font-size:28px}
 .gr-rule{font-size:17px;line-height:1.5;color:var(--ink);margin:0}
@@ -845,6 +852,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .ps-furi-ex{flex:none;width:46px;display:flex;align-items:flex-end;justify-content:center;height:34px;font:500 15px/1 var(--hanzi);color:var(--ink);white-space:nowrap}
 .ps-furi-ex rt{font:500 8.5px/1.3 var(--ui);color:var(--seal);letter-spacing:0}
 .ps-furi .ps-t b{font-size:15.5px}
+.ps-furi+.ps-furi{margin-top:0}
+.ps-furi-ex.ro{flex-direction:column;align-items:center;justify-content:center;gap:2px;height:38px}   /* 0.4.12 the Romaji row: ねこ with neko under it */
+.ps-furi-ex i{font:600 10.5px/1 var(--ui);font-style:normal;color:var(--seal)}
 .fc-ch.fu{line-height:1.2;letter-spacing:0;margin-right:0;word-break:normal}
 .fc-ch.fu rt{font:500 max(12px,.3em)/1.5 var(--ui);color:var(--muted);letter-spacing:0}
 .tq-ask b.zh.fu{line-height:1.15}
@@ -4788,8 +4798,12 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-hero h1,.kc-chead h1{margin:22px 0 6px;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
 .kc-hero p,.kc-chead p{margin:0 0 18px;max-width:340px;color:var(--ink-2);font-size:15px;line-height:1.45}
 .kc-prog{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin-bottom:16px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
-.kc-bar{position:relative;display:block;flex:1;height:8px;border-radius:8px;background:var(--paper-deep);overflow:hidden}
-.kc-bar i{position:absolute;inset:0 auto 0 0;border-radius:8px;background:var(--kc,var(--seal));transition:width .4s cubic-bezier(.3,.7,.4,1)}
+.kc-bar{position:relative;display:block;flex:1 1 auto;height:14px;border-radius:10px;background:var(--fill);overflow:hidden}   /* 0.4.12: the Test bar's look (thick, a shine on top), never empty */
+.kc-bar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:var(--kc,var(--seal));transition:width .6s cubic-bezier(.3,.85,.3,1)}
+.kc-bar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:3px;border-radius:3px;background:rgba(255,255,255,.32)}
+.kc-top .kc-bar{height:18px}.kc-top .kc-bar i::after{left:9px;right:9px;top:4px;height:4px}
+.kc-card-d .kc-bar{flex:none}
+@media (prefers-reduced-motion:reduce){.kc-bar i{transition:none}}
 .kc-h2{margin:22px 2px 8px;font-size:15px;font-weight:800;color:var(--ink-2)}
 .kc-list{margin-bottom:6px}
 .kc-row{gap:14px}
@@ -5152,6 +5166,15 @@ function furiSet(on) {
   db.prefs.furi = !!on; save(); LOG.add('furigana', { on: !!on });
   document.querySelectorAll('[data-act="furi-sw"]').forEach(b => { b.setAttribute('aria-checked', !!on); b.querySelector('.switch')?.classList.toggle('on', !!on);
     const ex = b.querySelector('.ps-furi-ex'); if (ex) ex.innerHTML = furiEx(); });
+}
+/* 0.4.12 (ilkem: "romaji option, same like with Korean"): the Romaji switch, as ShiHangul's Romanization one, sits on the
+   Practise sheet under Furigana and on top of every grammar note; it is the same db.prefs.romaji as the menu's switch */
+const romaEx = () => romaOn() ? 'ねこ<i>neko</i>' : 'ねこ';
+const romaRow = () => `<button class="ps-furi" data-act="roma-sw" role="switch" aria-checked="${romaOn()}"><span class="ps-furi-ex ro" lang="ja" aria-hidden="true">${romaEx()}</span><span class="ps-t"><b>Romaji</b><small>Latin letters beside the kana</small></span><span class="switch${romaOn() ? ' on' : ''}"></span></button>`;
+function romaSet(on) {
+  db.prefs.romaji = !!on; save(); LOG.add('romaji', { on: !!on });
+  document.querySelectorAll('[data-act="roma-sw"]').forEach(b => { b.setAttribute('aria-checked', !!on); b.querySelector('.switch')?.classList.toggle('on', !!on);
+    const ex = b.querySelector('.ps-furi-ex'); if (ex) ex.innerHTML = romaEx(); });
 }
 const furi = (hz, p) => { const r = S.H?.byHz?.get(hz); return ruby(hz, p, r && r.p === p ? r.f : ''); };
 const furiRm = (hz, p) => { const r = romaOf(hz, p); return r ? `<span class="rm">${esc(r)}</span>` : ''; };
@@ -9161,7 +9184,7 @@ function KanaView() {
     <div class="topbar"><button class="icon-btn" data-act="kc-home" aria-label="Back">${I.back}</button></div>
     <section class="kc-hero">${kcTile()}
       <h1>Hiragana and Katakana</h1><p>Japanese is written with two sets of 46 letters, one for each sound. Each letter is said, written and given in romaji. Hiragana first, then katakana: about five minutes a lesson.</p>
-      <div class="kc-prog"><span class="kc-bar"><i style="width:${n / KC.length * 100}%"></i></span><span>${n === KC.length ? 'All done' : `${n} of ${KC.length} lessons`}</span></div>
+      <div class="kc-prog"><span class="kc-bar"><i style="width:${gBar(n / KC.length)}%"></i></span><span>${n === KC.length ? 'All done' : `${plural(KC.length - n, 'lesson')} to go`}</span></div>
       ${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">${n ? 'Next lesson: ' + nx.t : 'Start with the vowels'}${I.chev}</button>` : ''}</section>
     <h2 class="kc-h2 h">Hiragana</h2><div class="group kc-list">${rows('h')}</div>
     <h2 class="kc-h2 k">Katakana</h2><div class="group kc-list">${rows('k')}</div>
@@ -9190,7 +9213,7 @@ function kcQuiz(L) {   // 0.4.1: eight questions in Duolingo's way, always betwe
 function KcLesson(L) {
   const G = S.kc?.k === L.k ? S.kc : kcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
   return `<div class="screen kc-les kc-${L.s}">
-    <div class="kc-top"><button class="icon-btn" data-act="kc-quit" aria-label="Close">${I.close}</button><span class="kc-bar"><i style="width:${(G.done ? 1 : at / total) * 100}%"></i></span></div>
+    <div class="kc-top"><button class="icon-btn" data-act="kc-quit" aria-label="Close">${I.close}</button><span class="kc-bar"><i style="width:${gBar(G.done ? 1 : at / total)}%"></i></span></div>
     <div class="kc-body">${G.done ? kcEnd(L, G) : G.qi < 0 ? kcPage(L, G.P[G.i]) : kcQ(L, G.Q[G.qi], G)}</div>
   </div>`;
 }
@@ -9322,8 +9345,8 @@ function KanaChart(s) {
 function KanaCard() {
   const n = kcN(), nx = kcNext(); if (!nx) return '';
   return `<section class="kc-card-d"><div class="kc-cd-top">${kcTile(true)}
-      <span class="kc-cd-t"><span class="hd-lbl">Kana course</span><b>${n ? 'Next: ' + KC_SCRIPT[nx.s] + ', ' + esc(nx.t) : 'Learn to read Japanese'}</b><small>${n} of ${KC.length} lessons · about 5 minutes each</small></span></div>
-    <span class="kc-bar"><i style="width:${n / KC.length * 100}%"></i></span>
+      <span class="kc-cd-t"><span class="hd-lbl">Kana course</span><b>${n ? 'Next: ' + KC_SCRIPT[nx.s] + ', ' + esc(nx.t) : 'Learn to read Japanese'}</b><small>${plural(KC.length - n, 'lesson')} to go · about 5 minutes each</small></span></div>
+    <span class="kc-bar"><i style="width:${gBar(n / KC.length)}%"></i></span>
     <button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">${n ? 'Continue' : 'Start lesson 1'}${I.chev}</button></section>`;
 }
 function KanaRow() {
@@ -10944,6 +10967,18 @@ const grRb = s => furiOn() ? s.replace(GR_RB, '<ruby>$1<rt>$2</rt></ruby>') : s.
 const grRo = (w, ro) => romaOn() && ro ? ro : '';   // romaji is a helper beside the kana, only while the Romaji switch is on
 const grHtml = s => grRb(esc(s).replace(/&lt;(\/?)(b|u)&gt;/g, '<$1$2>'));   // the notes may mark words with <b> and <u>, nothing else
 const grPlain = s => grBare(String(s || '').replace(/<\/?[bu]>/g, ''));
+/* 0.4.12 (as ShiHangul 0.1.15): with the Romaji switch on, the short Japanese in a note gets its romaji too: table cells, the
+   pattern's hints and the ladder. Worked out from the reading in brackets (行[い]きます: ikimasu); each piece between commas
+   on its own. Outside a word's own reading, は is the particle wa (not in はず, nor 靴をはいた) and へ the particle e, set off
+   by spaces as textbooks print them (学生ではない: gakusei de wa nai). Not for whole sentences (Watch out): with no spaces
+   in Japanese, a sentence's particles can't be told apart from the words around them */
+const grRoT = s => { const src = String(s || '').replace(/<\/?[bu]>/g, '');   // each reading stands apart (\u0003), so と思う is to omou, not tōmō
+  if (!romaOn() || /[A-Za-z]/.test(src)) return '';   // half-English cells (う-verb) need no second line
+  const t = src.split(GR_RB).map((x, i) => i % 3 === 1 ? '' : i % 3 === 2 ? '\u0003' + x + '\u0003' : x.replace(/(を?)は(?!ず)/g, (m, o) => o ? m : '\u0001').replace(/へ/g, '\u0002')).join('');
+  if (!/[ぁ-ゖァ-ヺ]/.test(t) || /\p{Script=Han}/u.test(t)) return '';
+  return t.split(/([^ぁ-ゖァ-ヺー]+)/).map(x => /[ぁ-ゖァ-ヺ]/.test(x) ? romaji(x) : x.replace(/\u0003/g, '').replace(/\u0001/g, ' wa ').replace(/\u0002/g, ' e ').replace(/、/g, ', ').replace(/。/g, '. '))
+    .join('').replace(/ {2,}/g, ' ').replace(/ ([,.)])/g, '$1').replace(/\( /g, '(').replace(/([a-zāīūēō])de wa\b/g, '$1 de wa').trim(); };
+const grRoL = (txt, cls) => { const r = grRoT(txt); return r ? `<small class="${cls}">${esc(r)}</small>` : ''; };
 /* an example's pieces, coloured by pattern slot; a mark like 。 or , that follows a coloured piece stays on its line */
 const grPz = p => { let h = '', last = '';
   for (const [t, k] of p) {
@@ -10992,7 +11027,7 @@ function GramHome() {
 /* the Stories | Grammar switch: the white sheet slides over and the page under it changes in place (the switch is not drawn again) */
 function grSide(s) {
   s = s === 'g' ? 'g' : 's'; const G = gramDb(); if ((G.side === 'g' ? 'g' : 's') === s) return;
-  G.side = s; save(); LOG.add('read-side', s);
+  G.side = s; save(); LOG.add('read-side', s); haptic(12);   // ilkem: a small buzz as the switch slides between Stories and Grammar
   const sw = $('.rd-sw'), box = $('#rdSide'); if (!sw || !box) { render(); return; }
   sw.classList.toggle('g', s === 'g');
   $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -11021,14 +11056,14 @@ function GramView() {
     return `<div class="gr-ex"><button class="gr-say" data-act="say" data-h="${esc(t)}" aria-label="Hear it">${I.sound}</button>
       <span class="zh gr-pz${furiOn() ? '' : ' nofuri'}" lang="ja">${grPz(x.p)}</span>${r ? `<span class="gr-py">${esc(r)}</span>` : ''}<span class="gr-e">${grEn(x.en)}</span></div>`; };
   return `<div class="screen fade-in gr-note">${back}
-    <div class="gr-eye">${esc(n.tag)}</div>
+    <div class="gr-eyerow"><div class="gr-eye">${esc(n.tag)}</div><button class="gr-rosw" data-act="roma-sw" role="switch" aria-checked="${romaOn()}"><span>Romaji</span><span class="switch${romaOn() ? ' on' : ''}" aria-hidden="true"></span></button></div>
     <h1 class="gr-h1${grBare(n.title).length > 24 ? ' long' : ''}" lang="ja">${grRb(esc(n.title))}</h1>
     <p class="gr-rule">${grHtml(n.rule)}</p>
     <div class="gr-cap">The pattern</div>
-    <div class="gr-blocks">${P.map(p => p[3] ? fixed(p) : `<div class="gr-b gr-slot gr-k${esc(p[0])}"><strong>${esc(p[1])}</strong><em>${grRb(esc(p[2]))}</em></div>`).join('')}</div>
-    ${T ? `<div class="gr-card gr-tbl"><h3>${grRb(esc(T.title))}</h3><div class="gr-tw" style="--c:${T.cols.length}"><div class="gr-tr gr-th">${T.cols.map(c => `<span>${grRb(esc(c))}</span>`).join('')}</div>${T.rows.map(r => `<div class="gr-tr">${r.map(c => `<span lang="ja">${grHtml(c)}</span>`).join('')}</div>`).join('')}</div>${T.note ? `<p>${grHtml(T.note)}</p>` : ''}</div>` : ''}
+    <div class="gr-blocks">${P.map(p => p[3] ? fixed(p) : `<div class="gr-b gr-slot gr-k${esc(p[0])}"><strong>${esc(p[1])}</strong><em>${grRb(esc(p[2]))}</em>${grRoL(p[2], 'gr-sro')}</div>`).join('')}</div>
+    ${T ? `<div class="gr-card gr-tbl"><h3>${grRb(esc(T.title))}</h3><div class="gr-tw" style="--c:${T.cols.length}"><div class="gr-tr gr-th">${T.cols.map(c => `<span>${grRb(esc(c))}${grRoL(c, 'gr-cro')}</span>`).join('')}</div>${T.rows.map(r => `<div class="gr-tr">${r.map(c => `<span lang="ja">${grHtml(c)}${grRoL(c, 'gr-cro')}</span>`).join('')}</div>`).join('')}</div>${T.note ? `<p>${grHtml(T.note)}</p>` : ''}</div>` : ''}
     <div class="gr-card"><h3>Examples</h3>${(n.examples || []).map(ex).join('')}</div>
-    ${X ? `<div class="gr-card"><h3>${grRb(esc(X.title))}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="ja">${grRb(esc(w))}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
+    ${X ? `<div class="gr-card"><h3>${grRb(esc(X.title))}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="ja">${grRb(esc(w))}${grRoL(w, 'gr-lro')}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
     <div class="gr-watch"><h3>Watch out</h3><div class="gr-wk">${W.no.map((z, i) => `<div class="gr-wr no"><small>${i ? '' : 'Not this'}</small><span lang="ja" aria-label="Wrong: ${esc(grBare(z))}">${grRb(esc(z))}</span></div>`).join('')}${W.yes.map((z, i) => `<div class="gr-wr yes"><small>${i ? '' : 'Say this'}</small><span lang="ja">${grRb(esc(z))}</span></div>`).join('')}</div>
       ${W.why ? `<p>${grHtml(W.why)}</p>` : ''}</div>
     <div class="gr-donebox">${grDoneBtn(n.id)}</div>
@@ -17873,7 +17908,7 @@ function practiseRows(d) {   // 3.45.252: the same three rows in the word bank's
   const can = testPool(d).length >= 2;
   const left = k => { const n = freeLeft(k); return isFinite(n) ? `<em>${n ? n + ' left today' : 'Plus'}</em>` : ''; };
   const row = (act, ic, t, sub, k, off) => `<button class="ps-row" data-go="${act}"${off ? ' disabled' : ''}><span class="ps-ic mj" aria-hidden="true">${ic}</span><span class="ps-t"><b>${t}</b><small>${sub}</small></span>${left(k)}${I.chev}</button>`;
-  return `<div class="ps-rows">${row('study', PS_IC.flip, 'Flip', 'Turn each card, then say if you knew it', 'cards')}${row('write', PS_IC.write, 'Write', 'See the English, write the kanji', 'write')}${row('test', PS_IC.test, 'Test', can ? 'Pick the right answer out of four' : 'Needs at least two cards', 'cards', !can)}</div>${furiRow()}`;
+  return `<div class="ps-rows">${row('study', PS_IC.flip, 'Flip', 'Turn each card, then say if you knew it', 'cards')}${row('write', PS_IC.write, 'Write', 'See the English, write the kanji', 'write')}${row('test', PS_IC.test, 'Test', can ? 'Pick the right answer out of four' : 'Needs at least two cards', 'cards', !can)}</div>${furiRow()}${romaRow()}`;
 }
 function deckPractise() {
   const d = curDeck(); if (!d?.cards.length) return;
@@ -18308,7 +18343,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.11';
+const APP_VERSION = '0.4.12';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20727,6 +20762,7 @@ const A = {
   'kc-course': () => nav('#/kana'), 'kc-home': () => goBack('#/'), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; goBack('#/kana'); },
   'kc-next': () => kcAct('next'), 'kc-play': () => kcAct('play'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => kcAct('goon'),
   'furi-sw': () => { haptic(12); furiSet(!furiOn()); if (!document.querySelector('.ps-furi')) render(); },
+  'roma-sw': () => { haptic(12); romaSet(!romaOn()); render(); },
   'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
   'write': () => {
     if (!curDeck()?.cards.some(c => hanChars(c.hanzi).length)) { toast('No kanji to write in this deck yet'); return; }
