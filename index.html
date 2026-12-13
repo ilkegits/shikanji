@@ -361,14 +361,9 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 /* the Word of the day card: a ticket. The tear-off stub on the right holds the word and its pinyin (gold foil until you
    uncover it); the paper side holds the meaning and the red Learn now button. A faint motif on the stub changes every day */
 .hd-tk{--s:118px;padding:0;overflow:visible;background:none;box-shadow:none;color:var(--ink);border-radius:18px}
-.hd-stack>.hd-tk.front{box-shadow:none;filter:drop-shadow(0 14px 14px rgba(20,35,70,.24)) drop-shadow(0 1px 1px rgba(20,35,70,.18))}
-/* iPhones cut that shadow off in a hard-edged square around the card (the foil's moving shine makes it a layer of its own), so
-   there it is a plain box shadow. A drop-shadow's blur looks like a box shadow's of twice the size */
-@supports (-webkit-touch-callout:none){.hd-stack>.hd-tk.front{filter:none;box-shadow:0 14px 28px rgba(20,35,70,.24),0 1px 2px rgba(20,35,70,.18)}}
+.hd-stack>.hd-tk.front>.tk-in{box-shadow:0 14px 28px rgba(20,35,70,.24),0 1px 2px rgba(20,35,70,.18)}   /* a plain box shadow now the notches are gone (the drop-shadow followed their cut-outs, and iPhones clipped it square); on the ticket itself, whose corners it then follows exactly (round the card it left a pale rim at the gold corner) */
 .hd-tk.back{background:linear-gradient(270deg,var(--seal) var(--s),#FFFFFF var(--s))}   /* under the story card it shows as a plain ticket */
-.tk-in{position:relative;display:flex;min-height:var(--hd-h,154px);border-radius:18px;overflow:hidden;background:#FCF8EF;
-  -webkit-mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
-  mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}   /* a round notch top and bottom of the tear line */
+.tk-in{position:relative;display:flex;min-height:var(--hd-h,154px);border-radius:18px;overflow:hidden;background:#FCF8EF}   /* 0.4.7 (ilkem: "I just want it straight ... the silhouette should just resemble any other"): no round notches at the tear line any more, the plain rounded card of the rest of the deck. */
 .tk-stub{order:1;position:relative;overflow:hidden;flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;background:#C4432E;color:#F6F8FF}
 .tk-word{position:relative;z-index:1;font-family:var(--hanzi);font-weight:600;font-size:56px;line-height:1;text-shadow:0 0 10px #C4432E,0 0 3px #C4432E}   /* a red halo keeps the word clear of the motif */
 .tk-two .tk-word{font-size:42px}
@@ -11984,6 +11979,7 @@ function hdxReveal(el, H, box, how) {
   H.rev = true; save(); widgetSync(H);
   LOG.add('hotd-reveal', { hz: H.h, how });
   revealSfx(); try { navigator.vibrate ? navigator.vibrate([30, 50, 18]) : haptic(); } catch (_) {}   // 3.45.276: the reveal is heard
+  setTimeout(() => { if (box.isConnected) sayZh(H.h, H.p); }, stillMotion() ? 150 : 550);   // 0.4.7 (ilkem): the word uncovered is said once, after the chime
   box.classList.add('pop'); box.removeAttribute('role'); box.removeAttribute('tabindex'); box.removeAttribute('aria-label');
   const fx = el.querySelector('.hd-fx'), b = box.getBoundingClientRect(), f = fx.getBoundingClientRect();
   for (let i = 0; i < 34; i++) hdFlake(fx, b.left - f.left + b.width * (.2 + Math.random() * .6), b.top - f.top + b.height * (.2 + Math.random() * .6), true);
@@ -18123,7 +18119,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.6';
+const APP_VERSION = '0.4.7';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
