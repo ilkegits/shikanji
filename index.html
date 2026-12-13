@@ -4818,33 +4818,69 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-body{flex:1;display:flex;flex-direction:column}
 .kc-pg{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 20px}
 .kc-dock{position:sticky;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%)}
-.kc-big{position:relative;display:grid;place-items:center;width:min(200px,52vw);aspect-ratio:1;margin-top:12px;border-radius:32px;background:var(--card);box-shadow:var(--ring),0 18px 36px -24px rgba(20,35,70,.5)}
-.kc-big span{font:500 min(124px,32vw)/1 var(--hanzi);color:var(--kc)}
-.kc-big.w{width:auto;min-width:min(200px,52vw);max-width:100%;aspect-ratio:auto;padding:36px 30px}
-.kc-big.w span{color:var(--ink);font-size:min(56px,12vw);font-weight:600}
-.kc-big:active{transform:scale(.97)}
 .kc-sw{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.kc-big.sw-on>span{visibility:hidden}   /* the stroke film draws the letter over its outline */
 .kc-snd{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper-deep);color:var(--seal)}
 .kc-snd svg{width:17px;height:17px}
-.kc-ro{margin-top:18px;font:800 32px/1 var(--ui);letter-spacing:-.01em;color:var(--ink)}
 .kc-how{margin:8px 0 0;max-width:320px;font-size:15.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-.kc-tip{margin:14px 0 0;max-width:300px;font-size:14px;line-height:1.4;color:var(--muted);word-break:keep-all}
-.kc-pair{display:flex;gap:10px;justify-content:center;align-items:stretch;flex-wrap:wrap;margin-top:22px}
-.kc-w{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;position:relative;min-width:170px;padding:12px 46px 12px 16px;border-radius:18px;background:var(--card);box-shadow:var(--ring);text-align:left}
-.kc-w b{font:600 24px/1.15 var(--hanzi);color:var(--ink)}
-.kc-w small{font-size:13px;color:var(--muted)}
-.kc-w>svg{position:absolute;right:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--seal)}
-.kc-card{width:100%;max-width:380px;margin-top:20px;padding:24px 20px;border-radius:24px;background:var(--card);box-shadow:var(--ring)}
-.kc-say h2{margin:0 0 10px;font:800 23px/1.2 var(--display)}
-.kc-say p{margin:0 0 20px;font-size:15.5px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
-.kc-exs{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
-.kc-ex{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:54px;padding:12px 9px 10px;border-radius:18px;background:var(--paper)}
-.kc-ex>b{font:500 34px/1 var(--hanzi);color:var(--kc,var(--ink))}
-.kc-ex{position:relative}
-.kc-ex>small{font-size:12.5px;font-weight:700;color:var(--muted)}
-.kc-ex>i{position:absolute;right:5px;top:5px;width:13px;height:13px;color:var(--seal);opacity:.55}.kc-ex>i svg{width:100%;height:100%}
-.kc-ex.long>b{font-size:24px;font-weight:600}
+/* 0.4.13: the learning pages fill the screen (no card); Shi Shi explains on some of them */
+.kp{align-items:stretch;text-align:left;padding:8px 2px 18px}
+.kp-h{margin:12px 0 14px;font:800 31px/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.kp-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.kp-tell{display:flex;align-items:flex-end;gap:8px;margin:2px 0 0}
+.kp-shi{flex:none;width:78px;height:78px}
+.kp-shi .shi-face{width:100%;height:100%;display:block}
+.kp-bub{position:relative;flex:1;margin:0 0 22px;padding:14px 16px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:var(--ring),0 12px 26px -20px rgba(20,35,70,.55);font-size:16px;line-height:1.45;color:var(--ink);word-break:keep-all}
+.kp-bub::before{content:"";position:absolute;left:-8px;bottom:0;width:14px;height:14px;background:var(--card);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.kp-exa{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 4px}
+.kp-exs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.kp-exs.three>.kp-ex{flex:0 0 calc((100% - 24px) / 3)}
+.kp-exs.two>.kp-ex{flex:0 0 min(calc((100% - 12px) / 2),19vh)}   /* a short phone keeps both rows above the button */
+.kp-ex{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1/1.06;border-radius:24px;background:var(--card);
+  box-shadow:var(--ring),0 3px 0 var(--line),0 16px 28px -24px rgba(20,35,70,.55);transition:transform .12s}
+.kp-ex:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
+.kp-ex>b{font:500 58px/1 var(--hanzi);color:var(--kc,var(--ink))}
+.kp-exs.two>.kp-ex>b{font-size:min(80px,10.5vh)}
+.kp-ex.two-ch>b{font-size:42px}.kp-exs.two>.kp-ex.two-ch>b{font-size:58px}
+.kp-ex>small{font:700 16px/1 var(--ui);color:var(--muted)}
+.kp-ex>i{position:absolute;right:12px;top:12px;width:18px;height:18px;color:var(--seal);opacity:.45}.kp-ex>i svg{width:100%;height:100%}
+.kp-exs.one>.kp-ex{flex:1 1 100%;aspect-ratio:auto;padding:40px 16px 32px}
+.kp-exs.one>.kp-ex>b{font-size:min(60px,14vw);font-weight:600;color:var(--ink)}
+.kp-exs.one>.kp-ex>small{font-size:19px}
+.kp-exs.rows{flex-direction:column;flex-wrap:nowrap}
+.kp-exs.rows>.kp-ex{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:14px;aspect-ratio:auto;padding:22px 56px 22px 20px}
+.kp-exs.rows>.kp-ex>b{font-size:36px;font-weight:600;color:var(--ink)}
+.kp-exs.rows>.kp-ex>i{top:50%;right:20px;width:20px;height:20px;margin-top:-10px}
+.kp-big{position:relative;display:grid;place-items:center;flex:none;width:100%;height:min(300px,36vh);margin-top:6px;border-radius:28px;background:var(--card);box-shadow:var(--ring),0 18px 36px -26px rgba(20,35,70,.55);overflow:hidden}
+.kp-big:active{transform:scale(.985)}
+.kp-big>span{position:relative;font:500 min(196px,25vh)/1 var(--hanzi);color:var(--kc)}
+.kp-big.sw-on>span{visibility:hidden}   /* the stroke film draws the letter over its outline */
+.kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--kc) 14%,transparent);   /* a writing-practice square: a frame and a dashed cross */
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/100% 1.5px no-repeat,
+    repeating-linear-gradient(0deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/1.5px 100% no-repeat}
+.kp-snd{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--seal-soft);color:var(--seal)}
+.kp-snd svg{width:20px;height:20px}
+.kp-big.w{height:min(250px,31vh)}
+.kp-big.w>span{font-size:min(62px,14vw);font-weight:600;color:var(--ink)}
+.kp-big.w.long>span{font-size:min(50px,11.5vw)}
+.kp-rorow{display:flex;align-items:center;gap:16px;margin:24px 0 0}
+.kp-ro{flex:none;font:800 46px/1 var(--ui);letter-spacing:-.02em;color:var(--ink)}
+.kp-how{margin:0;font-size:16px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
+.kp-tip{margin:20px 0 22px;padding:2px 0 2px 14px;border-left:3px solid color-mix(in srgb,var(--kc) 40%,transparent);font-size:15.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.kp-meet .kp-tell{margin:18px 0 8px}
+.kp-meet .kp-bub{margin-bottom:12px;font-size:15.5px}
+.kp-w{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin-top:auto;padding:14px 58px 14px 18px;border-radius:20px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line);text-align:left}
+.kp-w:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
+.kp-wl{font-size:12.5px;font-weight:700;color:var(--muted)}
+.kp-w b{font:600 28px/1.15 var(--hanzi);color:var(--ink)}
+.kp-w small{font-size:14px;color:var(--muted)}
+.kp-w>i{position:absolute;right:20px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--seal)}.kp-w>i svg{width:100%;height:100%}
+.kp-word .kp-rorow{flex-direction:column;align-items:flex-start;gap:8px}
+.kp-parts{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:22px}
+.kp-parts>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}   /* one row, however many sounds */
+.kp-part{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 10px 10px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line)}
+.kp-part:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
+.kp-part b{font:500 30px/1 var(--hanzi);color:var(--kc)}
+.kp-part small{font:700 13px/1 var(--ui);color:var(--muted)}
 .kc-qt{margin:18px 0 14px;font:800 22px/1.2 var(--display)}
 .kc-play{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--seal);color:#fff;box-shadow:0 14px 28px -16px rgba(39,64,139,.7)}
 .kc-play svg{width:38px;height:38px}
@@ -9217,20 +9253,34 @@ function KcLesson(L) {
     <div class="kc-body">${G.done ? kcEnd(L, G) : G.qi < 0 ? kcPage(L, G.P[G.i]) : kcQ(L, G.Q[G.qi], G)}</div>
   </div>`;
 }
+/* 0.4.13 (ilkem: "a full pager ... put Shi Shi as an explainer, not every slide but some"): the learning pages fill the
+   screen, no card. Text sits on the page, left-aligned; examples are big tiles. Shi Shi explains on the first page of a
+   lesson and on the look-alike pages, and gives the memory trick on every third letter. Elsewhere the text stands alone */
+const kcBeats = h => h.match(/[^ァィゥェォャュョぁぃぅぇぉゃゅょ][ァィゥェォャュョぁぃぅぇぉゃゅょ]?/gu) || [h];   // one tile per sound: a small ャ rides with the letter before it
+const kcShi = (mood, txt) => `<div class="kp-tell"><span class="kp-shi">${shiFace(mood)}</span><p class="kp-bub" lang="en">${txt}</p></div>`;
 function kcPage(L, p) {
-  const say = h => `data-act="say" data-h="${esc(h)}" aria-label="Hear ${esc(h)}"`;
+  const say = h => `data-act="say" data-h="${esc(h)}" aria-label="Hear ${esc(h)}"`, G = S.kc, len = h => [...h].length;
   let body = '';
-  if (p.t === 'say') body = `<div class="kc-card kc-say"><h2>${esc(p.h)}</h2><p lang="en">${esc(p.b)}</p>
-      <div class="kc-exs">${p.ex.map(h => `<button class="kc-ex${[...h].length > 2 ? ' long' : ''}" ${say(h)}><b lang="ja">${esc(h)}</b><small>${esc(kcRo(h))}</small><i>${I.sound}</i></button>`).join('')}</div></div>`;
-  else if (p.t === 'meet') {   // the letter is said and written stroke by stroke as the page opens; a tap does both again
-    const [x, ro, how, tip, w, en] = p.x;
-    body = `<button class="kc-big" data-act="kc-big" data-h="${x}" data-sw="${x}" aria-label="Hear ${x} and watch it written"><span lang="ja">${x}</span><i class="kc-sw" aria-hidden="true"></i><i class="kc-snd">${I.sound}</i></button>
-      <div class="kc-ro">${esc(ro)}</div><p class="kc-how">${esc(how)}</p>
-      <p class="kc-tip">${esc(tip)}</p>
-      <div class="kc-pair"><button class="kc-w" ${say(w)}><b lang="ja">${esc(w)}</b><small>${esc(kcRo(w))} · ${esc(en)}</small>${I.sound}</button></div>`;
-  } else if (p.t === 'word') body = `<button class="kc-big w" ${say(p.h)}><span lang="ja">${esc(p.h)}</span><i class="kc-snd">${I.sound}</i></button>
-      <div class="kc-ro">${esc(kcRo(p.h))}</div><p class="kc-how">${esc(p.en)}</p>`;
-  return `<div class="kc-pg fade-in">${body}</div><div class="kc-dock"><button class="btn btn-primary wide" data-act="kc-next">${S.kc.i === S.kc.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
+  if (p.t === 'say') {
+    const shi = G.i === 0 || (L.after || []).some(a => a[0] === p.h), n = p.ex.length;
+    const kind = n === 1 ? 'one' : p.ex.some(h => len(h) > 2) ? 'rows' : n === 4 || n === 2 ? 'two' : 'three';
+    const tile = h => kind === 'rows'
+      ? `<button class="kp-ex" ${say(h)}><b lang="ja">${esc(h)}</b><small>${esc(kcRo(h))}</small><i>${I.sound}</i></button>`
+      : `<button class="kp-ex${len(h) > 1 ? ' two-ch' : ''}" ${say(h)}><i>${I.sound}</i><b lang="ja">${esc(h)}</b><small>${esc(kcRo(h))}</small></button>`;
+    body = `<h1 class="kp-h">${esc(p.h)}</h1>
+      ${shi ? kcShi(G.i === 0 ? 'happy' : 'peek', esc(p.b)) : `<p class="kp-lead" lang="en">${esc(p.b)}</p>`}
+      <div class="kp-exa"><div class="kp-exs ${kind}">${p.ex.map(tile).join('')}</div></div>`;
+  } else if (p.t === 'meet') {   // the letter is said and written stroke by stroke as the page opens; a tap does both again
+    const [x, ro, how, tip, w, en] = p.x, i = L.L.indexOf(p.x);
+    body = `<button class="kp-big" data-act="kc-big" data-h="${x}" data-sw="${x}" aria-label="Hear ${x} and watch it written"><i class="kp-grid" aria-hidden="true"></i><span lang="ja">${x}</span><i class="kc-sw" aria-hidden="true"></i><i class="kp-snd">${I.sound}</i></button>
+      <div class="kp-rorow"><b class="kp-ro">${esc(ro)}</b><p class="kp-how">${esc(how)}</p></div>
+      ${i % 3 === 0 ? kcShi(['wink', 'happy', 'up', 'cheer'][i / 3 % 4], esc(tip)) : `<p class="kp-tip" lang="en">${esc(tip)}</p>`}
+      <button class="kp-w" ${say(w)}><span class="kp-wl">In a word</span><b lang="ja">${esc(w)}</b><small>${esc(kcRo(w))} · ${esc(en)}</small><i>${I.sound}</i></button>`;
+  } else if (p.t === 'word') body = `<button class="kp-big w${len(p.h) > 5 ? ' long' : ''}" ${say(p.h)}><span lang="ja">${esc(p.h)}</span><i class="kp-snd">${I.sound}</i></button>
+      <div class="kp-rorow"><b class="kp-ro">${esc(kcRo(p.h))}</b><p class="kp-how">${esc(p.en)}</p></div>
+      <div class="kp-parts"><span class="kp-wl">Letter by letter</span><div>${kcBeats(p.h).map(b => /^[ーッっ]$/.test(b) ? `<span class="kp-part"><b lang="ja">${b}</b><small>${b === 'ー' ? 'long' : 'pause'}</small></span>`   // a long line or a pause has no sound of its own
+        : `<button class="kp-part" ${say(b)}><b lang="ja">${esc(b)}</b><small>${esc(kcRo(b))}</small></button>`).join('')}</div></div>`;
+  return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-primary wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
 }
 function kcQ(L, q, G) {
   if (q.t === 'match') return kcMatch(L, q, G);
@@ -9281,12 +9331,12 @@ function mountKana() {
   app.querySelector('.kc-chart')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
   if (!L || G.done || G.still) return;
   if (G.qi < 0) { const p = G.P[G.i]; if (p.t === 'meet' || p.t === 'word') setTimeout(() => { if (S.kc === G && G.P[G.i] === p && G.qi < 0) sayZh(p.t === 'meet' ? p.x[0] : p.h); }, 300);
-    const box = app.querySelector('.kc-big[data-sw]'); if (box) kcWrite(box); return; }
+    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); return; }
   const q = G.Q[G.qi]; if (G.ans == null && (q.t === 'hear' || q.t === 'pick')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) sayZh(q.h); }, 300);
 }
 function kcWrite(box) {
   if (!window.HanziWriter) return;
-  const ch = box.dataset.sw, host = box.querySelector('.kc-sw'), s = Math.round(box.clientWidth * .86);
+  const ch = box.dataset.sw, host = box.querySelector('.kc-sw'), s = Math.round(Math.min(box.clientWidth, box.clientHeight) * .86);
   loadRef(ch).then(() => { if (!host.isConnected) return;
     const W = box._w = HanziWriter.create(host, ch, writerOpts(s, { showCharacter: false, showOutline: true, outlineColor: '#E6E9EF',
       strokeColor: getComputedStyle(box).getPropertyValue('--kc').trim() || css('--seal'), strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160 }));
@@ -18343,7 +18393,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.12';
+const APP_VERSION = '0.4.13';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
