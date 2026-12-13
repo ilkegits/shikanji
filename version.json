@@ -1,1 +1,1 @@
-{"version": "0.4.5", "notes": "Flip cards: the two arrows and the Shuffle button under the card are gone. Tap the card to turn it, say how well you knew it, and the next card comes."}
+{"version": "0.4.6", "notes": "Flip cards: the word is said every time a card turns to a side that shows it, also on cards that start on the word (it stayed silent on those). Turning back to the English alone stays quiet."}

@@ -14595,11 +14595,16 @@ function cardShownAngle() {
   return a + Math.round((st.angle - a) / 360) * 360;
 }
 /* 3.45.291 (ilkem: "when you flip cards, it should pronounce the Hanzi when it's from English to Chinese ... the other way
-   around, please not"): an odd half-turn shows the English, an even one the Chinese */
+   around, please not"). 0.4.6 (ilkem: "you do it, but not for everything ... keep it consistent and pronounce it always"):
+   that rule read the turn, not the card, so a card that starts on the word (Show first on the language, and half the cards
+   under Mix) turned to its answer in silence; their log shows "Hear it" tapped on just those. Now every turn that lands on
+   a side with the word on it says it. Only one side has no word: the English question of an English-first card, which is
+   its back (Faces), an odd half-turn */
 function flipSay(st, base) {
-  const zh = a => Math.abs(Math.round(a / 180)) % 2 === 0;
-  if (st.angle === base || !zh(st.angle) || zh(base)) return;
-  const c = cardById(curDeck(), st.order[st.i]); if (c) sayZh(c.hanzi, c.pinyin);
+  if (st.angle === base) return;   // a drag that fell back: the card did not turn
+  const c = cardById(curDeck(), st.order[st.i]); if (!c) return;
+  if (enFirstFor(c) && Math.abs(Math.round(st.angle / 180)) % 2 === 1) return;
+  sayZh(c.hanzi, c.pinyin);
 }
 function setAngle(anim, tilt = 0) {
   const st = S.study, el = $('#card3d'); if (!el) return;
@@ -18118,7 +18123,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.5';
+const APP_VERSION = '0.4.6';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
