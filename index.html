@@ -12086,18 +12086,30 @@ function mountHdx(el, H) {
 }
 /* a sentence with the reading over its kanji. The sentence file writes it as 食[た]べた (tools/build_sentence_readings.py):
    each run of kanji, then its kana in brackets; a sentence without that column shows plain */
+/* v0.4.11, as ShiHanzi 3.45.331 (ilkem: a two-character word showed sentences for each character on its own): only the
+   whole word is marked in a sentence, each place it stands in full; a one-kanji word is marked wherever it is */
+function hzMarks(zh, h) {   // the places (counted in characters) of the sentence that belong to the word
+  const z = [...zh], w = [...(h || '')], on = new Set();
+  if (w.length) for (let i = 0; i + w.length <= z.length; i++) if (w.every((c, j) => z[i + j] === c)) w.forEach((_, j) => on.add(i + j));
+  return on;
+}
 function hdxRuby(zh, h, rb) {
-  const me = k => h && [...h].some(x => HAN.test(x) && k.includes(x));
-  return esc(rb || zh).replace(/([\p{Script=Han}々〆ヶ]+)\[([^\]]+)\]/gu, (m, k, r) => `<ruby${me(k) ? ' class="hz-me"' : ''}>${k}<rt>${r}</rt></ruby>`);
+  const on = hzMarks(zh, h), src = rb || zh, re = /([\p{Script=Han}々〆ヶ]+)\[([^\]]+)\]/gu;
+  let out = '', at = 0, last = 0, m;
+  while ((m = re.exec(src))) {
+    const pre = src.slice(last, m.index), n = [...m[1]].length; out += esc(pre); at += [...pre].length;
+    const me = [...Array(n).keys()].some(j => on.has(at + j));
+    out += `<ruby${me ? ' class="hz-me"' : ''}>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>`; at += n; last = re.lastIndex;
+  }
+  return out + esc(src.slice(last));
 }
 function hdxPages(el, H) {   // the other pages fill in once the character is out
   mountHotdSheet(el, H); hdxTrace(el, H);
   const box = el.querySelector('#hdxSents');
   loadSentences().then(m => {
     if (!el.isConnected) return;
-    const cs = [...H.h], per = cs.length > 1 ? cs.map(c => m.get(c) || []) : [], seen = new Set();
-    const mix = []; for (let i = 0; per.some(l => i < l.length); i++) per.forEach(l => l[i] && mix.push(l[i]));   // a word's characters take turns
-    const L = [...(m.get(H.h) || []), ...mix].filter(x => !seen.has(x.zh) && seen.add(x.zh)).sort((a, b) => b.zh.includes(H.h) - a.zh.includes(H.h)).slice(0, cs.length > 1 ? 4 : 99);
+    // v0.4.11, as ShiHanzi 3.45.331: a word of two or more characters gets only sentences with the whole word in them, never the characters' own
+    const two = [...H.h].length > 1, L = two ? dcSentsFor(m, H.h).slice(0, 4) : m.get(H.h) || [];
     box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h, s.rb)}</span><span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
       : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet. The words above use it.</p>`;
   }, () => { box.innerHTML = '<p class="hdx-none">The sentences need the internet. Try again when you are online.</p>'; });
@@ -18296,7 +18308,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.10';
+const APP_VERSION = '0.4.11';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
