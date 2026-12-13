@@ -1,0 +1,4499 @@
+{
+ "level": 5,
+ "name": "Old and elegant",
+ "sample": "言うまでもない",
+ "notes": [
+  {
+   "id": "n1-no-itari",
+   "title": "Ceremonial feelings: の至[いた]り・限[かぎ]りだ・てやまない・を禁[きん]じ得[え]ない",
+   "tag": "Formal speeches",
+   "rule": "Speeches and formal letters close on set phrases for strong feeling. <b>の至[いた]り</b> and <b>の極[きわ]み</b> mean 'the height of', <b>限[かぎ]りだ</b> 'I am so very', <b>てやまない</b> 'I never stop (hoping)', <b>を禁[きん]じ得[え]ない</b> 'I cannot hold back'. Learn to recognise them; they are not for everyday talk.",
+   "pattern": [
+    [
+     "t",
+     "Occasion",
+     "what moved you"
+    ],
+    [
+     "v",
+     "Feeling",
+     "光栄[こうえい], 感激[かんげき]"
+    ],
+    [
+     "x",
+     "The height of",
+     "",
+     "の至[いた]り",
+     "no itari"
+    ]
+   ],
+   "table": {
+    "title": "How each one attaches",
+    "cols": [
+     "Ending",
+     "Goes after",
+     "Example"
+    ],
+    "rows": [
+     [
+      "の至[いた]り",
+      "a feeling noun",
+      "光栄[こうえい]<b>の至[いた]り</b>"
+     ],
+     [
+      "の極[きわ]み",
+      "a noun",
+      "感激[かんげき]<b>の極[きわ]み</b>"
+     ],
+     [
+      "限[かぎ]りだ",
+      "a describing word",
+      "うれしい<b>限[かぎ]りだ</b>"
+     ],
+     [
+      "てやまない",
+      "て-form",
+      "願[ねが]っ<b>てやまない</b>"
+     ],
+     [
+      "を禁[きん]じ得[え]ない",
+      "a feeling noun",
+      "涙[なみだ]<b>を禁[きん]じ得[え]ない</b>"
+     ]
+    ],
+    "note": "With 限[かぎ]りだ a な-word keeps its な: 残念[ざんねん]な限[かぎ]りだ. てやまない goes with verbs of wishing: 願[ねが]う, 祈[いの]る, 期待[きたい]する."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "このような賞[しょう]をいただき",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "光栄[こうえい]",
+       "v"
+      ],
+      [
+       "の至[いた]り",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kono yō na shō o itadaki, kōei no itari desu.",
+     "en": "{t:To receive such a prize} is {x:the greatest} {v:honour}."
+    },
+    {
+     "p": [
+      [
+       "皆様[みなさま]にこれほど喜[よろこ]んでいただけて",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "感激[かんげき]",
+       "v"
+      ],
+      [
+       "の極[きわ]み",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Minasama ni kore hodo yorokonde itadakete, kangeki no kiwami desu.",
+     "en": "{t:That you are all so pleased} {v:moves me} {x:beyond words}."
+    },
+    {
+     "p": [
+      [
+       "卒業生[そつぎょうせい]の活躍[かつやく]を聞[き]き",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "うれしい",
+       "v"
+      ],
+      [
+       "限[かぎ]りです",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sotsugyōsei no katsuyaku o kiki, ureshii kagiri desu.",
+     "en": "{t:Hearing how well our graduates are doing}, I am {x:truly} {v:delighted}."
+    },
+    {
+     "p": [
+      [
+       "お二人[ふたり]の末永[すえなが]い幸[しあわ]せを",
+       ""
+      ],
+      [
+       "願[ねが]っ",
+       "v"
+      ],
+      [
+       "てやみません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ofutari no suenagai shiawase o negatte yamimasen.",
+     "en": "I {v:wish} {x:with all my heart} for the lasting happiness of you both."
+    },
+    {
+     "p": [
+      [
+       "政府[せいふ]の無責任[むせきにん]な対応[たいおう]に",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "怒[いか]り",
+       "v"
+      ],
+      [
+       "を禁[きん]じ得[え]ない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Seifu no musekinin na taiō ni, ikari o kinjienai.",
+     "en": "{t:At the government's irresponsible handling}, I {x:cannot hold back} my {v:anger}."
+    }
+   ],
+   "extra": {
+    "title": "の至[いた]り or の極[きわ]み?",
+    "text": "の至[いた]り is almost only for your own gratitude or embarrassment: 光栄[こうえい], 感激[かんげき], 恐縮[きょうしゅく]. の極[きわ]み is wider and can judge anything at its limit: 贅沢[ぜいたく]の極[きわ]み, 'the height of luxury'. 若気[わかげ]の至[いた]り, 'a folly of youth', is a fixed phrase."
+   },
+   "watch": {
+    "no": [
+     "彼[かれ]はうれしい限[かぎ]りだ。"
+    ],
+    "yes": [
+     "彼[かれ]はうれしそうだ。"
+    ],
+    "why": "限[かぎ]りだ states the speaker's own feeling. For someone else's feeling, describe what you can see: うれしそうだ, 喜[よろこ]んでいる."
+   },
+   "find": "の至り|の極み|限り(だ|です)|てやまな|てやみません|を禁じ得"
+  },
+  {
+   "id": "n1-tokoro-wo",
+   "title": "Speech openers: ところを・をもって・次第[しだい]です",
+   "tag": "Formal speeches",
+   "rule": "Three phrases frame announcements in speeches, notices and business mail. <b>ところ(を)</b> admits you are disturbing someone: 'when you are so busy'. <b>をもって</b> (politer: をもちまして) means 'with this' or 'as of'. <b>次第[しだい]です</b> closes an explanation: 'and that is why I am writing'.",
+   "pattern": [
+    [
+     "t",
+     "Their situation",
+     "お忙[いそが]しい, お休[やす]みの"
+    ],
+    [
+     "x",
+     "Just when",
+     "",
+     "ところ(を)",
+     "tokoro (o)"
+    ],
+    [
+     "o",
+     "Thanks, apology",
+     "what you then say"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "お忙[いそが]しい",
+       "t"
+      ],
+      [
+       "ところを",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "お集[あつ]まりいただきありがとうございます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Oisogashii tokoro o, oatsumari itadaki arigatō gozaimasu.",
+     "en": "{o:Thank you for gathering here} {x:when} {t:you are so busy}."
+    },
+    {
+     "p": [
+      [
+       "お休[やす]みの",
+       "t"
+      ],
+      [
+       "ところ",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "突然[とつぜん]お電話[でんわ]して申[もう]し訳[わけ]ありません",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Oyasumi no tokoro, totsuzen odenwa shite mōshiwake arimasen.",
+     "en": "{o:I am sorry to telephone so suddenly} {x:when} {t:you are resting}."
+    },
+    {
+     "p": [
+      [
+       "これ",
+       "t"
+      ],
+      [
+       "をもちまして",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "本日[ほんじつ]の卒業式[そつぎょうしき]を終了[しゅうりょう]いたします",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kore o mochimashite, honjitsu no sotsugyōshiki o shūryō itashimasu.",
+     "en": "{x:With} {t:this}, {o:we bring today's graduation ceremony to a close}."
+    },
+    {
+     "p": [
+      [
+       "当店[とうてん]は",
+       ""
+      ],
+      [
+       "三月[さんがつ]末日[まつじつ]",
+       "t"
+      ],
+      [
+       "をもって",
+       "x"
+      ],
+      [
+       "閉店[へいてん]いたします",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tōten wa sangatsu matsujitsu o motte heiten itashimasu.",
+     "en": "{x:As of} {t:the last day of March}, this shop {o:will close}."
+    },
+    {
+     "p": [
+      [
+       "担当者[たんとうしゃ]が変[か]わりましたので",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ご連絡[れんらく]した",
+       "o"
+      ],
+      [
+       "次第[しだい]です",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tantōsha ga kawarimashita node, gorenraku shita shidai desu.",
+     "en": "{t:The person in charge has changed}, {x:which is why} {o:I am writing to you}."
+    }
+   ],
+   "extra": {
+    "title": "Two more uses",
+    "text": "をもって also means 'by means of': 書面[しょめん]をもってお知[し]らせします, 'we will inform you in writing'. ところを can also admit a lapse in manners: 本来[ほんらい]伺[うかが]うべきところを、メールで失礼[しつれい]します, 'I ought to visit, so forgive this email'."
+   },
+   "watch": {
+    "no": [
+     "ご連絡[れんらく]し次第[しだい]です。"
+    ],
+    "yes": [
+     "ご連絡[れんらく]した次第[しだい]です。"
+    ],
+    "why": "'That is why' needs a full plain form before 次第[しだい]です, usually the past. The ます-stem plus 次第[しだい] is the N2 'as soon as': a different pattern."
+   },
+   "find": "[おご][^、。]{1,8}ところを?、|をもって(?!い)|をもちまして|た次第です"
+  },
+  {
+   "id": "n1-beku",
+   "title": "べく・べからず: the old 'should'",
+   "tag": "Old forms alive",
+   "rule": "<b>べく</b> and <b>べからず</b> come from the old word べし, 'should', and live on in writing. Dictionary form + べく is 'in order to'. べくもない is 'cannot possibly'. The same verb on both sides of べくして is 'it was bound to happen'. べからず is 'must not' on signs, and べからざる + noun is 'that must not be'.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "doer"
+    ],
+    [
+     "v",
+     "Verb",
+     "dictionary form"
+    ],
+    [
+     "x",
+     "In order to",
+     "",
+     "べく",
+     "beku"
+    ],
+    [
+     "o",
+     "Main action",
+     "done for that goal"
+    ]
+   ],
+   "table": {
+    "title": "How it attaches",
+    "cols": [
+     "Verb",
+     "+ べく",
+     "+ べからず"
+    ],
+    "rows": [
+     [
+      "守[まも]る",
+      "守[まも]る<b>べく</b>",
+      "守[まも]る<b>べからず</b>"
+     ],
+     [
+      "見[み]る",
+      "見[み]る<b>べく</b>",
+      "見[み]る<b>べからず</b>"
+     ],
+     [
+      "来[く]る",
+      "来[く]る<b>べく</b>",
+      "来[く]る<b>べからず</b>"
+     ],
+     [
+      "する",
+      "<b>すべく</b>",
+      "<b>すべからず</b>"
+     ]
+    ],
+    "note": "Always the dictionary form. Only する changes: すべく and すべからず are the classic forms, and するべく is also correct."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "問題[もんだい]を",
+       ""
+      ],
+      [
+       "解決[かいけつ]す",
+       "v"
+      ],
+      [
+       "べく",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "政府[せいふ]は",
+       "w"
+      ],
+      [
+       "委員会[いいんかい]を設[もう]けた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Mondai o kaiketsu subeku, seifu wa iinkai o mōketa.",
+     "en": "{x:In order to} {v:solve} the problem, {w:the government} {o:set up a committee}."
+    },
+    {
+     "p": [
+      [
+       "けが人[にん]の多[おお]い今[いま]のチームでは、優勝[ゆうしょう]など",
+       ""
+      ],
+      [
+       "望[のぞ]む",
+       "v"
+      ],
+      [
+       "べくもない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Keganin no ōi ima no chīmu de wa, yūshō nado nozomu beku mo nai.",
+     "en": "With so many players injured, the team {x:cannot possibly} {v:hope for} the title."
+    },
+    {
+     "p": [
+      [
+       "この事故[じこ]は",
+       "w"
+      ],
+      [
+       "起[お]こる",
+       "v"
+      ],
+      [
+       "べくして",
+       "x"
+      ],
+      [
+       "起[お]こった",
+       "o"
+      ],
+      [
+       "と言[い]える。",
+       ""
+      ]
+     ],
+     "ro": "Kono jiko wa okoru beku shite okotta to ieru.",
+     "en": "You could say {w:this accident} {x:was bound to} {v:happen}, {o:and it did}."
+    },
+    {
+     "p": [
+      [
+       "芝生[しばふ]に",
+       ""
+      ],
+      [
+       "入[はい]る",
+       "v"
+      ],
+      [
+       "べからず",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shibafu ni hairu bekarazu.",
+     "en": "{x:Do not} {v:walk} on the grass."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       "w"
+      ],
+      [
+       "チームにとって",
+       ""
+      ],
+      [
+       "欠[か]く",
+       "v"
+      ],
+      [
+       "べからざる",
+       "x"
+      ],
+      [
+       "選手[せんしゅ]だ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa chīmu ni totte kaku bekarazaru senshu da.",
+     "en": "{w:He} is {o:a player} the team {x:must not} {v:be without}."
+    }
+   ],
+   "extra": {
+    "title": "Where you will meet it",
+    "text": "べく is newspaper and report language; in talk, ために does the job. べからず belongs to old-style signs and sayings such as 働[はたら]かざる者[もの]食[く]うべからず, 'those who do not work shall not eat'. A modern sign says 立入[たちいり]禁止[きんし] or 入[はい]らないでください."
+   },
+   "watch": {
+    "no": [
+     "遅[おく]れないべく急[いそ]いだ。"
+    ],
+    "yes": [
+     "遅[おく]れないよう急[いそ]いだ。"
+    ],
+    "why": "べく follows the dictionary form only, never a ない form. For 'so as not to', use ないよう(に). The old 'must not' is べからず, and it is for signs, not for talk."
+   },
+   "find": "[^な]るべく|[うくすつぬむぶぐ]べく|べからず|べからざる"
+  },
+  {
+   "id": "n1-gotoki",
+   "title": "ごとき・ごとく: like, as if",
+   "tag": "Old forms alive",
+   "rule": "<b>ごとく</b>, <b>ごとき</b> and <b>ごとし</b> are the literary よう: 'like' or 'as if'. ごとく works like ように, ごとき like ような (before a noun), and ごとし like ようだ (at the end). A noun takes の first; a plain-form verb often takes が or かの. You meet them in novels, proverbs and speeches.",
+   "pattern": [
+    [
+     "w",
+     "Compared to",
+     "矢[や], 風[かぜ], 山[やま]"
+    ],
+    [
+     "x",
+     "Like",
+     "",
+     "のごとく",
+     "no gotoku"
+    ],
+    [
+     "o",
+     "What is like it",
+     "action or noun"
+    ]
+   ],
+   "table": {
+    "title": "The literary よう",
+    "cols": [
+     "Literary",
+     "Everyday",
+     "Comes before"
+    ],
+    "rows": [
+     [
+      "ごとく",
+      "ように",
+      "a verb"
+     ],
+     [
+      "ごとき",
+      "ような",
+      "a noun"
+     ],
+     [
+      "ごとし",
+      "ようだ",
+      "end of sentence"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "光陰[こういん]",
+       "o"
+      ],
+      [
+       "矢[や]",
+       "w"
+      ],
+      [
+       "のごとし",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kōin ya no gotoshi.",
+     "en": "{o:Time} flies {x:like} {w:an arrow}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       ""
+      ],
+      [
+       "当然[とうぜん]",
+       "w"
+      ],
+      [
+       "のごとく",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "一番[いちばん]いい席[せき]に座[すわ]った",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa tōzen no gotoku, ichiban ii seki ni suwatta.",
+     "en": "He {o:took the best seat} {x:as if} {w:it were only natural}."
+    },
+    {
+     "p": [
+      [
+       "何事[なにごと]もなかった",
+       "w"
+      ],
+      [
+       "かのごとく",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "彼女[かのじょ]は仕事[しごと]を続[つづ]けた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nanigoto mo nakatta ka no gotoku, kanojo wa shigoto o tsuzuketa.",
+     "en": "{o:She went on working} {x:as if} {w:nothing had happened}."
+    },
+    {
+     "p": [
+      [
+       "山[やま]",
+       "w"
+      ],
+      [
+       "のごとき",
+       "x"
+      ],
+      [
+       "大波[おおなみ]",
+       "o"
+      ],
+      [
+       "が船[ふね]を襲[おそ]った。",
+       ""
+      ]
+     ],
+     "ro": "Yama no gotoki ōnami ga fune o osotta.",
+     "en": "{o:A great wave} {x:like} {w:a mountain} struck the ship."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "ごとき",
+       "x"
+      ],
+      [
+       "に、",
+       ""
+      ],
+      [
+       "このような大役[たいやく]が務[つと]まるでしょうか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi gotoki ni, kono yō na taiyaku ga tsutomaru deshō ka.",
+     "en": "Can {x:someone as ordinary as} {w:I} really {o:fill such an important role}?"
+    }
+   ],
+   "extra": {
+    "title": "私[わたし]ごとき: the likes of me",
+    "text": "Straight after a person, with no の, ごとき looks down on that person. About yourself it is humble: 私[わたし]ごとき, 'someone like me'. About others it is an insult: お前[まえ]ごときに負[ま]けるものか, 'as if I would lose to the likes of you'."
+   },
+   "watch": {
+    "no": [
+     "風[かぜ]のごとき走[はし]り去[さ]った。"
+    ],
+    "yes": [
+     "風[かぜ]のごとく走[はし]り去[さ]った。"
+    ],
+    "why": "ごとき must be followed by a noun, like ような. Before a verb use ごとく, like ように."
+   },
+   "find": "[のがるた]ごとく|ごとき|ごとし"
+  },
+  {
+   "id": "n1-n-bakari",
+   "title": "んばかり・んがため: as if about to, for the sake of",
+   "tag": "Old forms alive",
+   "rule": "The old ending <b>ん</b> takes the place of ない. <b>んばかり</b> (に, の, だ) means 'all but doing, as if about to': 泣[な]かんばかり, 'on the verge of tears'. <b>んがため(に)</b> means 'in order to', with a heavy, determined tone. Both belong to novels, speeches and editorials.",
+   "pattern": [
+    [
+     "w",
+     "Who or what",
+     "the one described"
+    ],
+    [
+     "v",
+     "Verb without ない",
+     "泣[な]か, 言[い]わ, せ"
+    ],
+    [
+     "x",
+     "All but",
+     "",
+     "んばかり",
+     "n bakari"
+    ],
+    [
+     "o",
+     "How it looks",
+     "action or noun"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "Verb",
+     "ない form",
+     "ん form"
+    ],
+    "rows": [
+     [
+      "泣[な]く",
+      "泣[な]か<b>ない</b>",
+      "泣[な]か<b>ん</b>"
+     ],
+     [
+      "言[い]う",
+      "言[い]わ<b>ない</b>",
+      "言[い]わ<b>ん</b>"
+     ],
+     [
+      "割[わ]れる",
+      "割[わ]れ<b>ない</b>",
+      "割[わ]れ<b>ん</b>"
+     ],
+     [
+      "生[い]きる",
+      "生[い]き<b>ない</b>",
+      "生[い]き<b>ん</b>"
+     ],
+     [
+      "来[く]る",
+      "来[こ]<b>ない</b>",
+      "来[こ]<b>ん</b>"
+     ],
+     [
+      "する",
+      "<b>しない</b>",
+      "<b>せん</b>"
+     ]
+    ],
+    "note": "Swap ない for ん. Only する is different: せん, not しん. So 実現[じつげん]する becomes 実現[じつげん]せんがため."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "帰[かえ]れと",
+       ""
+      ],
+      [
+       "言[い]わ",
+       "v"
+      ],
+      [
+       "んばかりに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "店員[てんいん]は",
+       "w"
+      ],
+      [
+       "片付[かたづ]けを始[はじ]めた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kaere to iwan bakari ni, ten'in wa katazuke o hajimeta.",
+     "en": "{w:The shop assistant} {o:began clearing up}, {x:as if to} {v:say} 'go home'."
+    },
+    {
+     "p": [
+      [
+       "会場[かいじょう]は",
+       ""
+      ],
+      [
+       "割[わ]れ",
+       "v"
+      ],
+      [
+       "んばかりの",
+       "x"
+      ],
+      [
+       "拍手[はくしゅ]",
+       "o"
+      ],
+      [
+       "に包[つつ]まれた。",
+       ""
+      ]
+     ],
+     "ro": "Kaijō wa waren bakari no hakushu ni tsutsumareta.",
+     "en": "The hall rang with {o:applause} {x:fit to} {v:split} it apart."
+    },
+    {
+     "p": [
+      [
+       "悲[かな]しみで",
+       ""
+      ],
+      [
+       "胸[むね]が",
+       "w"
+      ],
+      [
+       "張[は]り裂[さ]け",
+       "v"
+      ],
+      [
+       "んばかりだった",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kanashimi de mune ga harisaken bakari datta.",
+     "en": "{w:My heart} was {x:all but} {v:bursting} with grief."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]らは",
+       "w"
+      ],
+      [
+       "生[い]き",
+       "v"
+      ],
+      [
+       "んがために",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "どんな仕事[しごと]でも引[ひ]き受[う]けた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Karera wa ikin ga tame ni, donna shigoto demo hikiuketa.",
+     "en": "{x:In order to} {v:survive}, {w:they} {o:took on any work at all}."
+    },
+    {
+     "p": [
+      [
+       "真実[しんじつ]を",
+       ""
+      ],
+      [
+       "明[あき]らかにせ",
+       "v"
+      ],
+      [
+       "んがため",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "記者[きしゃ]は",
+       "w"
+      ],
+      [
+       "取材[しゅざい]を続[つづ]けた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shinjitsu o akiraka ni sen ga tame, kisha wa shuzai o tsuzuketa.",
+     "en": "{x:So as to} {v:reveal} the truth, {w:the reporter} {o:kept on investigating}."
+    }
+   ],
+   "extra": {
+    "title": "と言[い]わんばかり: as if to say",
+    "text": "The form you will meet most is と言[い]わんばかり, 'as if to say'. Nothing is really said: the look or the action says it. んばかり describes how something appears from outside, so you do not use it about your own deliberate actions."
+   },
+   "watch": {
+    "no": [
+     "実現[じつげん]しんがために"
+    ],
+    "yes": [
+     "実現[じつげん]せんがために"
+    ],
+    "why": "する does not use its ない form here. It takes the old stem せ: せんがため, せんばかり."
+   },
+   "find": "[かがたばまらわけげせてねべめれ]んばかり|んがため"
+  },
+  {
+   "id": "n1-zu-ni-wa-okanai",
+   "title": "ずにはおかない・ずにはすまない・ずじまい",
+   "tag": "Old forms alive",
+   "rule": "Four set phrases are built on the old negative <b>ず</b>. <b>ずにはおかない</b>: 'is sure to (move, anger) people', or 'I will not rest until I do'. <b>ずにはすまない</b>: 'cannot get away without doing'. <b>ずじまい</b>: 'ended up never doing', with regret. <b>ずとも</b>: 'even without doing'.",
+   "pattern": [
+    [
+     "w",
+     "Cause or doer",
+     "この映画[えいが]は"
+    ],
+    [
+     "o",
+     "Whom or what",
+     "見[み]る人[ひと]を"
+    ],
+    [
+     "v",
+     "Verb, ない off",
+     "感動[かんどう]させ, 謝[あやま]ら"
+    ],
+    [
+     "x",
+     "Is sure to",
+     "",
+     "ずにはおかない",
+     "zu ni wa okanai"
+    ]
+   ],
+   "table": {
+    "title": "Four phrases on ず",
+    "cols": [
+     "Phrase",
+     "Example",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "ずにはおかない",
+      "泣[な]かせ<b>ずにはおかない</b>",
+      "is sure to"
+     ],
+     [
+      "ずにはすまない",
+      "謝[あやま]ら<b>ずにはすまない</b>",
+      "cannot avoid"
+     ],
+     [
+      "ずじまい",
+      "行[い]か<b>ずじまい</b>",
+      "never got to"
+     ],
+     [
+      "ずとも",
+      "言[い]わ<b>ずとも</b>",
+      "even without"
+     ]
+    ],
+    "note": "All four go where ない would go: 言[い]わない becomes 言[い]わず, and する becomes せず. ないではおかない and ないではすまない mean the same as the ず forms."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "この映画[えいが]は",
+       "w"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "見[み]る人[ひと]を",
+       "o"
+      ],
+      [
+       "感動[かんどう]させ",
+       "v"
+      ],
+      [
+       "ずにはおかない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono eiga wa, miru hito o kandō sasezu ni wa okanai.",
+     "en": "{w:This film} {x:is sure to} {v:move} {o:everyone who sees it}."
+    },
+    {
+     "p": [
+      [
+       "警察[けいさつ]は",
+       "w"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "犯人[はんにん]を",
+       "o"
+      ],
+      [
+       "逮捕[たいほ]せ",
+       "v"
+      ],
+      [
+       "ずにはおかない",
+       "x"
+      ],
+      [
+       "だろう。",
+       ""
+      ]
+     ],
+     "ro": "Keisatsu wa, hannin o taiho sezu ni wa okanai darō.",
+     "en": "{w:The police} {x:will not rest until} they {v:arrest} {o:the culprit}."
+    },
+    {
+     "p": [
+      [
+       "大切[たいせつ]な書類[しょるい]をなくしたのだから、",
+       ""
+      ],
+      [
+       "謝[あやま]ら",
+       "v"
+      ],
+      [
+       "ずにはすまない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Taisetsu na shorui o nakushita no da kara, ayamarazu ni wa sumanai.",
+     "en": "I lost an important document, so I {x:cannot get away without} {v:apologising}."
+    },
+    {
+     "p": [
+      [
+       "夏[なつ]の間[あいだ]忙[いそが]しくて、結局[けっきょく]",
+       ""
+      ],
+      [
+       "海[うみ]には",
+       "o"
+      ],
+      [
+       "行[い]か",
+       "v"
+      ],
+      [
+       "ずじまい",
+       "x"
+      ],
+      [
+       "だった。",
+       ""
+      ]
+     ],
+     "ro": "Natsu no aida isogashikute, kekkyoku umi ni wa ikazu jimai datta.",
+     "en": "I was busy all summer and in the end {x:never got to} {v:go} {o:to the sea}."
+    },
+    {
+     "p": [
+      [
+       "君[きみ]の気持[きも]ちは",
+       "o"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "言[い]わ",
+       "v"
+      ],
+      [
+       "ずとも",
+       "x"
+      ],
+      [
+       "分[わ]かっている。",
+       ""
+      ]
+     ],
+     "ro": "Kimi no kimochi wa, iwazu tomo wakatte iru.",
+     "en": "I understand {o:how you feel} {x:even without} your {v:saying} it."
+    }
+   ],
+   "extra": {
+    "title": "ずじまい is the everyday one",
+    "text": "ずじまい is the only one of the four you will hear in ordinary talk. It always carries regret about a missed chance, and it behaves like a noun: 会[あ]えずじまいだ, 言[い]えずじまいで帰[かえ]った. It often comes with 結局[けっきょく], 'in the end'."
+   },
+   "watch": {
+    "no": [
+     "笑[わら]わずにはおかなかった。"
+    ],
+    "yes": [
+     "笑[わら]わずにはいられなかった。"
+    ],
+    "why": "For your own urge, 'I could not help laughing', use ずにはいられない. ずにはおかない is about what something does to other people, or a firm will to act on someone, so it follows させ or a verb with an object."
+   },
+   "find": "ずにはおか|ないではおか|ずにはすま|ないではすま|ずじまい|ずとも"
+  },
+  {
+   "id": "n1-taru-majiki",
+   "title": "たる・まじき: fit for, unfit for",
+   "tag": "Old forms alive",
+   "rule": "<b>たる</b> after a role means 'one who is a', and what follows says what that role demands: 教師[きょうし]たる者[もの], 'anyone who is a teacher'. <b>にあるまじき</b> or <b>としてあるまじき</b> plus a noun means 'unbecoming of': something a person in that role must never do. Both are stern and formal, for editorials and speeches.",
+   "pattern": [
+    [
+     "w",
+     "Role",
+     "教師[きょうし], 政治家[せいじか]"
+    ],
+    [
+     "x",
+     "One who is",
+     "",
+     "たる者[もの]",
+     "taru mono"
+    ],
+    [
+     "o",
+     "What it demands",
+     "duty or standard"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "教師[きょうし]",
+       "w"
+      ],
+      [
+       "たる者[もの]",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "生徒[せいと]の手本[てほん]とならなければならない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyōshi taru mono, seito no tehon to naranakereba naranai.",
+     "en": "{x:Anyone who is} {w:a teacher} {o:must be a model for the pupils}."
+    },
+    {
+     "p": [
+      [
+       "政治家[せいじか]",
+       "w"
+      ],
+      [
+       "たる者[もの]",
+       "x"
+      ],
+      [
+       "は、",
+       ""
+      ],
+      [
+       "国民[こくみん]の声[こえ]に耳[みみ]を傾[かたむ]けるべきだ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Seijika taru mono wa, kokumin no koe ni mimi o katamukeru beki da.",
+     "en": "{x:One who is} {w:a politician} {o:should listen to the voice of the people}."
+    },
+    {
+     "p": [
+      [
+       "国民[こくみん]の代表[だいひょう]",
+       "w"
+      ],
+      [
+       "たる",
+       "x"
+      ],
+      [
+       "議員[ぎいん]が、",
+       ""
+      ],
+      [
+       "うそをつくとは信[しん]じがたい",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kokumin no daihyō taru giin ga, uso o tsuku to wa shinjigatai.",
+     "en": "{o:It is hard to believe that} a member of parliament, {x:who is} {w:the people's representative}, would lie."
+    },
+    {
+     "p": [
+      [
+       "生徒[せいと]を殴[なぐ]るとは、",
+       ""
+      ],
+      [
+       "教師[きょうし]",
+       "w"
+      ],
+      [
+       "にあるまじき",
+       "x"
+      ],
+      [
+       "行為[こうい]だ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Seito o naguru to wa, kyōshi ni arumajiki kōi da.",
+     "en": "To hit a pupil is {o:an act} {x:unworthy of} {w:a teacher}."
+    },
+    {
+     "p": [
+      [
+       "飲酒[いんしゅ]運転[うんてん]は、",
+       ""
+      ],
+      [
+       "警察官[けいさつかん]",
+       "w"
+      ],
+      [
+       "としてあるまじき",
+       "x"
+      ],
+      [
+       "ことだ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Inshu unten wa, keisatsukan to shite arumajiki koto da.",
+     "en": "Drink-driving is {o:something} {x:unacceptable in} {w:a police officer}."
+    }
+   ],
+   "extra": {
+    "title": "Old words inside",
+    "text": "たる comes from たり, an old formal 'to be', so 教師[きょうし]たる者[もの] is word for word 教師[きょうし]である者[もの]. あるまじき is ある plus the old まじ, 'must not': 'that must not exist'. Today まじき is hardly used outside this one phrase."
+   },
+   "watch": {
+    "no": [
+     "教師[きょうし]にあるまじきだ。"
+    ],
+    "yes": [
+     "教師[きょうし]にあるまじき行為[こうい]だ。"
+    ],
+    "why": "あるまじき cannot end a sentence. It always stands in front of a noun such as 行為[こうい] (act), 態度[たいど] (attitude) or 発言[はつげん] (remark)."
+   },
+   "find": "たる者|たるもの|あるまじき"
+  },
+  {
+   "id": "n1-ya-ina-ya",
+   "title": "や否[いな]や・が早[はや]いか・なり・そばから: the instant",
+   "tag": "Timing",
+   "rule": "Four literary ways to say 'the instant', met in novels and news stories. All follow the dictionary form. With <b>や否[いな]や</b> (or just や) and <b>が早[はや]いか</b> the next thing follows at once. With <b>なり</b> the same person at once does something surprising. <b>そばから</b> is a repeated frustration: 'no sooner do I... than'.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "doer"
+    ],
+    [
+     "t",
+     "First action",
+     "dictionary form"
+    ],
+    [
+     "x",
+     "The instant",
+     "",
+     "や否[いな]や",
+     "ya ina ya"
+    ],
+    [
+     "o",
+     "Second action",
+     "follows at once"
+    ]
+   ],
+   "table": {
+    "title": "What comes next",
+    "cols": [
+     "Form",
+     "What follows it"
+    ],
+    "rows": [
+     [
+      "や否[いな]や, や",
+      "a reaction, at once"
+     ],
+     [
+      "が早[はや]いか",
+      "an action, almost together"
+     ],
+     [
+      "なり",
+      "a surprise, same person"
+     ],
+     [
+      "そばから",
+      "the same trouble, every time"
+     ]
+    ],
+    "note": "そばから can also follow the た form: 聞[き]いたそばから忘[わす]れる, 'I forget things as soon as I hear them'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "新[あたら]しい小説[しょうせつ]は、",
+       "w"
+      ],
+      [
+       "発売[はつばい]される",
+       "t"
+      ],
+      [
+       "や否[いな]や",
+       "x"
+      ],
+      [
+       "売[う]り切[き]れた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Atarashii shōsetsu wa, hatsubai sareru ya ina ya urikireta.",
+     "en": "{w:The new novel} {o:sold out} {x:the instant} {t:it went on sale}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       "w"
+      ],
+      [
+       "私[わたし]の顔[かお]を見[み]る",
+       "t"
+      ],
+      [
+       "や",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "黙[だま]って部屋[へや]を出[で]ていった",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa watashi no kao o miru ya, damatte heya o dete itta.",
+     "en": "{x:The moment} {w:he} {t:saw my face}, he {o:left the room without a word}."
+    },
+    {
+     "p": [
+      [
+       "ベルが鳴[な]る",
+       "t"
+      ],
+      [
+       "が早[はや]いか",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "生徒[せいと]たちは",
+       "w"
+      ],
+      [
+       "教室[きょうしつ]を飛[と]び出[だ]した",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Beru ga naru ga hayai ka, seito-tachi wa kyōshitsu o tobidashita.",
+     "en": "{x:No sooner had} {t:the bell rung} than {w:the pupils} {o:rushed out of the classroom}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       "w"
+      ],
+      [
+       "コーヒーを一口[ひとくち]飲[の]む",
+       "t"
+      ],
+      [
+       "なり",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "吐[は]き出[だ]した",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa kōhī o hitokuchi nomu nari, hakidashita.",
+     "en": "{x:As soon as} {w:he} {t:took one sip of the coffee}, he {o:spat it out}."
+    },
+    {
+     "p": [
+      [
+       "片付[かたづ]ける",
+       "t"
+      ],
+      [
+       "そばから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "子[こ]どもたちが",
+       "w"
+      ],
+      [
+       "部屋[へや]を散[ち]らかす",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Katazukeru soba kara, kodomo-tachi ga heya o chirakasu.",
+     "en": "{x:No sooner do} I {t:tidy up} than {w:the children} {o:mess up the room again}."
+    }
+   ],
+   "extra": {
+    "title": "Only for what really happened",
+    "text": "These four describe something that was seen to happen, so the second half cannot be a plan, an order or a request. For 'call me as soon as you arrive', say 着[つ]いたらすぐ, or the N2 着[つ]き次第[しだい]."
+   },
+   "watch": {
+    "no": [
+     "私[わたし]が入[はい]るなり彼[かれ]が立[た]った。"
+    ],
+    "yes": [
+     "私[わたし]が入[はい]るや否[いな]や彼[かれ]が立[た]った。"
+    ],
+    "why": "なり needs one and the same person doing both actions, and that person is normally not 'I'. When the two halves have different doers, use や否[いな]や."
+   },
+   "find": "や否や|が早いか|るなり、|そばから|るや、"
+  },
+  {
+   "id": "n1-wo-kawakiri-ni",
+   "title": "を皮切[かわき]りに・を限[かぎ]りに・てからというもの: starting, ending, since",
+   "tag": "Timing",
+   "rule": "Three ways to mark a turning point in time. <b>を皮切[かわき]りに</b>: 'starting with', the first of a run of similar events. <b>を限[かぎ]りに</b>: 'as of (today)', the last time before something stops for good. <b>てからというもの</b>: 'ever since', one event changed things and they have stayed that way.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "doer"
+    ],
+    [
+     "t",
+     "First event",
+     "東京[とうきょう]公演[こうえん]"
+    ],
+    [
+     "x",
+     "Starting with",
+     "",
+     "を皮切[かわき]りに",
+     "o kawakiri ni"
+    ],
+    [
+     "o",
+     "What follows",
+     "a run of events"
+    ]
+   ],
+   "table": {
+    "title": "How each attaches",
+    "cols": [
+     "Form",
+     "Goes after",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "を皮切[かわき]りに",
+      "an event",
+      "starting with"
+     ],
+     [
+      "を限[かぎ]りに",
+      "a time: 今日[きょう]",
+      "ending for good"
+     ],
+     [
+      "てからというもの",
+      "て-form",
+      "ever since"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "そのバンドは",
+       "w"
+      ],
+      [
+       "東京[とうきょう]公演[こうえん]",
+       "t"
+      ],
+      [
+       "を皮切[かわき]りに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "全国[ぜんこく]各地[かくち]を回[まわ]る",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sono bando wa Tōkyō kōen o kawakiri ni, zenkoku kakuchi o mawaru.",
+     "en": "{x:Starting with} {t:a concert in Tokyo}, {w:the band} {o:will tour the whole country}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]の発言[はつげん]",
+       "t"
+      ],
+      [
+       "を皮切[かわき]りにして",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "次々[つぎつぎ]と意見[いけん]が出[で]た",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare no hatsugen o kawakiri ni shite, tsugitsugi to iken ga deta.",
+     "en": "{t:His remark} {x:set things off}, and {o:opinions came one after another}."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]は",
+       "w"
+      ],
+      [
+       "本日[ほんじつ]",
+       "t"
+      ],
+      [
+       "を限[かぎ]りに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "現役[げんえき]を引退[いんたい]いたします",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa honjitsu o kagiri ni, gen'eki o intai itashimasu.",
+     "en": "{x:As of} {t:today}, {w:I} {o:retire from active play}."
+    },
+    {
+     "p": [
+      [
+       "子[こ]どもが生[う]まれ",
+       "t"
+      ],
+      [
+       "てからというもの",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "夫[おっと]は",
+       "w"
+      ],
+      [
+       "毎日[まいにち]早[はや]く帰[かえ]ってくる",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kodomo ga umarete kara to iu mono, otto wa mainichi hayaku kaette kuru.",
+     "en": "{x:Ever since} {t:our child was born}, {w:my husband} {o:has come home early every day}."
+    }
+   ],
+   "extra": {
+    "title": "声[こえ]を限[かぎ]りに: a fixed phrase",
+    "text": "声[こえ]を限[かぎ]りに叫[さけ]ぶ is a fixed phrase: 'to shout at the top of your voice'. There 限[かぎ]り is the limit of your strength, not a limit in time."
+   },
+   "watch": {
+    "no": [
+     "卒業[そつぎょう]してからというもの結婚[けっこん]した。"
+    ],
+    "yes": [
+     "卒業[そつぎょう]してから結婚[けっこん]した。"
+    ],
+    "why": "てからというもの is followed by a lasting change, not by one later event. For a plain 'after', てから is enough."
+   },
+   "find": "を皮切りに|を限りに|てからというもの"
+  },
+  {
+   "id": "n1-gatera",
+   "title": "がてら・かたがた・かたわら: while, alongside",
+   "tag": "Timing",
+   "rule": "Three ways to do two things in one go. <b>がてら</b>: 'while I am at it', fitting an errand into a walk or a trip. <b>かたがた</b>: the same idea in formal letters and visits, 'partly to (thank you)'. <b>かたわら</b>: 'alongside', a second activity kept up over a long time next to your main work.",
+   "pattern": [
+    [
+     "w",
+     "Who",
+     "doer"
+    ],
+    [
+     "t",
+     "Main activity",
+     "散歩[さんぽ], 買[か]い物[もの]"
+    ],
+    [
+     "x",
+     "While at it",
+     "",
+     "がてら",
+     "gatera"
+    ],
+    [
+     "o",
+     "Second thing",
+     "done in the same go"
+    ]
+   ],
+   "table": {
+    "title": "How each attaches",
+    "cols": [
+     "Form",
+     "Goes after",
+     "Where"
+    ],
+    "rows": [
+     [
+      "がてら",
+      "noun, ます-stem",
+      "talk, writing"
+     ],
+     [
+      "かたがた",
+      "noun",
+      "letters, visits"
+     ],
+     [
+      "かたわら",
+      "noun + の, verb",
+      "writing"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "散歩[さんぽ]",
+       "t"
+      ],
+      [
+       "がてら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "駅前[えきまえ]のパン屋[や]まで行[い]ってきた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sanpo gatera, ekimae no pan'ya made itte kita.",
+     "en": "{x:While} {t:out for a walk}, I {o:went as far as the bakery by the station}."
+    },
+    {
+     "p": [
+      [
+       "友人[ゆうじん]を駅[えき]まで送[おく]り",
+       "t"
+      ],
+      [
+       "がてら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "買[か]い物[もの]をしてきた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yūjin o eki made okuri gatera, kaimono o shite kita.",
+     "en": "{x:While} {t:seeing a friend off at the station}, I {o:did some shopping}."
+    },
+    {
+     "p": [
+      [
+       "先日[せんじつ]のお礼[れい]",
+       "t"
+      ],
+      [
+       "かたがた",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ご挨拶[あいさつ]に伺[うかが]いました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Senjitsu no orei katagata, goaisatsu ni ukagaimashita.",
+     "en": "{o:I have come to pay my respects}, {x:and also to} {t:thank you for the other day}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]は",
+       "w"
+      ],
+      [
+       "農業[のうぎょう]の",
+       "t"
+      ],
+      [
+       "かたわら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "小[ちい]さな民宿[みんしゅく]を営[いとな]んでいる",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa nōgyō no katawara, chiisana minshuku o itonande iru.",
+     "en": "{x:Alongside} {t:his farming}, {w:my father} {o:runs a small guesthouse}."
+    },
+    {
+     "p": [
+      [
+       "彼女[かのじょ]は",
+       "w"
+      ],
+      [
+       "銀行[ぎんこう]に勤[つと]める",
+       "t"
+      ],
+      [
+       "かたわら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "週末[しゅうまつ]は子[こ]どもたちに英語[えいご]を教[おし]えている",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kanojo wa ginkō ni tsutomeru katawara, shūmatsu wa kodomo-tachi ni eigo o oshiete iru.",
+     "en": "{x:Besides} {t:working at a bank}, {w:she} {o:teaches English to children at weekends}."
+    }
+   ],
+   "extra": {
+    "title": "かたがた in letters",
+    "text": "かたがた joins a small set of polite nouns: お礼[れい] (thanks), ご挨拶[あいさつ] (greeting), お見舞[みま]い (a sick visit), ご報告[ほうこく] (report). A formal letter often closes with まずはお礼[れい]かたがたご報告[ほうこく]申[もう]し上[あ]げます, 'I write to thank you and to report'."
+   },
+   "watch": {
+    "no": [
+     "散歩[さんぽ]のかたわら買[か]い物[もの]した。"
+    ],
+    "yes": [
+     "散歩[さんぽ]がてら買[か]い物[もの]した。"
+    ],
+    "why": "かたわら is for a long-running side activity next to a job or main role, not for one outing. A single errand on the way takes がてら."
+   },
+   "find": "がてら|かたがた|のかたわら|るかたわら"
+  },
+  {
+   "id": "n1-yue-ni",
+   "title": "ゆえに・とあって・こととて: reasons in writing",
+   "tag": "Reasons and conditions",
+   "rule": "Three written ways to give a reason. <b>ゆえ(に)</b> is a stiff 'because', at home in essays and logic. <b>とあって</b> means 'since it is a special occasion': the natural result follows, as in news reports. <b>こととて</b> gives a reason as an excuse, usually before an apology.",
+   "pattern": [
+    [
+     "w",
+     "Who or what",
+     "the one affected"
+    ],
+    [
+     "t",
+     "Reason",
+     "noun or plain form"
+    ],
+    [
+     "x",
+     "Because",
+     "",
+     "ゆえに",
+     "yue ni"
+    ],
+    [
+     "o",
+     "Result",
+     "what follows"
+    ]
+   ],
+   "table": {
+    "title": "How each attaches",
+    "cols": [
+     "Form",
+     "After a noun",
+     "After a verb"
+    ],
+    "rows": [
+     [
+      "ゆえに",
+      "若[わか]さ<b>ゆえに</b>",
+      "愛[あい]する<b>がゆえに</b>"
+     ],
+     [
+      "とあって",
+      "連休[れんきゅう]<b>とあって</b>",
+      "来[く]る<b>とあって</b>"
+     ],
+     [
+      "こととて",
+      "子[こ]ども<b>のこととて</b>",
+      "慣[な]れぬ<b>こととて</b>"
+     ]
+    ],
+    "note": "After a verb ゆえに usually takes が. とあって takes no だ after a noun. こととて needs の after a noun."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "貧[まず]しさ",
+       "t"
+      ],
+      [
+       "ゆえに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "彼[かれ]は",
+       "w"
+      ],
+      [
+       "進学[しんがく]をあきらめた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Mazushisa yue ni, kare wa shingaku o akirameta.",
+     "en": "{x:Because of} {t:poverty}, {w:he} {o:gave up on further study}."
+    },
+    {
+     "p": [
+      [
+       "親[おや]は",
+       "w"
+      ],
+      [
+       "子[こ]を愛[あい]する",
+       "t"
+      ],
+      [
+       "がゆえに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "厳[きび]しく叱[しか]ることもある",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Oya wa ko o aisuru ga yue ni, kibishiku shikaru koto mo aru.",
+     "en": "{x:Precisely because} {t:they love their children}, {w:parents} {o:sometimes scold them severely}."
+    },
+    {
+     "p": [
+      [
+       "連休[れんきゅう]",
+       "t"
+      ],
+      [
+       "とあって",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "空港[くうこう]は",
+       "w"
+      ],
+      [
+       "朝[あさ]から混雑[こんざつ]している",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Renkyū to atte, kūkō wa asa kara konzatsu shite iru.",
+     "en": "{x:Since it is} {t:a long holiday}, {w:the airport} {o:has been crowded since morning}."
+    },
+    {
+     "p": [
+      [
+       "人気[にんき]歌手[かしゅ]が来[く]る",
+       "t"
+      ],
+      [
+       "とあって",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "会場[かいじょう]の前[まえ]には",
+       "w"
+      ],
+      [
+       "長[なが]い列[れつ]ができた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ninki kashu ga kuru to atte, kaijō no mae ni wa nagai retsu ga dekita.",
+     "en": "{x:With} {t:a popular singer coming}, {o:a long queue formed} {w:in front of the hall}."
+    },
+    {
+     "p": [
+      [
+       "慣[な]れぬ",
+       "t"
+      ],
+      [
+       "こととて",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ご迷惑[めいわく]をおかけしました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Narenu koto tote, gomeiwaku o okake shimashita.",
+     "en": "{x:As} {t:I am not used to this}, {o:I am afraid I caused you trouble}."
+    }
+   ],
+   "extra": {
+    "title": "ゆえに: therefore",
+    "text": "At the start of a sentence ゆえに means 'therefore', as in proofs and philosophy: 我[われ]思[おも]う、ゆえに我[われ]あり, 'I think, therefore I am'. Before a noun it becomes ゆえの: 若[わか]さゆえの失敗[しっぱい], 'a mistake that comes of being young'."
+   },
+   "watch": {
+    "no": [
+     "連休[れんきゅう]とあって旅行[りょこう]しよう。"
+    ],
+    "yes": [
+     "連休[れんきゅう]だから旅行[りょこう]しよう。"
+    ],
+    "why": "とあって reports what you observe, so it cannot lead to your own plan, an invitation or a request. Use から or ので for those."
+   },
+   "find": "ゆえに|がゆえ|ゆえの|とあって|こととて"
+  },
+  {
+   "id": "n1-ikan",
+   "title": "いかん: depending on, regardless of",
+   "tag": "Reasons and conditions",
+   "rule": "<b>いかん</b> is the formal 次第[しだい]: 'how something is or turns out'. Noun + (の) いかんで or いかんによって means 'depending on', and いかんだ ends a sentence: 'it all depends on'. <b>いかんによらず</b>, <b>いかんにかかわらず</b> and <b>いかんを問[と]わず</b> say the opposite: 'whatever it may be'.",
+   "pattern": [
+    [
+     "w",
+     "What decides",
+     "結果[けっか], 理由[りゆう]"
+    ],
+    [
+     "x",
+     "Depending on",
+     "",
+     "いかんで",
+     "ikan de"
+    ],
+    [
+     "o",
+     "Outcome",
+     "what changes"
+    ]
+   ],
+   "table": {
+    "title": "Two directions",
+    "cols": [
+     "It depends",
+     "It does not"
+    ],
+    "rows": [
+     [
+      "いかんで(は)",
+      "いかんによらず"
+     ],
+     [
+      "いかんによっては",
+      "いかんにかかわらず"
+     ],
+     [
+      "いかんだ",
+      "いかんを問[と]わず"
+     ]
+    ],
+    "note": "いかん is for rules, contracts and official notices. In everyday talk 次第[しだい] says the same: 結果[けっか]次第[しだい]で."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "試験[しけん]の結果[けっか]",
+       "w"
+      ],
+      [
+       "いかんで",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "来年[らいねん]のクラスが決[き]まる",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shiken no kekka ikan de, rainen no kurasu ga kimaru.",
+     "en": "{o:Next year's class is decided} {x:depending on} {w:the exam results}."
+    },
+    {
+     "p": [
+      [
+       "天候[てんこう]の",
+       "w"
+      ],
+      [
+       "いかんによっては",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "試合[しあい]を中止[ちゅうし]することがあります",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tenkō no ikan ni yotte wa, shiai o chūshi suru koto ga arimasu.",
+     "en": "{x:Depending on} {w:the weather}, {o:the match may be cancelled}."
+    },
+    {
+     "p": [
+      [
+       "成功[せいこう]するかどうかは、",
+       ""
+      ],
+      [
+       "本人[ほんにん]の努力[どりょく]",
+       "w"
+      ],
+      [
+       "いかんだ",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Seikō suru ka dō ka wa, honnin no doryoku ikan da.",
+     "en": "Whether it succeeds {x:depends entirely on} {w:the person's own effort}."
+    },
+    {
+     "p": [
+      [
+       "理由[りゆう]の",
+       "w"
+      ],
+      [
+       "いかんにかかわらず",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "遅刻[ちこく]は認[みと]められません",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Riyū no ikan ni kakawarazu, chikoku wa mitomeraremasen.",
+     "en": "{x:Whatever} {w:the reason}, {o:lateness will not be accepted}."
+    },
+    {
+     "p": [
+      [
+       "国籍[こくせき]の",
+       "w"
+      ],
+      [
+       "いかんを問[と]わず",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "どなたでも応募[おうぼ]できます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kokuseki no ikan o towazu, donata demo ōbo dekimasu.",
+     "en": "{x:Regardless of} {w:nationality}, {o:anyone may apply}."
+    }
+   ],
+   "extra": {
+    "title": "With or without の",
+    "text": "Before いかんで and いかんだ the の is optional: 結果[けっか]いかんで or 結果[けっか]のいかんで. Before the 'regardless' forms the の is normally kept: 理由[りゆう]のいかんを問[と]わず."
+   },
+   "watch": {
+    "no": [
+     "努力[どりょく]するいかんだ。"
+    ],
+    "yes": [
+     "本人[ほんにん]の努力[どりょく]いかんだ。"
+    ],
+    "why": "いかん follows a noun, never a verb. Use the noun itself: 努力[どりょく], 結果[けっか], 理由[りゆう]."
+   },
+   "find": "いかんで|いかんに|いかんを|いかんだ"
+  },
+  {
+   "id": "n1-ta-tokoro-de",
+   "title": "たところで・ばそれまでだ・までもない: no use, no need",
+   "tag": "Reasons and conditions",
+   "rule": "Four verdicts on whether an effort is worth making. <b>たところで</b>: 'even if you did, it would not help'. <b>ばそれまでだ</b>: 'if that happens, that is the end of it'. <b>までだ</b> (までのことだ): 'I will simply do this', or after た, 'I only did that'. <b>までもない</b>: 'there is no need to'.",
+   "pattern": [
+    [
+     "v",
+     "Verb",
+     "た form: 走[はし]った"
+    ],
+    [
+     "x",
+     "Even if",
+     "",
+     "ところで",
+     "tokoro de"
+    ],
+    [
+     "o",
+     "Verdict",
+     "no use: a negative"
+    ]
+   ],
+   "table": {
+    "title": "How each attaches",
+    "cols": [
+     "Form",
+     "Verb before it",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "たところで",
+      "た form",
+      "even if: no use"
+     ],
+     [
+      "ばそれまでだ",
+      "ば or たら form",
+      "that is the end"
+     ],
+     [
+      "までだ",
+      "dictionary form",
+      "I will simply"
+     ],
+     [
+      "たまでだ",
+      "た form",
+      "I only did"
+     ],
+     [
+      "までもない",
+      "dictionary form",
+      "no need to"
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "今[いま]から",
+       ""
+      ],
+      [
+       "走[はし]った",
+       "v"
+      ],
+      [
+       "ところで",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "終電[しゅうでん]には間[ま]に合[あ]わない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ima kara hashitta tokoro de, shūden ni wa ma ni awanai.",
+     "en": "{x:Even if} we {v:ran} now, {o:we would not make the last train}."
+    },
+    {
+     "p": [
+      [
+       "いくら性能[せいのう]のいいカメラでも、",
+       ""
+      ],
+      [
+       "壊[こわ]れてしまえば",
+       "v"
+      ],
+      [
+       "それまでだ",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ikura seinō no ii kamera demo, kowarete shimaeba sore made da.",
+     "en": "However good a camera is, {v:once it breaks}, {x:that is the end of it}."
+    },
+    {
+     "p": [
+      [
+       "電車[でんしゃ]が動[うご]かないなら、",
+       ""
+      ],
+      [
+       "歩[ある]いて帰[かえ]る",
+       "v"
+      ],
+      [
+       "までだ",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Densha ga ugokanai nara, aruite kaeru made da.",
+     "en": "If the trains are not running, {x:I will simply} {v:walk home}."
+    },
+    {
+     "p": [
+      [
+       "頼[たの]まれたから",
+       ""
+      ],
+      [
+       "手伝[てつだ]った",
+       "v"
+      ],
+      [
+       "までのことで",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "お礼[れい]などいりません",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tanomareta kara tetsudatta made no koto de, orei nado irimasen.",
+     "en": "{x:I only} {v:helped} because I was asked, so {o:there is no need to thank me}."
+    },
+    {
+     "p": [
+      [
+       "電話[でんわ]で済[す]む用事[ようじ]だから、わざわざ",
+       ""
+      ],
+      [
+       "行[い]く",
+       "v"
+      ],
+      [
+       "までもない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Denwa de sumu yōji da kara, wazawaza iku made mo nai.",
+     "en": "It can be settled by telephone, so {x:there is no need to} {v:go} in person."
+    }
+   ],
+   "extra": {
+    "title": "言[い]うまでもない: needless to say",
+    "text": "The form you will meet most is 言[い]うまでもない, 'it goes without saying'. As 言[い]うまでもなく it opens a sentence: 言[い]うまでもなく、健康[けんこう]は何[なに]より大切[たいせつ]だ, 'needless to say, health matters more than anything'."
+   },
+   "watch": {
+    "no": [
+     "謝[あやま]ったところで許[ゆる]された。"
+    ],
+    "yes": [
+     "謝[あやま]ったところ許[ゆる]された。"
+    ],
+    "why": "たところで is followed by a negative verdict about something that has not happened: 'even if you apologise, it will not help'. For a real past result, 'when I apologised, I was forgiven', use たところ without で."
+   },
+   "find": "たところで[^。]*(ない|ません)|ばそれまで|たらそれまで|[るう]までだ|たまで(だ|です)|までのこと|までもな[いく]"
+  },
+  {
+   "id": "n1-de-are",
+   "title": "であれ・といえども・とはいえ: even, even though",
+   "tag": "Even if, even so",
+   "rule": "<b>であれ</b> (or であろうと) after a noun means 'whatever it is, even if it is'. <b>といえども</b> is 'even a …, even though it is', and <b>とはいえ</b> is 'although, that said'. All three grant a point and then say what holds anyway.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "who or what"
+    ],
+    [
+     "x",
+     "Even if it is",
+     "",
+     "であれ",
+     "de are"
+    ],
+    [
+     "o",
+     "Still true",
+     "what holds anyway"
+    ]
+   ],
+   "table": {
+    "title": "Three ways to grant a point",
+    "cols": [
+     "Form",
+     "Follows",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "であれ / であろうと",
+      "noun",
+      "whatever, even if"
+     ],
+     [
+      "といえども",
+      "noun, plain form",
+      "even a …"
+     ],
+     [
+      "とはいえ",
+      "noun, plain form",
+      "although, that said"
+     ]
+    ],
+    "note": "であれ and といえども belong to essays, editorials and speeches: recognise them. とはいえ is everyday written style and worth using. It can also start a sentence: 'That said, …'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "どんな理由[りゆう]",
+       "w"
+      ],
+      [
+       "であれ",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "暴力[ぼうりょく]は許[ゆる]されない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Donna riyū de are, bōryoku wa yurusarenai.",
+     "en": "{x:Whatever} {w:the reason}, {o:violence cannot be excused}."
+    },
+    {
+     "p": [
+      [
+       "相手[あいて]が誰[だれ]",
+       "w"
+      ],
+      [
+       "であろうと",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "彼[かれ]は態度[たいど]を変[か]えない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Aite ga dare de arō to, kare wa taido o kaenai.",
+     "en": "{x:No matter} {w:who he is dealing with}, {o:he does not change his manner}."
+    },
+    {
+     "p": [
+      [
+       "晴[は]れ",
+       "w"
+      ],
+      [
+       "であれ",
+       "x"
+      ],
+      [
+       "雨[あめ]",
+       "w"
+      ],
+      [
+       "であれ",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "試合[しあい]は予定[よてい]どおり行[おこな]われる",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Hare de are ame de are, shiai wa yotei dōri okonawareru.",
+     "en": "{x:Whether it is} {w:fine} {x:or} {w:rainy}, {o:the match will be played as planned}."
+    },
+    {
+     "p": [
+      [
+       "専門家[せんもんか]",
+       "w"
+      ],
+      [
+       "といえども",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "間違[まちが]えることはある",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Senmonka to iedomo, machigaeru koto wa aru.",
+     "en": "{x:Even} {w:an expert} {o:gets things wrong sometimes}."
+    },
+    {
+     "p": [
+      [
+       "春[はる]",
+       "w"
+      ],
+      [
+       "とはいえ",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "朝晩[あさばん]はまだ冷[ひ]え込[こ]む",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Haru to wa ie, asaban wa mada hiekomu.",
+     "en": "{x:Although} it is {w:spring}, {o:mornings and evenings are still chilly}."
+    }
+   ],
+   "extra": {
+    "title": "Signal words",
+    "text": "たとえ, どんな, 誰[だれ] or いかに (a written どんなに) often come first and warn you that a concession is on its way: いかに天才[てんさい]といえども, 'however much of a genius one may be'. A pair, A であれ B であれ, means 'whether A or B'."
+   },
+   "watch": {
+    "no": [
+     "どんなに高[たか]いであれ、買[か]う。"
+    ],
+    "yes": [
+     "どんなに高[たか]くても、買[か]う。"
+    ],
+    "why": "であれ is a form of である, so it follows a noun (or a な describing word without its な), never a verb or an い describing word. After those, use ても or the ようと pattern of the next note."
+   },
+   "find": "であれ(?!ば)|であろう[とが]|といえども|とはいえ"
+  },
+  {
+   "id": "n1-you-ga",
+   "title": "ようが・ようと・ようが〜まいが: no matter what",
+   "tag": "Even if, even so",
+   "rule": "The volitional form (言[い]おう, 見[み]よう) plus <b>が</b> or <b>と</b> means 'no matter what, even if'. It has nothing to do with 'let us' here. <b>〜ようが〜まいが</b> is 'whether or not', and <b>〜ようにも〜ない</b> is 'cannot, even though I want to'. Met in firm opinions, essays and novels; fine to use when you speak strongly.",
+   "pattern": [
+    [
+     "t",
+     "Question word",
+     "誰[だれ], 何[なに], どんなに"
+    ],
+    [
+     "v",
+     "Volitional",
+     "言[い]おう, されよう"
+    ],
+    [
+     "x",
+     "No matter",
+     "",
+     "が / と",
+     "ga / to"
+    ],
+    [
+     "o",
+     "Result",
+     "stays the same"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "",
+     "Plain",
+     "No matter"
+    ],
+    "rows": [
+     [
+      "Verb",
+      "言[い]う",
+      "言[い]<b>おう</b>が"
+     ],
+     [
+      "い word",
+      "高[たか]い",
+      "高[たか]<b>かろう</b>が"
+     ],
+     [
+      "な word",
+      "不便[ふべん]だ",
+      "不便[ふべん]<b>だろう</b>が"
+     ],
+     [
+      "Noun",
+      "雨[あめ]だ",
+      "雨[あめ]<b>だろう</b>が"
+     ]
+    ],
+    "note": "と works the same as が. In stiff writing だろう becomes であろう."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "誰[だれ]が何[なに]を",
+       "t"
+      ],
+      [
+       "言[い]おう",
+       "v"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "私[わたし]は考[かんが]えを変[か]えない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Dare ga nani o iō ga, watashi wa kangae o kaenai.",
+     "en": "{x:No matter} {t:who} {v:says} {t:what}, {o:I will not change my mind}."
+    },
+    {
+     "p": [
+      [
+       "どんなに",
+       "t"
+      ],
+      [
+       "反対[はんたい]されよう",
+       "v"
+      ],
+      [
+       "と",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "彼女[かのじょ]は留学[りゅうがく]するつもりだ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Donna ni hantai sareyō to, kanojo wa ryūgaku suru tsumori da.",
+     "en": "{t:However much} people {v:oppose her}, {o:she intends to study abroad} {x:all the same}."
+    },
+    {
+     "p": [
+      [
+       "君[きみ]が",
+       ""
+      ],
+      [
+       "信[しん]じよう",
+       "v"
+      ],
+      [
+       "と",
+       "x"
+      ],
+      [
+       "信[しん]じまい",
+       "v"
+      ],
+      [
+       "と",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "これは事実[じじつ]だ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kimi ga shinjiyō to shinjimai to, kore wa jijitsu da.",
+     "en": "{x:Whether} you {v:believe it or not}, {o:this is a fact}."
+    },
+    {
+     "p": [
+      [
+       "台風[たいふう]で電車[でんしゃ]が止[と]まり、",
+       ""
+      ],
+      [
+       "帰[かえ]ろう",
+       "v"
+      ],
+      [
+       "にも",
+       "x"
+      ],
+      [
+       "帰[かえ]れない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Taifū de densha ga tomari, kaerō ni mo kaerenai.",
+     "en": "The typhoon has stopped the trains, so {x:even though} I {v:want to go home}, {o:I cannot}."
+    },
+    {
+     "p": [
+      [
+       "いくら",
+       "t"
+      ],
+      [
+       "高[たか]かろう",
+       "v"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "必要[ひつよう]なものは買[か]うしかない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ikura takakarō ga, hitsuyō na mono wa kau shika nai.",
+     "en": "{t:However} {v:expensive it may be}, {o:what you need you simply have to buy}."
+    }
+   ],
+   "extra": {
+    "title": "Whether or not",
+    "text": "The same verb comes twice, first as a volitional, then with まい: 行[い]こうが行[い]くまいが, 'whether I go or not'. する gives しようがしまいが. と works the same way: 行[い]こうと行[い]くまいと."
+   },
+   "watch": {
+    "no": [
+     "誰[だれ]が何[なに]を言[い]うが、行[い]く。",
+     "帰[かえ]ろうにも帰[かえ]らない。"
+    ],
+    "yes": [
+     "誰[だれ]が何[なに]を言[い]おうが、行[い]く。",
+     "帰[かえ]ろうにも帰[かえ]れない。"
+    ],
+    "why": "After the plain form, が only means 'but'. 'No matter' needs the volitional: 言[い]おう, not 言[い]う. And after 〜ようにも the same verb comes back as 'cannot': 帰[かえ]れない, not 帰[かえ]らない."
+   },
+   "find": "(よう|おう|(?<!だ)ろう)が、|う([がと]).{1,8}まい\\2|(?<![のなたるい])ようにも|[おろ]うにも|(?<!向)こうにも"
+  },
+  {
+   "id": "n1-wo-yoso-ni",
+   "title": "をよそに・をものともせず・を顧[かえり]みず: in defiance of",
+   "tag": "Even if, even so",
+   "rule": "All three follow a noun and say that someone carries on regardless. <b>をよそに</b> is ignoring other people's worry or protest, often said with disapproval. <b>をものともせず</b> is braving a hardship, said with admiration. <b>を顧[かえり]みず</b> is acting with no thought for a risk or a duty. News and novels: mainly for recognising.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "worry, protest, danger"
+    ],
+    [
+     "x",
+     "Ignoring",
+     "",
+     "をよそに",
+     "o yoso ni"
+    ],
+    [
+     "o",
+     "Action",
+     "carried on anyway"
+    ]
+   ],
+   "table": {
+    "title": "Who brushes aside what",
+    "cols": [
+     "Form",
+     "Brushes aside",
+     "Attitude"
+    ],
+    "rows": [
+     [
+      "をよそに",
+      "others' worry, protest",
+      "often critical"
+     ],
+     [
+      "をものともせず",
+      "hardship, bad odds",
+      "admiring"
+     ],
+     [
+      "を顧[かえり]みず",
+      "a risk, a duty",
+      "brave or reckless"
+     ]
+    ],
+    "note": "を顧[かえり]みず also appears as も顧[かえり]みず, 'without even a thought for'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "住民[じゅうみん]の反対[はんたい]",
+       "w"
+      ],
+      [
+       "をよそに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ダムの建設[けんせつ]が始[はじ]まった",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Jūmin no hantai o yoso ni, damu no kensetsu ga hajimatta.",
+     "en": "{x:Ignoring} {w:the residents' opposition}, {o:construction of the dam began}."
+    },
+    {
+     "p": [
+      [
+       "親[おや]の心配[しんぱい]",
+       "w"
+      ],
+      [
+       "をよそに",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "息子[むすこ]は毎晩[まいばん]遅[おそ]くまで遊[あそ]び歩[ある]いている",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Oya no shinpai o yoso ni, musuko wa maiban osoku made asobiaruite iru.",
+     "en": "{x:Heedless of} {w:his parents' worry}, {o:the son is out enjoying himself until late every night}."
+    },
+    {
+     "p": [
+      [
+       "選手[せんしゅ]たちは",
+       ""
+      ],
+      [
+       "激[はげ]しい雨[あめ]",
+       "w"
+      ],
+      [
+       "をものともせず",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "最後[さいご]まで走[はし]り抜[ぬ]いた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Senshu-tachi wa hageshii ame o mono to mo sezu, saigo made hashirinuita.",
+     "en": "{x:Undaunted by} {w:the heavy rain}, the runners {o:kept going to the very end}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       ""
+      ],
+      [
+       "身[み]の危険[きけん]",
+       "w"
+      ],
+      [
+       "を顧[かえり]みず",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "川[かわ]に落[お]ちた子[こ]どもを助[たす]けた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa mi no kiken o kaerimizu, kawa ni ochita kodomo o tasuketa.",
+     "en": "{x:With no thought for} {w:his own safety}, he {o:rescued a child who had fallen into the river}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]は",
+       ""
+      ],
+      [
+       "家庭[かてい]",
+       "w"
+      ],
+      [
+       "も顧[かえり]みず",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "仕事[しごと]ばかりしていた",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa katei mo kaerimizu, shigoto bakari shite ita.",
+     "en": "My father {x:gave no thought even to} {w:his family} and {o:did nothing but work}."
+    }
+   ],
+   "extra": {
+    "title": "をよそに without blame",
+    "text": "It can also mean 'untouched by', with no criticism at all: 不況[ふきょう]をよそに、この店[みせ]は客[きゃく]が増[ふ]えている, 'the recession has passed this shop by: its customers keep growing'."
+   },
+   "watch": {
+    "no": [
+     "私[わたし]は熱[ねつ]をものともせず働[はたら]いた。"
+    ],
+    "yes": [
+     "彼[かれ]は熱[ねつ]をものともせず働[はたら]いた。"
+    ],
+    "why": "をものともせず praises someone's courage, so it is said about other people. About your own actions it sounds like boasting; say 熱[ねつ]があったが働[はたら]いた instead."
+   },
+   "find": "をよそに|をものともせず|[をも]顧みず"
+  },
+  {
+   "id": "n1-sura-dani",
+   "title": "すら・だに・たりとも・はおろか: even, not even one",
+   "tag": "Strong emphasis",
+   "rule": "<b>すら</b> is a written さえ: 'even'. <b>だに</b> is older still and lives on in set phrases such as 想像[そうぞう]だにしない, 'never even imagine'. <b>一[いち]〜たりとも〜ない</b> is 'not even a single one', and <b>A はおろか B も</b> is 'let alone A, not even B'. Use すら and はおろか in writing; the other two are mostly for recognising.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "an extreme case"
+    ],
+    [
+     "x",
+     "Even",
+     "",
+     "すら",
+     "sura"
+    ],
+    [
+     "v",
+     "Verb",
+     "often negative"
+    ]
+   ],
+   "table": {
+    "title": "Four ways to say even",
+    "cols": [
+     "Form",
+     "Follows",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "すら / ですら",
+      "noun",
+      "even"
+     ],
+     [
+      "だに",
+      "noun, a few verbs",
+      "not even"
+     ],
+     [
+      "一[いち]〜たりとも",
+      "一[いち] + counter",
+      "not even one"
+     ],
+     [
+      "はおろか",
+      "noun",
+      "let alone"
+     ]
+    ],
+    "note": "ですら usually marks who does it: 子[こ]どもですら知[し]っている. すら cannot stand in for さえ in さえ〜ば, 'if only'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "忙[いそが]しすぎて、",
+       ""
+      ],
+      [
+       "食事[しょくじ]をする時間[じかん]",
+       "w"
+      ],
+      [
+       "すら",
+       "x"
+      ],
+      [
+       "ない",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Isogashisugite, shokuji o suru jikan sura nai.",
+     "en": "I am so busy that I {v:do not have} {x:even} {w:the time to eat}."
+    },
+    {
+     "p": [
+      [
+       "そんなことは",
+       ""
+      ],
+      [
+       "小学生[しょうがくせい]",
+       "w"
+      ],
+      [
+       "ですら",
+       "x"
+      ],
+      [
+       "知[し]っている",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sonna koto wa shōgakusei de sura shitte iru.",
+     "en": "{x:Even} {w:a primary school child} {v:knows} that."
+    },
+    {
+     "p": [
+      [
+       "自分[じぶん]が社長[しゃちょう]になるとは、",
+       ""
+      ],
+      [
+       "想像[そうぞう]",
+       "w"
+      ],
+      [
+       "だに",
+       "x"
+      ],
+      [
+       "しなかった",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Jibun ga shachō ni naru to wa, sōzō dani shinakatta.",
+     "en": "That I would become company president was something I {v:never} {x:so much as} {w:imagined}."
+    },
+    {
+     "p": [
+      [
+       "税金[ぜいきん]は",
+       ""
+      ],
+      [
+       "一円[いちえん]",
+       "w"
+      ],
+      [
+       "たりとも",
+       "x"
+      ],
+      [
+       "無駄[むだ]にしてはならない",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Zeikin wa ichien tari to mo muda ni shite wa naranai.",
+     "en": "{x:Not even} {w:a single yen} of tax money {v:must be wasted}."
+    },
+    {
+     "p": [
+      [
+       "事故[じこ]のあと、彼[かれ]は",
+       ""
+      ],
+      [
+       "走[はし]ること",
+       "w"
+      ],
+      [
+       "はおろか",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "歩[ある]くこと",
+       "w"
+      ],
+      [
+       "さえ",
+       "x"
+      ],
+      [
+       "できなくなった",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Jiko no ato, kare wa hashiru koto wa oroka, aruku koto sae dekinaku natta.",
+     "en": "After the accident he {v:could no longer} {x:even} {w:walk}, {x:let alone} {w:run}."
+    }
+   ],
+   "extra": {
+    "title": "だに comes in set phrases",
+    "text": "想像[そうぞう]だにしない 'never even imagine', 予想[よそう]だにしない 'never expect', 微動[びどう]だにしない 'not move an inch', and 考[かんが]えるだに恐[おそ]ろしい 'frightening just to think of'. You will see them in novels and news. There is no need to build new ones."
+   },
+   "watch": {
+    "no": [
+     "ひらがなはおろか、漢字[かんじ]も書[か]けない。"
+    ],
+    "yes": [
+     "漢字[かんじ]はおろか、ひらがなも書[か]けない。"
+    ],
+    "why": "The bigger, obvious thing comes first, before はおろか. The smaller, more surprising thing comes second. English 'let alone' has them the other way round: 'cannot write hiragana, let alone kanji'."
+   },
+   "find": "(?<![っす])すら(?![すり])|[像想動顧]だに|たりとも|はおろか"
+  },
+  {
+   "id": "n1-kiwamarinai",
+   "title": "極[きわ]まりない・といったらない・この上[うえ]ない: extremes",
+   "tag": "Strong emphasis",
+   "rule": "These endings say that something is at the very limit. <b>極[きわ]まりない</b> (and 極[きわ]まる, which means the same) is stiff and nearly always a complaint. <b>といったらない</b> is an exclamation, 'beyond words', for good or bad; in speech it shrinks to ったらない. <b>この上[うえ]ない</b>, 'nothing is above it', is formal and works for both.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "what you judge"
+    ],
+    [
+     "v",
+     "Describing word",
+     "失礼[しつれい], 危険[きけん]"
+    ],
+    [
+     "x",
+     "To the limit",
+     "",
+     "極[きわ]まりない",
+     "kiwamarinai"
+    ]
+   ],
+   "table": {
+    "title": "How each one attaches",
+    "cols": [
+     "Form",
+     "After",
+     "Example"
+    ],
+    "rows": [
+     [
+      "極[きわ]まりない",
+      "な word, no な",
+      "危険[きけん]極[きわ]まりない"
+     ],
+     [
+      "といったらない",
+      "い word, 〜さ",
+      "寒[さむ]いといったらない"
+     ],
+     [
+      "この上[うえ]ない",
+      "な / い + こと",
+      "暑[あつ]いことこの上[うえ]ない"
+     ]
+    ],
+    "note": "極[きわ]まりない belongs to complaints and opinion pieces: recognise it. ったらない is the one for conversation. この上[うえ]ない is safe to use in formal writing."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "客[きゃく]を一時間[いちじかん]も待[ま]たせるとは",
+       "w"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "失礼[しつれい]",
+       "v"
+      ],
+      [
+       "極[きわ]まりない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyaku o ichijikan mo mataseru to wa, shitsurei kiwamarinai.",
+     "en": "{w:Keeping a customer waiting a whole hour} is {v:rude} {x:in the extreme}."
+    },
+    {
+     "p": [
+      [
+       "あの政治家[せいじか]の発言[はつげん]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "無責任[むせきにん]",
+       "v"
+      ],
+      [
+       "極[きわ]まる",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ano seijika no hatsugen wa musekinin kiwamaru.",
+     "en": "{w:That politician's remark} is {v:irresponsible} {x:beyond all limits}."
+    },
+    {
+     "p": [
+      [
+       "山頂[さんちょう]から見[み]た朝日[あさひ]",
+       "w"
+      ],
+      [
+       "の",
+       ""
+      ],
+      [
+       "美[うつく]しさ",
+       "v"
+      ],
+      [
+       "といったらなかった",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sanchō kara mita asahi no utsukushisa to ittara nakatta.",
+     "en": "{v:The beauty} of {w:the sunrise seen from the summit} {x:was beyond words}."
+    },
+    {
+     "p": [
+      [
+       "隣[となり]の工事[こうじ]の音[おと]",
+       "w"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "うるさい",
+       "v"
+      ],
+      [
+       "ったらない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tonari no kōji no oto ga urusai ttara nai.",
+     "en": "{w:The noise of the building work next door} is {x:unbelievably} {v:loud}."
+    },
+    {
+     "p": [
+      [
+       "この辺[あた]り",
+       "w"
+      ],
+      [
+       "は駅[えき]から遠[とお]く、店[みせ]もないので、",
+       ""
+      ],
+      [
+       "不便[ふべん]なこと",
+       "v"
+      ],
+      [
+       "この上[うえ]ない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono atari wa eki kara tōku, mise mo nai node, fuben na koto kono ue nai.",
+     "en": "{w:This area} is far from the station and has no shops, so it {x:could not be more} {v:inconvenient}."
+    }
+   ],
+   "extra": {
+    "title": "この上[うえ]ない before a noun",
+    "text": "この上[うえ]ない also goes straight in front of a noun, and この上[うえ]なく in front of a describing word: この上[うえ]ない喜[よろこ]び, 'the greatest joy'; この上[うえ]なく幸[しあわ]せだ, 'I could not be happier'."
+   },
+   "watch": {
+    "no": [
+     "失礼[しつれい]な極[きわ]まりない。"
+    ],
+    "yes": [
+     "失礼[しつれい]極[きわ]まりない。"
+    ],
+    "why": "The describing word joins on directly, with no な. And do not read the ない as 'not': 極[きわ]まりない means 'without limit', so it says the same as 極[きわ]まる, 'extremely'."
+   },
+   "find": "極ま[るり]|いったらな|ったらあり|この上な[いく]"
+  },
+  {
+   "id": "n1-to-mo-naru-to",
+   "title": "ともなると・ときたら・に至[いた]っては: when it comes to",
+   "tag": "Strong emphasis",
+   "rule": "These put a topic on the table with a judgement already attached. <b>ともなると</b> (or ともなれば) is 'once it gets to the level of'. <b>ときたら</b> is 'as for that one, honestly', a spoken complaint. <b>に至[いた]っては</b> is 'as for the most extreme case', and <b>に至[いた]るまで</b> is 'right down to'.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "level, person, case"
+    ],
+    [
+     "x",
+     "When it comes to",
+     "",
+     "ともなると",
+     "to mo naru to"
+    ],
+    [
+     "o",
+     "Judgement",
+     "what follows from it"
+    ]
+   ],
+   "table": {
+    "title": "What each one raises",
+    "cols": [
+     "Form",
+     "Raises",
+     "Then says"
+    ],
+    "rows": [
+     [
+      "ともなると",
+      "a high level, a stage",
+      "what naturally follows"
+     ],
+     [
+      "ときたら",
+      "someone close",
+      "a complaint"
+     ],
+     [
+      "に至[いた]っては",
+      "the extreme case",
+      "how far it goes"
+     ],
+     [
+      "に至[いた]るまで",
+      "the last small item",
+      "all are included"
+     ]
+    ],
+    "note": "ときたら is for speech. The other three are common in news and essays and worth using in writing."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "十二月[じゅうにがつ]",
+       "w"
+      ],
+      [
+       "ともなると",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "街[まち]はどこも買[か]い物客[ものきゃく]でにぎわう",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Jūnigatsu to mo naru to, machi wa doko mo kaimonokyaku de nigiwau.",
+     "en": "{x:Once it gets to} {w:December}, {o:every part of town is busy with shoppers}."
+    },
+    {
+     "p": [
+      [
+       "社長[しゃちょう]",
+       "w"
+      ],
+      [
+       "ともなれば",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "自由[じゆう]に使[つか]える時間[じかん]はほとんどない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shachō to mo nareba, jiyū ni tsukaeru jikan wa hotondo nai.",
+     "en": "{x:Once you reach the level of} {w:company president}, {o:you have almost no time to call your own}."
+    },
+    {
+     "p": [
+      [
+       "うちの夫[おっと]",
+       "w"
+      ],
+      [
+       "ときたら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "休[やす]みの日[ひ]は一日中[いちにちじゅう]寝[ね]てばかりいる",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Uchi no otto to kitara, yasumi no hi wa ichinichijū nete bakari iru.",
+     "en": "{x:As for} {w:that husband of mine}, {o:on his days off he does nothing but sleep all day}."
+    },
+    {
+     "p": [
+      [
+       "今年[ことし]は野菜[やさい]がどれも高[たか]く、",
+       ""
+      ],
+      [
+       "キャベツ",
+       "w"
+      ],
+      [
+       "に至[いた]っては",
+       "x"
+      ],
+      [
+       "去年[きょねん]の三倍[さんばい]の値段[ねだん]だ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kotoshi wa yasai ga dore mo takaku, kyabetsu ni itatte wa kyonen no sanbai no nedan da.",
+     "en": "Every vegetable is expensive this year, and {x:as for} {w:cabbage}, {o:it costs three times what it did last year}."
+    },
+    {
+     "p": [
+      [
+       "このホテルは、家具[かぐ]から",
+       ""
+      ],
+      [
+       "食器[しょっき]",
+       "w"
+      ],
+      [
+       "に至[いた]るまで",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "すべて日本製[にほんせい]だ",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono hoteru wa, kagu kara shokki ni itaru made, subete Nihonsei da.",
+     "en": "In this hotel, from the furniture {x:right down to} {w:the tableware}, {o:everything is made in Japan}."
+    }
+   ],
+   "extra": {
+    "title": "The verb behind them: 至[いた]る",
+    "text": "至[いた]る means 'to reach' and is common in news by itself: 合意[ごうい]に至[いた]る, 'reach an agreement'; 現在[げんざい]に至[いた]る, 'up to the present'. So に至[いた]っては is 'when we reach this one', and に至[いた]るまで 'until we reach'."
+   },
+   "watch": {
+    "no": [
+     "先生[せんせい]ときたら、親切[しんせつ]だ。"
+    ],
+    "yes": [
+     "先生[せんせい]は本当[ほんとう]に親切[しんせつ]だ。"
+    ],
+    "why": "ときたら sets up a complaint, usually about someone or something close to you. For praise or a plain statement, use は."
+   },
+   "find": "ともなると|ともなれば|ときたら|に至っては|に至るまで"
+  },
+  {
+   "id": "n1-nai-demo-nai",
+   "title": "ないでもない・ないものでもない・ないまでも: hedged statements",
+   "tag": "Strong emphasis",
+   "rule": "Japanese can soften a claim by denying its opposite. <b>〜ないでもない</b> (or 〜なくもない) is 'it is not that I do not: I do, a little'. <b>〜ないものでもない</b> is 'it is not out of the question'. <b>〜ないまでも</b> is different: 'even if not quite that, then at least this'. All of them follow the ない-form.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "what it is about"
+    ],
+    [
+     "v",
+     "ない-form",
+     "わからない, 飲[の]めない"
+    ],
+    [
+     "x",
+     "Not that… not",
+     "",
+     "でもない",
+     "de mo nai"
+    ]
+   ],
+   "table": {
+    "title": "What each one says",
+    "cols": [
+     "Form",
+     "Says",
+     "Tone"
+    ],
+    "rows": [
+     [
+      "ないでもない",
+      "I do, a little",
+      "a reluctant yes"
+     ],
+     [
+      "なくもない",
+      "the same",
+      "a little lighter"
+     ],
+     [
+      "ないものでもない",
+      "it could happen",
+      "stiff, guarded"
+     ],
+     [
+      "ないまでも",
+      "even if not quite",
+      "at least this"
+     ]
+    ],
+    "note": "ないでもない and なくもない are common in adult conversation and in essays, and worth using. ないものでもない is old-fashioned: recognise it."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "彼[かれ]が怒[おこ]る気持[きも]ち",
+       "w"
+      ],
+      [
+       "は、",
+       ""
+      ],
+      [
+       "わからない",
+       "v"
+      ],
+      [
+       "でもない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kare ga okoru kimochi wa, wakaranai de mo nai.",
+     "en": "{x:It is not that} I {v:cannot understand} {w:why he is angry}."
+    },
+    {
+     "p": [
+      [
+       "日本酒[にほんしゅ]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "飲[の]めなく",
+       "v"
+      ],
+      [
+       "もない",
+       "x"
+      ],
+      [
+       "が、あまり好[す]きではない。",
+       ""
+      ]
+     ],
+     "ro": "Nihonshu wa nomenaku mo nai ga, amari suki de wa nai.",
+     "en": "{x:It is not that} I {v:cannot drink} {w:sake}, but I do not like it much."
+    },
+    {
+     "p": [
+      [
+       "条件[じょうけん]によっては、",
+       ""
+      ],
+      [
+       "この仕事[しごと]",
+       "w"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "引[ひ]き受[う]けない",
+       "v"
+      ],
+      [
+       "ものでもない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Jōken ni yotte wa, kono shigoto o hikiukenai mono de mo nai.",
+     "en": "Depending on the terms, {x:it is not as though} I {v:would turn down} {w:this job}."
+    },
+    {
+     "p": [
+      [
+       "毎日[まいにち]とは",
+       "w"
+      ],
+      [
+       "言[い]わない",
+       "v"
+      ],
+      [
+       "までも",
+       "x"
+      ],
+      [
+       "、週[しゅう]に一度[いちど]は運動[うんどう]したほうがいい。",
+       ""
+      ]
+     ],
+     "ro": "Mainichi to wa iwanai made mo, shū ni ichido wa undō shita hō ga ii.",
+     "en": "{x:Even if} I {v:would not say} {w:every day}, you should exercise at least once a week."
+    },
+    {
+     "p": [
+      [
+       "完璧[かんぺき]とは",
+       "w"
+      ],
+      [
+       "言[い]えない",
+       "v"
+      ],
+      [
+       "までも",
+       "x"
+      ],
+      [
+       "、十分[じゅうぶん]満足[まんぞく]できる結果[けっか]だ。",
+       ""
+      ]
+     ],
+     "ro": "Kanpeki to wa ienai made mo, jūbun manzoku dekiru kekka da.",
+     "en": "{x:Even if} it {v:cannot be called} {w:perfect}, it is a result we can be well pleased with."
+    }
+   ],
+   "extra": {
+    "title": "Usually followed by 'but'",
+    "text": "A guarded yes often sets up an objection: 気持[きも]ちはわからないでもないが、賛成[さんせい]はできない, 'I do see how you feel, but I cannot agree'. With a noun the shape is 〜がないでもない: 興味[きょうみ]がないでもない, 'I am not without interest'."
+   },
+   "watch": {
+    "no": [
+     "わからなくでもない。"
+    ],
+    "yes": [
+     "わからないでもない。",
+     "わからなくもない。"
+    ],
+    "why": "There are two shapes and they do not mix: ない + でもない, or なく + もない. Both are a guarded yes ('I do understand, somewhat'), never a no."
+   },
+   "find": "ないでもな|なくもな|ないものでもな|ないまでも"
+  },
+  {
+   "id": "n1-suffixes",
+   "title": "ならでは・まみれ・ずくめ・めく: colouring a noun",
+   "tag": "Written set phrases",
+   "rule": "Four endings that stick to a noun and add a judgement. <b>ならでは</b> is 'only this can offer', said as praise. <b>まみれ</b> is smeared all over with something dirty. <b>ずくめ</b> is 'nothing but', from top to bottom. <b>めく</b> is 'has an air of, begins to feel like'. Each goes with a small set of nouns.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "place, season, thing"
+    ],
+    [
+     "x",
+     "Ending",
+     "",
+     "ならではの",
+     "nara de wa no"
+    ],
+    [
+     "o",
+     "Noun",
+     "what is special"
+    ]
+   ],
+   "table": {
+    "title": "Four endings",
+    "cols": [
+     "Ending",
+     "Meaning",
+     "Often with"
+    ],
+    "rows": [
+     [
+      "ならでは",
+      "unique to",
+      "京都[きょうと], 夏[なつ], プロ"
+     ],
+     [
+      "まみれ",
+      "smeared with",
+      "泥[どろ], 汗[あせ], 血[ち]"
+     ],
+     [
+      "ずくめ",
+      "nothing but",
+      "黒[くろ], いいこと"
+     ],
+     [
+      "めく",
+      "has an air of",
+      "春[はる], 謎[なぞ], 冗談[じょうだん]"
+     ]
+    ],
+    "note": "ならでは is everywhere in travel writing and advertising and is worth using. The other three are best learned as ready-made words from novels and news."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "この店[みせ]では、",
+       ""
+      ],
+      [
+       "北海道[ほっかいどう]",
+       "w"
+      ],
+      [
+       "ならではの",
+       "x"
+      ],
+      [
+       "新鮮[しんせん]な魚[さかな]",
+       "o"
+      ],
+      [
+       "が味[あじ]わえる。",
+       ""
+      ]
+     ],
+     "ro": "Kono mise de wa, Hokkaidō nara de wa no shinsen na sakana ga ajiwaeru.",
+     "en": "At this restaurant you can enjoy {o:fresh fish} {x:of a kind you only find in} {w:Hokkaido}."
+    },
+    {
+     "p": [
+      [
+       "子[こ]どもたちは",
+       ""
+      ],
+      [
+       "泥[どろ]",
+       "w"
+      ],
+      [
+       "まみれ",
+       "x"
+      ],
+      [
+       "になって、公園[こうえん]で遊[あそ]んでいる。",
+       ""
+      ]
+     ],
+     "ro": "Kodomo-tachi wa doromamire ni natte, kōen de asonde iru.",
+     "en": "The children are playing in the park, {x:covered in} {w:mud}."
+    },
+    {
+     "p": [
+      [
+       "今年[ことし]は就職[しゅうしょく]に結婚[けっこん]と、",
+       ""
+      ],
+      [
+       "いいこと",
+       "w"
+      ],
+      [
+       "ずくめの",
+       "x"
+      ],
+      [
+       "一年[いちねん]",
+       "o"
+      ],
+      [
+       "だった。",
+       ""
+      ]
+     ],
+     "ro": "Kotoshi wa shūshoku ni kekkon to, ii koto zukume no ichinen datta.",
+     "en": "With a new job and a wedding, this was {o:a year} {x:of nothing but} {w:good things}."
+    },
+    {
+     "p": [
+      [
+       "三月[さんがつ]に入[はい]り、日差[ひざ]しもだいぶ",
+       ""
+      ],
+      [
+       "春[はる]",
+       "w"
+      ],
+      [
+       "めいてきた",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sangatsu ni hairi, hizashi mo daibu harumeite kita.",
+     "en": "Now that March is here, the sunshine too {x:has taken on a feel of} {w:spring}."
+    },
+    {
+     "p": [
+      [
+       "彼[かれ]は",
+       ""
+      ],
+      [
+       "謎[なぞ]",
+       "w"
+      ],
+      [
+       "めいた",
+       "x"
+      ],
+      [
+       "言葉[ことば]",
+       "o"
+      ],
+      [
+       "を残[のこ]して、町[まち]を去[さ]った。",
+       ""
+      ]
+     ],
+     "ro": "Kare wa nazomeita kotoba o nokoshite, machi o satta.",
+     "en": "He left town, leaving behind {o:words} {x:with an air of} {w:mystery}."
+    }
+   ],
+   "extra": {
+    "title": "How they join a sentence",
+    "text": "めく is a group 1 verb: 春[はる]めく, 春[はる]めいてきた, and before a noun 謎[なぞ]めいた人[ひと]. ならでは takes の before a noun, or ends a sentence: この味[あじ]は手作[てづく]りならではだ, 'only home cooking tastes like this'."
+   },
+   "watch": {
+    "no": [
+     "間違[まちが]いまみれの作文[さくぶん]"
+    ],
+    "yes": [
+     "間違[まちが]いだらけの作文[さくぶん]"
+    ],
+    "why": "まみれ is only for something that sticks to a surface and covers it: mud, sweat, blood, dust (and debt, as a picture). For 'full of' mistakes, holes or rubbish, use だらけ."
+   },
+   "find": "ならでは|まみれ|ずくめ|[春夏秋冬謎談肉密教]め[いくき]"
+  },
+  {
+   "id": "n1-wo-yoginaku",
+   "title": "を余儀[よぎ]なくされる・にかたくない・に足[た]る・に堪[た]えない: in news and essays",
+   "tag": "Written set phrases",
+   "rule": "Fixed endings of news reports and essays. <b>を余儀[よぎ]なくされる</b> is 'be forced to' by events. <b>にかたくない</b> is 'it is not hard to (imagine)'. <b>に足[た]る</b> is 'worthy of, enough to'. <b>に堪[た]える</b> is 'stands up to, is worth', and <b>に堪[た]えない</b> 'cannot bear to'. Each goes with only a few words: learn to recognise them.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "Noun",
+     "中止[ちゅうし], 延期[えんき]"
+    ],
+    [
+     "x",
+     "Forced to",
+     "",
+     "を余儀[よぎ]なくされる",
+     "o yogi naku sareru"
+    ]
+   ],
+   "table": {
+    "title": "What each one follows",
+    "cols": [
+     "Phrase",
+     "Comes after",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "を余儀[よぎ]なくされる",
+      "action noun",
+      "be forced to"
+     ],
+     [
+      "にかたくない",
+      "想像[そうぞう], 察[さっ]する",
+      "not hard to"
+     ],
+     [
+      "に足[た]る",
+      "noun, verb",
+      "worthy of"
+     ],
+     [
+      "に足[た]りない",
+      "取[と]る, 恐[おそ]れる",
+      "not worth"
+     ],
+     [
+      "に堪[た]える",
+      "鑑賞[かんしょう], 批判[ひはん]",
+      "stands up to"
+     ],
+     [
+      "に堪[た]えない",
+      "見[み]る, 聞[き]く, 読[よ]む",
+      "cannot bear to"
+     ]
+    ],
+    "note": "取[と]るに足[た]りない is a word in itself: 'trivial, not worth bothering with'. かたくない is also written 難[かた]くない."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "台風[たいふう]の接近[せっきん]により、",
+       ""
+      ],
+      [
+       "大会[たいかい]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "中止[ちゅうし]",
+       "o"
+      ],
+      [
+       "を余儀[よぎ]なくされた",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Taifū no sekkin ni yori, taikai wa chūshi o yogi naku sareta.",
+     "en": "With the typhoon approaching, {w:the tournament} {x:had to be} {o:called off}."
+    },
+    {
+     "p": [
+      [
+       "突然[とつぜん]家族[かぞく]を失[うしな]った彼[かれ]の悲[かな]しみ",
+       "w"
+      ],
+      [
+       "は、",
+       ""
+      ],
+      [
+       "想像[そうぞう]",
+       "o"
+      ],
+      [
+       "にかたくない",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Totsuzen kazoku o ushinatta kare no kanashimi wa, sōzō ni katakunai.",
+     "en": "{w:The grief of a man who suddenly lost his family} {x:is not hard} {o:to imagine}."
+    },
+    {
+     "p": [
+      [
+       "彼女[かのじょ]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "信頼[しんらい]",
+       "o"
+      ],
+      [
+       "に足[た]る",
+       "x"
+      ],
+      [
+       "人物[じんぶつ]だと、誰[だれ]もが認[みと]めている。",
+       ""
+      ]
+     ],
+     "ro": "Kanojo wa shinrai ni taru jinbutsu da to, dare mo ga mitomete iru.",
+     "en": "Everyone agrees that {w:she} is a person {x:worthy of} {o:trust}."
+    },
+    {
+     "p": [
+      [
+       "この映画[えいが]",
+       "w"
+      ],
+      [
+       "は子[こ]ども向[む]けだが、",
+       ""
+      ],
+      [
+       "大人[おとな]の鑑賞[かんしょう]",
+       "o"
+      ],
+      [
+       "に堪[た]える",
+       "x"
+      ],
+      [
+       "作品[さくひん]だ。",
+       ""
+      ]
+     ],
+     "ro": "Kono eiga wa kodomo-muke da ga, otona no kanshō ni taeru sakuhin da.",
+     "en": "{w:This film} is made for children, but it is a work that {x:stands up to} {o:an adult's viewing}."
+    },
+    {
+     "p": [
+      [
+       "事故[じこ]の現場[げんば]",
+       "w"
+      ],
+      [
+       "は、",
+       ""
+      ],
+      [
+       "見[み]る",
+       "o"
+      ],
+      [
+       "に堪[た]えない",
+       "x"
+      ],
+      [
+       "ありさまだった。",
+       ""
+      ]
+     ],
+     "ro": "Jiko no genba wa, miru ni taenai arisama datta.",
+     "en": "{w:The scene of the accident} was a sight {x:too terrible} {o:to look at}."
+    }
+   ],
+   "extra": {
+    "title": "に堪[た]えない after a feeling",
+    "text": "After a word for a feeling, に堪[た]えない means 'cannot hold it back', so 'deeply': 感謝[かんしゃ]に堪[た]えません, 'I cannot thank you enough'; 遺憾[いかん]に堪[た]えない, 'it is deeply regrettable'. These belong to formal speeches and statements."
+   },
+   "watch": {
+    "no": [
+     "台風[たいふう]が中止[ちゅうし]を余儀[よぎ]なくされた。"
+    ],
+    "yes": [
+     "台風[たいふう]で中止[ちゅうし]を余儀[よぎ]なくされた。"
+    ],
+    "why": "される is passive: the subject is the one left with no choice. The cause takes で or により. If the cause is the subject, the verb is 余儀[よぎ]なくさせる, 'to force'."
+   },
+   "find": "を余儀なく|に(は)?(かた|難)くない|に足る|るに足[りら]|に堪え"
+  }
+ ]
+}

@@ -415,38 +415,120 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .hd-story .hd-go svg.i{width:16px;height:16px;flex:none}
 .hd-card.rev.hd-story .hd-shi{right:-2px;bottom:-4px;width:100px;height:100px;pointer-events:auto;padding:0;background:none;border:0;cursor:pointer}
 .hd-story .shi-read{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(40,6,4,.45))}
-/* the Review card (3.45.46, design D of six): a night card with a lantern for each word due, hung on a wire beside the button.
-   Each word you review lights one; back on Decks the newly lit ones glow on one after another */
-.hd-review{--hd:#1D2742;background:radial-gradient(120% 100% at 85% 0%,#2C3A63,#1D2742 62%);color:#F3EDE2}
-.hd-review .hd-lbl{color:#FFD9A0}
-.hd-card.rev.hd-review .hd-txt{padding-right:0}
-.hd-review{padding:16px 14px 16px 16px}   /* 3.45.58: a bit bigger than the thin story card, about the ticket's height */
-.hd-review .hd-lbl{font-size:15px}
-.hd-rv-n{flex:none;font:800 25px/1.15 var(--display);letter-spacing:-.01em}
-.rv-why{position:relative;margin-top:3px;font-size:14px;font-weight:600;color:rgba(243,237,226,.72)}
-.hd-review .hd-go{margin-top:11px}
-/* 3.45.173 (ilkem: the swipe cards were not all the Word of the day's size): the Review card is the deck's height too, its button
-   (or the See you tomorrow line) at the foot like the ticket's Learn now */
-.hd-stack>.hd-review{display:flex;flex-direction:column;min-height:var(--hd-h);padding-top:13px;padding-bottom:13px}   /* a little less padding so it is no taller than the ticket */
-.hd-stack>.hd-review .hd-go{margin-top:auto;align-self:flex-start}
-.hd-stack>.hd-review .rv-why{margin-bottom:11px}
-.hd-stack>.hd-review .rv-sub{margin-top:auto;padding-top:12px}
-.hd-review .hd-go{background:linear-gradient(#FFE79A,#F6C445 55%,#E9AE2C);color:#6A3A00;--edge:rgba(140,80,0,.4);--drop:rgba(0,0,0,.8);text-shadow:none}
-.rv-sub{position:relative;margin-top:12px;font-size:14px;font-weight:600;opacity:.8}
-.rv-lns{position:absolute;right:12px;bottom:12px;width:170px;height:60px;overflow:visible;pointer-events:none}
-.rv-wire{fill:none;stroke:rgba(255,230,190,.35);stroke-width:1.4}
-.rv-str{stroke:rgba(255,230,190,.45);stroke-width:1.3}
-.rv-ln .off rect,.rv-ln .off ellipse,.rv-ln .off .tas{fill:none;stroke:rgba(255,230,190,.45);stroke-width:1.3}
-.rv-ln .off .rib{fill:none;stroke:rgba(255,230,190,.22);stroke-width:1}
-.rv-ln .on{opacity:0}
-.rv-ln.lit .on{opacity:1}.rv-ln.lit .off{opacity:0}
-.rv-ln.new .on{transform-box:fill-box;transform-origin:50% 0;animation:rvLight .75s cubic-bezier(.3,1.4,.5,1) var(--d) both}
-.rv-ln.new .off{animation:rvOff .25s ease var(--d) both}
-@keyframes rvLight{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes rvOff{from{opacity:1}to{opacity:0}}
-.hd-review.done .rv-lns{bottom:auto;top:4px}   /* no button: the lanterns hang beside the title, clear of the line under it */
-@media (max-width:389px){.hd-review .hd-go{padding:0 12px 3px}.rv-lns{right:6px;width:150px}}
-@media (max-width:359px){.rv-lns{right:4px;width:136px}}
+/* Read: Stories | Grammar (ShiKanji 0.4.8, from ShiHanzi 3.45.313-323, where ilkem picked the Paper switch): a sunken track in the
+   middle of the top, the chosen half a white sheet lifted off it. The sheet slides across; the page under it changes in place */
+.rd-swt{display:flex;justify-content:center;padding:12px 0 14px}
+.rd-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:rgba(60,78,115,.09);box-shadow:inset 0 1px 2px rgba(20,35,70,.08)}
+.rd-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:28px;min-width:104px;padding:0 16px;font:600 14px/1 var(--ui);color:var(--muted);transition:color .3s}
+.rd-sw button.on{color:var(--ink)}
+.rd-sw button::after{content:"";position:absolute;inset:-8px 0}   /* still a 44px place to tap */
+.rd-sw .th{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:#fff;box-shadow:0 1px 1px rgba(20,35,70,.06),0 3px 9px -3px rgba(20,35,70,.22);transition:transform .45s cubic-bezier(.32,1.25,.5,1)}
+.rd-sw.g .th{transform:translateX(100%)}
+.rd-in{animation:rdIn .3s ease both}
+@keyframes rdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Grammar notes: the levels stacked on a quiet rail (none a step to work up to), a level's list in sections, a note page.
+   Notes to read, not practice */
+.gr-wait{min-height:60vh}
+.gr-keep{margin-bottom:20px}
+.gr-keep .row-s{margin:0 0 3px}
+.gr-path{padding:2px 0 8px 4px}
+.gr-pt{position:relative;display:flex;align-items:flex-start;gap:16px;width:100%;padding:0 0 14px;text-align:left}
+.gr-pt::before{content:"";position:absolute;left:15px;top:44px;bottom:-12px;width:2px;border-radius:2px;background:rgba(60,78,115,.14)}
+.gr-pt:last-child::before{display:none}
+.gr-dot{position:relative;z-index:1;flex:none;width:32px;height:32px;margin-top:12px;border-radius:50%;display:grid;place-items:center;font:700 12.5px/1 var(--ui);background:var(--card);color:var(--ink-2);box-shadow:0 0 0 1.5px rgba(60,78,115,.2)}
+.gr-pc{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.08),0 1px 2px rgba(20,35,70,.05)}
+.gr-pc small{font:700 12px/1 var(--ui);color:var(--seal)}
+.gr-pc b{margin-top:5px;font:700 19.5px/1.15 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.gr-pc span{margin-top:4px;font:500 13.5px/1.2 var(--hanzi);color:var(--muted)}
+.gr-pc i{margin-top:6px;font:600 12px/1 var(--ui);font-style:normal;color:var(--muted)}
+.gr-pt:active .gr-pc{transform:scale(.985)}
+.gr-sec{font-size:13px;font-weight:600;color:var(--muted);margin:22px 4px 8px}   /* a level's notes come in sections: Particles, Verb forms, Politeness … */
+.gr-sec:first-of-type{margin-top:0}
+.gr-sec+.group{margin-bottom:0}
+.gr-list{padding-bottom:24px}
+.gr-row .row-t{font-size:19.5px;font-weight:600;line-height:1.15;letter-spacing:-.015em}   /* the title clearly bigger than the grey line under it (ilkem, ShiHanzi 3.45.318-319) */
+.gr-row .row-t,.gr-pn b,.gr-h1{font-family:var(--ui)}
+/* a title never breaks in the middle of a Japanese or Korean word: lines turn at spaces and after ・ */
+.gr-row .row-t,.gr-pn b,.gr-h1,.gr-keep .row-t,.gr-link span,.gr-tr span{word-break:keep-all;overflow-wrap:anywhere}
+.gr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font:400 12.5px/1.35 var(--ui);color:var(--muted)}
+.gr-kt{background:#F5E6C6;color:#82560A}.gr-kw{background:#E2E6F2;color:#2C3A63}.gr-kv{background:#F6DDD8;color:#A3352A}.gr-ko{background:#DAF0E6;color:#0D7650}.gr-kx{background:var(--fill);color:var(--ink-2)}
+.gr-ok{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--jade)}   /* a bare thin tick, no ring */
+.gr-ok svg{width:20px;height:20px}
+.gr-note{padding-bottom:30px}
+.gr-note rt{font:500 .5em/1 var(--hanzi);letter-spacing:0;color:var(--muted)}
+.gr-eye{font-size:14px;font-weight:600;color:var(--seal)}
+.gr-h1{margin:6px 0 8px;font:700 34px/1.08 var(--ui);letter-spacing:-.02em}
+.gr-h1.long{font-size:28px}
+.gr-rule{font-size:17px;line-height:1.5;color:var(--ink);margin:0}
+.gr-blocks{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 8px}
+.gr-b{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:10px 6px 9px;border-radius:12px;text-align:center}
+.gr-b b{font:500 22px/1.2 var(--hanzi);color:var(--ink)}
+.gr-b b.long{font-size:17px}
+.gr-b small{font:600 11.5px/1.15 var(--ui);opacity:.85}
+.gr-b span{margin-top:4px;font:800 10.5px/1.1 var(--ui);letter-spacing:.06em;text-transform:uppercase}
+.gr-cap{margin:22px 0 0;font:600 13px/1.2 var(--ui);color:var(--muted)}
+.gr-cap+.gr-blocks{margin-top:8px}
+.gr-slot{gap:4px;padding:13px 8px}
+.gr-slot strong{font:700 15px/1.15 var(--ui)}
+.gr-slot em{font:500 12px/1.2 var(--ui);font-style:normal;opacity:.8}
+.gr-pz i{display:inline-block;font-style:normal;padding:1px 3px;margin:0 4px 3px 0;border-radius:6px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.gr-nb{white-space:nowrap}
+.gr-e [class^=gr-q]{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.gr-qt{color:#82560A;text-decoration-color:#EBD29C}.gr-qw{color:#2C3A63;text-decoration-color:#BFC8E6}.gr-qv{color:#A3352A;text-decoration-color:#EFBCB3}
+.gr-qo{color:#0D7650;text-decoration-color:#ABDDC6}.gr-qx{color:var(--ink);font-weight:600;text-decoration-color:#C5CDDC}
+.gr-pz i.gr-kx{font-weight:700;background:#E4E8F0}
+.gr-card{margin-top:22px;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.08)}
+.gr-card h3{margin:0 0 4px;font:700 16px/1.2 var(--ui)}
+.gr-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.gr-lad{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px}
+.gr-lad i{font-style:normal;padding:6px 8px;border-radius:8px;background:var(--seal-soft);color:var(--seal);font:500 16px/1.2 var(--hanzi)}
+.gr-lad em{font-style:normal;color:var(--muted);font-size:13px}
+/* How it changes: the forms of a verb or a describing word, one row each; the part that changes is in the app's colour */
+.gr-tw{margin-top:8px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(60,78,115,.1)}
+.gr-tr{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:10px;align-items:center;padding:10px 12px}
+.gr-tr+.gr-tr{border-top:1px solid rgba(60,78,115,.1)}
+.gr-tr span{min-width:0;font:500 16px/1.35 var(--ui);color:var(--ink);overflow-wrap:anywhere}
+.gr-tr span b{font-weight:700;color:var(--seal)}
+.gr-tr.gr-th{padding:8px 12px;background:rgba(60,78,115,.05)}
+.gr-tr.gr-th span{font:700 12px/1.2 var(--ui);color:var(--muted)}
+.gr-tw[style*="--c:4"] .gr-tr{gap:8px;padding-left:10px;padding-right:10px}
+.gr-tw[style*="--c:4"] .gr-tr span{font-size:14.5px}
+.gr-tbl p{margin-top:10px}
+.gr-ex{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 48px 12px 0;border-top:1px solid var(--line)}
+.gr-card h3+.gr-ex{border-top:0;padding-top:6px}
+.gr-ex .zh{font:500 20px/1.75 var(--hanzi);color:var(--ink)}
+.gr-ex .zh.nofuri{line-height:1.4}
+.gr-ex .gr-py{font-size:13.5px;color:var(--muted)}
+.gr-ex .gr-e{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.gr-say{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(60,78,115,.08);color:var(--muted)}
+.gr-say::before{content:"";position:absolute;inset:-5px}
+.gr-say svg{width:17px;height:17px}
+.gr-watch{margin-top:24px}   /* one card, two tinted rows: Not this, Say this (ilkem's pick D in ShiHanzi 3.45.323) */
+.gr-watch h3{margin:0 0 10px;font:700 16px/1.2 var(--ui)}
+.gr-wk{overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px rgba(60,78,115,.1)}
+.gr-wr{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.gr-wr+.gr-wr{border-top:1px solid rgba(60,78,115,.1)}
+.gr-wr.no{background:#FBEDEA}.gr-wr.yes{background:#E8F6EF}
+.gr-wr small{flex:none;width:58px;font:700 12px/1.2 var(--ui)}
+.gr-wr.no small{color:var(--bad)}.gr-wr.yes small{color:var(--jade)}
+.gr-wr span{font:500 19px/1.7 var(--hanzi);color:var(--ink)}
+.gr-wr.no span{color:#8C93A1}
+.gr-watch p{margin:10px 2px 0;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.gr-donebox{margin-top:26px}
+.gr-done{width:100%}
+.gr-learned{width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:rgba(18,166,114,.09);color:var(--jade);font:600 16.5px/1 var(--display)}
+.gr-learned svg{width:20px;height:20px}
+.gr-learned small{margin-left:6px;font:500 12.5px/1 var(--ui);color:var(--muted)}
+.gr-pn{display:flex;gap:10px;margin-top:22px}
+.gr-pn button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:12px 14px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.08);text-align:left}
+.gr-pn small{font:600 12px/1 var(--ui);color:var(--muted)}
+.gr-pn b{font:600 15px/1.25 var(--ui);color:var(--ink)}
+.gr-pn .nx{align-items:flex-end;text-align:right}
+.gr-link{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:9px 12px;border-radius:12px;background:var(--seal-soft);font:600 14px/1.2 var(--ui);color:var(--seal);width:max-content;max-width:100%;text-align:left}
+.gr-link small{font-size:15px;opacity:.6}
+.gr-link em{font-style:normal;font-weight:600;opacity:.65;margin-right:6px}
+.gr-link svg{flex:none;width:15px;height:15px}
+@media (prefers-reduced-motion:reduce){.rd-sw .th{transition:none}.rd-in{animation:none}}
 /* Story time (3.45.164, ilkem picked E of eight in HANZI/story-card-redesigns): the same rounded card as the Word of the day
    ticket, as a lacquer-red book cover. A paper title slip (题签) down the left holds the story's Chinese title, written top to
    bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
@@ -486,7 +568,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .sc-t b,.sc-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-cover .tk-go{flex:none;align-self:auto}
 @media (max-width:359px){.hd-card.rev.hd-story .hd-shi{width:88px;height:88px}.hd-card.rev.hd-story .hd-txt{padding-right:76px}.hd-story .hd-go{padding:0 14px;font-size:15px}}   /* small phones: the button keeps one line and stays clear of the book */
-@media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *,.rv-ln.new *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *{animation:none!important;transition:none!important}}
 /* the Hanzi of the day pop-up: meaning, stroke order step by step, write it yourself, add to the word bank */
 .hs-top{display:flex;align-items:center;gap:16px;margin:-4px 2px 14px}
 .hs-hz{font-family:var(--hanzi);font-weight:600;font-size:74px;line-height:1;color:var(--ink)}
@@ -4674,27 +4756,6 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .tk-motif{color:#DCE5FF}
 .tk-go{box-shadow:inset 0 -3px 0 rgba(10,20,60,.3),inset 0 2px 0 rgba(255,255,255,.22),0 10px 16px -10px rgba(20,35,90,.7)}
 .tk-go:active{box-shadow:inset 0 -1px 0 rgba(10,20,60,.3),inset 0 2px 0 rgba(255,255,255,.22),0 6px 10px -8px rgba(20,35,90,.7)}
-/* Review: sumi ink, red daruma */
-.hd-review{--hd:#1E222B;background:radial-gradient(120% 100% at 85% 0%,#363D4D,#1E222B 62%);color:#F1F3F6}
-.hd-review .hd-lbl{color:#FFA69B}
-.hd-review .hd-zh{opacity:.9}
-.rv-why{color:rgba(241,243,246,.72)}
-.hd-review .hd-go{background:linear-gradient(#fff,#E6EAF1 60%);color:#171B24;--edge:rgba(20,30,60,.25);--drop:rgba(0,0,0,.8)}
-.rv-dm .rv-wire{stroke:rgba(241,243,246,.3);stroke-width:1.6;stroke-linecap:round}
-.rv-dm .dm{transform-box:fill-box;transform-origin:50% 100%;transform:translateX(7px) rotate(-58deg)}
-.rv-dm .body{fill:rgba(255,255,255,.07);stroke:rgba(241,243,246,.5);stroke-width:1.4}
-.rv-dm .face{fill:none;stroke:rgba(241,243,246,.4);stroke-width:1.2}
-.rv-dm .brow,.rv-dm .gold{fill:none;stroke:none;stroke-linecap:round}
-.rv-dm .eye{fill:none}
-.rv-dm .rv-ln.lit .dm{transform:none}
-.rv-dm .rv-ln.lit .body{fill:#D8362C;stroke:#B3241C}
-.rv-dm .rv-ln.lit .face{fill:#FBF1E6;stroke:none}
-.rv-dm .rv-ln.lit .brow{stroke:#1B1D22;stroke-width:1.7}
-.rv-dm .rv-ln.lit .eye{fill:#1B1D22}
-.rv-dm .rv-ln.lit .gold{stroke:#F2B33D;stroke-width:1.6}
-.rv-dm .rv-ln.new .dm{animation:rvUp 1s cubic-bezier(.3,1.3,.5,1) var(--d) both}
-@keyframes rvUp{0%{transform:translateX(7px) rotate(-58deg)}45%{transform:rotate(14deg)}70%{transform:rotate(-8deg)}86%{transform:rotate(4deg)}100%{transform:none}}
-.hd-review.done .rv-lns{bottom:12px;top:auto}
 /* Story time, 0.4.4 (ilkem picked look C, "First line", of five in HANZI/storytime-options): no picture, the card opens the
    story. Its first sentence runs off the right edge, your own words marked in the app's colour with a dotted line, furigana over the kanji while the Furigana switch is on;
    the title and its English sit by the one button, the story's minutes top right */
@@ -5192,6 +5253,9 @@ function parse() {
     return { view: 'course', deckId: null, clv: lv, part: lv === 1 ? p[2] || null : null }; }   // HSK 1's old /tones etc. links still open the Basics pages
   if (p[0] === 'group' && groupById(p[1])) return { view: 'group', deckId: null, groupId: p[1] };
   if (p[0] === 'read') return { view: 'read', deckId: null, readId: p[1] || null };
+  if (p[0] === 'grammar') { const lv = +p[1];   // #/grammar/<level>[/<note>]
+    if (!GR_LV.includes(lv)) { history.replaceState(history.state, '', '#/read'); return { view: 'read', deckId: null, readId: null }; }
+    return { view: 'gram', deckId: null, glv: lv, gid: p[2] || null }; }
   if (p[0] === 'dict') return { view: 'dict', deckId: null };
   if (p[0] === 'map') return { view: 'map', deckId: null, city: Math.min(TRAIL.length, Math.max(0, +p[1] || 0)) || null };
   if (p[0] === 'build') return { view: 'build', deckId: null, city: Math.min(TRAIL.length, Math.max(1, +p[1] || 1)) };
@@ -5206,7 +5270,7 @@ function route() {
   S.mapLv = r.view === 'map' ? r.city || null : null; if (S.view === 'map' && !S.mapLv && fromCity) S.mapFrom = fromCity;
   if ((r.lv || null) !== S.hskLevel || !S.hskSel) S.hskSel = new Set();   // words ticked on an HSK level page, kept while you stay on it
   if ((r.topic || null) !== S.topic || r.view !== 'lib') S.libSel = null; S.topic = r.topic || null;
-  S.hskLevel = r.lv || null; S.groupId = r.groupId || null; S.readId = r.readId || null; S.cPart = r.part || null; S.cBasics = !!r.basics; S.cUnit = r.unit || null; S.cLv = r.clv || 1;
+  S.hskLevel = r.lv || null; S.gLv = r.glv || null; S.gId = r.gid || null; S.groupId = r.groupId || null; S.readId = r.readId || null; S.cPart = r.part || null; S.cBasics = !!r.basics; S.cUnit = r.unit || null; S.cLv = r.clv || 1;
   const d = curDeck();
   if ((S.view === 'study' || S.view === 'write' || S.view === 'test') && (!d || !d.cards.length)) {
     if (S.deckId === 'today') { history.replaceState(history.state, '', '#/'); S.view = 'home'; S.deckId = null; }
@@ -5547,7 +5611,7 @@ addEventListener('keydown', e => {
 function render() {
   fontApply();   // 3.45.168: and another font
   const app = $('#app'); const d = curDeck();
-  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd(); hdSinkReview();
+  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
       const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); }
       const tm = $('#hotd.rev .tk-mean'); if (tm && db.hotd?.h) { tm.textContent = hotdMean(db.hotd).split(/\s*;\s*/)[0]; widgetSync(db.hotd); } }, () => {}); }
@@ -5560,6 +5624,7 @@ function render() {
   else if (S.view === 'map') { S.mapFresh = S.lastView !== 'map'; app.innerHTML = MapView(); mountMap(); }   // mapFresh: the Map was just opened, not drawn again
   else if (S.view === 'build') { app.innerHTML = BuildView(); if (S.fb?.done) setTimeout(() => coinRain($('.fb-end'), S.fb?.pay), 450); }
   else if (S.view === 'read') { app.innerHTML = ReadView(); mountRead(); }
+  else if (S.view === 'gram') { app.innerHTML = GramView(); mountGram(); }
   else if (S.view === 'dict') { app.innerHTML = DictView(); mountDict(); }
   else if (S.view === 'profile') { app.innerHTML = ProfileView(); inkFit(app); }
   else if (S.view === 'streak') { app.innerHTML = StreakView(); }
@@ -5580,7 +5645,7 @@ function render() {
 const TABS = [['decks', 'Decks', '#/'], ['read', 'Read', '#/read'], ['dict', 'Dictionary', '#/dict'], ['profile', 'Profile', '#/profile']];   // moka2: Map and Lessons are gone
 function renderTabs() {
   // picking words on an HSK level: its own bottom bar (Select all / Add) takes the tab bar's place, as in a select mode
-  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'kana' ? (S.cPart && !S.cPart.startsWith('chart') ? null : 'decks') : S.view;   // a unit's campaign is its own full page, without the tab bar
+  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'gram' ? 'read' : S.view === 'kana' ? (S.cPart && !S.cPart.startsWith('chart') ? null : 'decks') : S.view;   // a unit's campaign is its own full page, without the tab bar
   const i = TABS.findIndex(t => t[0] === cur), bar = $('#tabbar'), frame = $('#frame');
   paintSide(i);
   const wasShown = frame.classList.contains('tabs');
@@ -10851,6 +10916,148 @@ function shelfOpen(zh) {   // a book on the shelf: the story, or the list of the
       <span class="row-main"><span class="row-t read-row-zh">${esc(line(s))}</span>
       <span class="row-s">finished ${shortDate(s.done)}${s.learned?.length ? ` · +${plural(s.learned.length, 'word')}` : ''}</span></span><span class="chev">${I.chev}</span></button>`).join('')}</div>`);
 }
+/* ---------- Grammar (ShiKanji 0.4.8; ShiHanzi 3.45.313-323 brought over) ----------
+   ilkem: "notes only ... not so that they can practice ... learn from it and take notes". Read has two halves, Stories and
+   Grammar, picked with the Paper switch at the top (the flag, XP and flame are on Decks and Profile, not here). Grammar is a
+   level for each JLPT level, N5 to N1; a level is a list of notes in sections; a note is the rule, its pattern in coloured
+   tiles, a table of forms where a word changes its ending, examples to hear, coloured to match, and a Watch out box. A note
+   is ticked only by its Mark as learned button. The notes live in grammar/n<5-1>.json (checked by
+   tools/grammar/check.mjs) and are fetched the first time Grammar or a story needs them. Stories link to the notes their
+   sentences use. db.gram = { side: 's' | 'g', read: { id: when marked learned }, last: id } */
+const gramDb = () => { const g = db.gram ||= {}; g.side ||= 's'; g.read ||= {}; return g; };
+const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5], GR_FILE = l => 'n' + (6 - l), GR_LAB = l => 'JLPT ' + HSK_NAME(l);
+function loadGram() {
+  return GR.p ||= Promise.all(GR_LV.map(l => fetch(`grammar/${GR_FILE(l)}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
+    .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
+}
+const grHas = () => GR_LV.some(l => GR.lv[l]);
+/* Japanese in the notes carries its reading in square brackets after each run of kanji: 食[た]べます. With the Furigana switch
+   on the reading sits over the kanji; off, the kanji stand alone. grBare: the plain text, for the voice and the lists */
+const GR_RB = /([\p{Script=Han}々〆ヶ]+)\[([^\]]+)\]/gu;
+const grBare = s => String(s || '').replace(GR_RB, '$1');
+const grRb = s => furiOn() ? s.replace(GR_RB, '<ruby>$1<rt>$2</rt></ruby>') : s.replace(GR_RB, '$1');   // s is already escaped
+const grRo = (w, ro) => romaOn() && ro ? ro : '';   // romaji is a helper beside the kana, only while the Romaji switch is on
+const grHtml = s => grRb(esc(s).replace(/&lt;(\/?)(b|u)&gt;/g, '<$1$2>'));   // the notes may mark words with <b> and <u>, nothing else
+const grPlain = s => grBare(String(s || '').replace(/<\/?[bu]>/g, ''));
+/* an example's pieces, coloured by pattern slot; a mark like 。 or , that follows a coloured piece stays on its line */
+const grPz = p => { let h = '', last = '';
+  for (const [t, k] of p) {
+    if (k) { h += last; last = `<i class="gr-k${esc(k)}">${grRb(esc(t))}</i>`; continue; }
+    const m = t.match(/^[。、，？！；：…．.?!,~]+/);
+    if (m && last) { h += `<span class="gr-nb">${last}${esc(m[0])}</span>`; last = ''; h += grRb(esc(t.slice(m[0].length))); }
+    else { h += last + grRb(esc(t)); last = ''; }
+  }
+  return h + last; };
+/* the English under an example, its words coloured like the pieces they stand for: {w:I} {v:drink} {o:tea} */
+const grEn = t => esc(t).replace(/\{([twvox]):([^{}]+)\}/g, (m, k, w) => `<span class="gr-q${k}">${w}</span>`);
+const grDoneBtn = id => gramDb().read[id]
+  ? `<button class="gr-learned" data-act="gr-done" data-id="${esc(id)}" aria-pressed="true">${GR_TICK}Learned<small>Tap to undo</small></button>`
+  : `<button class="btn btn-jade gr-done" data-act="gr-done" data-id="${esc(id)}">Mark as learned</button>`;
+const grMe = () => Math.min(GR_LV.length, Math.max(1, db.prefs.level || db.prefs.ob?.level || 1));
+function grNote(id) { for (const l of GR_LV) { const d = GR.lv[l], i = d ? d.notes.findIndex(n => n.id === id) : -1; if (i >= 0) return { n: d.notes[i], lv: l, i, d }; } return null; }
+/* a level's list shows each note's title and, under it, the first sentence of its rule in thin small type (ilkem: "the
+   title is the most important thing"); the coloured tiles stay on the note page */
+const grFirst = r => grPlain(r).split(/(?<=[.!?])\s/)[0];
+const GR_TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const GR_LINES = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>';
+const READ_EMPTY = '<p class="read-note">Your word bank is empty, so this story uses common words. <button class="link-btn" data-act="open-hsk" style="padding:0">Add words you know</button></p>';
+const ReadSwitch = side => `<div class="rd-swt"><div class="rd-sw${side === 'g' ? ' g' : ''}" role="tablist" aria-label="Read"><span class="th"></span>`
+  + [['s', 'Stories'], ['g', 'Grammar']].map(([k, t]) => `<button role="tab" data-act="rd-side" data-s="${k}" aria-selected="${side === k}"${side === k ? ' class="on"' : ''}>${t}</button>`).join('') + '</div></div>';
+function ReadStories() {
+  const s = readStory(), st = practiceStreak(), tk = dayKey(Date.now()), readToday = db.readDone.some(x => dayKey(x.done) === tk);
+  return (s ? StoryCover(s, st, readToday) + (db.bank.length ? '' : READ_EMPTY) : '') + ReadCard();
+}
+/* the Grammar half: the note you read last (or where to start), then the levels stacked, a circle for each on a quiet grey
+   rail. Every level looks the same: no line filling in, no circle marked done, no level marked as yours (ilkem: people with
+   a higher level should not "see the path and have to traverse it"). The rail is only the look */
+function GramHome() {
+  if (!grHas()) {
+    loadGram().then(() => { const el = $('#rdSide'); if (el && S.view === 'read' && !S.readId && gramDb().side === 'g' && grHas()) el.innerHTML = GramHome(); });
+    return '<div class="gr-wait" aria-busy="true"></div>';
+  }
+  const me = grMe(), G = gramDb();
+  let g = G.last && grNote(G.last), head = 'Keep reading';
+  if (!g) { const d = GR.lv[me] || GR.lv[1], n = d?.notes.find(n => !G.read[n.id]); if (n) { g = grNote(n.id); head = 'Start here'; } }
+  const lv = GR_LV.filter(l => GR.lv[l]).map(l => { const d = GR.lv[l], c = d.notes.length, r = d.notes.filter(n => G.read[n.id]).length;
+    return `<button class="gr-pt" data-act="gr-lv" data-lv="${l}" aria-label="${GR_LAB(l)}, ${esc(d.name)}, ${r ? `${r} of ${c} learned` : plural(c, 'note')}"><span class="gr-dot" aria-hidden="true">${HSK_NAME(l)}</span>
+      <span class="gr-pc"><small>${GR_LAB(l)}</small><b>${esc(d.name)}</b><span lang="ja">${esc(grBare(d.sample))}</span><i>${r ? `${r} of ${c} learned` : plural(c, 'note')}</i></span></button>`; }).join('');
+  return `${g ? `<div class="group gr-keep"><button class="row gr-row" data-act="gr-note" data-id="${esc(g.n.id)}"><span class="row-main"><span class="row-s">${head}</span><span class="row-t">${esc(grBare(g.n.title))}</span>
+      </span><span class="chev">${I.chev}</span></button></div>` : ''}<div class="gr-path">${lv}</div>`;
+}
+/* the Stories | Grammar switch: the white sheet slides over and the page under it changes in place (the switch is not drawn again) */
+function grSide(s) {
+  s = s === 'g' ? 'g' : 's'; const G = gramDb(); if ((G.side === 'g' ? 'g' : 's') === s) return;
+  G.side = s; save(); LOG.add('read-side', s);
+  const sw = $('.rd-sw'), box = $('#rdSide'); if (!sw || !box) { render(); return; }
+  sw.classList.toggle('g', s === 'g');
+  $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  box.innerHTML = s === 'g' ? GramHome() : ReadStories();
+  box.classList.remove('rd-in'); box.offsetWidth; box.classList.add('rd-in');
+  if (s === 's') mountRead();
+}
+/* #/grammar/<level>: the list of a level's notes; #/grammar/<level>/<note>: one note */
+function GramView() {
+  const lv = S.gLv, d = GR.lv[lv], G = gramDb(), back = `<header class="bar"><button class="icon-btn" data-act="gr-back" aria-label="Back">${I.back}</button><div class="bar-title">${S.gId ? GR_LAB(lv) : ''}</div><div style="width:42px"></div></header>`;
+  if (!d) return `<div class="screen">${back}<div class="gr-wait" aria-busy="true"></div></div>`;
+  const g = S.gId && grNote(S.gId);
+  if (!g || g.lv !== lv) {
+    const r = d.notes.filter(n => G.read[n.id]).length, secs = [];
+    for (const n of d.notes) { const L = secs[secs.length - 1]; if (L && L.t === n.tag) L.n.push(n); else secs.push({ t: n.tag, n: [n] }); }   // the notes of one section follow each other
+    return `<div class="screen fade-in">${back}
+      <section class="deck-hero"><div class="eyebrow">Grammar</div><h1 class="deck-title">${GR_LAB(lv)}</h1><div class="muted">${esc(d.name)} · ${plural(d.notes.length, 'note')}${r ? ` · ${r} learned` : ''}</div></section>
+      <div class="gr-list">${secs.map(sc => `<div class="gr-sec">${esc(sc.t)}</div><div class="group">${sc.n.map(n => `<button class="row gr-row" data-act="gr-note" data-id="${esc(n.id)}"><span class="row-main"><span class="row-t" lang="ja">${esc(grBare(n.title))}</span><span class="gr-sub">${esc(grFirst(n.rule))}</span></span>
+        ${G.read[n.id] ? `<span class="gr-ok" aria-label="Learned">${GR_TICK.replace('stroke-width="3.2"', 'stroke-width="2.4"')}</span>` : `<span class="chev">${I.chev}</span>`}</button>`).join('')}</div>`).join('')}</div></div>`;
+  }
+  const n = g.n, P = n.pattern || [], X = n.extra, T = n.table, W = n.watch || { no: [], yes: [] };
+  const all = GR_LV.flatMap(l => (GR.lv[l]?.notes || []).map(m => [l, m])), at = all.findIndex(([, m]) => m.id === n.id), pv = all[at - 1], nx = all[at + 1];
+  const pn = (x, k) => x ? `<button class="${k}" data-act="gr-go" data-id="${esc(x[1].id)}"><small>${k === 'nx' ? 'Next ›' : '‹ Previous'}</small><b lang="ja">${esc(grBare(x[1].title))}</b></button>` : '<span style="flex:1"></span>';
+  const fixed = ([k, l, , w, ro]) => { const r = grRo(w, ro); return `<div class="gr-b gr-k${esc(k)}"><b lang="ja"${[...grBare(w)].length > 5 ? ' class="long"' : ''}>${grRb(esc(w))}</b>${r ? `<small>${esc(r)}</small>` : ''}<span>${esc(l)}</span></div>`; };
+  const ex = x => { const t = grBare(x.p.map(c => c[0]).join('')), r = grRo(t, x.ro);
+    return `<div class="gr-ex"><button class="gr-say" data-act="say" data-h="${esc(t)}" aria-label="Hear it">${I.sound}</button>
+      <span class="zh gr-pz${furiOn() ? '' : ' nofuri'}" lang="ja">${grPz(x.p)}</span>${r ? `<span class="gr-py">${esc(r)}</span>` : ''}<span class="gr-e">${grEn(x.en)}</span></div>`; };
+  return `<div class="screen fade-in gr-note">${back}
+    <div class="gr-eye">${esc(n.tag)}</div>
+    <h1 class="gr-h1${grBare(n.title).length > 24 ? ' long' : ''}" lang="ja">${grRb(esc(n.title))}</h1>
+    <p class="gr-rule">${grHtml(n.rule)}</p>
+    <div class="gr-cap">The pattern</div>
+    <div class="gr-blocks">${P.map(p => p[3] ? fixed(p) : `<div class="gr-b gr-slot gr-k${esc(p[0])}"><strong>${esc(p[1])}</strong><em>${grRb(esc(p[2]))}</em></div>`).join('')}</div>
+    ${T ? `<div class="gr-card gr-tbl"><h3>${grRb(esc(T.title))}</h3><div class="gr-tw" style="--c:${T.cols.length}"><div class="gr-tr gr-th">${T.cols.map(c => `<span>${grRb(esc(c))}</span>`).join('')}</div>${T.rows.map(r => `<div class="gr-tr">${r.map(c => `<span lang="ja">${grHtml(c)}</span>`).join('')}</div>`).join('')}</div>${T.note ? `<p>${grHtml(T.note)}</p>` : ''}</div>` : ''}
+    <div class="gr-card"><h3>Examples</h3>${(n.examples || []).map(ex).join('')}</div>
+    ${X ? `<div class="gr-card"><h3>${grRb(esc(X.title))}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="ja">${grRb(esc(w))}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
+    <div class="gr-watch"><h3>Watch out</h3><div class="gr-wk">${W.no.map((z, i) => `<div class="gr-wr no"><small>${i ? '' : 'Not this'}</small><span lang="ja" aria-label="Wrong: ${esc(grBare(z))}">${grRb(esc(z))}</span></div>`).join('')}${W.yes.map((z, i) => `<div class="gr-wr yes"><small>${i ? '' : 'Say this'}</small><span lang="ja">${grRb(esc(z))}</span></div>`).join('')}</div>
+      ${W.why ? `<p>${grHtml(W.why)}</p>` : ''}</div>
+    <div class="gr-donebox">${grDoneBtn(n.id)}</div>
+    <div class="gr-pn">${pn(pv, 'pv')}${pn(nx, 'nx')}</div>
+  </div>`;
+}
+function mountGram() {
+  if (!GR.lv[S.gLv]) { const h = location.hash; loadGram().then(() => { if (location.hash === h && GR.lv[S.gLv]) { S.instant = true; render(); } }); return; }
+  const g = S.gId && grNote(S.gId); if (!g) return;
+  LOG.add('grammar-note', g.n.id);
+  gramDb().last = g.n.id; save();
+}
+/* inside a story: a small link under a sentence that uses a pattern, to its note. Patterns near your level first,
+   at most three a story, never two close together */
+function grLinks() {
+  const lines = $$('#app .story-line'); if (!lines.length || $('#app .gr-link')) return;
+  if (!grHas()) { loadGram().then(() => { if (S.view === 'read' && grHas()) grLinks(); }); return; }
+  const me = grMe(), C = [];
+  for (const l of GR_LV) if (l <= me + 1) for (const n of GR.lv[l]?.notes || []) if (n.find) { try { C.push({ n, l, re: new RegExp(n.find) }); } catch (e) {} }
+  // nearest level first; inside a level, notes not yet learned come first, then an order that differs from story to story,
+  // so every story does not point at the same first few notes
+  const G = gramDb(), sid = String(readStory()?.id || ''), mix = id => { let h = 7; for (const ch of sid + id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  for (const c of C) { c.d = Math.abs(c.l - me); c.k = G.read[c.n.id] ? 1 : 0; c.h = mix(c.n.id); }
+  C.sort((a, b) => a.d - b.d || b.l - a.l || a.k - b.k || a.h - b.h);
+  const used = new Set(); let last = -9;
+  lines.forEach((el, i) => {
+    if (used.size >= 3 || i - last < 4) return;
+    const t = [...el.querySelectorAll('.rh,.rp')].map(e => e.textContent).join('');
+    const c = C.find(c => !used.has(c.n.id) && c.re.test(t)); if (!c) return;
+    used.add(c.n.id); last = i;
+    el.insertAdjacentHTML('afterend', `<button class="gr-link" data-act="gr-note" data-id="${esc(c.n.id)}" aria-label="Grammar note: ${esc(grBare(c.n.title))}">${GR_LINES}<span lang="ja"><em>Grammar</em>${esc(grBare(c.n.title))}</span><small>›</small></button>`);
+  });
+}
 function ReadView() {
   const s = readStory();
   if (S.readId) return `<div class="screen fade-in">
@@ -10859,19 +11066,15 @@ function ReadView() {
         <div class="rd-foot"><p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p><button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}`
       : '<div class="empty"><p>This story is no longer saved.</p></div>'}
   </div>`;
-  const st = practiceStreak(), tk = dayKey(Date.now()), readToday = db.readDone.some(x => dayKey(x.done) === tk);
-  const empty = '<p class="read-note">Your word bank is empty, so this story uses common words. <button class="link-btn" data-act="open-hsk" style="padding:0">Add words you know</button></p>';
+  const empty = READ_EMPTY;
   // 3.45.121: an open story is a quiet page of its own: no Stories heading, no reading card; the back arrow closes the book again
   if (s?.opened) return `<div class="screen fade-in">
     ${StoryBar('read-shut')}
     ${StoryCard(s, `<div class="rd-foot">${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}
     <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
   </div>`;
-  return `<div class="screen fade-in">
-    <div class="rd-head pg-head"><h2>Stories</h2><span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
-    ${!s ? '' : StoryCover(s, st, readToday) + (db.bank.length ? '' : empty)}
-    ${ReadCard()}
-  </div>`;
+  const side = gramDb().side === 'g' ? 'g' : 's';   // Stories | Grammar, no flag, XP or flame (they are on Decks and Profile)
+  return `<div class="screen fade-in">${ReadSwitch(side)}<div id="rdSide">${side === 'g' ? GramHome() : ReadStories()}</div></div>`;
 }
 /* the cover picture: Shi Shi reading; words of yours that are in the story float around him.
    from: the characters of the story before this one, when this one has just been made: the book riffles over to it.
@@ -10933,6 +11136,8 @@ function StoryCover(s, st, readToday) {
     </article>`;
 }
 function mountRead() {
+  if ($('#app .story-line')) grLinks();   // links from a story's sentences to the grammar notes they use
+  else if (!grHas()) loadGram().catch(() => {});   // fetched while you look at Stories, so Grammar opens with no blank moment
   if (S.H) return;
   loadHsk().then(() => {   // levels for stories finished before the HSK lists had loaded, and for the cover
     let ch = false; for (const s of db.readDone) if (!s.hsk) { const l = storyLevel(s); if (l) { s.hsk = l; ch = true; } }
@@ -11573,10 +11778,12 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
    Swipe the top card away to either side: it flies off and slides in at the bottom, the card under it comes up.
    Once today's character is in your word bank the deck turns over by itself, so the story card is on top. */
 function HotdStack() {   // only the top two cards are drawn; the third sheet under them stands for the rest
-  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : ReviewCard();
+  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : '';
   return `<div class="hd-stack" id="hdStack">${card(o[1])}${card(o[0])}</div>`;
 }
-/* 3.45.44: the deck can hold a third card, Review, while words are due for review or once they are all done today.
+/* ShiKanji 0.4.8, as ShiHanzi 3.45.312: two cards again, Word of the day and Story time; the Review card with its daruma is gone
+   (ilkem dropped ShiHanzi's lantern Review card: "not too intuitive").
+   3.45.44: the deck can hold a third card, Review, while words are due for review or once they are all done today.
    db.hotd.deck: the order, top first (db.hotd.top, the older way, still read). A new Review card goes in under the top card,
    so the day runs: uncover today's word, review, read; each card goes to the bottom once it is done */
 /* 3.45.58 (ilkem: "it should be for the ones smn got wrong multiple times"): the Review card only holds words you missed
@@ -11598,44 +11805,10 @@ function hdReview() {   // missed words due now, and how many lanterns are lit: 
   return { n, due: D, total, lit: done.size, done: !n && done.size > 0, show: n > 0 || done.size > 0, M };
 }
 function hdOrder() {
-  const H = db.hotd, have = ['hotd', 'story']; if (hdReview().show) have.push('review');
+  const H = db.hotd, have = ['hotd', 'story'];
   const o = (H?.deck || (H?.top === 'story' ? ['story', 'hotd'] : ['hotd', 'story'])).filter(k => have.includes(k));
-  for (const k of have) if (!o.includes(k)) o.splice(k === 'review' ? Math.min(1, o.length) : o.length, 0, k);
+  for (const k of have) if (!o.includes(k)) o.splice(o.length, 0, k);
   return o;
-}
-function ReviewCard() {
-  const R = hdReview(), H = db.hotd, back = hdOrder()[0] !== 'review';
-  const k = Math.min(R.total, 5), lit = R.total ? Math.round(R.lit / R.total * k) : 0;   // up to 5 lanterns; past 5 words each stands for a share
-  const from = back || !H ? lit : Math.min(H.rvLit ?? 0, lit);   // lanterns lit since you last saw the card light up now
-  if (!back && H && H.rvLit !== lit) { H.rvLit = lit; save(); }
-  hdRvNew = lit - from;
-  const big = R.done ? (R.total <= 5 ? `All ${R.total} standing ✓` : 'All standing ✓')
-    : R.lit ? (R.total <= 5 ? `${R.n} more to stand up` : `${plural(R.n, 'word')} left`)
-    : R.total <= 5 ? `Stand ${R.n} daruma up` : `${plural(R.n, 'word')} to review`;
-  const tmr = R.n ? 0 : [...R.M.values()].filter(c => c.srs.due < dayStart(Date.now()) + 2 * DAY).length;
-  return `<section class="hd-card rev hd-story hd-review${R.n ? '' : ' done'}${back ? ' back' : ' front'}" id="hdReview" aria-label="Review: ${esc(big)}"${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="hd-lbl">Review</div>
-    <div class="hd-row"><div class="hd-txt"><div class="hd-rv-n">${big}</div></div></div>
-    ${R.n ? '<div class="rv-why">Words you missed more than once</div>' : ''}
-    ${R.n ? `<button class="btn hd-go" data-act="review-start">${I.refresh}${R.lit ? 'Keep going' : 'Review now'}</button>`
-      : `<div class="rv-sub">${tmr ? `${plural(tmr, 'word')} come${tmr === 1 ? 's' : ''} back tomorrow` : 'See you tomorrow'}</div>`}
-    ${rvLanterns(k, lit, from)}</section>`;
-}
-let hdRvNew = 0;   // how many lanterns the last drawn card is lighting up
-function rvLanterns(k, lit, from) {   // ShiKanji: k daruma on a shelf. A word you missed is a daruma lying on its side; reviewed, it rocks back up (七転び八起き: fall seven times, get up eight)
-  const W = 170, x = i => W - 18 - (k - 1 - i) * Math.min(40, (W - 52) / Math.max(1, k - 1));   // from the right edge, so they stay clear of the button
-  return `<svg class="rv-lns rv-dm" viewBox="0 0 ${W} 60" aria-hidden="true"><path class="rv-wire" d="M${Math.max(2, x(0) - 24)} 53H${W - 2}"/>${Array.from({ length: k }, (_, i) =>
-    `<g class="rv-ln${i < lit ? ' lit' : ''}${i < lit && i >= from ? ' new' : ''}" style="--d:${Math.max(0, i - from) * 220 + 250}ms" transform="translate(${x(i).toFixed(1)} 52)"><g class="dm">
-      <path class="body" d="M0-31C8.5-31 14-24 14-14.500C14-5 8.500 0 0 0S-14-5-14-14.500C-14-24-8.500-31 0-31Z"/>
-      <ellipse class="face" cx="0" cy="-17.500" rx="9.500" ry="7.800"/>
-      <path class="brow" d="M-7.500-21.500q3.200-2.400 6.300-.2M1.200-21.700q3.100-2.200 6.300.2"/>
-      <circle class="eye" cx="-4.200" cy="-17" r="1.900"/><circle class="eye" cx="4.200" cy="-17" r="1.900"/>
-      <path class="gold" d="M-5.500-5.500q5.500 3.200 11 0"/></g></g>`).join('')}</svg>`;
-}
-function hdSinkReview() {   // back from a review round with nothing left: the done card shows for a moment, then goes to the bottom
-  const H = db.hotd; if (!H || H.revSunk || !hdReview().done) return;
-  H.revSunk = true; save();
-  if (hdOrder()[0] === 'review') setTimeout(() => { if ($('#hdStack .front.hd-review')) hdRotate(1); }, 1400 + hdRvNew * 220);
 }
 function storyFirstLine(s) {   // the story's opening, as the Story time card shows it: your own words marked, furigana if switched on
   const on = furiOn(), out = [];
@@ -18119,7 +18292,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.7';
+const APP_VERSION = '0.4.8';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20505,6 +20678,14 @@ const A = {
   'read-finish': () => { rdStop(); finishSheet(); },
   'read-open': t => nav('#/read/' + t.dataset.id),
   'read-back': () => goBack('#/read'),
+  'rd-side': t => grSide(t.dataset.s),
+  'gr-lv': t => nav('#/grammar/' + t.dataset.lv),
+  'gr-note': t => { const g = grNote(t.dataset.id); if (g) nav(`#/grammar/${g.lv}/${g.n.id}`); },
+  'gr-done': t => { const id = t.dataset.id, G = gramDb(); if (!grNote(id)) return;
+    if (G.read[id]) delete G.read[id]; else { G.read[id] = Date.now(); LOG.add('grammar-learned', id); chime(); }
+    save(); t.outerHTML = grDoneBtn(id); },
+  'gr-go': t => { const g = grNote(t.dataset.id); if (!g) return; history.replaceState(history.state, '', `#/grammar/${g.lv}/${g.n.id}`); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },
+  'gr-back': () => goBack(S.gId ? `#/grammar/${S.gLv}` : '#/read'),
   'shelf-open': t => shelfOpen(t.dataset.zh),
   'shelf-now': () => { $('#app').scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   'read-done-ok': () => closeLayer(() => { riffleBook(S.readFrom); S.readFrom = null; if (rcState().ready) setTimeout(() => rcOpen(moments), stillMotion() ? 0 : 700); else moments(); }),

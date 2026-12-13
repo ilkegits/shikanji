@@ -8,6 +8,18 @@ newer ShiHanzi work over, merge three copies of `index.html` with `git merge-fil
 synced commit (the base), ShiHanzi now, and ShiKanji now. Then settle the clashes, re-apply the Japanese rules below
 to every newly arrived line, and update the commit named here.
 
+**Brought over by hand in ShiKanji 0.4.8 (2026-12-13):** ShiHanzi 3.45.312 to 3.45.323 only, which is the Review card
+leaving the daily deck and the Grammar half of the Read tab (moka2 commit `5e3227b`). The line above still names the last
+full merge.
+
+## Grammar notes
+
+The Read tab has a Stories | Grammar switch. The notes are data: `grammar/n5.json` to `grammar/n1.json`, one file per
+JLPT level, loaded when Grammar is opened. `tools/grammar/README.md` is the format (furigana in brackets, the
+"How it changes" table, colours, Watch out), `tools/grammar/syllabus.md` is the researched plan, and
+`node tools/grammar/check.mjs` must say `all good` before any change to the notes ships. Levels are stacked on a quiet
+rail with no progress, no route and no "Your level" tag (ilkem's choice in ShiHanzi). Never bring back the Review card.
+
 ## Which app ilkem means
 
 | App | Folder | Repo | Live at |

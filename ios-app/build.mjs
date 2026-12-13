@@ -14,7 +14,7 @@ const mod = (...p) => path.join(HERE, 'node_modules', ...p), out = (...p) => pat
 
 await rm(WWW, { recursive: true, force: true });
 await mkdir(out('vendor'), { recursive: true });
-for (const f of ['dict', 'icons', 'mascots', 'strokes', 'credits.html', 'version.json']) await cp(path.join(SITE, f), out(f), { recursive: true });
+for (const f of ['dict', 'grammar', 'icons', 'mascots', 'strokes', 'credits.html', 'version.json']) await cp(path.join(SITE, f), out(f), { recursive: true });
 
 // libraries
 await cp(mod('hanzi-writer/dist/hanzi-writer.min.js'), out('vendor/hanzi-writer.js'));

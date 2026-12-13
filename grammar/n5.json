@@ -1,0 +1,6935 @@
+{
+ "level": 1,
+ "name": "First sentences",
+ "sample": "これは本です",
+ "notes": [
+  {
+   "id": "n5-desu",
+   "title": "です: A is B",
+   "tag": "First sentences",
+   "rule": "<b>です</b> ends a polite sentence that says one thing is another: A は B です, 'A is B'. <b>は</b> (said <b>wa</b>) is a particle, a small word that marks the job of the word before it. Here it marks what the sentence is about. です changes to say 'is not', 'was' and 'was not'.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "x",
+     "Topic marker",
+     "",
+     "は",
+     "wa"
+    ],
+    [
+     "o",
+     "Noun",
+     "what it is"
+    ],
+    [
+     "v",
+     "Is",
+     "",
+     "です",
+     "desu"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "Is",
+     "Is not"
+    ],
+    "rows": [
+     [
+      "Now",
+      "学生[がくせい]<b>です</b>",
+      "学生[がくせい]<b>じゃありません</b>"
+     ],
+     [
+      "Past",
+      "学生[がくせい]<b>でした</b>",
+      "学生[がくせい]<b>じゃありませんでした</b>"
+     ]
+    ],
+    "note": "ではありません means the same as じゃありません. It is a little more formal and is common in writing."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "田中[たなか]",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa Tanaka desu.",
+     "en": "{w:I} {v:am} {o:Tanaka}."
+    },
+    {
+     "p": [
+      [
+       "山田[やまだ]さん",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "医者[いしゃ]",
+       "o"
+      ],
+      [
+       "じゃありません",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yamada-san wa isha ja arimasen.",
+     "en": "{w:Yamada} {v:is not} {o:a doctor}."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "アメリカ人[じん]",
+       "o"
+      ],
+      [
+       "ではありません",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa Amerikajin dewa arimasen.",
+     "en": "{w:I} {v:am not} {o:American}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "雨[あめ]",
+       "o"
+      ],
+      [
+       "でした",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa ame deshita.",
+     "en": "{w:Yesterday} {v:was} {o:rainy}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "休[やす]み",
+       "o"
+      ],
+      [
+       "じゃありませんでした",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa yasumi ja arimasendeshita.",
+     "en": "{w:Yesterday} {v:was not} {o:a day off}."
+    }
+   ],
+   "extra": {
+    "title": "No 'a', no 'the', no plural",
+    "text": "Japanese has no 'a' or 'the', and nouns do not change for more than one. です also stays the same for I, you, she and they. 学生[がくせい]です can be 'I am a student' or 'they are students'. The situation tells you which."
+   },
+   "watch": {
+    "no": [
+     "私[わたし]はです学生[がくせい]。"
+    ],
+    "yes": [
+     "私[わたし]は学生[がくせい]です。"
+    ],
+    "why": "In English 'am' and 'is' sit in the middle of the sentence. In Japanese です always comes at the very end."
+   },
+   "find": "は[^、。をにへ]{1,8}(です|でした|じゃありません|ではありません)"
+  },
+  {
+   "id": "n5-ka-questions",
+   "title": "Questions with か",
+   "tag": "First sentences",
+   "rule": "Add <b>か</b> to the end of a polite sentence and it becomes a question. The word order does not change. A question word such as 何[なに] (what) or どこ (where) sits in the place where the answer will go.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "Question word",
+     "何[なに], だれ, どこ"
+    ],
+    [
+     "v",
+     "Sentence end",
+     "です, ます"
+    ],
+    [
+     "x",
+     "Question",
+     "",
+     "か",
+     "ka"
+    ]
+   ],
+   "table": {
+    "title": "Question words",
+    "cols": [
+     "Word",
+     "Meaning",
+     "Example"
+    ],
+    "rows": [
+     [
+      "なに / なん",
+      "what",
+      "何[なん]ですか"
+     ],
+     [
+      "だれ",
+      "who",
+      "だれですか"
+     ],
+     [
+      "どこ",
+      "where",
+      "どこですか"
+     ],
+     [
+      "いつ",
+      "when",
+      "いつですか"
+     ],
+     [
+      "どう",
+      "how",
+      "どうですか"
+     ],
+     [
+      "どんな",
+      "what kind of",
+      "どんな本[ほん]"
+     ],
+     [
+      "いくら",
+      "how much",
+      "いくらですか"
+     ],
+     [
+      "どうして",
+      "why",
+      "どうしてですか"
+     ]
+    ],
+    "note": "なに is said なん before です and before counters such as 時[じ]: 何時[なんじ], 'what time'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "山田[やまだ]さん",
+       "w"
+      ],
+      [
+       "は学生[がくせい]",
+       ""
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "か",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yamada-san wa gakusei desu ka.",
+     "en": "{v:Is} {w:Yamada} a student{x:?}"
+    },
+    {
+     "p": [
+      [
+       "これ",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "何[なん]",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "か",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kore wa nan desu ka.",
+     "en": "{o:What} {v:is} {w:this}{x:?}"
+    },
+    {
+     "p": [
+      [
+       "あの人[ひと]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "だれ",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "か",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ano hito wa dare desu ka.",
+     "en": "{o:Who} {v:is} {w:that person}{x:?}"
+    },
+    {
+     "p": [
+      [
+       "トイレ",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "どこ",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "か",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Toire wa doko desu ka.",
+     "en": "{o:Where} {v:is} {w:the toilet}{x:?}"
+    },
+    {
+     "p": [
+      [
+       "何[なに]か",
+       "o"
+      ],
+      [
+       "飲[の]みます",
+       "v"
+      ],
+      [
+       "か",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nanika nomimasu ka.",
+     "en": "{v:Will you drink} {o:something}{x:?}"
+    }
+   ],
+   "extra": {
+    "title": "Something and nothing",
+    "text": "何[なに]か is 'something': 何[なに]か食[た]べますか, 'Will you eat something?' 何[なに]も with a ません verb is 'nothing': 何[なに]も食[た]べません, 'I will not eat anything.'"
+   },
+   "watch": {
+    "no": [
+     "何[なに]はこれですか。"
+    ],
+    "yes": [
+     "これは何[なん]ですか。"
+    ],
+    "why": "English moves the question word to the front. Japanese leaves it where the answer goes: これは本[ほん]です, これは何[なん]ですか."
+   },
+   "find": "(です|ます|ました|でした|ません)か[。？]"
+  },
+  {
+   "id": "n5-kore-sore-are",
+   "title": "これ・それ・あれ: this and that",
+   "tag": "First sentences",
+   "rule": "Japanese pointing words start in four ways: <b>こ</b> for near me, <b>そ</b> for near you, <b>あ</b> for away from both of us, and <b>ど</b> for 'which'. これ is 'this' standing alone, この needs a noun right after it, and ここ is 'here'.",
+   "pattern": [
+    [
+     "x",
+     "Pointing word",
+     "これ, この, ここ"
+    ],
+    [
+     "w",
+     "Noun",
+     "only after この"
+    ],
+    [
+     "o",
+     "What it is",
+     "a noun or a place"
+    ],
+    [
+     "v",
+     "Is",
+     "",
+     "です",
+     "desu"
+    ]
+   ],
+   "table": {
+    "title": "The four families",
+    "cols": [
+     "Near me",
+     "Near you",
+     "Over there",
+     "Which"
+    ],
+    "rows": [
+     [
+      "<b>こ</b>れ",
+      "<b>そ</b>れ",
+      "<b>あ</b>れ",
+      "<b>ど</b>れ"
+     ],
+     [
+      "<b>こ</b>の",
+      "<b>そ</b>の",
+      "<b>あ</b>の",
+      "<b>ど</b>の"
+     ],
+     [
+      "<b>こ</b>こ",
+      "<b>そ</b>こ",
+      "<b>あそ</b>こ",
+      "<b>ど</b>こ"
+     ],
+     [
+      "<b>こ</b>ちら",
+      "<b>そ</b>ちら",
+      "<b>あ</b>ちら",
+      "<b>ど</b>ちら"
+     ]
+    ],
+    "note": "Top to bottom: a thing by itself, before a noun, a place, and a direction. The last row is also a polite way to say 'here', 'this person' or 'where'. Only あそこ breaks the pattern."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "これ",
+       "x"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "お茶[ちゃ]",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kore wa ocha desu.",
+     "en": "{x:This} {v:is} {o:tea}."
+    },
+    {
+     "p": [
+      [
+       "その",
+       "x"
+      ],
+      [
+       "かばん",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "いくら",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Sono kaban wa ikura desu ka.",
+     "en": "{o:How much} {v:is} {x:that} {w:bag}?"
+    },
+    {
+     "p": [
+      [
+       "あの",
+       "x"
+      ],
+      [
+       "人[ひと]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "田中[たなか]さん",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ano hito wa Tanaka-san desu.",
+     "en": "{x:That} {w:person} over there {v:is} {o:Tanaka}."
+    },
+    {
+     "p": [
+      [
+       "銀行[ぎんこう]は",
+       ""
+      ],
+      [
+       "あそこ",
+       "x"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ginkō wa asoko desu.",
+     "en": "The bank {v:is} {x:over there}."
+    },
+    {
+     "p": [
+      [
+       "こちら",
+       "x"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "山田[やまだ]さん",
+       "o"
+      ],
+      [
+       "です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kochira wa Yamada-san desu.",
+     "en": "{x:This} {v:is} {o:Yamada}."
+    }
+   ],
+   "extra": {
+    "title": "Standing side by side",
+    "text": "When you and the listener are in the same spot, こ is for things close to both of you, そ for things a little way off, and あ for things far from you both."
+   },
+   "watch": {
+    "no": [
+     "これ本[ほん]はいくらですか。"
+    ],
+    "yes": [
+     "この本[ほん]はいくらですか。"
+    ],
+    "why": "English uses 'this' both alone and before a noun. Japanese splits the job: これ stands alone, and この must have a noun right after it."
+   },
+   "find": "(これ|それ|あれ)[はがをも]|(この|その|あの)[^う、。]|(ここ|そこ|あそこ|こちら|そちら|あちら)(は|が|に|で|へ|です)"
+  },
+  {
+   "id": "n5-no",
+   "title": "の: joining two nouns",
+   "tag": "First sentences",
+   "rule": "<b>の</b> joins two nouns, and the first one describes the second: 私[わたし]の本[ほん] is 'my book'. It can show the owner, the kind, the place or the group something belongs to. When the second noun is already clear you can leave it out: 私[わたし]のです, 'it is mine'.",
+   "pattern": [
+    [
+     "w",
+     "Describing noun",
+     "whose, what kind"
+    ],
+    [
+     "x",
+     "Joiner",
+     "",
+     "の",
+     "no"
+    ],
+    [
+     "o",
+     "Main noun",
+     "the thing itself"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "それは",
+       ""
+      ],
+      [
+       "田中[たなか]さん",
+       "w"
+      ],
+      [
+       "の",
+       "x"
+      ],
+      [
+       "車[くるま]",
+       "o"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Sore wa Tanaka-san no kuruma desu.",
+     "en": "That is {w:Tanaka}{x:'s} {o:car}."
+    },
+    {
+     "p": [
+      [
+       "これは",
+       ""
+      ],
+      [
+       "日本語[にほんご]",
+       "w"
+      ],
+      [
+       "の",
+       "x"
+      ],
+      [
+       "本[ほん]",
+       "o"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kore wa Nihongo no hon desu.",
+     "en": "This is {w:a Japanese} {o:book}."
+    },
+    {
+     "p": [
+      [
+       "東京[とうきょう]",
+       "w"
+      ],
+      [
+       "の",
+       "x"
+      ],
+      [
+       "大学[だいがく]",
+       "o"
+      ],
+      [
+       "へ行[い]きます。",
+       ""
+      ]
+     ],
+     "ro": "Tōkyō no daigaku e ikimasu.",
+     "en": "I am going to {o:a university} {x:in} {w:Tokyo}."
+    },
+    {
+     "p": [
+      [
+       "こちらは",
+       ""
+      ],
+      [
+       "会社[かいしゃ]",
+       "w"
+      ],
+      [
+       "の",
+       "x"
+      ],
+      [
+       "友[とも]だち",
+       "o"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kochira wa kaisha no tomodachi desu.",
+     "en": "This is {o:a friend} {x:from} {w:work}."
+    },
+    {
+     "p": [
+      [
+       "この",
+       ""
+      ],
+      [
+       "かさ",
+       "o"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "の",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kono kasa wa watashi no desu.",
+     "en": "This {o:umbrella} is {w:mine}."
+    }
+   ],
+   "extra": {
+    "title": "More than one の",
+    "text": "You can chain の. Each noun describes the one after it: 私[わたし]の友[とも]だちの名前[なまえ] is 'my friend's name'."
+   },
+   "watch": {
+    "no": [
+     "私[わたし]は先生[せんせい]の日本語[にほんご]です。"
+    ],
+    "yes": [
+     "私[わたし]は日本語[にほんご]の先生[せんせい]です。"
+    ],
+    "why": "'A teacher of Japanese' puts the main noun first. Japanese puts it last: the describing noun always comes before の. The wrong line says 'I am the teacher's Japanese'."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-arimasu-imasu",
+   "title": "あります・います: there is, I have",
+   "tag": "First sentences",
+   "rule": "<b>あります</b> says that a thing is there, and <b>います</b> says that a person or an animal is there. The small word <b>に</b> marks the place, and <b>が</b> marks the thing or person. Both verbs also mean 'have': 兄[あに]がいます, 'I have an older brother'.",
+   "pattern": [
+    [
+     "t",
+     "Place",
+     "where"
+    ],
+    [
+     "x",
+     "At",
+     "",
+     "に",
+     "ni"
+    ],
+    [
+     "w",
+     "Thing or person",
+     "what is there"
+    ],
+    [
+     "x",
+     "Marker",
+     "",
+     "が",
+     "ga"
+    ],
+    [
+     "v",
+     "Is there",
+     "",
+     "あります / います",
+     "arimasu / imasu"
+    ]
+   ],
+   "table": {
+    "title": "Where exactly",
+    "cols": [
+     "Word",
+     "Meaning",
+     "Example"
+    ],
+    "rows": [
+     [
+      "上[うえ]",
+      "on, above",
+      "いすの上[うえ]"
+     ],
+     [
+      "下[した]",
+      "under",
+      "いすの下[した]"
+     ],
+     [
+      "中[なか]",
+      "inside",
+      "かばんの中[なか]"
+     ],
+     [
+      "前[まえ]",
+      "in front of",
+      "駅[えき]の前[まえ]"
+     ],
+     [
+      "後[うし]ろ",
+      "behind",
+      "駅[えき]の後[うし]ろ"
+     ],
+     [
+      "となり",
+      "next to",
+      "駅[えき]のとなり"
+     ]
+    ],
+    "note": "Say the landmark first, then の, then the position word, then に: いすの下[した]にあります, 'it is under the chair'."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "つくえの上[うえ]",
+       "t"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "本[ほん]",
+       "w"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "あります",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tsukue no ue ni hon ga arimasu.",
+     "en": "{v:There is} {w:a book} {t:on the desk}."
+    },
+    {
+     "p": [
+      [
+       "公園[こうえん]",
+       "t"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "子[こ]ども",
+       "w"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "います",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kōen ni kodomo ga imasu.",
+     "en": "{v:There are} {w:children} {t:in the park}."
+    },
+    {
+     "p": [
+      [
+       "銀行[ぎんこう]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "駅[えき]の前[まえ]",
+       "t"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "あります",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ginkō wa eki no mae ni arimasu.",
+     "en": "{w:The bank} {v:is} {t:in front of the station}."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]は",
+       ""
+      ],
+      [
+       "兄[あに]",
+       "w"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "います",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa ani ga imasu.",
+     "en": "I {v:have} {w:an older brother}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]は",
+       ""
+      ],
+      [
+       "時間[じかん]",
+       "w"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "ありません",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa jikan ga arimasen.",
+     "en": "I {v:do not have} {w:time} today."
+    }
+   ],
+   "extra": {
+    "title": "Two word orders",
+    "text": "Place に thing が あります tells someone what is in a place. Thing は place に あります tells where a known thing is: 本[ほん]はつくえの上[うえ]にあります, 'the book is on the desk'."
+   },
+   "watch": {
+    "no": [
+     "犬[いぬ]があります。"
+    ],
+    "yes": [
+     "犬[いぬ]がいます。"
+    ],
+    "why": "English uses 'there is' for everything. Japanese asks whether it is alive and moves by itself: people and animals take います, things and plants take あります."
+   },
+   "find": "(が|に|は|も)(あり|い)(ます|ません|ました)"
+  },
+  {
+   "id": "n5-masu",
+   "title": "ます: polite verbs",
+   "tag": "Verbs: polite form",
+   "rule": "<b>ます</b> is the polite ending of a verb, the action word, and the verb comes last in the sentence. One form covers both 'do' and 'will do'. Change the ending to say 'do not', 'did' and 'did not'.",
+   "pattern": [
+    [
+     "t",
+     "Time",
+     "今日[きょう], 毎朝[まいあさ]"
+    ],
+    [
+     "o",
+     "Thing",
+     "what"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "読[よ]み, 行[い]き"
+    ],
+    [
+     "x",
+     "Polite ending",
+     "",
+     "ます",
+     "masu"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "Yes",
+     "No"
+    ],
+    "rows": [
+     [
+      "Now, future",
+      "行[い]き<b>ます</b>",
+      "行[い]き<b>ません</b>"
+     ],
+     [
+      "Past",
+      "行[い]き<b>ました</b>",
+      "行[い]き<b>ませんでした</b>"
+     ]
+    ],
+    "note": "The front part (行[い]き) stays as it is. Only the ending changes."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "毎朝[まいあさ]",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "新聞[しんぶん]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "読[よ]み",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Maiasa, shinbun o yomimasu.",
+     "en": "{t:Every morning} I {v:read} {o:the newspaper}."
+    },
+    {
+     "p": [
+      [
+       "明日[あした]",
+       "t"
+      ],
+      [
+       "、友[とも]だちに",
+       ""
+      ],
+      [
+       "会[あ]い",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ashita, tomodachi ni aimasu.",
+     "en": "{t:Tomorrow} I {x:will} {v:meet} a friend."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]は",
+       ""
+      ],
+      [
+       "お酒[さけ]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "飲[の]み",
+       "v"
+      ],
+      [
+       "ません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa osake o nomimasen.",
+     "en": "My father {x:does not} {v:drink} {o:alcohol}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]",
+       "t"
+      ],
+      [
+       "カレー",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "作[つく]り",
+       "v"
+      ],
+      [
+       "ました",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō karē o tsukurimashita.",
+     "en": "{t:Yesterday} I {v:made} {o:curry}."
+    },
+    {
+     "p": [
+      [
+       "今朝[けさ]",
+       "t"
+      ],
+      [
+       "は何[なに]も",
+       ""
+      ],
+      [
+       "食[た]べ",
+       "v"
+      ],
+      [
+       "ませんでした",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kesa wa nanimo tabemasendeshita.",
+     "en": "{t:This morning} I {x:did not} {v:eat} anything."
+    }
+   ],
+   "extra": {
+    "title": "Who is doing it?",
+    "text": "ます is the same for I, you, he, she and they, and the 'who' is often left out. 行[い]きます can be 'I will go' or 'she goes'. The situation tells you which."
+   },
+   "watch": {
+    "no": [
+     "明日[あした]行[い]きますです。",
+     "昨日[きのう]行[い]きますでした。"
+    ],
+    "yes": [
+     "明日[あした]行[い]きます。",
+     "昨日[きのう]行[い]きました。"
+    ],
+    "why": "ます is already polite, so no です goes after it. And the past is made by changing ます itself to ました, not by adding でした."
+   },
+   "find": "(ます|ません|ました)(でした)?[。、か]"
+  },
+  {
+   "id": "n5-verb-groups",
+   "title": "Dictionary form and the three verb groups",
+   "tag": "Verbs: polite form",
+   "rule": "The <b>dictionary form</b> is the plain form of a verb, the one you look up, and it always ends in an u sound. Verbs come in three groups, and the group decides how to make ます and every later form: <b>る-verbs</b> drop る, <b>う-verbs</b> change the last u sound to an i sound, and two verbs are irregular.",
+   "pattern": [
+    [
+     "o",
+     "Thing",
+     "what"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "書[か]く becomes 書[か]き"
+    ],
+    [
+     "x",
+     "Polite ending",
+     "",
+     "ます",
+     "masu"
+    ]
+   ],
+   "table": {
+    "title": "How to make ます",
+    "cols": [
+     "Group",
+     "Dictionary",
+     "ます form"
+    ],
+    "rows": [
+     [
+      "る-verb",
+      "食[た]べ<b>る</b>",
+      "食[た]べ<b>ます</b>"
+     ],
+     [
+      "う-verb",
+      "買[か]<b>う</b>",
+      "買[か]<b>い</b>ます"
+     ],
+     [
+      "う-verb",
+      "書[か]<b>く</b>",
+      "書[か]<b>き</b>ます"
+     ],
+     [
+      "う-verb",
+      "泳[およ]<b>ぐ</b>",
+      "泳[およ]<b>ぎ</b>ます"
+     ],
+     [
+      "う-verb",
+      "話[はな]<b>す</b>",
+      "話[はな]<b>し</b>ます"
+     ],
+     [
+      "う-verb",
+      "待[ま]<b>つ</b>",
+      "待[ま]<b>ち</b>ます"
+     ],
+     [
+      "う-verb",
+      "遊[あそ]<b>ぶ</b>",
+      "遊[あそ]<b>び</b>ます"
+     ],
+     [
+      "う-verb",
+      "飲[の]<b>む</b>",
+      "飲[の]<b>み</b>ます"
+     ],
+     [
+      "う-verb",
+      "帰[かえ]<b>る</b>",
+      "帰[かえ]<b>り</b>ます"
+     ],
+     [
+      "Irregular",
+      "する, 来[く]る",
+      "します, 来[き]ます"
+     ]
+    ],
+    "note": "る-verbs just drop る. う-verbs move the last sound from the u row to the i row: く to き, む to み. 死[し]ぬ (to die), the only verb in ぬ, becomes 死[し]にます."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "朝[あさ]ごはん",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "食[た]べ",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Asagohan o tabemasu.",
+     "en": "I {v:eat} {o:breakfast}."
+    },
+    {
+     "p": [
+      [
+       "友[とも]だちに",
+       ""
+      ],
+      [
+       "手紙[てがみ]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "書[か]き",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tomodachi ni tegami o kakimasu.",
+     "en": "I {v:write} {o:a letter} to a friend."
+    },
+    {
+     "p": [
+      [
+       "六時[ろくじ]にうちへ",
+       ""
+      ],
+      [
+       "帰[かえ]り",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Rokuji ni uchi e kaerimasu.",
+     "en": "I {x:will} {v:go home} at six."
+    },
+    {
+     "p": [
+      [
+       "うちで",
+       ""
+      ],
+      [
+       "日本語[にほんご]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "勉強[べんきょう]し",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Uchi de Nihongo o benkyō shimasu.",
+     "en": "I {v:study} {o:Japanese} at home."
+    },
+    {
+     "p": [
+      [
+       "また",
+       ""
+      ],
+      [
+       "来[き]",
+       "v"
+      ],
+      [
+       "ます",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Mata kimasu.",
+     "en": "I {x:will} {v:come} again."
+    }
+   ],
+   "extra": {
+    "title": "Which group is it?",
+    "text": "If the dictionary form ends in る with an i or e sound before it (食[た]べる, 見[み]る), it is almost always a る-verb. Every other verb is an う-verb. The only irregular verbs are する (do) and 来[く]る (come). Some books call the groups 1 (う), 2 (る) and 3."
+   },
+   "watch": {
+    "no": [
+     "うちに帰[かえ]ます。"
+    ],
+    "yes": [
+     "うちに帰[かえ]ります。"
+    ],
+    "why": "A few verbs look like る-verbs but are う-verbs: 帰[かえ]る (go home), 入[はい]る (enter), 切[き]る (cut), 知[し]る (know), 走[はし]る (run). They keep the r sound: 帰[かえ]ります, 入[はい]ります."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-mashou-masenka",
+   "title": "ましょう・ませんか: let's, won't you",
+   "tag": "Verbs: polite form",
+   "rule": "Swap ます for <b>ませんか</b> to invite someone ('would you like to…?'), for <b>ましょう</b> to say 'let us', and for <b>ましょうか</b> to offer help ('shall I…?') or to ask 'shall we…?'. ませんか is the softer invitation, because it leaves the other person room to say no.",
+   "pattern": [
+    [
+     "o",
+     "Thing",
+     "what"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "行[い]き, 食[た]べ"
+    ],
+    [
+     "x",
+     "Invite or offer",
+     "",
+     "ませんか / ましょう",
+     "masen ka / mashō"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "いっしょに",
+       ""
+      ],
+      [
+       "昼[ひる]ごはん",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "食[た]べ",
+       "v"
+      ],
+      [
+       "ませんか",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Issho ni hirugohan o tabemasen ka.",
+     "en": "{x:Would you like to} {v:eat} {o:lunch} together?"
+    },
+    {
+     "p": [
+      [
+       "三時[さんじ]に駅[えき]で",
+       ""
+      ],
+      [
+       "会[あ]い",
+       "v"
+      ],
+      [
+       "ましょう",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sanji ni eki de aimashō.",
+     "en": "{x:Let us} {v:meet} at the station at three."
+    },
+    {
+     "p": [
+      [
+       "少[すこ]し",
+       ""
+      ],
+      [
+       "休[やす]み",
+       "v"
+      ],
+      [
+       "ましょう",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sukoshi yasumimashō.",
+     "en": "{x:Let us} {v:rest} a little."
+    },
+    {
+     "p": [
+      [
+       "荷物[にもつ]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "持[も]ち",
+       "v"
+      ],
+      [
+       "ましょうか",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nimotsu o mochimashō ka.",
+     "en": "{x:Shall I} {v:carry} {o:your bags}?"
+    },
+    {
+     "p": [
+      [
+       "日曜日[にちようび]に",
+       ""
+      ],
+      [
+       "テニス",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "し",
+       "v"
+      ],
+      [
+       "ませんか",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nichiyōbi ni tenisu o shimasen ka.",
+     "en": "{x:Would you like to} {v:play} {o:tennis} on Sunday?"
+    }
+   ],
+   "extra": {
+    "title": "Saying yes and no",
+    "text": "To accept, say いいですね or ええ、行[い]きましょう. To turn someone down gently, say すみません、ちょっと… and let the sentence trail off. A flat 'no' sounds hard."
+   },
+   "watch": {
+    "no": [
+     "いっしょに行[い]きたいですか。"
+    ],
+    "yes": [
+     "いっしょに行[い]きませんか。"
+    ],
+    "why": "'Do you want to…?' is an invitation in English. In Japanese, asking about someone's wants with たい (the next note) can sound nosy and is not an invitation. Invite with ませんか."
+   },
+   "find": "ましょう|ませんか"
+  },
+  {
+   "id": "n5-tai-hoshii",
+   "title": "たい・ほしい: I want",
+   "tag": "Verbs: polite form",
+   "rule": "To say you want to do something, swap ます for <b>たい</b>: 食[た]べます becomes 食[た]べたい. To say you want a thing, use <b>ほしい</b> and mark the thing with が. Add です to be polite.",
+   "pattern": [
+    [
+     "o",
+     "Thing",
+     "what you want"
+    ],
+    [
+     "v",
+     "Verb stem",
+     "行[い]き, 食[た]べ"
+    ],
+    [
+     "x",
+     "Want to",
+     "",
+     "たい",
+     "tai"
+    ]
+   ],
+   "table": {
+    "title": "How they change",
+    "cols": [
+     "",
+     "Want to go",
+     "Want a thing"
+    ],
+    "rows": [
+     [
+      "Now",
+      "行[い]き<b>たい</b>です",
+      "<b>ほしい</b>です"
+     ],
+     [
+      "Not",
+      "行[い]き<b>たくない</b>です",
+      "<b>ほしくない</b>です"
+     ],
+     [
+      "Past",
+      "行[い]き<b>たかった</b>です",
+      "<b>ほしかった</b>です"
+     ],
+     [
+      "Past, not",
+      "行[い]き<b>たくなかった</b>です",
+      "<b>ほしくなかった</b>です"
+     ]
+    ],
+    "note": "Both change their endings like describing words that end in い. With たい the thing can take を or が. With ほしい it takes が."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "冷[つめ]たい水[みず]",
+       "o"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "飲[の]み",
+       "v"
+      ],
+      [
+       "たい",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Tsumetai mizu ga nomitai desu.",
+     "en": "I {x:want to} {v:drink} {o:cold water}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]は",
+       ""
+      ],
+      [
+       "勉強[べんきょう]し",
+       "v"
+      ],
+      [
+       "たくない",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa benkyō shitakunai desu.",
+     "en": "I {x:do not want to} {v:study} today."
+    },
+    {
+     "p": [
+      [
+       "新[あたら]しいかばん",
+       "o"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "ほしい",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Atarashii kaban ga hoshii desu.",
+     "en": "I {x:want} {o:a new bag}."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]も",
+       ""
+      ],
+      [
+       "行[い]き",
+       "v"
+      ],
+      [
+       "たかった",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Watashi mo ikitakatta desu.",
+     "en": "I {x:wanted to} {v:go} too."
+    },
+    {
+     "p": [
+      [
+       "何[なに]",
+       "o"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "食[た]べ",
+       "v"
+      ],
+      [
+       "たい",
+       "x"
+      ],
+      [
+       "ですか。",
+       ""
+      ]
+     ],
+     "ro": "Nani ga tabetai desu ka.",
+     "en": "{o:What} do you {x:want to} {v:eat}?"
+    }
+   ],
+   "extra": {
+    "title": "Only your own wants",
+    "text": "たい and ほしい are for your own feelings, or for asking 'you'. You cannot look inside another person, so do not say 田中[たなか]さんは行[い]きたいです. How to talk about what other people want comes at N4."
+   },
+   "watch": {
+    "no": [
+     "すしを食[た]べほしいです。"
+    ],
+    "yes": [
+     "すしを食[た]べたいです。"
+    ],
+    "why": "English uses 'want' for things and for actions. Japanese splits them: ほしい is only for a thing (すしがほしいです), and wanting to do something is always the verb with たい."
+   },
+   "find": "[^冷っか](たいです|たいん|たくない|たくありません|たかった)|ほし(い|く|かった)"
+  },
+  {
+   "id": "n5-wa-ga",
+   "title": "は and が",
+   "tag": "Particles",
+   "rule": "<b>は</b> and <b>が</b> are particles: small words that mark the job of the word before them. <b>は</b> (said wa) marks the topic, something already known, and the news comes after it. <b>が</b> points at the new or asked-about thing, so question words such as だれ and 何[なに] take が.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "known already"
+    ],
+    [
+     "x",
+     "Topic marker",
+     "",
+     "は",
+     "wa"
+    ],
+    [
+     "o",
+     "New thing",
+     "the news, the answer"
+    ],
+    [
+     "x",
+     "New-info marker",
+     "",
+     "が",
+     "ga"
+    ],
+    [
+     "v",
+     "What you say",
+     "verb, describing word"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "父[ちち]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "医者[いしゃ]です",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa isha desu.",
+     "en": "{w:My father} {v:is a doctor}."
+    },
+    {
+     "p": [
+      [
+       "だれ",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "来[き]ます",
+       "v"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Dare ga kimasu ka.",
+     "en": "{o:Who} {v:is coming}?"
+    },
+    {
+     "p": [
+      [
+       "山田[やまだ]さん",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "来[き]ます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yamada-san ga kimasu.",
+     "en": "{o:Yamada} {v:is coming}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "天気[てんき]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "いいです",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa tenki ga ii desu.",
+     "en": "{o:The weather} {v:is nice} {w:today}."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "は",
+       "x"
+      ],
+      [
+       "日本語[にほんご]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "少[すこ]し",
+       ""
+      ],
+      [
+       "わかります",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa Nihongo ga sukoshi wakarimasu.",
+     "en": "{w:I} {v:understand} {o:Japanese} a little."
+    }
+   ],
+   "extra": {
+    "title": "は for contrast",
+    "text": "は can also set two things side by side: 肉[にく]は食[た]べます。魚[さかな]は食[た]べません。'Meat I eat. Fish I do not.' A は where you expect を or が often hints 'this one, but not the other'."
+   },
+   "watch": {
+    "no": [
+     "だれは来[き]ますか。",
+     "日本語[にほんご]をわかります。"
+    ],
+    "yes": [
+     "だれが来[き]ますか。",
+     "日本語[にほんご]がわかります。"
+    ],
+    "why": "A question word asks for something not yet known, so it can never be the topic: it takes が, and so does the answer. Some words also take が where English expects を: わかります, あります, ほしい, 好[す]き (like), 上手[じょうず] (good at)."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-wo",
+   "title": "を: the thing you act on",
+   "tag": "Particles",
+   "rule": "<b>を</b> marks the thing an action is done to: 水[みず]を飲[の]みます, 'I drink water'. It is a particle, a small word that marks the job of the word before it, and it is said <b>o</b>. The order is the thing, then を, then the verb.",
+   "pattern": [
+    [
+     "o",
+     "Thing",
+     "what"
+    ],
+    [
+     "x",
+     "Marks the thing",
+     "",
+     "を",
+     "o"
+    ],
+    [
+     "v",
+     "Verb",
+     "the action"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "よく",
+       ""
+      ],
+      [
+       "音楽[おんがく]",
+       "o"
+      ],
+      [
+       "を",
+       "x"
+      ],
+      [
+       "聞[き]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yoku ongaku o kikimasu.",
+     "en": "I often {v:listen to} {o:music}."
+    },
+    {
+     "p": [
+      [
+       "何[なに]",
+       "o"
+      ],
+      [
+       "を",
+       "x"
+      ],
+      [
+       "買[か]います",
+       "v"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Nani o kaimasu ka.",
+     "en": "{o:What} will you {v:buy}?"
+    },
+    {
+     "p": [
+      [
+       "弟[おとうと]は",
+       ""
+      ],
+      [
+       "肉[にく]",
+       "o"
+      ],
+      [
+       "を",
+       "x"
+      ],
+      [
+       "食[た]べません",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Otōto wa niku o tabemasen.",
+     "en": "My little brother {v:does not eat} {o:meat}."
+    },
+    {
+     "p": [
+      [
+       "京都[きょうと]で",
+       ""
+      ],
+      [
+       "写真[しゃしん]",
+       "o"
+      ],
+      [
+       "を",
+       "x"
+      ],
+      [
+       "とりました",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyōto de shashin o torimashita.",
+     "en": "I {v:took} {o:photos} in Kyoto."
+    },
+    {
+     "p": [
+      [
+       "犬[いぬ]と",
+       ""
+      ],
+      [
+       "公園[こうえん]",
+       "o"
+      ],
+      [
+       "を",
+       "x"
+      ],
+      [
+       "歩[ある]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Inu to kōen o arukimasu.",
+     "en": "I {v:walk} {x:through} {o:the park} with my dog."
+    }
+   ],
+   "extra": {
+    "title": "Two more things about を",
+    "text": "With verbs of moving, を marks the place you pass through: 公園[こうえん]を歩[ある]きます, 'I walk through the park'. And in casual speech を is often dropped: コーヒー、飲[の]みますか."
+   },
+   "watch": {
+    "no": [
+     "友[とも]だちを会[あ]います。"
+    ],
+    "yes": [
+     "友[とも]だちに会[あ]います。"
+    ],
+    "why": "In English you 'meet a friend', so を feels right. But a few verbs take に instead: 会[あ]います (meet) and 乗[の]ります (ride), as in バスに乗[の]ります."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-ni-e-de",
+   "title": "に・へ・で: where and when",
+   "tag": "Particles",
+   "rule": "<b>に</b> marks a point: a time (七時[しちじ]に), a destination (学校[がっこう]に) or the place where something is. <b>で</b> marks the place where an action happens, or the tool or transport you use (バスで, 'by bus'). <b>へ</b>, said <b>e</b>, marks a direction and can replace に with 行[い]きます and 来[き]ます.",
+   "pattern": [
+    [
+     "t",
+     "Time or place",
+     "七時[しちじ], 駅[えき], バス"
+    ],
+    [
+     "x",
+     "Marker",
+     "",
+     "に / へ / で",
+     "ni / e / de"
+    ],
+    [
+     "v",
+     "Verb",
+     "行[い]きます, 食[た]べます"
+    ]
+   ],
+   "table": {
+    "title": "Which one to use",
+    "cols": [
+     "Word",
+     "Job",
+     "Example"
+    ],
+    "rows": [
+     [
+      "に",
+      "a time",
+      "七時[しちじ]<b>に</b>起[お]きます"
+     ],
+     [
+      "に",
+      "a destination",
+      "駅[えき]<b>に</b>行[い]きます"
+     ],
+     [
+      "に",
+      "where it is",
+      "ここ<b>に</b>あります"
+     ],
+     [
+      "へ",
+      "a direction",
+      "日本[にほん]<b>へ</b>行[い]きます"
+     ],
+     [
+      "で",
+      "where you act",
+      "うち<b>で</b>食[た]べます"
+     ],
+     [
+      "で",
+      "tool, transport",
+      "バス<b>で</b>行[い]きます"
+     ]
+    ],
+    "note": "Clock times and dates take に. Words like 今日[きょう], 明日[あした] and 毎日[まいにち] do not."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "私[わたし]は",
+       ""
+      ],
+      [
+       "七時[しちじ]",
+       "t"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "起[お]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa shichiji ni okimasu.",
+     "en": "I {v:get up} {x:at} {t:seven}."
+    },
+    {
+     "p": [
+      [
+       "来週[らいしゅう]、",
+       ""
+      ],
+      [
+       "京都[きょうと]",
+       "t"
+      ],
+      [
+       "へ",
+       "x"
+      ],
+      [
+       "行[い]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Raishū, Kyōto e ikimasu.",
+     "en": "Next week I {v:am going} {x:to} {t:Kyoto}."
+    },
+    {
+     "p": [
+      [
+       "図書館[としょかん]",
+       "t"
+      ],
+      [
+       "で",
+       "x"
+      ],
+      [
+       "本[ほん]を",
+       ""
+      ],
+      [
+       "読[よ]みます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Toshokan de hon o yomimasu.",
+     "en": "I {v:read} books {x:in} {t:the library}."
+    },
+    {
+     "p": [
+      [
+       "電車[でんしゃ]",
+       "t"
+      ],
+      [
+       "で",
+       "x"
+      ],
+      [
+       "会社[かいしゃ]",
+       "t"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "行[い]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Densha de kaisha ni ikimasu.",
+     "en": "I {v:go} {x:to} {t:work} {x:by} {t:train}."
+    },
+    {
+     "p": [
+      [
+       "デパート",
+       "t"
+      ],
+      [
+       "へ",
+       "x"
+      ],
+      [
+       "くつを",
+       ""
+      ],
+      [
+       "買[か]い",
+       "v"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "行[い]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Depāto e kutsu o kai ni ikimasu.",
+     "en": "I {v:am going} {x:to} {t:the department store} {x:to} {v:buy} shoes."
+    }
+   ],
+   "extra": {
+    "title": "Going to do something",
+    "text": "A verb stem (the verb without ます) plus に and 行[い]きます means 'go to do': 買[か]いに行[い]きます, 'go to buy'. It works with 来[き]ます too: 食[た]べに来[き]ます, 'come to eat'."
+   },
+   "watch": {
+    "no": [
+     "図書館[としょかん]に勉強[べんきょう]します。"
+    ],
+    "yes": [
+     "図書館[としょかん]で勉強[べんきょう]します。"
+    ],
+    "why": "English says 'in' or 'at' for both. Japanese asks what happens there: に when something simply is there (図書館[としょかん]にいます), で when an action takes place there."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-mo-to-ya",
+   "title": "も・と・や: too, and, with",
+   "tag": "Particles",
+   "rule": "<b>も</b> means 'too' and takes the place of は, が or を. <b>と</b> joins nouns into a complete list ('A and B') and also means 'together with' a person. <b>や</b> joins nouns as well, but gives only some examples: 'A, B and so on'.",
+   "pattern": [
+    [
+     "w",
+     "Noun",
+     "A, or a person"
+    ],
+    [
+     "x",
+     "Marker",
+     "",
+     "も / と / や",
+     "mo / to / ya"
+    ],
+    [
+     "o",
+     "Second noun",
+     "B"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "も",
+       "x"
+      ],
+      [
+       "学生[がくせい]です。",
+       ""
+      ]
+     ],
+     "ro": "Watashi mo gakusei desu.",
+     "en": "{w:I} am a student {x:too}."
+    },
+    {
+     "p": [
+      [
+       "これ",
+       "w"
+      ],
+      [
+       "も",
+       "x"
+      ],
+      [
+       "ください。",
+       ""
+      ]
+     ],
+     "ro": "Kore mo kudasai.",
+     "en": "{w:This one} {x:too}, please."
+    },
+    {
+     "p": [
+      [
+       "パン",
+       "w"
+      ],
+      [
+       "と",
+       "x"
+      ],
+      [
+       "たまご",
+       "o"
+      ],
+      [
+       "を食[た]べました。",
+       ""
+      ]
+     ],
+     "ro": "Pan to tamago o tabemashita.",
+     "en": "I ate {w:bread} {x:and} {o:eggs}."
+    },
+    {
+     "p": [
+      [
+       "日曜日[にちようび]に",
+       ""
+      ],
+      [
+       "母[はは]",
+       "w"
+      ],
+      [
+       "と",
+       "x"
+      ],
+      [
+       "買[か]い物[もの]をしました。",
+       ""
+      ]
+     ],
+     "ro": "Nichiyōbi ni haha to kaimono o shimashita.",
+     "en": "On Sunday I went shopping {x:with} {w:my mother}."
+    },
+    {
+     "p": [
+      [
+       "かばんの中[なか]に",
+       ""
+      ],
+      [
+       "本[ほん]",
+       "w"
+      ],
+      [
+       "や",
+       "x"
+      ],
+      [
+       "ペン",
+       "o"
+      ],
+      [
+       "があります。",
+       ""
+      ]
+     ],
+     "ro": "Kaban no naka ni hon ya pen ga arimasu.",
+     "en": "There are {w:books}, {o:pens} {x:and so on} in my bag."
+    }
+   ],
+   "extra": {
+    "title": "など: and so on",
+    "text": "After a list with や you can add など, 'and so on': 本[ほん]やペンなどがあります. It makes the 'these are only examples' feeling clearer."
+   },
+   "watch": {
+    "no": [
+     "本[ほん]を読[よ]みましたと寝[ね]ました。"
+    ],
+    "yes": [
+     "本[ほん]を読[よ]みました。そして寝[ね]ました。"
+    ],
+    "why": "English 'and' joins anything. と only joins nouns. To join two actions, start a new sentence with そして ('and'), or use the て-form that comes later in N5."
+   },
+   "find": null
+  },
+  {
+   "id": "n5-kara-made",
+   "title": "から・まで: from… until",
+   "tag": "Particles",
+   "rule": "<b>から</b> marks where or when something starts, and <b>まで</b> marks where or when it ends. Both come after the time or place, not before it: 九時[くじ]から is 'from nine', 駅[えき]まで is 'as far as the station'. Use them together or one at a time.",
+   "pattern": [
+    [
+     "t",
+     "Start",
+     "time or place"
+    ],
+    [
+     "x",
+     "From",
+     "",
+     "から",
+     "kara"
+    ],
+    [
+     "t",
+     "End",
+     "time or place"
+    ],
+    [
+     "x",
+     "Until, to",
+     "",
+     "まで",
+     "made"
+    ],
+    [
+     "v",
+     "Verb",
+     "what happens"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "銀行[ぎんこう]は",
+       ""
+      ],
+      [
+       "九時[くじ]",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "三時[さんじ]",
+       "t"
+      ],
+      [
+       "まで",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Ginkō wa kuji kara sanji made desu.",
+     "en": "The bank is open {x:from} {t:nine} {x:to} {t:three}."
+    },
+    {
+     "p": [
+      [
+       "うち",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "駅[えき]",
+       "t"
+      ],
+      [
+       "まで",
+       "x"
+      ],
+      [
+       "歩[ある]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Uchi kara eki made arukimasu.",
+     "en": "I {v:walk} {x:from} {t:home} {x:to} {t:the station}."
+    },
+    {
+     "p": [
+      [
+       "夏休[なつやす]みは",
+       ""
+      ],
+      [
+       "七月[しちがつ]",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Natsuyasumi wa shichigatsu kara desu.",
+     "en": "The summer holiday runs {x:from} {t:July}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]は",
+       ""
+      ],
+      [
+       "十二時[じゅうにじ]",
+       "t"
+      ],
+      [
+       "まで",
+       "x"
+      ],
+      [
+       "勉強[べんきょう]しました",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa jūniji made benkyō shimashita.",
+     "en": "Yesterday I {v:studied} {x:until} {t:twelve}."
+    },
+    {
+     "p": [
+      [
+       "仕事[しごと]は",
+       ""
+      ],
+      [
+       "何時[なんじ]",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "何時[なんじ]",
+       "t"
+      ],
+      [
+       "まで",
+       "x"
+      ],
+      [
+       "ですか。",
+       ""
+      ]
+     ],
+     "ro": "Shigoto wa nanji kara nanji made desu ka.",
+     "en": "{x:From} {t:what time} {x:until} {t:what time} do you work?"
+    }
+   ],
+   "extra": {
+    "title": "Where you are from",
+    "text": "から also tells where a person or thing comes from: アメリカから来[き]ました, 'I am from America' (word for word, 'I came from America')."
+   },
+   "watch": {
+    "no": [
+     "から九時[くじ]まで五時[ごじ]です。"
+    ],
+    "yes": [
+     "九時[くじ]から五時[ごじ]までです。"
+    ],
+    "why": "English puts 'from' and 'to' before the time. In Japanese から and まで come after the word they belong to, like all of these small marking words."
+   },
+   "find": "から[^、。]{1,10}まで|[時分日月年]から|[時分日月年駅]まで"
+  },
+  {
+   "id": "n5-i-adjectives",
+   "title": "い-adjectives (describing words)",
+   "tag": "Describing words",
+   "rule": "い-adjectives are describing words that end in <b>い</b>, and they change that ending themselves to say 'not' or to talk about the past. <b>です</b> after them only adds politeness and never changes. Before a noun they go straight in front: 高[たか]い本[ほん], 'an expensive book'.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "Stem",
+     "高[たか], おいし"
+    ],
+    [
+     "x",
+     "Ending",
+     "い, くない, かった"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "High, expensive",
+     "Good"
+    ],
+    "rows": [
+     [
+      "Is",
+      "高[たか]<b>い</b>",
+      "い<b>い</b>"
+     ],
+     [
+      "Is not",
+      "高[たか]<b>くない</b>",
+      "<b>よくない</b>"
+     ],
+     [
+      "Was",
+      "高[たか]<b>かった</b>",
+      "<b>よかった</b>"
+     ],
+     [
+      "Was not",
+      "高[たか]<b>くなかった</b>",
+      "<b>よくなかった</b>"
+     ],
+     [
+      "Linking: and",
+      "高[たか]<b>くて</b>",
+      "<b>よくて</b>"
+     ],
+     [
+      "Adverb (-ly)",
+      "高[たか]<b>く</b>",
+      "<b>よく</b>"
+     ]
+    ],
+    "note": "Add です to the first four to be polite: 高[たか]くないです. いい is the one exception: every form but the first starts with よ."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "この時計[とけい]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "とても",
+       ""
+      ],
+      [
+       "高[たか]",
+       "v"
+      ],
+      [
+       "い",
+       "x"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono tokei wa totemo takai desu.",
+     "en": "{w:This watch} {x:is} very {v:expensive}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "あまり",
+       ""
+      ],
+      [
+       "寒[さむ]",
+       "v"
+      ],
+      [
+       "くない",
+       "x"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa amari samukunai desu.",
+     "en": "{w:Today} {x:is not} very {v:cold}."
+    },
+    {
+     "p": [
+      [
+       "旅行[りょこう]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "楽[たの]し",
+       "v"
+      ],
+      [
+       "かった",
+       "x"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Ryokō wa tanoshikatta desu ka.",
+     "en": "{x:Was} {w:the trip} {v:fun}?"
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]は",
+       ""
+      ],
+      [
+       "天気[てんき]",
+       "w"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "よ",
+       "v"
+      ],
+      [
+       "くなかった",
+       "x"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa tenki ga yokunakatta desu.",
+     "en": "{w:The weather} {x:was not} {v:good} yesterday."
+    },
+    {
+     "p": [
+      [
+       "このレストラン",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "安[やす]",
+       "v"
+      ],
+      [
+       "くて",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "おいしい",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono resutoran wa yasukute, oishii desu.",
+     "en": "{w:This restaurant} is {v:cheap} {x:and} {v:tasty}."
+    }
+   ],
+   "extra": {
+    "title": "とても and あまり",
+    "text": "とても before the adjective means 'very'. あまり goes with a 'not' form, and together they mean 'not very': あまり寒[さむ]くないです, 'it is not very cold'."
+   },
+   "watch": {
+    "no": [
+     "高[たか]いでした。",
+     "いくないです。"
+    ],
+    "yes": [
+     "高[たか]かったです。",
+     "よくないです。"
+    ],
+    "why": "The past is made inside the adjective, so です does not turn into でした. And いい changes as if it were よい: よくない, よかった."
+   },
+   "find": "(くない|かった)です"
+  },
+  {
+   "id": "n5-na-adjectives",
+   "title": "な-adjectives (describing words)",
+   "tag": "Describing words",
+   "rule": "な-adjectives are describing words that need <b>な</b> before a noun: 静[しず]かな町[まち], 'a quiet town'. At the end of a sentence there is no な, and <b>です</b> does the changing, just as it does after a noun: 静[しず]かでした, 'it was quiet'.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "v",
+     "な-adjective",
+     "静[しず]か, きれい"
+    ],
+    [
+     "x",
+     "Ending",
+     "です, でした, な + noun"
+    ]
+   ],
+   "table": {
+    "title": "How it changes",
+    "cols": [
+     "",
+     "Quiet",
+     "Pretty, clean"
+    ],
+    "rows": [
+     [
+      "Is",
+      "静[しず]か<b>です</b>",
+      "きれい<b>です</b>"
+     ],
+     [
+      "Is not",
+      "静[しず]か<b>じゃないです</b>",
+      "きれい<b>じゃないです</b>"
+     ],
+     [
+      "Was",
+      "静[しず]か<b>でした</b>",
+      "きれい<b>でした</b>"
+     ],
+     [
+      "Was not",
+      "静[しず]か<b>じゃなかったです</b>",
+      "きれい<b>じゃなかったです</b>"
+     ],
+     [
+      "Before a noun",
+      "静[しず]か<b>な</b>町[まち]",
+      "きれい<b>な</b>町[まち]"
+     ],
+     [
+      "Linking: and",
+      "静[しず]か<b>で</b>",
+      "きれい<b>で</b>"
+     ],
+     [
+      "Adverb (-ly)",
+      "静[しず]か<b>に</b>",
+      "きれい<b>に</b>"
+     ]
+    ],
+    "note": "The word itself never changes. きれい ends in い but is a な-adjective, so it follows this table too."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "この公園[こうえん]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "静[しず]か",
+       "v"
+      ],
+      [
+       "です",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono kōen wa shizuka desu.",
+     "en": "{w:This park} {x:is} {v:quiet}."
+    },
+    {
+     "p": [
+      [
+       "京都[きょうと]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "有名[ゆうめい]",
+       "v"
+      ],
+      [
+       "な",
+       "x"
+      ],
+      [
+       "町[まち]です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyōto wa yūmei na machi desu.",
+     "en": "{w:Kyoto} is a {v:famous} city."
+    },
+    {
+     "p": [
+      [
+       "私[わたし]の部屋[へや]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "きれい",
+       "v"
+      ],
+      [
+       "じゃないです",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi no heya wa kirei ja nai desu.",
+     "en": "{w:My room} {x:is not} {v:clean}."
+    },
+    {
+     "p": [
+      [
+       "パーティー",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "にぎやか",
+       "v"
+      ],
+      [
+       "でした",
+       "x"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Pātī wa nigiyaka deshita ka.",
+     "en": "{x:Was} {w:the party} {v:lively}?"
+    },
+    {
+     "p": [
+      [
+       "ホテル",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "静[しず]か",
+       "v"
+      ],
+      [
+       "じゃなかったです",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Hoteru wa shizuka ja nakatta desu.",
+     "en": "{w:The hotel} {x:was not} {v:quiet}."
+    }
+   ],
+   "extra": {
+    "title": "Two ways to say 'is not'",
+    "text": "静[しず]かじゃないです and 静[しず]かじゃありません mean the same. The second is a little more formal, and its past is 静[しず]かじゃありませんでした. In writing, じゃ becomes では: 静[しず]かではありません."
+   },
+   "watch": {
+    "no": [
+     "きれくないです。",
+     "静[しず]かの町[まち]です。"
+    ],
+    "yes": [
+     "きれいじゃないです。",
+     "静[しず]かな町[まち]です。"
+    ],
+    "why": "きれい, 有名[ゆうめい] and きらい end in い but are な-adjectives, so they take じゃない, not くない. And the link to a noun is な, not の."
+   },
+   "find": "(静か|きれい|有名|元気|便利|にぎやか|親切|大切|丈夫|暇|ひま)(な|です|でした|じゃ|では)"
+  },
+  {
+   "id": "n5-suki-jouzu",
+   "title": "好[す]き・上手[じょうず]: likes and skills",
+   "tag": "Describing words",
+   "rule": "To say you like something, use <b>好[す]き</b>, a な-adjective, and mark the thing with <b>が</b>. きらい (dislike), 上手[じょうず] (good at) and 下手[へた] (bad at) work the same way. To talk about doing something, put <b>の</b> after the dictionary form of the verb: 泳[およ]ぐのが好[す]きです, 'I like swimming'.",
+   "pattern": [
+    [
+     "w",
+     "Person",
+     "who"
+    ],
+    [
+     "o",
+     "Thing",
+     "犬[いぬ], 泳[およ]ぐの"
+    ],
+    [
+     "x",
+     "Marker",
+     "",
+     "が",
+     "ga"
+    ],
+    [
+     "v",
+     "Feeling or skill",
+     "好[す]き, 上手[じょうず]"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "私[わたし]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "犬[いぬ]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "好[す]き",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Watashi wa inu ga suki desu.",
+     "en": "{w:I} {v:like} {o:dogs}."
+    },
+    {
+     "p": [
+      [
+       "弟[おとうと]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "野菜[やさい]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "きらい",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Otōto wa yasai ga kirai desu.",
+     "en": "{w:My little brother} {v:dislikes} {o:vegetables}."
+    },
+    {
+     "p": [
+      [
+       "山田[やまだ]さん",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "歌[うた]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "上手[じょうず]",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yamada-san wa uta ga jōzu desu.",
+     "en": "{w:Yamada} {v:is good at} {o:singing}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "料理[りょうり]",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "下手[へた]",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa ryōri ga heta desu.",
+     "en": "{w:My father} {v:is bad at} {o:cooking}."
+    },
+    {
+     "p": [
+      [
+       "泳[およ]ぐの",
+       "o"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "好[す]き",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Oyogu no ga suki desu ka.",
+     "en": "Do you {v:like} {o:swimming}?"
+    }
+   ],
+   "extra": {
+    "title": "Two things about tone",
+    "text": "きらい is a strong word. A softer way is あまり好[す]きじゃないです, 'I do not like it very much'. 上手[じょうず] is for praising other people: about your own skills it sounds like boasting."
+   },
+   "watch": {
+    "no": [
+     "犬[いぬ]を好[す]きです。"
+    ],
+    "yes": [
+     "犬[いぬ]が好[す]きです。"
+    ],
+    "why": "In English 'like' is a verb, so を feels right. But 好[す]き is a describing word, closer to 'is liked', so the thing takes が."
+   },
+   "find": "が(大)?(好き|きらい|嫌い|上手|下手)"
+  },
+  {
+   "id": "n5-ku-ni-naru",
+   "title": "く・に and なる: adverbs and becoming",
+   "tag": "Describing words",
+   "rule": "To say how an action is done, change the い of an い-adjective to <b>く</b>, or add <b>に</b> to a な-adjective: 早[はや]く, 静[しず]かに. Put <b>なる</b> (to become) after the same forms to talk about a change: 寒[さむ]くなります, 'it gets cold'. A noun takes に before なる too.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who or what"
+    ],
+    [
+     "o",
+     "How / into what",
+     "早[はや], 静[しず]か, 医者[いしゃ]"
+    ],
+    [
+     "x",
+     "く or に",
+     "い to く, others + に"
+    ],
+    [
+     "v",
+     "Verb",
+     "なります, 起[お]きます"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "",
+     "Word",
+     "Before a verb"
+    ],
+    "rows": [
+     [
+      "い-adjective",
+      "早[はや]<b>い</b>",
+      "早[はや]<b>く</b>"
+     ],
+     [
+      "いい",
+      "い<b>い</b>",
+      "<b>よく</b>"
+     ],
+     [
+      "な-adjective",
+      "静[しず]か",
+      "静[しず]か<b>に</b>"
+     ],
+     [
+      "Noun",
+      "医者[いしゃ]",
+      "医者[いしゃ]<b>に</b>"
+     ]
+    ],
+    "note": "The noun row is for なる, 'to become': 医者[いしゃ]になります."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "毎朝[まいあさ]",
+       ""
+      ],
+      [
+       "早[はや]",
+       "o"
+      ],
+      [
+       "く",
+       "x"
+      ],
+      [
+       "起[お]きます",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Maiasa hayaku okimasu.",
+     "en": "I {v:get up} {o:early} every morning."
+    },
+    {
+     "p": [
+      [
+       "静[しず]か",
+       "o"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "ドアを",
+       ""
+      ],
+      [
+       "閉[し]めました",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shizuka ni doa o shimemashita.",
+     "en": "I {v:closed} the door {o:quietly}."
+    },
+    {
+     "p": [
+      [
+       "夜[よる]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "寒[さむ]",
+       "o"
+      ],
+      [
+       "く",
+       "x"
+      ],
+      [
+       "なります",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Yoru wa samuku narimasu.",
+     "en": "It {v:gets} {o:cold} at {w:night}."
+    },
+    {
+     "p": [
+      [
+       "部屋[へや]",
+       "w"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "きれい",
+       "o"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "なりました",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Heya ga kirei ni narimashita.",
+     "en": "{w:The room} {v:has become} {o:clean}."
+    },
+    {
+     "p": [
+      [
+       "姉[あね]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "医者[いしゃ]",
+       "o"
+      ],
+      [
+       "に",
+       "x"
+      ],
+      [
+       "なりました",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ane wa isha ni narimashita.",
+     "en": "{w:My older sister} {v:became} {o:a doctor}."
+    }
+   ],
+   "extra": {
+    "title": "よく has two more meanings",
+    "text": "よく is the く form of いい: 天気[てんき]がよくなりました, 'the weather got better'. Before other verbs it usually means 'well' or 'often': よく分[わ]かります, 'I understand well'; よく映画[えいが]を見[み]ます, 'I often watch films'."
+   },
+   "watch": {
+    "no": [
+     "寒[さむ]いになりました。",
+     "早[はや]い起[お]きます。"
+    ],
+    "yes": [
+     "寒[さむ]くなりました。",
+     "早[はや]く起[お]きます。"
+    ],
+    "why": "English uses the same word in 'an early train' and 'get up early'. In Japanese an い-adjective must change い to く before a verb. に is only for な-adjectives and nouns."
+   },
+   "find": "(く|に)な(る|り|っ|ら)"
+  },
+  {
+   "id": "n5-comparing",
+   "title": "Comparing: より・ほうが・いちばん",
+   "tag": "Describing words",
+   "rule": "When you compare, the describing word does not change: Japanese has no '-er' or '-est'. <b>より</b> ('than') follows the thing you compare against, <b>のほうが</b> marks the winner, and <b>いちばん</b> means 'the most'. To ask, use <b>どちら</b>, 'which of the two'.",
+   "pattern": [
+    [
+     "w",
+     "A",
+     "what you talk about"
+    ],
+    [
+     "o",
+     "B",
+     "compared against"
+    ],
+    [
+     "x",
+     "Than",
+     "",
+     "より",
+     "yori"
+    ],
+    [
+     "v",
+     "Describing word",
+     "大[おお]きい, 好[す]き"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "東京[とうきょう]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "大阪[おおさか]",
+       "o"
+      ],
+      [
+       "より",
+       "x"
+      ],
+      [
+       "大[おお]きい",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tōkyō wa Ōsaka yori ōkii desu.",
+     "en": "{w:Tokyo} is {v:bigger} {x:than} {o:Osaka}."
+    },
+    {
+     "p": [
+      [
+       "バス",
+       "o"
+      ],
+      [
+       "より",
+       "x"
+      ],
+      [
+       "電車[でんしゃ]",
+       "w"
+      ],
+      [
+       "のほうが",
+       "x"
+      ],
+      [
+       "速[はや]い",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Basu yori densha no hō ga hayai desu.",
+     "en": "{w:The train} is {v:faster} {x:than} {o:the bus}."
+    },
+    {
+     "p": [
+      [
+       "コーヒー",
+       "w"
+      ],
+      [
+       "と",
+       ""
+      ],
+      [
+       "お茶[ちゃ]",
+       "o"
+      ],
+      [
+       "と",
+       ""
+      ],
+      [
+       "どちら",
+       "x"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "好[す]き",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Kōhī to ocha to dochira ga suki desu ka.",
+     "en": "{x:Which} do you {v:like} more, {w:coffee} or {o:tea}?"
+    },
+    {
+     "p": [
+      [
+       "お茶[ちゃ]",
+       "w"
+      ],
+      [
+       "のほうが",
+       "x"
+      ],
+      [
+       "好[す]き",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ocha no hō ga suki desu.",
+     "en": "I {v:like} {w:tea} {x:more}."
+    },
+    {
+     "p": [
+      [
+       "日本[にほん]の山[やま]",
+       "o"
+      ],
+      [
+       "の中[なか]で",
+       "x"
+      ],
+      [
+       "富士山[ふじさん]",
+       "w"
+      ],
+      [
+       "が",
+       ""
+      ],
+      [
+       "いちばん",
+       "x"
+      ],
+      [
+       "有名[ゆうめい]",
+       "v"
+      ],
+      [
+       "です",
+       ""
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nihon no yama no naka de Fujisan ga ichiban yūmei desu.",
+     "en": "{x:Of} {o:the mountains of Japan}, {w:Mount Fuji} is {x:the most} {v:famous}."
+    }
+   ],
+   "extra": {
+    "title": "Three or more things",
+    "text": "どちら is only for a choice of two. For three or more, ask with 何[なに], だれ, どこ or いつ and いちばん: 果物[くだもの]の中[なか]で何[なに]がいちばん好[す]きですか, 'which fruit do you like the most?'"
+   },
+   "watch": {
+    "no": [
+     "東京[とうきょう]は大[おお]きいより大阪[おおさか]です。"
+    ],
+    "yes": [
+     "東京[とうきょう]は大阪[おおさか]より大[おお]きいです。"
+    ],
+    "why": "In English 'than' comes before the thing you compare against. より comes after it, and the describing word stays at the end of the sentence, unchanged."
+   },
+   "find": "(^|[^にっ心])より|のほうが|の方が|いちばん|一番"
+  },
+  {
+   "id": "n5-te-form",
+   "title": "The て-form, and てください",
+   "tag": "The て-form",
+   "rule": "The <b>て-form</b> is a verb form that ends in て or で. On its own it has no tense: it links a verb to what comes next, and many patterns are built on it. The first one: て-form + <b>ください</b> means 'please do'.",
+   "pattern": [
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Verb in て-form",
+     "待[ま]って, 書[か]いて"
+    ],
+    [
+     "x",
+     "Please",
+     "",
+     "ください",
+     "kudasai"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "Last kana",
+     "Dictionary",
+     "て-form"
+    ],
+    "rows": [
+     [
+      "る-verb",
+      "食[た]べ<b>る</b>",
+      "食[た]べ<b>て</b>"
+     ],
+     [
+      "う つ る",
+      "待[ま]<b>つ</b>",
+      "待[ま]<b>って</b>"
+     ],
+     [
+      "む ぶ ぬ",
+      "飲[の]<b>む</b>",
+      "飲[の]<b>んで</b>"
+     ],
+     [
+      "く",
+      "書[か]<b>く</b>",
+      "書[か]<b>いて</b>"
+     ],
+     [
+      "ぐ",
+      "泳[およ]<b>ぐ</b>",
+      "泳[およ]<b>いで</b>"
+     ],
+     [
+      "す",
+      "話[はな]<b>す</b>",
+      "話[はな]<b>して</b>"
+     ],
+     [
+      "Exception",
+      "行[い]<b>く</b>",
+      "行[い]<b>って</b>"
+     ],
+     [
+      "Irregular",
+      "<b>する</b>",
+      "<b>して</b>"
+     ],
+     [
+      "Irregular",
+      "<b>来[く]る</b>",
+      "<b>来[き]て</b>"
+     ]
+    ],
+    "note": "Row one is for る-verbs. Rows two to six are for う-verbs, sorted by their last kana: 買[か]う is 買[か]って, 帰[かえ]る is 帰[かえ]って, 遊[あそ]ぶ is 遊[あそ]んで."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "ちょっと",
+       ""
+      ],
+      [
+       "待[ま]って",
+       "v"
+      ],
+      [
+       "ください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chotto matte kudasai.",
+     "en": "{x:Please} {v:wait} a moment."
+    },
+    {
+     "p": [
+      [
+       "ここに",
+       ""
+      ],
+      [
+       "名前[なまえ]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "書[か]いて",
+       "v"
+      ],
+      [
+       "ください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Koko ni namae o kaite kudasai.",
+     "en": "{x:Please} {v:write} {o:your name} here."
+    },
+    {
+     "p": [
+      [
+       "この薬[くすり]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "飲[の]んで",
+       "v"
+      ],
+      [
+       "ください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono kusuri o nonde kudasai.",
+     "en": "{x:Please} {v:take} {o:this medicine}."
+    },
+    {
+     "p": [
+      [
+       "まっすぐ",
+       ""
+      ],
+      [
+       "行[い]って",
+       "v"
+      ],
+      [
+       "ください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Massugu itte kudasai.",
+     "en": "{x:Please} {v:go} straight ahead."
+    },
+    {
+     "p": [
+      [
+       "明日[あした]",
+       ""
+      ],
+      [
+       "八時[はちじ]に",
+       ""
+      ],
+      [
+       "来[き]て",
+       "v"
+      ],
+      [
+       "ください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ashita hachiji ni kite kudasai.",
+     "en": "{x:Please} {v:come} at eight o'clock tomorrow."
+    }
+   ],
+   "extra": {
+    "title": "An instruction, not a favour",
+    "text": "てください is polite, but it tells someone what to do, the way a teacher or a doctor does. It is not how you ask a favour of someone senior. With friends and family, people drop ください: ちょっと待[ま]って, 'wait a second'."
+   },
+   "watch": {
+    "no": [
+     "行[い]いてください。",
+     "帰[かえ]てください。"
+    ],
+    "yes": [
+     "行[い]ってください。",
+     "帰[かえ]ってください。"
+    ],
+    "why": "行[い]く is the one く verb that takes って, not いて. And 帰[かえ]る looks like a る-verb but is an う-verb, so it takes って as well."
+   },
+   "find": "(?:[^な]い|[^い])[てで]ください"
+  },
+  {
+   "id": "n5-te-iru",
+   "title": "ている: doing now, and states",
+   "tag": "The て-form",
+   "rule": "て-form + <b>います</b> says that something is going on now: 食[た]べています, 'I am eating'. With verbs of change it shows the state the change left behind: 結婚[けっこん]しています, 'I am married'. It also covers habits and jobs. <b>まだ</b> + ていません is 'not yet'; <b>もう</b> + ました is 'already'.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "who"
+    ],
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Verb in て-form",
+     "食[た]べて, 待[ま]って"
+    ],
+    [
+     "x",
+     "Is doing",
+     "",
+     "います",
+     "imasu"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "今[いま]、",
+       ""
+      ],
+      [
+       "友[とも]だち",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "待[ま]って",
+       "v"
+      ],
+      [
+       "います",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ima, tomodachi o matte imasu.",
+     "en": "I {x:am} {v:waiting for} {o:a friend} now."
+    },
+    {
+     "p": [
+      [
+       "兄[あに]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "結婚[けっこん]して",
+       "v"
+      ],
+      [
+       "います",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ani wa kekkon shite imasu.",
+     "en": "{w:My older brother} {x:is} {v:married}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "銀行[ぎんこう]で",
+       ""
+      ],
+      [
+       "働[はたら]いて",
+       "v"
+      ],
+      [
+       "います",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa ginkō de hataraite imasu.",
+     "en": "{w:My father} {v:works} at a bank."
+    },
+    {
+     "p": [
+      [
+       "もう",
+       "x"
+      ],
+      [
+       "昼[ひる]ご飯[はん]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "食[た]べました",
+       "v"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Mō hirugohan o tabemashita ka.",
+     "en": "Have you {x:already} {v:eaten} {o:lunch}?"
+    },
+    {
+     "p": [
+      [
+       "いいえ、",
+       ""
+      ],
+      [
+       "まだ",
+       "x"
+      ],
+      [
+       "食[た]べて",
+       "v"
+      ],
+      [
+       "いません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Iie, mada tabete imasen.",
+     "en": "No, I {x:have not} {v:eaten} {x:yet}."
+    }
+   ],
+   "extra": {
+    "title": "Gone, not going",
+    "text": "With verbs of moving, ています is the result, not the action. 山田[やまだ]さんは東京[とうきょう]に行[い]っています means 'Yamada has gone to Tokyo and is there now', not 'is on the way'. 来[き]ています is 'has come and is here'."
+   },
+   "watch": {
+    "no": [
+     "知[し]っていません。",
+     "まだ食[た]べませんでした。"
+    ],
+    "yes": [
+     "知[し]りません。",
+     "まだ食[た]べていません。"
+    ],
+    "why": "'I know' is 知[し]っています, but 'I do not know' is the short 知[し]りません. And 'not yet' needs ていません: ませんでした would mean the chance is already over."
+   },
+   "find": "[てで]い(る|ます|ません|ました|ない|た)"
+  },
+  {
+   "id": "n5-te-mo-ii",
+   "title": "てもいい・てはいけない: may, must not",
+   "tag": "The て-form",
+   "rule": "て-form + <b>もいいです</b> gives permission: 'you may'. Add か to ask for it: 'may I?'. て-form + <b>はいけません</b> says that something is not allowed: 'you must not'. The は here is said wa.",
+   "pattern": [
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Verb in て-form",
+     "撮[と]って, 入[はい]って"
+    ],
+    [
+     "x",
+     "May",
+     "",
+     "もいいです",
+     "mo ii desu"
+    ]
+   ],
+   "table": {
+    "title": "Three shapes",
+    "cols": [
+     "",
+     "Japanese",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Ask",
+      "入[はい]って<b>もいいですか</b>",
+      "May I come in?"
+     ],
+     [
+      "Allow",
+      "入[はい]って<b>もいいです</b>",
+      "You may come in."
+     ],
+     [
+      "Forbid",
+      "入[はい]って<b>はいけません</b>",
+      "You must not come in."
+     ]
+    ]
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "ここで",
+       ""
+      ],
+      [
+       "写真[しゃしん]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "撮[と]って",
+       "v"
+      ],
+      [
+       "もいいです",
+       "x"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Koko de shashin o totte mo ii desu ka.",
+     "en": "{x:May I} {v:take} {o:photos} here?"
+    },
+    {
+     "p": [
+      [
+       "このペン",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "使[つか]って",
+       "v"
+      ],
+      [
+       "もいいです",
+       "x"
+      ],
+      [
+       "か。",
+       ""
+      ]
+     ],
+     "ro": "Kono pen o tsukatte mo ii desu ka.",
+     "en": "{x:May I} {v:use} {o:this pen}?"
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]は",
+       ""
+      ],
+      [
+       "早[はや]く",
+       ""
+      ],
+      [
+       "帰[かえ]って",
+       "v"
+      ],
+      [
+       "もいいです",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa hayaku kaette mo ii desu.",
+     "en": "You {x:may} {v:go home} early today."
+    },
+    {
+     "p": [
+      [
+       "ここで",
+       ""
+      ],
+      [
+       "たばこ",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "吸[す]って",
+       "v"
+      ],
+      [
+       "はいけません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Koko de tabako o sutte wa ikemasen.",
+     "en": "You {x:must not} {v:smoke} here."
+    },
+    {
+     "p": [
+      [
+       "教室[きょうしつ]で",
+       ""
+      ],
+      [
+       "英語[えいご]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "話[はな]して",
+       "v"
+      ],
+      [
+       "はいけません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyōshitsu de eigo o hanashite wa ikemasen.",
+     "en": "You {x:must not} {v:speak} {o:English} in the classroom."
+    }
+   ],
+   "extra": {
+    "title": "How to answer",
+    "text": "To say yes: はい、どうぞ or はい、いいですよ. To say no, people avoid いけません, which sounds like a rule on a sign or from a teacher. They say すみません、ちょっと… and leave the rest unsaid."
+   },
+   "watch": {
+    "no": [
+     "撮[と]るもいいですか。",
+     "撮[と]りますもいいですか。"
+    ],
+    "yes": [
+     "撮[と]ってもいいですか。"
+    ],
+    "why": "も and は attach to the て-form here, not to the dictionary form or the ます form. Make the て-form first, then add もいいです or はいけません."
+   },
+   "find": "てもいい|[んい]でもいい|[てで]はいけ"
+  },
+  {
+   "id": "n5-te-linking",
+   "title": "て・くて・で: and, and then",
+   "tag": "The て-form",
+   "rule": "To join two sentences with 'and', put the first one in its <b>て-form</b>. Verbs take て or で, い-adjectives change い to <b>くて</b>, and な-adjectives and nouns add <b>で</b>. Actions happen in the order you say them, and only the last word shows the tense and the politeness.",
+   "pattern": [
+    [
+     "t",
+     "First part",
+     "起[お]き, 安[やす], 静[しず]か"
+    ],
+    [
+     "x",
+     "Link",
+     "て, くて, で"
+    ],
+    [
+     "o",
+     "What follows",
+     "carries the tense"
+    ]
+   ],
+   "table": {
+    "title": "How each word links",
+    "cols": [
+     "",
+     "Word",
+     "Linking form"
+    ],
+    "rows": [
+     [
+      "Verb",
+      "起[お]きる",
+      "起[お]き<b>て</b>"
+     ],
+     [
+      "い-adjective",
+      "安[やす]<b>い</b>",
+      "安[やす]<b>くて</b>"
+     ],
+     [
+      "な-adjective",
+      "静[しず]か",
+      "静[しず]か<b>で</b>"
+     ],
+     [
+      "Noun",
+      "学生[がくせい]",
+      "学生[がくせい]<b>で</b>"
+     ]
+    ],
+    "note": "For verbs this is the て-form you already know. いい becomes よくて."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "朝[あさ]",
+       ""
+      ],
+      [
+       "起[お]き",
+       "t"
+      ],
+      [
+       "て",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "シャワーを浴[あ]び",
+       "t"
+      ],
+      [
+       "て",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "会社[かいしゃ]に行[い]きます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Asa okite, shawā o abite, kaisha ni ikimasu.",
+     "en": "In the morning I {t:get up}, {t:take a shower} {x:and} {o:go to work}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]は",
+       ""
+      ],
+      [
+       "友[とも]だちに会[あ]っ",
+       "t"
+      ],
+      [
+       "て",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "映画[えいが]を見[み]ました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa tomodachi ni atte, eiga o mimashita.",
+     "en": "Yesterday I {t:met a friend} {x:and} {o:watched a film}."
+    },
+    {
+     "p": [
+      [
+       "このかばんは",
+       ""
+      ],
+      [
+       "軽[かる]",
+       "t"
+      ],
+      [
+       "くて",
+       "x"
+      ],
+      [
+       "丈夫[じょうぶ]です",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono kaban wa karukute jōbu desu.",
+     "en": "This bag is {t:light} {x:and} {o:strong}."
+    },
+    {
+     "p": [
+      [
+       "この町[まち]は",
+       ""
+      ],
+      [
+       "静[しず]か",
+       "t"
+      ],
+      [
+       "で",
+       "x"
+      ],
+      [
+       "きれいです",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono machi wa shizuka de kirei desu.",
+     "en": "This town is {t:quiet} {x:and} {o:pretty}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]は医者[いしゃ]",
+       "t"
+      ],
+      [
+       "で",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "母[はは]は先生[せんせい]です",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa isha de, haha wa sensei desu.",
+     "en": "{t:My father is a doctor} {x:and} {o:my mother is a teacher}."
+    }
+   ],
+   "extra": {
+    "title": "Same direction only",
+    "text": "くて and で work best for descriptions that point the same way: both good or both bad. When they clash, use が (but) instead: 安[やす]いですが、おいしくないです, 'it is cheap, but it is not tasty'."
+   },
+   "watch": {
+    "no": [
+     "安[やす]いとおいしいです。"
+    ],
+    "yes": [
+     "安[やす]くておいしいです。"
+    ],
+    "why": "と joins nouns only: パンと水[みず]. English 'and' also joins describing words and actions, but Japanese uses the て-form for those."
+   },
+   "find": "(?:[っいしきべけれめえみせげねび]て|[んい]で)、|[^な]くて[^もは]"
+  },
+  {
+   "id": "n5-nai-form",
+   "title": "The ない-form, and ないでください",
+   "tag": "Plain and casual",
+   "rule": "The <b>ない</b>-form is the plain way to say a verb is not done: 'do not' or 'will not'. Its first use is <b>ないでください</b>, a polite way to ask someone not to do something: 'please do not'.",
+   "pattern": [
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Verb",
+     "撮[と]ら, 食[た]べ"
+    ],
+    [
+     "x",
+     "Not",
+     "",
+     "ない",
+     "nai"
+    ],
+    [
+     "x",
+     "Please",
+     "",
+     "でください",
+     "de kudasai"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "Ending",
+     "Dictionary",
+     "ない-form"
+    ],
+    "rows": [
+     [
+      "る-verb",
+      "食[た]べる",
+      "食[た]べ<b>ない</b>"
+     ],
+     [
+      "く → か",
+      "書[か]く",
+      "書[か]<b>か</b>ない"
+     ],
+     [
+      "ぐ → が",
+      "泳[およ]ぐ",
+      "泳[およ]<b>が</b>ない"
+     ],
+     [
+      "す → さ",
+      "話[はな]す",
+      "話[はな]<b>さ</b>ない"
+     ],
+     [
+      "つ → た",
+      "待[ま]つ",
+      "待[ま]<b>た</b>ない"
+     ],
+     [
+      "む → ま",
+      "飲[の]む",
+      "飲[の]<b>ま</b>ない"
+     ],
+     [
+      "る → ら",
+      "作[つく]る",
+      "作[つく]<b>ら</b>ない"
+     ],
+     [
+      "う → わ",
+      "買[か]う",
+      "買[か]<b>わ</b>ない"
+     ],
+     [
+      "irregular",
+      "する",
+      "<b>し</b>ない"
+     ],
+     [
+      "irregular",
+      "くる",
+      "<b>こ</b>ない"
+     ]
+    ],
+    "note": "る-verbs just drop る. う-verbs move the last sound to the a-row: ぶ becomes ば (遊[あそ]ばない), ぬ becomes な. Watch う: it becomes わ. ある is special: its ない-form is just ない."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "ここで",
+       ""
+      ],
+      [
+       "写真[しゃしん]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "撮[と]ら",
+       "v"
+      ],
+      [
+       "ない",
+       "x"
+      ],
+      [
+       "でください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Koko de shashin o toranaide kudasai.",
+     "en": "{x:Please do not} {v:take} {o:photos} here."
+    },
+    {
+     "p": [
+      [
+       "かさ",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "忘[わす]れ",
+       "v"
+      ],
+      [
+       "ない",
+       "x"
+      ],
+      [
+       "でください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kasa o wasurenaide kudasai.",
+     "en": "{x:Please do not} {v:forget} {o:your umbrella}."
+    },
+    {
+     "p": [
+      [
+       "英語[えいご]で",
+       ""
+      ],
+      [
+       "話[はな]さ",
+       "v"
+      ],
+      [
+       "ない",
+       "x"
+      ],
+      [
+       "でください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Eigo de hanasanaide kudasai.",
+     "en": "{x:Please do not} {v:speak} in English."
+    },
+    {
+     "p": [
+      [
+       "まだ",
+       ""
+      ],
+      [
+       "入[はい]ら",
+       "v"
+      ],
+      [
+       "ない",
+       "x"
+      ],
+      [
+       "でください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Mada hairanaide kudasai.",
+     "en": "{x:Please do not} {v:come in} yet."
+    },
+    {
+     "p": [
+      [
+       "この",
+       ""
+      ],
+      [
+       "部屋[へや]",
+       "o"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "掃除[そうじ]し",
+       "v"
+      ],
+      [
+       "ない",
+       "x"
+      ],
+      [
+       "でください",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono heya wa sōji shinaide kudasai.",
+     "en": "{x:Please do not} {v:clean} {o:this room}."
+    }
+   ],
+   "extra": {
+    "title": "ない on its own",
+    "text": "By itself the ない-form is the casual 'do not' or 'will not': 今日[きょう]は行[い]かない, 'I am not going today'. You will meet it again in the plain form note, and inside many longer patterns."
+   },
+   "watch": {
+    "no": [
+     "買[か]あないでください。",
+     "あらない"
+    ],
+    "yes": [
+     "買[か]わないでください。",
+     "ない"
+    ],
+    "why": "Verbs ending in う change to わ, not あ: 買[か]わない, 会[あ]わない, 言[い]わない. And ある is the one verb that does not follow the rule: its ない-form is just ない."
+   },
+   "find": "ないでください"
+  },
+  {
+   "id": "n5-ta-form",
+   "title": "The た-form, and たことがある",
+   "tag": "Plain and casual",
+   "rule": "The <b>た</b>-form is the plain past of a verb: 'did'. Make it like the て-form, with た in place of て and だ in place of で. Its first use is <b>たことがあります</b>: 'I have done it before', for things you have experienced at some time in your life.",
+   "pattern": [
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Verb",
+     "食[た]べ, 飲[の]ん"
+    ],
+    [
+     "x",
+     "Past",
+     "",
+     "た / だ",
+     "ta / da"
+    ],
+    [
+     "x",
+     "Have before",
+     "",
+     "ことがあります",
+     "koto ga arimasu"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "Ending",
+     "Dictionary",
+     "た-form"
+    ],
+    "rows": [
+     [
+      "る-verb",
+      "食[た]べる",
+      "食[た]べ<b>た</b>"
+     ],
+     [
+      "う つ る",
+      "買[か]う",
+      "買[か]<b>った</b>"
+     ],
+     [
+      "む ぶ ぬ",
+      "飲[の]む",
+      "飲[の]<b>んだ</b>"
+     ],
+     [
+      "く",
+      "書[か]く",
+      "書[か]<b>いた</b>"
+     ],
+     [
+      "ぐ",
+      "泳[およ]ぐ",
+      "泳[およ]<b>いだ</b>"
+     ],
+     [
+      "す",
+      "話[はな]す",
+      "話[はな]<b>した</b>"
+     ],
+     [
+      "special",
+      "行[い]く",
+      "行[い]<b>った</b>"
+     ],
+     [
+      "irregular",
+      "する",
+      "<b>した</b>"
+     ],
+     [
+      "irregular",
+      "くる",
+      "<b>きた</b>"
+     ]
+    ],
+    "note": "If you know the て-form, you know this one: 食[た]べて, 食[た]べた; 待[ま]って, 待[ま]った; 飲[の]んで, 飲[の]んだ."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "日本[にほん]に",
+       ""
+      ],
+      [
+       "行[い]っ",
+       "v"
+      ],
+      [
+       "た",
+       "x"
+      ],
+      [
+       "ことがあります",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nihon ni itta koto ga arimasu.",
+     "en": "I {x:have} {v:been} to Japan {x:before}."
+    },
+    {
+     "p": [
+      [
+       "日本[にほん]の映画[えいが]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "見[み]",
+       "v"
+      ],
+      [
+       "た",
+       "x"
+      ],
+      [
+       "ことがありますか",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nihon no eiga o mita koto ga arimasu ka.",
+     "en": "{x:Have you ever} {v:seen} {o:a Japanese film}?"
+    },
+    {
+     "p": [
+      [
+       "お酒[さけ]",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "飲[の]ん",
+       "v"
+      ],
+      [
+       "だ",
+       "x"
+      ],
+      [
+       "ことがありません",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Osake o nonda koto ga arimasen.",
+     "en": "I {x:have never} {v:drunk} {o:alcohol}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]は一度[いちど]富士山[ふじさん]に",
+       ""
+      ],
+      [
+       "登[のぼ]っ",
+       "v"
+      ],
+      [
+       "た",
+       "x"
+      ],
+      [
+       "ことがあります",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa ichido Fujisan ni nobotta koto ga arimasu.",
+     "en": "My father {x:has} {v:climbed} Mount Fuji once."
+    }
+   ],
+   "extra": {
+    "title": "た on its own",
+    "text": "By itself the た-form is the casual past: 食[た]べた, 'I ate'. With friends it takes the place of ました. You will meet it again in the plain form note."
+   },
+   "watch": {
+    "no": [
+     "行[い]いたことがあります。",
+     "昨日[きのう]見[み]たことがあります。"
+    ],
+    "yes": [
+     "行[い]ったことがあります。",
+     "昨日[きのう]見[み]ました。"
+    ],
+    "why": "行[い]く is special: its た-form is 行[い]った, not 行[い]いた. And たことがあります is for experience, not for a set time such as yesterday or last week: for that use the simple past."
+   },
+   "find": "[ただ]ことが(あ|な)"
+  },
+  {
+   "id": "n5-plain-form",
+   "title": "Plain form: talking with friends",
+   "tag": "Plain and casual",
+   "rule": "The <b>plain form</b> is the short, casual style of speech: 行[い]く in place of 行[い]きます. Use it with friends, family and children. With strangers, teachers, bosses and older people, keep です and ます. The plain form is also what goes inside longer sentences, even polite ones.",
+   "pattern": [
+    [
+     "t",
+     "Time",
+     "when"
+    ],
+    [
+     "w",
+     "Topic",
+     "who, what"
+    ],
+    [
+     "o",
+     "Object",
+     "what"
+    ],
+    [
+     "v",
+     "Plain form",
+     "行[い]く, 高[たか]い, 休[やす]みだ"
+    ]
+   ],
+   "table": {
+    "title": "The four plain forms",
+    "cols": [
+     "",
+     "Verb",
+     "い-adjective",
+     "な-adj., noun"
+    ],
+    "rows": [
+     [
+      "Now",
+      "行[い]<b>く</b>",
+      "高[たか]<b>い</b>",
+      "静[しず]か<b>だ</b>"
+     ],
+     [
+      "Not",
+      "行[い]<b>かない</b>",
+      "高[たか]<b>くない</b>",
+      "静[しず]か<b>じゃない</b>"
+     ],
+     [
+      "Past",
+      "行[い]<b>った</b>",
+      "高[たか]<b>かった</b>",
+      "静[しず]か<b>だった</b>"
+     ],
+     [
+      "Past not",
+      "行[い]<b>かなかった</b>",
+      "高[たか]<b>くなかった</b>",
+      "静[しず]か<b>じゃなかった</b>"
+     ]
+    ],
+    "note": "The verb's 'not' row is its ない-form and its 'past' row is its た-form. A noun works like 静[しず]か: 学生[がくせい]だ, 学生[がくせい]じゃない, 学生[がくせい]だった."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "毎朝[まいあさ]",
+       "t"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "コーヒー",
+       "o"
+      ],
+      [
+       "を",
+       ""
+      ],
+      [
+       "飲[の]む",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Maiasa, kōhī o nomu.",
+     "en": "{t:Every morning} I {v:drink} {o:coffee}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]",
+       "t"
+      ],
+      [
+       "は学校[がっこう]に",
+       ""
+      ],
+      [
+       "行[い]かない",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa gakkō ni ikanai.",
+     "en": "{t:Today} I {v:am not going} to school."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]のテスト",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "難[むずか]しくなかった",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō no tesuto wa muzukashiku nakatta.",
+     "en": "{w:Yesterday's test} {v:was not difficult}."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]",
+       "t"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "休[やす]みだった",
+       "v"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa yasumi datta.",
+     "en": "{t:Yesterday} {v:was a day off}."
+    },
+    {
+     "p": [
+      [
+       "もう",
+       ""
+      ],
+      [
+       "昼[ひる]ごはん",
+       "o"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "食[た]べた",
+       "v"
+      ],
+      [
+       "？",
+       ""
+      ]
+     ],
+     "ro": "Mō hirugohan, tabeta?",
+     "en": "{v:Have you eaten} {o:lunch} already?"
+    }
+   ],
+   "extra": {
+    "title": "Casual questions",
+    "text": "In casual talk か is usually dropped and the voice just rises: 行[い]く？ Nouns and な-adjectives drop だ in a question: 元気[げんき]？ Small particles such as は and を are often left out too: ごはん、食[た]べた？"
+   },
+   "watch": {
+    "no": [
+     "このかばんは高[たか]いだ。",
+     "先生[せんせい]、明日[あした]来[く]る？"
+    ],
+    "yes": [
+     "このかばんは高[たか]い。",
+     "先生[せんせい]、明日[あした]来[き]ますか。"
+    ],
+    "why": "An い-adjective is already complete in the plain form, so it never takes だ. And plain speech to a teacher or a stranger sounds rude: keep です and ます with them."
+   },
+   "find": "(なかった|だった|じゃない|くない)[。？！]"
+  },
+  {
+   "id": "n5-tari",
+   "title": "たり〜たり: doing this and that",
+   "tag": "Plain and casual",
+   "rule": "<b>たり</b> lists a couple of actions as examples, in no fixed order: 'do things like A and B'. Add り to the た-form of each verb, and close the list with <b>する</b>, which carries the tense.",
+   "pattern": [
+    [
+     "v",
+     "Action A",
+     "読[よ]ん, 食[た]べ"
+    ],
+    [
+     "x",
+     "Things like",
+     "",
+     "たり / だり",
+     "tari / dari"
+    ],
+    [
+     "v",
+     "Action B",
+     "見[み], 行[い]っ"
+    ],
+    [
+     "x",
+     "Things like",
+     "",
+     "たり / だり",
+     "tari / dari"
+    ],
+    [
+     "x",
+     "Do",
+     "",
+     "します",
+     "shimasu"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "日曜日[にちようび]は本[ほん]を",
+       ""
+      ],
+      [
+       "読[よ]ん",
+       "v"
+      ],
+      [
+       "だり",
+       "x"
+      ],
+      [
+       "、映画[えいが]を",
+       ""
+      ],
+      [
+       "見[み]",
+       "v"
+      ],
+      [
+       "たり",
+       "x"
+      ],
+      [
+       "します",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nichiyōbi wa hon o yondari, eiga o mitari shimasu.",
+     "en": "On Sundays I {x:do things like} {v:reading} books and {v:watching} films."
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]は",
+       ""
+      ],
+      [
+       "掃除[そうじ]し",
+       "v"
+      ],
+      [
+       "たり",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "洗濯[せんたく]し",
+       "v"
+      ],
+      [
+       "たり",
+       "x"
+      ],
+      [
+       "しました",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa sōji shitari, sentaku shitari shimashita.",
+     "en": "Yesterday I {x:did things like} {v:cleaning} and {v:doing the laundry}."
+    },
+    {
+     "p": [
+      [
+       "夏休[なつやす]みは",
+       ""
+      ],
+      [
+       "泳[およ]い",
+       "v"
+      ],
+      [
+       "だり",
+       "x"
+      ],
+      [
+       "、山[やま]に",
+       ""
+      ],
+      [
+       "登[のぼ]っ",
+       "v"
+      ],
+      [
+       "たり",
+       "x"
+      ],
+      [
+       "したいです",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Natsuyasumi wa oyoidari, yama ni nobottari shitai desu.",
+     "en": "In the summer holidays I {x:want to do things like} {v:swimming} and {v:climbing} mountains."
+    },
+    {
+     "p": [
+      [
+       "公園[こうえん]で子[こ]どもが",
+       ""
+      ],
+      [
+       "走[はし]っ",
+       "v"
+      ],
+      [
+       "たり",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "遊[あそ]ん",
+       "v"
+      ],
+      [
+       "だり",
+       "x"
+      ],
+      [
+       "しています",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kōen de kodomo ga hashittari, asondari shite imasu.",
+     "en": "In the park, children {x:are} {v:running} about, {v:playing} {x:and so on}."
+    }
+   ],
+   "extra": {
+    "title": "たり or the て-form",
+    "text": "本[ほん]を読[よ]んで、映画[えいが]を見[み]ます says you do exactly these two things, in this order. With たり they are only examples, the order does not matter, and there may be more."
+   },
+   "watch": {
+    "no": [
+     "本[ほん]を読[よ]んだり、映画[えいが]を見[み]ました。"
+    ],
+    "yes": [
+     "本[ほん]を読[よ]んだり、映画[えいが]を見[み]たりしました。"
+    ],
+    "why": "The last action takes たり too, and the list must end with する. Only する shows the tense: します, しました, したいです."
+   },
+   "find": "[ただ]り[^。]{1,14}[ただ]り(し|す)"
+  },
+  {
+   "id": "n5-noun-clause",
+   "title": "A sentence that describes a noun",
+   "tag": "Plain and casual",
+   "rule": "A short sentence in the <b>plain form</b> goes straight in front of a noun to describe it, where English uses 'who', 'which' or 'that'. 昨日[きのう]買[か]った本[ほん] is 'the book that I bought yesterday'. Japanese needs no linking word between the two.",
+   "pattern": [
+    [
+     "t",
+     "Details",
+     "昨日[きのう], 東京[とうきょう]に"
+    ],
+    [
+     "v",
+     "Plain form",
+     "買[か]った, 住[す]んでいる"
+    ],
+    [
+     "w",
+     "Noun",
+     "本[ほん], 友[とも]だち"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "これは",
+       ""
+      ],
+      [
+       "昨日[きのう]",
+       "t"
+      ],
+      [
+       "買[か]った",
+       "v"
+      ],
+      [
+       "本[ほん]",
+       "w"
+      ],
+      [
+       "です。",
+       ""
+      ]
+     ],
+     "ro": "Kore wa kinō katta hon desu.",
+     "en": "This is {w:the book} that I {v:bought} {t:yesterday}."
+    },
+    {
+     "p": [
+      [
+       "東京[とうきょう]に",
+       "t"
+      ],
+      [
+       "住[す]んでいる",
+       "v"
+      ],
+      [
+       "友[とも]だち",
+       "w"
+      ],
+      [
+       "がいます。",
+       ""
+      ]
+     ],
+     "ro": "Tōkyō ni sunde iru tomodachi ga imasu.",
+     "en": "I have {w:a friend} who {v:lives} {t:in Tokyo}."
+    },
+    {
+     "p": [
+      [
+       "母[はは]が",
+       "t"
+      ],
+      [
+       "作[つく]った",
+       "v"
+      ],
+      [
+       "ケーキ",
+       "w"
+      ],
+      [
+       "はおいしかったです。",
+       ""
+      ]
+     ],
+     "ro": "Haha ga tsukutta kēki wa oishikatta desu.",
+     "en": "{w:The cake} that {t:my mother} {v:made} was delicious."
+    },
+    {
+     "p": [
+      [
+       "あそこで本[ほん]を",
+       "t"
+      ],
+      [
+       "読[よ]んでいる",
+       "v"
+      ],
+      [
+       "人[ひと]",
+       "w"
+      ],
+      [
+       "はだれですか。",
+       ""
+      ]
+     ],
+     "ro": "Asoko de hon o yonde iru hito wa dare desu ka.",
+     "en": "Who is {w:the person} {v:reading} {t:a book over there}?"
+    },
+    {
+     "p": [
+      [
+       "肉[にく]を",
+       "t"
+      ],
+      [
+       "食[た]べない",
+       "v"
+      ],
+      [
+       "人[ひと]",
+       "w"
+      ],
+      [
+       "もいます。",
+       ""
+      ]
+     ],
+     "ro": "Niku o tabenai hito mo imasu.",
+     "en": "There are also {w:people} who {v:do not eat} {t:meat}."
+    }
+   ],
+   "extra": {
+    "title": "が or の inside, never は",
+    "text": "Inside the describing part, the person who does the action takes が, or sometimes の, but not は: 母[はは]が作[つく]ったケーキ or 母[はは]の作[つく]ったケーキ. は is kept for the topic of the whole sentence."
+   },
+   "watch": {
+    "no": [
+     "昨日[きのう]買[か]いました本[ほん]",
+     "昨日[きのう]買[か]ったの本[ほん]"
+    ],
+    "yes": [
+     "昨日[きのう]買[か]った本[ほん]"
+    ],
+    "why": "The describing part is in the plain form, not the ます form, and it touches the noun directly. の joins two nouns, never a verb and a noun."
+   },
+   "find": "(った|んだ|いた|ている|ない)(人|本|店|友|写真|映画|料理|ケーキ)"
+  },
+  {
+   "id": "n5-ne-yo-deshou",
+   "title": "ね・よ・でしょう: sentence endings",
+   "tag": "Plain and casual",
+   "rule": "Small words at the end of a sentence show how you mean it. <b>ね</b> looks for agreement, <b>よ</b> tells the listener something new, and <b>よね</b> checks something you are fairly sure of. <b>でしょう</b> (plain form: だろう) means 'probably'.",
+   "pattern": [
+    [
+     "w",
+     "Topic",
+     "what"
+    ],
+    [
+     "v",
+     "Statement",
+     "暑[あつ]いです, 雨[あめ]"
+    ],
+    [
+     "x",
+     "Ending",
+     "",
+     "ね / よ / でしょう",
+     "ne / yo / deshō"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "今日[きょう]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "暑[あつ]いです",
+       "v"
+      ],
+      [
+       "ね",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa atsui desu ne.",
+     "en": "{w:Today} {v:is hot}, {x:is it not}?"
+    },
+    {
+     "p": [
+      [
+       "この店[みせ]のラーメン",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "おいしいです",
+       "v"
+      ],
+      [
+       "よ",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono mise no rāmen wa oishii desu yo.",
+     "en": "{w:The ramen at this shop} {v:is delicious}, {x:you know}."
+    },
+    {
+     "p": [
+      [
+       "明日[あした]",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "雨[あめ]",
+       "v"
+      ],
+      [
+       "でしょう",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ashita wa ame deshō.",
+     "en": "{w:Tomorrow} it will {x:probably} {v:rain}."
+    },
+    {
+     "p": [
+      [
+       "テスト",
+       "w"
+      ],
+      [
+       "は",
+       ""
+      ],
+      [
+       "来週[らいしゅう]です",
+       "v"
+      ],
+      [
+       "よね",
+       "x"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Tesuto wa raishū desu yo ne.",
+     "en": "{w:The test} {v:is next week}, {x:right}?"
+    },
+    {
+     "p": [
+      [
+       "このケーキ",
+       "w"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "おいしい",
+       "v"
+      ],
+      [
+       "でしょう",
+       "x"
+      ],
+      [
+       "？",
+       ""
+      ]
+     ],
+     "ro": "Kono kēki, oishii deshō?",
+     "en": "{w:This cake} {v:is good}, {x:do you not think}?"
+    }
+   ],
+   "extra": {
+    "title": "でしょう, falling or rising",
+    "text": "Said with a falling voice, でしょう is a guess: 'probably'. Said with a rising voice, it asks the listener to agree: 'right?'. With friends, 'probably' is だろう: 明日[あした]は雨[あめ]だろう."
+   },
+   "watch": {
+    "no": [
+     "明日[あした]は雨[あめ]だでしょう。"
+    ],
+    "yes": [
+     "明日[あした]は雨[あめ]でしょう。"
+    ],
+    "why": "でしょう is a form of です, so a noun or な-adjective goes straight before it with no だ. Also go easy on よ: on every sentence it sounds pushy, as if you were correcting the listener."
+   },
+   "find": "(です|ます|ました)(ね|よ|よね)[。？！]|でしょう|だろう"
+  },
+  {
+   "id": "n5-kara-node",
+   "title": "から・ので: because",
+   "tag": "Connecting",
+   "rule": "The reason comes first, then <b>から</b> or <b>ので</b>, then the result. から is direct; ので is softer and sounds more polite, so it suits requests and excuses. <b>だから</b> starts a new sentence: 'so'.",
+   "pattern": [
+    [
+     "t",
+     "Reason",
+     "why"
+    ],
+    [
+     "x",
+     "Because",
+     "",
+     "から / ので",
+     "kara / node"
+    ],
+    [
+     "o",
+     "Result",
+     "what happens"
+    ]
+   ],
+   "table": {
+    "title": "What goes before",
+    "cols": [
+     "",
+     "から",
+     "ので"
+    ],
+    "rows": [
+     [
+      "Verb",
+      "行[い]く<b>から</b>",
+      "行[い]く<b>ので</b>"
+     ],
+     [
+      "い-adjective",
+      "高[たか]い<b>から</b>",
+      "高[たか]い<b>ので</b>"
+     ],
+     [
+      "な-adjective",
+      "静[しず]か<b>だ</b>から",
+      "静[しず]か<b>な</b>ので"
+     ],
+     [
+      "Noun",
+      "休[やす]み<b>だ</b>から",
+      "休[やす]み<b>な</b>ので"
+     ]
+    ],
+    "note": "Polite forms can go before both: 行[い]きますから, 行[い]きますので."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "暑[あつ]いです",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "窓[まど]を開[あ]けましょう",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Atsui desu kara, mado o akemashō.",
+     "en": "{t:It is hot}, {x:so} {o:let us open the window}."
+    },
+    {
+     "p": [
+      [
+       "明日[あした]テストがある",
+       "t"
+      ],
+      [
+       "から",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "今日[きょう]は勉強[べんきょう]します",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ashita tesuto ga aru kara, kyō wa benkyō shimasu.",
+     "en": "{t:I have a test tomorrow}, {x:so} {o:I will study today}."
+    },
+    {
+     "p": [
+      [
+       "今日[きょう]は休[やす]み",
+       "t"
+      ],
+      [
+       "なので",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "うちにいます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kyō wa yasumi na node, uchi ni imasu.",
+     "en": "{x:Since} {t:today is a day off}, {o:I am staying at home}."
+    },
+    {
+     "p": [
+      [
+       "頭[あたま]が痛[いた]い",
+       "t"
+      ],
+      [
+       "ので",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "早[はや]く帰[かえ]ってもいいですか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Atama ga itai node, hayaku kaette mo ii desu ka.",
+     "en": "{t:I have a headache}, {x:so} {o:may I go home early}?"
+    },
+    {
+     "p": [
+      [
+       "昨日[きのう]はとても疲[つか]れていました",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "だから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "早[はや]く寝[ね]ました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kinō wa totemo tsukarete imashita. Dakara, hayaku nemashita.",
+     "en": "{t:Yesterday I was very tired}. {x:So} {o:I went to bed early}."
+    }
+   ],
+   "extra": {
+    "title": "Answering 'why?'",
+    "text": "To answer どうして (why), you can give only the reason and stop at から: どうして食[た]べませんか。おなかが痛[いた]いですから。 'Why are you not eating?' 'Because my stomach hurts.'"
+   },
+   "watch": {
+    "no": [
+     "から忙[いそが]しいです、行[い]きません。",
+     "休[やす]みだので、行[い]きません。"
+    ],
+    "yes": [
+     "忙[いそが]しいですから、行[い]きません。",
+     "休[やす]みなので、行[い]きません。"
+    ],
+    "why": "から and ので come after the reason, never in front of it like 'because'. And before ので, nouns and な-adjectives take な, not だ."
+   },
+   "find": "(です|ます|ません|ました|[いるうくすつむぶぐただ])から、|ので、|だから、"
+  },
+  {
+   "id": "n5-but",
+   "title": "が・けど・でも・しかし: but",
+   "tag": "Connecting",
+   "rule": "<b>が</b> and <b>けど</b> mean 'but' inside one sentence; <b>でも</b> and <b>しかし</b> mean 'but' at the start of a new one. が is neutral to formal and けど is everyday speech. でも is for speaking, しかし for writing.",
+   "pattern": [
+    [
+     "t",
+     "First half",
+     "one side"
+    ],
+    [
+     "x",
+     "But",
+     "",
+     "が / けど",
+     "ga / kedo"
+    ],
+    [
+     "o",
+     "Second half",
+     "the other side"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "日本語[にほんご]は難[むずか]しいです",
+       "t"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "おもしろいです",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nihongo wa muzukashii desu ga, omoshiroi desu.",
+     "en": "{t:Japanese is difficult}, {x:but} {o:it is interesting}."
+    },
+    {
+     "p": [
+      [
+       "行[い]きたい",
+       "t"
+      ],
+      [
+       "けど",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "お金[かね]がない",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ikitai kedo, okane ga nai.",
+     "en": "{t:I want to go}, {x:but} {o:I have no money}."
+    },
+    {
+     "p": [
+      [
+       "このレストランは高[たか]いです",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "でも",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "とてもおいしいです",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono resutoran wa takai desu. Demo, totemo oishii desu.",
+     "en": "{t:This restaurant is expensive}. {x:But} {o:it is very good}."
+    },
+    {
+     "p": [
+      [
+       "何度[なんど]も電話[でんわ]をかけました",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "しかし",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "だれも出[で]ませんでした",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nando mo denwa o kakemashita. Shikashi, dare mo demasen deshita.",
+     "en": "{t:I called many times}. {x:However}, {o:nobody answered}."
+    },
+    {
+     "p": [
+      [
+       "すみません",
+       "t"
+      ],
+      [
+       "が",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "駅[えき]はどこですか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sumimasen ga, eki wa doko desu ka.",
+     "en": "{t:Excuse me}, {x:but} {o:where is the station}?"
+    }
+   ],
+   "extra": {
+    "title": "Not always 'but'",
+    "text": "が and けど often just lead in to what you want to say, with no contrast at all: すみませんが… or 田中[たなか]ですが… ('This is Tanaka…' on the phone). They make the opening softer."
+   },
+   "watch": {
+    "no": [
+     "難[むずか]しいでも、おもしろいです。"
+    ],
+    "yes": [
+     "難[むずか]しいですが、おもしろいです。"
+    ],
+    "why": "でも cannot glue two halves together like 'but'. Inside one sentence use が or けど; でも only starts a new sentence. And しかし sounds stiff in conversation."
+   },
+   "find": "(です|ます|ません|ました|でした)が、|けど|しかし|(^|。)でも"
+  },
+  {
+   "id": "n5-soshite-sorekara",
+   "title": "そして・それから: and, and then",
+   "tag": "Connecting",
+   "rule": "<b>そして</b> and <b>それから</b> start a new sentence to add something or give the next step. そして is a plain 'and'. それから is 'and then' for the next thing in time, or 'and also' for one more item you had not mentioned.",
+   "pattern": [
+    [
+     "t",
+     "First sentence",
+     "one thing"
+    ],
+    [
+     "x",
+     "And / and then",
+     "",
+     "そして / それから",
+     "soshite / sorekara"
+    ],
+    [
+     "o",
+     "Next sentence",
+     "one more thing"
+    ]
+   ],
+   "examples": [
+    {
+     "p": [
+      [
+       "朝[あさ]、シャワーを浴[あ]びました",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "それから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "朝[あさ]ごはんを食[た]べました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Asa, shawā o abimashita. Sorekara, asagohan o tabemashita.",
+     "en": "{t:In the morning I took a shower}. {x:Then} {o:I had breakfast}."
+    },
+    {
+     "p": [
+      [
+       "この部屋[へや]は広[ひろ]いです",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "そして",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "明[あか]るいです",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kono heya wa hiroi desu. Soshite, akarui desu.",
+     "en": "{t:This room is large}. {x:And} {o:it is bright}."
+    },
+    {
+     "p": [
+      [
+       "コーヒーをください",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "それから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ケーキもお願[ねが]いします",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kōhī o kudasai. Sorekara, kēki mo onegai shimasu.",
+     "en": "{t:A coffee, please}. {x:And also} {o:a cake, please}."
+    },
+    {
+     "p": [
+      [
+       "それから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "どこへ行[い]きましたか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Sorekara, doko e ikimashita ka.",
+     "en": "{x:And then} {o:where did you go}?"
+    },
+    {
+     "p": [
+      [
+       "姉[あね]は大学[だいがく]を出[で]ました",
+       "t"
+      ],
+      [
+       "。",
+       ""
+      ],
+      [
+       "そして",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "先生[せんせい]になりました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ane wa daigaku o demashita. Soshite, sensei ni narimashita.",
+     "en": "{t:My older sister finished university}. {x:And} {o:she became a teacher}."
+    }
+   ],
+   "extra": {
+    "title": "Inside one sentence, use て",
+    "text": "そして and それから link separate sentences. To put both actions into one sentence, use the て-form: シャワーを浴[あ]びて、朝[あさ]ごはんを食[た]べました."
+   },
+   "watch": {
+    "no": [
+     "広[ひろ]いですと明[あか]るいです。"
+    ],
+    "yes": [
+     "広[ひろ]いです。そして、明[あか]るいです。"
+    ],
+    "why": "と only joins nouns (パンとコーヒー). It cannot join sentences or describing words. Start the second sentence with そして or それから."
+   },
+   "find": "そして|それから"
+  },
+  {
+   "id": "n5-before-after",
+   "title": "てから・まえに・あとで: before and after",
+   "tag": "Connecting",
+   "rule": "<b>てから</b>, <b>前[まえ]に</b> and <b>後[あと]で</b> put actions in time order. てから and 後[あと]で mean 'after doing', 前[まえ]に means 'before doing'. 前[まえ]に always follows the dictionary form and 後[あと]で always follows the た-form; after a noun, put の first.",
+   "pattern": [
+    [
+     "t",
+     "First part",
+     "verb, or noun + の"
+    ],
+    [
+     "x",
+     "Before / after",
+     "",
+     "てから・前[まえ]に・後[あと]で",
+     "te kara / mae ni / ato de"
+    ],
+    [
+     "o",
+     "Main action",
+     "what you do"
+    ]
+   ],
+   "table": {
+    "title": "Which form goes before",
+    "cols": [
+     "",
+     "After a verb",
+     "After a noun"
+    ],
+    "rows": [
+     [
+      "てから",
+      "食[た]べ<b>て</b>から",
+      "(not used)"
+     ],
+     [
+      "前[まえ]に",
+      "食[た]べ<b>る</b>前[まえ]に",
+      "授業[じゅぎょう]<b>の</b>前[まえ]に"
+     ],
+     [
+      "後[あと]で",
+      "食[た]べ<b>た</b>後[あと]で",
+      "授業[じゅぎょう]<b>の</b>後[あと]で"
+     ]
+    ],
+    "note": "These forms stay the same whether the whole sentence is about the past, now or the future."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "手[て]を洗[あら]っ",
+       "t"
+      ],
+      [
+       "てから",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ごはんを食[た]べます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Te o aratte kara, gohan o tabemasu.",
+     "en": "{o:I eat} {x:after} {t:washing my hands}."
+    },
+    {
+     "p": [
+      [
+       "寝[ね]る",
+       "t"
+      ],
+      [
+       "前[まえ]に",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "本[ほん]を読[よ]みます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Neru mae ni, hon o yomimasu.",
+     "en": "{x:Before} {t:going to bed}, {o:I read a book}."
+    },
+    {
+     "p": [
+      [
+       "日本[にほん]に来[く]る",
+       "t"
+      ],
+      [
+       "前[まえ]に",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "日本語[にほんご]を勉強[べんきょう]しました",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Nihon ni kuru mae ni, Nihongo o benkyō shimashita.",
+     "en": "{x:Before} {t:I came to Japan}, {o:I studied Japanese}."
+    },
+    {
+     "p": [
+      [
+       "仕事[しごと]が終[お]わった",
+       "t"
+      ],
+      [
+       "後[あと]で",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "飲[の]みに行[い]きませんか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Shigoto ga owatta ato de, nomi ni ikimasen ka.",
+     "en": "{x:After} {t:work finishes}, {o:shall we go for a drink}?"
+    },
+    {
+     "p": [
+      [
+       "朝[あさ]ごはん",
+       "t"
+      ],
+      [
+       "の前[まえ]に",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "散歩[さんぽ]をします",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Asagohan no mae ni, sanpo o shimasu.",
+     "en": "{x:Before} {t:breakfast}, {o:I take a walk}."
+    }
+   ],
+   "extra": {
+    "title": "てから or 後[あと]で",
+    "text": "Both mean 'after'. てから stresses the order: first this, and only then that. 後[あと]で simply says that one thing happens at some time after the other."
+   },
+   "watch": {
+    "no": [
+     "寝[ね]た前[まえ]に、本[ほん]を読[よ]みました。"
+    ],
+    "yes": [
+     "寝[ね]る前[まえ]に、本[ほん]を読[よ]みました。"
+    ],
+    "why": "English says 'before I went to bed', so the past form is tempting. But 前[まえ]に always takes the dictionary form, and 後[あと]で always takes the た-form, whatever the tense of the whole sentence."
+   },
+   "find": "[てで]から|[るうくすつむぶぐ](前|まえ)に|[ただの](後|あと)で"
+  },
+  {
+   "id": "n5-nagara",
+   "title": "ながら: while doing",
+   "tag": "Connecting",
+   "rule": "<b>ながら</b> joins two actions that one person does at the same time: 'while doing'. Add it to the ます-stem of the first verb. The main action comes last.",
+   "pattern": [
+    [
+     "v",
+     "Side action",
+     "聞[き]き, 飲[の]み"
+    ],
+    [
+     "x",
+     "While",
+     "",
+     "ながら",
+     "nagara"
+    ],
+    [
+     "o",
+     "Main action",
+     "what you mainly do"
+    ]
+   ],
+   "table": {
+    "title": "How to make it",
+    "cols": [
+     "ます form",
+     "With ながら"
+    ],
+    "rows": [
+     [
+      "聞[き]き<b>ます</b>",
+      "聞[き]き<b>ながら</b>"
+     ],
+     [
+      "食[た]べ<b>ます</b>",
+      "食[た]べ<b>ながら</b>"
+     ],
+     [
+      "し<b>ます</b>",
+      "し<b>ながら</b>"
+     ]
+    ],
+    "note": "Take off ます and add ながら."
+   },
+   "examples": [
+    {
+     "p": [
+      [
+       "音楽[おんがく]を",
+       ""
+      ],
+      [
+       "聞[き]き",
+       "v"
+      ],
+      [
+       "ながら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "勉強[べんきょう]します",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ongaku o kikinagara, benkyō shimasu.",
+     "en": "{o:I study} {x:while} {v:listening} to music."
+    },
+    {
+     "p": [
+      [
+       "コーヒーを",
+       ""
+      ],
+      [
+       "飲[の]み",
+       "v"
+      ],
+      [
+       "ながら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "話[はな]しませんか",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Kōhī o nominagara, hanashimasen ka.",
+     "en": "{o:Shall we talk} {x:while} {v:having} a coffee?"
+    },
+    {
+     "p": [
+      [
+       "歩[ある]き",
+       "v"
+      ],
+      [
+       "ながら",
+       "x"
+      ],
+      [
+       "スマホを見[み]ないでください",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Arukinagara sumaho o minaide kudasai.",
+     "en": "{o:Please do not look at your phone} {x:while} {v:walking}."
+    },
+    {
+     "p": [
+      [
+       "父[ちち]はいつもテレビを",
+       ""
+      ],
+      [
+       "見[み]",
+       "v"
+      ],
+      [
+       "ながら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "ごはんを食[た]べます",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Chichi wa itsumo terebi o minagara, gohan o tabemasu.",
+     "en": "My father always {o:eats} {x:while} {v:watching} television."
+    },
+    {
+     "p": [
+      [
+       "姉[あね]は",
+       ""
+      ],
+      [
+       "働[はたら]き",
+       "v"
+      ],
+      [
+       "ながら",
+       "x"
+      ],
+      [
+       "、",
+       ""
+      ],
+      [
+       "大学[だいがく]で勉強[べんきょう]しています",
+       "o"
+      ],
+      [
+       "。",
+       ""
+      ]
+     ],
+     "ro": "Ane wa hatarakinagara, daigaku de benkyō shite imasu.",
+     "en": "My older sister {o:studies at university} {x:while} {v:working}."
+    }
+   ],
+   "extra": {
+    "title": "Which action comes last",
+    "text": "The action after ながら is the main one. 音楽[おんがく]を聞[き]きながら勉強[べんきょう]します is about studying. 勉強[べんきょう]しながら音楽[おんがく]を聞[き]きます is about listening to music."
+   },
+   "watch": {
+    "no": [
+     "音楽[おんがく]を聞[き]くながら勉強[べんきょう]します。"
+    ],
+    "yes": [
+     "音楽[おんがく]を聞[き]きながら勉強[べんきょう]します。"
+    ],
+    "why": "ながら goes on the ます-stem, not on the dictionary form or the て-form. Both actions must also be done by the same person: ながら cannot link what two different people are doing."
+   },
+   "find": "ながら"
+  }
+ ]
+}
