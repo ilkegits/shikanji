@@ -1239,6 +1239,13 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 @keyframes dkGone{to{height:0;opacity:0}}
 .dk-done{height:44px;padding:0 6px 0 14px;font-size:16.5px;font-weight:700;color:var(--seal)}
 @media (prefers-reduced-motion:reduce){.crow-del,.cards li.gone{animation:none}}
+/* 3.45.353 (ilkem picked B of HANZI/speaker-corner-options: "build B, and keep it consistent across the app"): the speaker
+   leaves the pinyin line, so the pinyin sits centred, and goes to the card's bottom-right corner as a small see-through round
+   button, level with the label at the foot. The same on every card that has it: decks, Word bank and Today, the first lesson
+   of the onboarding and the Dictionary. Its finger area stays 44px (.icon-btn::after) */
+.fc-py .icon-btn{position:absolute;z-index:1;right:12px;bottom:7px;width:30px;height:30px;opacity:.55}   /* z-index: above the full-width label at the foot */
+.fc-py .icon-btn svg.i{width:18px;height:18px}
+.fc-py .icon-btn:active{opacity:.3}
 
 /* ---------- study ---------- */
 .progress{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -2496,7 +2503,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dcc .fc-ch{margin-top:4px}
 .dcc .fc-py{margin-top:4px}
 .dcc-en{font:500 calc(18px * var(--fcs,1))/1.35 var(--display);letter-spacing:0;color:var(--muted);padding:0 8px}
-.dcc-foot{position:absolute;bottom:14px;left:16px;right:16px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
+.dcc-foot{position:absolute;bottom:14px;left:44px;right:44px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
 .dcc .hs-tabs{flex-wrap:wrap;margin:0 0 12px}
 .dcc .hs-tzg,.dcc .hs-tzg *{touch-action:pan-y}   /* a swipe on the box turns the card like anywhere else */
 .dcc .hs-tzg{cursor:pointer}
@@ -4014,10 +4021,21 @@ button.scene-tile:active svg{opacity:.92}
 @keyframes obOut{to{opacity:0;transform:translateY(10px)}}
 .ob-in{flex:1;display:flex;flex-direction:column;width:100%;max-width:480px;margin:0 auto;padding:0 20px}
 .ob-top{display:flex;align-items:center;gap:10px;height:60px;flex:none}
+.ob-top:has(.ob-prog){margin-top:14px}   /* 3.45.348: level with the first lesson's bar, which needs room above it for "N in a row" */
 .ob-top .icon-btn{color:var(--ink-2);flex:none}
 .ob-top .icon-btn[hidden]{display:grid;visibility:hidden}
-.ob-prog{flex:1;height:12px;border-radius:8px;background:var(--fill);overflow:hidden}
-.ob-prog i{display:block;height:100%;border-radius:8px;background:var(--seal);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.ob-prog{flex:1;height:14px;border-radius:9px;background:var(--fill);overflow:hidden;box-shadow:inset 0 1.5px 2px rgba(80,50,20,.09)}
+/* 3.45.339 (ilkem: "it should look more tempting to finish"): the fill is the red buttons' own red, lighter on top with a darker
+   edge, a light runs along it each time it grows, and Shi Shi waits at the finish (.ob-goal), cheering once the end is close */
+.ob-prog i{position:relative;display:block;height:100%;border-radius:9px;overflow:hidden;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 60%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(90,10,5,.2);transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.ob-prog i::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:obBarSheen 1.1s cubic-bezier(.4,0,.2,1) .7s both}
+@keyframes obBarSheen{to{left:110%}}
+.ob-goal{flex:none;width:42px;height:36px;display:grid;place-items:center}
+.ob-goal .shi-face{width:34px;height:34px;display:block}
+.ob-goal.near .shi-face{animation:obGoalHop .55s cubic-bezier(.3,1.6,.5,1) .75s both}
+@keyframes obGoalHop{40%{transform:translateY(-5px) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.ob-prog i::after,.ob-goal.near .shi-face{animation:none}}
 .ob-say{display:flex;align-items:flex-end;gap:12px;margin:12px 0 22px}
 .ob-shi{flex:none;width:74px;height:74px}
 .ob-shi .shi-face{width:100%;height:100%;display:block}
@@ -4037,7 +4055,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob-opt .ob-num{flex:none;font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
 .ob-dock{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--obbg,var(--paper)) 26%);display:flex;flex-direction:column;gap:6px}
 .ob-dock .btn{width:100%;height:54px;font-size:17px}
-.ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted)}
+.ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted);text-shadow:none}   /* 3.45.352 (ilkem picked A): every main onboarding button is the red one (btn-seal), not black; a waiting one stays grey */
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
 .ob-legal button{height:44px;padding:0 10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
@@ -4173,7 +4191,7 @@ button.scene-tile:active svg{opacity:.92}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#E6ECF7;--jade:#27408B} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
 /* 3.45.254: the ShiKanji Plus pages, look A "Soft paper" (see pfOffer) */
-#ob.obs-plus{--pf:#B23A2C;--obbg:var(--paper)}
+#ob.obs-plus{--pf:var(--seal-btn);--obbg:var(--paper)}   /* 3.45.348 (ilkem): the red of the big button for the ticks, the tag, the picked plan and ShiHanzi Plus, not the darker seal red */
 .pf-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
 .pf-top .icon-btn{margin-left:-10px}
 .pf-top .icon-btn svg.i{width:24px;height:24px}
@@ -4255,7 +4273,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-fine>span.on{visibility:visible}
 #ob .pf-dock.pf-pl{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
 @media (max-height:700px){.pf-top{height:48px}.pf-h{font-size:25px;margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
-  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 44px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-cta{height:52px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
+  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 44px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
   #ob .pf-hero{min-height:240px}.pf-chip{padding:7px 13px 8px}.pf-chip b{font-size:25px}.pf-chip small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pf-box,.pf-chip,.pf-note,.pf-t7{animation:none;opacity:1;transform:none}.pf-t7{transform:translateX(-50%)}.pf-ck path{animation:none;stroke-dashoffset:0}.pf-cta.sheen::after{display:none}}
 #ob.obs-pay .ob-dock{background:none}
@@ -4509,10 +4527,10 @@ button.scene-tile:active svg{opacity:.92}
 .pw-wnote{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-size:14.5px;font-weight:600}
 .dr-plus{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--seal);color:#fff;font-family:var(--hanzi);font-size:14px;line-height:1}
 /* 3.45.249 the first lesson in the onboarding (tryHTML): the real lesson bar, card, writing box and grade buttons */
-.tl-top{display:flex;align-items:center;gap:10px;height:60px;margin-top:14px;flex:none}
+.tl-top{display:flex;align-items:center;gap:10px;height:60px;margin-top:14px;flex:none}   /* room above the bar for "N in a row" (3.45.348: the other onboarding pages' bar sits as low, .ob-top:has(.ob-prog)) */
 .tl-dock [hidden]{display:none!important}
 .tl-tzg.judged-ok .quiz svg path{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
-.tl-top .les-bar{height:16px}
+.tl-top .les-bar{height:14px;--c1:linear-gradient(var(--seal-btn-top),var(--seal-btn) 60%)}   /* the same red as the bar on the other onboarding pages */
 .tl-body{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
 .tl-say{width:100%}
 .tl-say .ob-say{margin:4px 0 10px;gap:10px}
@@ -4540,6 +4558,21 @@ button.scene-tile:active svg{opacity:.92}
 #tlBox canvas.gone{opacity:0;pointer-events:none}
 #tlBox .tl-guide{color:#C6CED9}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
+/* 3.45.346 (ilkem: the "show me" on the freehand page "is a bit hidden, make it better visible, and another color if the new user
+   hasnt remembered it"): a real button with a bulb, which turns warm gold when you seem stuck (tryNudge) */
+.tl-show{display:inline-flex;align-items:center;gap:6px;height:36px;margin-left:8px;padding:0 6px;border-radius:10px;font:700 15px/1 var(--ui);color:var(--ink-2);
+  transition:color .35s;-webkit-tap-highlight-color:transparent}   /* 3.45.347 (ilkem: "dont put the show me button that low", "it should just be a text w a lightbulb"): plain words beside Undo and Clear */
+.tl-show svg.i{width:19px;height:19px;stroke-width:2.1;transition:color .35s,fill .35s}
+.tl-show:active{opacity:.6}
+.tl-show.nudge{color:#9A6412;animation:tlNudge .55s cubic-bezier(.3,.9,.3,1)}
+.tl-show.nudge svg.i{color:#C9860B;fill:#FFD66B}
+@keyframes tlNudge{35%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
+/* 3.45.340: the red guide stroke on the trace page, where a stroke starts and which way it goes (tryGuide) */
+.tl-g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:opacity .25s}
+.tl-g1.hold,.tl-g1.off{opacity:0}
+.tl-g1 .g1-trail{fill:none;stroke:color-mix(in srgb,var(--seal) 50%,transparent);stroke-linecap:round;stroke-linejoin:round}
+.tl-g1 .g1-head{fill:none;stroke:var(--seal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -4560,13 +4593,25 @@ button.scene-tile:active svg{opacity:.92}
 .qb-card b.en{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .qb-card.no{animation:tlNo .4s}
 .qb-card:disabled:not(.yes):not(.bad),.qb-card.off{opacity:.4}
+/* 3.45.355 (ilkem): the onboarding quick check looks like Test's grid. A wrong pick greys out flat with a faint red edge; the
+   right card turns over in bright jade, pinyin above and the meaning below */
+.tl-pick{--jade-hi:#12A672}
+.tl-pick .qb-card.gone:disabled{opacity:.5;background:color-mix(in srgb,var(--card) 55%,#E2E6EC);transform:translateY(3px);box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#DDE2E9)}
+.tl-pick .qb-card.gone b{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
+.tl-pick .qb-card.gone.no{animation:tqNo .4s}
+.tl-pick .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #DDE2E9,0 8px 0 #C6CED9;animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+.tl-pick .qb-card.yes b{color:var(--jade-hi)}
+.tl-pick .qb-card .qb-top{margin:0 0 8px;font:500 15px/1 var(--ui);color:var(--jade-hi)}
+.tl-pick .qb-card .qb-more{margin-top:10px;max-width:calc(100% - 20px);font:600 15px/1.15 var(--ui);color:var(--ink-2)}
 @keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tl-dock .grades{padding:0}
 .tl-dock .grades[hidden]{display:grid!important;visibility:hidden;animation:none}.tl-dock .tl-next[hidden]{display:inline-flex!important;visibility:hidden}   /* 3.45.250: hidden buttons keep their room, so the card in the middle doesn't jump when they appear */
+.tl-dock [data-tl="end"][hidden]{display:flex!important;visibility:hidden}   /* 3.45.338 (ilkem: "the wordbank after you add the words bugs up"): the lesson-end Continue keeps its room while hidden too, so the Word bank doesn't jump up 27px when it appears after the third card lands */
 .tl-end{width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
 .tl-end .tl-fly{margin-top:auto}
 .tl-end .tl-xpl{margin-bottom:auto}
 .tl-end .ob-say{width:100%}
+.tl-hero{width:100%;padding-top:14px}.tl-hero .done-shi{width:132px;height:132px}.tl-hero .done-burst{top:70px}
 .tl-fly{display:flex;justify-content:center;gap:12px;margin:14px 0 34px}
 .tl-mini{width:86px;height:104px;border-radius:14px;background:var(--card);box-shadow:var(--ring),0 4px 0 rgba(60,78,115,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   animation:tlDeal .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
@@ -4600,6 +4645,63 @@ button.scene-tile:active svg{opacity:.92}
 .tl-xpl.on{opacity:1;transform:none}
 .tl-xpl .coin{width:22px;height:22px}
 .tl-xpl b{color:#9A6412;font-weight:800}
+.tl-xpl{justify-content:center;gap:20px}
+.tl-xpl>span{display:flex;align-items:center;gap:6px}
+.tl-xpl .tl-day .flame{width:22px;height:22px}
+.tl-xpl .tl-day b{color:#C2410C}
+.tl-xpl.on .tl-day{animation:ob2Pop .55s cubic-bezier(.3,1.6,.5,1) .3s backwards}
+/* ShiHanzi 3.45.333: the widget page, before the sign-in page here (nothing is sold): a phone's home screen at dusk, the real gold widget (icons/widget-gold.png,
+   the Android widget's own picture), a thumb scratches it and today's word shows */
+#ob.obs-widget{--obbg:var(--paper)}
+.obs-widget .ob2-q{text-align:center;text-wrap:balance}
+.obs-widget .ob2-sub{margin-bottom:6px;text-wrap:balance}
+.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -24px 0;
+  -webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+.wg-phone{position:absolute;top:8px;left:50%;width:322px;margin-left:-161px;padding:9px 9px 0;border-radius:54px 54px 0 0;background:#1C1917;
+  box-shadow:inset 0 0 0 1.5px #3A3531,0 34px 50px -30px rgba(50,30,15,.55);transform-origin:50% 0;transform:scale(var(--wgk,1))}
+.wg-scr{position:relative;height:560px;border-radius:46px 46px 0 0;padding:15px 22px 0;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 65% at 18% 108%,rgba(255,206,140,.6),transparent 60%),radial-gradient(70% 45% at 100% 30%,rgba(120,200,180,.22),transparent 70%),linear-gradient(180deg,#0C3436 0%,#17524F 48%,#4F8F7C 100%)}   /* 3.45.339: jade dawn (was dusk indigo) */
+.wg-scr::before{content:"";position:absolute;top:11px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:14px;background:#0B0A09}
+.wg-bar{display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 10px 0 14px;font:600 14px/1 var(--ui);letter-spacing:-.01em}
+.wg-bat{width:24px;height:11px;border-radius:3.5px;box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.55);padding:2px}
+.wg-bat::before{content:"";display:block;width:70%;height:100%;border-radius:1.5px;background:#fff}
+.wg-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:16px;row-gap:16px;margin-top:22px}
+.wg-ic{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wg-ic i,.wg-ic img{display:block;width:100%;aspect-ratio:1;border-radius:23%;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.wg-ic:nth-child(4n+2) i{background:rgba(255,255,255,.12)}
+.wg-ic img{background:none}
+.wg-ic u{display:block;width:62%;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+.wg-ic small{font-size:10px;font-weight:600;line-height:5px;letter-spacing:-.01em;color:rgba(255,255,255,.92)}
+.wg-w{grid-column:span 2;position:relative;aspect-ratio:1;border-radius:13%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.wg-face{position:absolute;inset:0;border-radius:inherit;background:#FFFDF8;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.wg-face b{font:400 46px/1.05 var(--hanzi)}
+.wg-face b.l2{font-size:40px}
+.wg-face b.l3{font-size:31px;white-space:nowrap}.wg-face b.l4{font-size:24px;white-space:nowrap}   /* longer words stay on one line (図書館, 얼마나) */
+.wg-face i{margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:#4A4540}
+.wg-face small{margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-gold{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wg-gold g{transition:opacity .5s ease}
+.wg-sheen{opacity:0}
+.wg-w.shine .wg-sheen{animation:wgSheen 1.15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes wgSheen{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(200px)}}
+.wg-thumb{position:absolute;left:14%;top:30%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.28)}
+.wg-w.rub .wg-thumb{animation:wgRub 1.4s linear forwards}
+.wg-w.done .wg-thumb{animation:wgLift .35s ease-out forwards}
+@keyframes wgRub{0%{left:14%;top:30%;opacity:0;transform:scale(1.25)}5%{opacity:1;transform:none}20%{left:84%;top:24%}40%{left:16%;top:50%}60%{left:86%;top:46%}80%{left:18%;top:72%}100%{left:84%;top:74%;opacity:1}}
+@keyframes wgLift{from{left:84%;top:74%;opacity:1}to{left:88%;top:80%;opacity:0;transform:scale(1.35)}}
+.wg-w.done .wg-gold g{opacity:0}
+.wg-w.done{animation:wgPop .55s cubic-bezier(.3,1.6,.5,1) .05s}
+@keyframes wgPop{40%{transform:scale(1.06)}}
+.wg-st{grid-column:span 2;align-self:center;opacity:0;transform:scale(.55)}
+.wg-st img{display:block;width:100%;height:auto;border-radius:7.6%/12%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.wg-st.in{animation:wgAdd .6s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes wgAdd{to{opacity:1;transform:none}}
+.wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.wg-plus .pf-ck{width:18px;height:18px;margin:0;stroke:#B23A2C;stroke-width:2.4}
+@media (max-height:760px){.wg-phone{--wgk:.86}}
+@media (max-height:680px){.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.wg-w,.wg-w .wg-thumb,.wg-sheen,.wg-st.in{animation:none!important}.wg-st.in{opacity:1;transform:none}.wg-gold g{transition:none}}
 @media (prefers-reduced-motion:reduce){.tl-card,.tl-mini,.tl-xpl{transition:none;animation:none}}
 #ob.mo .ob-top{height:9vh}
 @media (prefers-reduced-motion:reduce){#ob,#ob.out,.ob-hi .ob-big,.ob-hi .ob-big .shi-face{animation:none}}
@@ -6078,11 +6180,12 @@ function playPy(s, t) {
   pyBuf.get(k).then(buf => { try { pySrc?.stop(); } catch (_) {} pySrc = ctx.createBufferSource(); pySrc.buffer = buf; pySrc.connect(ctx.destination); pySrc.start(); },
     () => toast('The sounds need the internet the first time'));
 }
-/* the right-answer chime: two quick bell notes going up (A5 then E6), each with a little shimmer on top */
-function chime() {
+/* the right-answer chime: two quick bell notes going up (A5 then E6), each with a little shimmer on top.
+   up raises the whole chime: chime(1.5) is the same two notes a fifth higher (E6 then B6), the "done" ding */
+function chime(up = 1) {
   try { const c = acx(), t = c.currentTime + .01;
     for (const [f, d] of [[880, 0], [1318.5, .1]]) for (const [m, g] of [[1, .24], [2, .06], [3, .025]]) {
-      const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m * up;
       v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g, t + d + .008); v.gain.exponentialRampToValueAtTime(.0001, t + d + .5);
       o.connect(v).connect(c.destination); o.start(t + d); o.stop(t + d + .55);
     }
@@ -13904,8 +14007,8 @@ const gradeLabel = (c, g) => { const p = srsPlan(c, g); return whenLabel(p ? p.d
    from 3 it burns orange with a flame at its tip, from 5 it is a moving blaze, from 10 blue-hot, from 30 purple; a miss puts it out.
    Right of it, the XP this round has earned so far (where ShiHanzi2 showed its coins) */
 const sbTier = c => c >= 30 ? 5 : c >= 10 ? 4 : c >= 5 ? 3 : c >= 3 ? 2 : c >= 2 ? 1 : 0;
-function sbHtml(R, f) {   // R: S.study or S.write (combo, barT, flash, xp); f: how far through the round, 0-1
-  const w = gBar(f), c = R.combo || 0, t = sbTier(c), was = R.barT || 0; R.barT = t;
+function sbHtml(R, f, raw) {   // R: S.study or S.write (combo, barT, flash, xp); f: how far through the round, 0-1; raw: f as it is (the onboarding's one bar)
+  const w = raw ? Math.round(f * 100) : gBar(f), c = R.combo || 0, t = sbTier(c), was = R.barT || 0; R.barT = t;
   const ms = R.flash && c >= 5 && c % 5 === 0, fx = (t > was ? ' up' : t < was ? ' out' : '') + (ms ? ' ms' : '');
   const sparks = ms ? `<span class="lb-sparks" style="left:${w}%">${Array.from({ length: 12 }, (_, k) => `<span style="--a:${k * 30 + (k % 2 ? 12 : 0)}deg;--d:${k % 2 ? 26 : 40}px;animation-delay:${k % 3 * 25}ms"></span>`).join('')}</span>` : '';
   if (ms) haptic(25);
@@ -14460,17 +14563,21 @@ function setAngle(anim, tilt = 0) {
 }
 function mountStudy() {
   const st = S.study; st.angle = startAngle(); setAngle(false); st.flipped = false;
-  const stage = $('#stage');
+  const stage = $('#stage'), scr = stage.parentElement;
   let down = null;
-  stage.addEventListener('pointerdown', e => {
-    if (!e.target.closest('#wrap') || e.target.closest('button')) return;
+  /* 3.45.343 (ilkem: "the cards should also flip when u click beneath the card, and not only the card itself"): the whole page
+     from the card's top edge down turns it, a tap or a drag, so the empty room under the card works too. The bar at the top
+     and the answer buttons keep their own taps */
+  scr.addEventListener('pointerdown', e => {
+    const wrap = $('#wrap');
+    if (!wrap || e.target.closest('button, .bar, .grades') || !e.target.closest('#wrap') && e.clientY < wrap.getBoundingClientRect().top) return;
     stepLand();   // 3.45.104: the card was still sliding: turn the new one, not the old one
     down = { x: e.clientX, y: e.clientY, a: st.angle, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
   });
-  stage.addEventListener('pointermove', e => {
+  scr.addEventListener('pointermove', e => {
     if (!down || e.pointerId !== down.id) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!down.moved && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { down.moved = true; down.a = cardShownAngle() - dx * 0.6; try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (!down.moved && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { down.moved = true; down.a = cardShownAngle() - dx * 0.6; try { scr.setPointerCapture(e.pointerId); } catch (_) {} }
     if (!down.moved) return;
     const now = performance.now();
     down.v = (e.clientX - down.lx) / Math.max(1, now - down.lt); down.lx = e.clientX; down.lt = now;
@@ -14492,10 +14599,10 @@ function mountStudy() {
     down = null; setAngle(true); dismissHint(); flipSay(st, base);
     if (!st.flipped && st.angle !== base) showGrades(true);
   };
-  stage.addEventListener('pointerup', end);
-  stage.addEventListener('pointercancel', end);
+  scr.addEventListener('pointerup', end);
+  scr.addEventListener('pointercancel', end);
   // same as the page swipe: without this Chrome swallows the first tap after a card drag
-  stage.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
+  scr.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
 }
 function dismissHint() { if (!S.study.hinted) { S.study.hinted = true; const h = $('#hint'); if (h) h.style.opacity = 0; } }
 /* 3.45.104 (ilkem: "the laptop web app bugs each time ur switching cards and clicking next"): the card flying out is
@@ -17968,7 +18075,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.15';
+const APP_VERSION = '0.4.16';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -18872,6 +18979,8 @@ const OB_WHY = [['travel', '旅', 'Travel'], ['family', '家', 'Family and herit
 const OB_LEVEL = [[1, '初', 'Beginner', 'New to Japanese · start at N5'], [2, '中', 'Intermediate', 'Start at N4'], [3, '上', 'Advanced', 'Start at N3'], [4, '達', 'Pro', 'Start at N2']];
 /* moka2 3.45.23: you pick your HSK level yourself, every level listed (the value is the level) */
 const OB_LVS = [[1, 'First words'], [2, 'Simple everyday talk'], [3, 'Daily life and travel'], [4, 'Work, news and opinions'], [5, 'Newspapers, novels and TV']];   // value: the HSK level the character check starts at
+/* 3.45.348 (ShiHanzi, ilkem: a higher level must never look smaller than the one before): the level list counts every word up to and including that level */
+const obLvTotal = v => [1, 2, 3, 4, 5, 6, 7].filter(l => l <= v).reduce((n, l) => n + (S.H?.levels[l]?.length || HSK_COUNT[l]), 0);
 /* v2 (moka2 3.45.7): every question is used later. What you learn for picks the exam date page and the plan's flag;
    the level check fills the plan; how it works uses words at your level; the chart shows your own pace; a paywall preview ends it */
 const OB_FOR = [['exam', '試', 'The JLPT exam', 'Words from the exam lists, planned up to your exam day'], ['read', '読', 'Reading Japanese day to day', 'Signs, menus, messages and short stories']];
@@ -18879,8 +18988,8 @@ const OB_FOR = [['exam', '試', 'The JLPT exam', 'Words from the exam lists, pla
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'try', 'goal', 'chart', ...(ACCOUNTS ? ['save'] : [])];   // ShiKanji 0.3.0: 'try', the first lesson, played, in place of how1-how4 (ShiHanzi 3.45.249); no language question and no Plus pages (nothing is sold); the sign-in page comes last
-const OB_PROG = { why: .06, sys: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
+const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'try', 'goal', 'widget', ...(ACCOUNTS ? ['save'] : [])];   // ShiHanzi 3.45.334: no 'chart' page; 3.45.333: 'widget', Word of the day and the streak on the home screen;   // ShiKanji 0.3.0: 'try', the first lesson, played, in place of how1-how4 (ShiHanzi 3.45.249); no language question and no Plus pages (nothing is sold); the sign-in page comes last
+const OB_PROG = { why: .06, sys: .12, level: .2, plan: .28, try: .8, how1: .44, how2: .52, how3: .6, how4: .67, goal: .9, chart: .86, widget: 1, habit: .94, save: 1 };   // ShiHanzi 3.45.344 (ilkem: "1 bar from start to finish"): the first lesson fills plan to try (tryProg), the goal page .9, the widget page the rest; the sign-in page has no bar
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
 const OB_READ = {
@@ -18920,6 +19029,7 @@ function obStart(replay, demo, night) {
 }
 function obGo(step) {
   if (step === 'pay' && !S.ob.dev && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
+  if (step === 'pay' && plusHard() && !S.ob.replay && !S.ob.kept) { const O = S.ob; obFinish('paywall', true); S.ob = O; O.kept = true; }   // 3.45.333: your level, goal and words are kept, so closing the app on the paywall brings you back to it (plusGate), not to the first page
   S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
@@ -19057,9 +19167,9 @@ function obStoryRun(el) {
 const obWall = () => obStory(); const obWallOld = () => `<div class="ob-bg" aria-hidden="true"><div class="ob-wall">${OB_WALL.map(c => `<div>${c.map(n => `<img src="wall/${n}.jpg" alt="" decoding="async">`).join('')}</div>`).join('')}</div></div>`;
 const MAIL_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
 function obTop(back = true) {   // the bar starts where the last page left it and fills to this page's share
-  const p = OB_PROG[OB_STEPS[S.ob.i]] || 0, from = S.ob.prog || 0;
+  const st = OB_STEPS[S.ob.i], p = st === 'goal' && !obWidgetOk() ? 1 : OB_PROG[st] || 0, from = S.ob.prog || 0;
   return `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back"${back ? '' : ' hidden'}>${I.back}</button>
-    <div class="ob-prog" role="progressbar" aria-valuenow="${Math.round(p * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(from * 100)}%" data-to="${Math.round(p * 100)}"></i></div><span style="width:42px"></span></div>`;
+    <div class="ob-prog" role="progressbar" aria-valuenow="${Math.round(p * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(from * 100)}%" data-to="${Math.round(p * 100)}"></i></div><span class="les-xp" role="status" aria-label="${S.ob.les?.xp || 0} XP earned">${xpSvg()}<b>${S.ob.les?.xp || 0}</b></span></div>`;   // 3.45.348 (ilkem): the XP lightning from the first page with the bar, as in the first lesson; no Shi Shi at the finish ("redundant")
 }
 const obSay = (mood, txt, small = '') => `<div class="ob-say"><span class="ob-shi">${shiFace(mood)}</span><p class="ob-bub">${txt}${small ? `<small>${small}</small>` : ''}</p></div>`;
 const obOpt = (val, glyph, title, sub, on) => `<button class="ob-opt" data-v="${val}" aria-pressed="${!!on}">${glyph}<span class="ob-txt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
@@ -19099,7 +19209,7 @@ function obCheckHTML() {
   const R = C.rounds.at(-1), n = C.rounds.length;
   return obTop() + obSay('focus', 'Which of these can you read?', `Tap every one you know. Round ${n}${n < OB_ROUNDS ? ` of up to ${OB_ROUNDS}` : ''}.`)
     + `<div class="ob-grid" data-pick="chk">${R.chars.map((r, i) => `<button class="ob-ch-t" data-c="${i}" aria-pressed="${R.on.has(r.h)}" aria-label="${esc(r.h)}">${esc(r.h)}<i>${I.check}</i></button>`).join('')}</div>
-    <div class="ob-dock"><button class="btn btn-primary" data-ob="next">${R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'}</button></div>`;
+    <div class="ob-dock"><button class="btn btn-seal" data-ob="next">${R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'}</button></div>`;
 }
 
 function obShow() {
@@ -19115,13 +19225,13 @@ function obShow() {
     <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay || !ACCOUNTS ? '' : '<button class="ob-link" data-ob="skip">I’ve used ShiKanji before</button>'}</div>`;
   else if (step === 'hello') html = `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button></div>
     <div class="ob2-stage"><div class="ob2-bub" id="ob2Bub"></div><div class="ob2-shi ob2-hello ob2-pop">${shiFace('happy')}</div></div>
-    <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+    <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   else if (step === 'sys') html = obTop() + `<h2 class="ob2-q ob2-in">Which Japanese are you learning?</h2><p class="ob2-sub ob2-in" style="--i:1">Characters, sounds and stories follow your pick. Change it any time with the flag at the top.</p>
     <div class="ob-opts" data-pick="sys" data-zh-keep>${SYS_KEYS.map((k, i) => `<span ${inn(2 + i)}>${obOpt(k, flagSvg(k), SYS[k].long, `${SYS[k].sound} · <span class="ob-zh">${SYS[k].zh}</span> · ${SYS[k].where}`, O.sys === k)}</span>`).join('')}</div>
-    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-primary" data-ob="next"${O.sys ? '' : ' disabled'}>Next</button></div>`;   // 3.45.32: from ShiHanzi2's v4.68
+    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-seal" data-ob="next"${O.sys ? '' : ' disabled'}>Next</button></div>`;   // 3.45.32: from ShiHanzi2's v4.68
   else if (step === 'why') html = obTop() + `<h2 class="ob2-q ob2-in">Why are you learning Japanese?</h2><p class="ob2-sub ob2-in" style="--i:1">Pick as many as you like.</p>
     <div class="ob-opts" data-pick="why">${OB_WHY.map(([v, g, t], i) => `<span ${inn(2 + i)}>${obOpt(v, `<span class="ob-glyph">${g}</span>`, t, '', O.why.includes(v))}</span>`).join('')}</div>
-    <div class="ob-dock ob2-in" style="--i:8"><button class="btn btn-primary" data-ob="next"${O.why.length ? '' : ' disabled'}>Next</button></div>`;   // 3.45.23: the reasons from ShiHanzi2
+    <div class="ob-dock ob2-in" style="--i:8"><button class="btn btn-seal" data-ob="next"${O.why.length ? '' : ' disabled'}>Next</button></div>`;   // 3.45.23: the reasons from ShiHanzi2
   else if (step === 'plan') {   // moka2 3.45.24: "Your deck is ready", a real card of your level as the hero (option B of plan-screen-options)
     const lv = obLv(), c = obFirst(), n = (S.H?.levels[lv]?.length || HSK_COUNT[lv]).toLocaleString('en'), k = [...c.h].length;
     html = obTop() + `<h2 class="ob2-q ob2-c ob2-in">Your deck is ready</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">${HSK_NAME(lv)} · ${n} words, like this one</p>
@@ -19129,7 +19239,7 @@ function obShow() {
         <div class="f"><div class="ob2-ftz" style="width:${k * 120}px"><span lang="ja">${esc(c.h)}</span></div><div class="py">${esc(c.p)}</div><div class="en">${esc(c.e)}</div></div>
         <div class="f b" aria-hidden="true"><span class="ob2-seal">学</span></div></div></div>
       <p class="ob2-note ob2-c ob2-in" style="animation-delay:1.75s">Turn a card, say how well you knew it, and ShiKanji picks the day it comes back.</p>
-      <div class="ob-dock ob2-in" style="animation-delay:1.9s"><button class="btn btn-primary" data-ob="next">Next</button></div>`;   // 3.45.25: dealt, then turned over
+      <div class="ob-dock ob2-in" style="animation-delay:1.9s"><button class="btn btn-seal" data-ob="next">Next</button></div>`;   // 3.45.25: dealt, then turned over
   }
   else if (step === 'try') html = tryHTML();
   else if (step === 'how1') {
@@ -19137,7 +19247,7 @@ function obShow() {
     html = obTop() + `<h2 class="ob2-q ob2-in">You don’t review every word</h2>
       <div class="ob2-wall" id="ob2Wall">${rows.map(r => `<div class="row">${r.map(h => `<span class="ob2-tile${[...h].length === 1 ? ' one' : ''}${W.hits.includes(h) ? ' hit' : ''}">${esc(h)}</span>`).join('')}</div>`).join('')}</div>
       <p class="ob2-sub ob2-c ob2-late" id="ob2Late" style="margin-top:18px">Only the ones you’re about to forget come back today.</p>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   }
   else if (step === 'how2' || step === 'how3') {
     const W = obTeach(), easy = step === 'how2', r = easy ? W.easy : W.hard;
@@ -19146,11 +19256,11 @@ function obShow() {
       <div class="ob2-tl ob2-in" style="--i:1"><div class="ln"></div><svg viewBox="0 0 295 84" aria-hidden="true"><path id="ob2Arc"/></svg>
         ${stops.map((l, k) => `<span class="st${k ? '' : ' on'}" style="left:${at(k)}%"><span>${l}</span>${k ? `<em>${easy ? 'Next review' : 'Review'}</em>` : ''}</span>`).join('')}</div>
       <div class="ob2-fc ob2-in" style="--i:2"><div class="c"><div class="en">${esc(meanOf(r))}</div><div class="zh">${esc(r.h)}</div><div class="py">${esc(r.p)}</div></div></div>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   }
   else if (step === 'how4') html = obTop() + `<h2 class="ob2-q ob2-in">Writing it helps it stick</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">Draw a kanji once and you’ll spot it faster. Every word has writing practice.</p>
       <div class="ob2-wr ob2-in" style="--i:2"><div class="ob2-tzg jade">${obGrid('rgba(70,90,140,.45)')}<div class="ob2-hw"></div></div></div>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Sounds good</button></div>`;
   else if (step === 'date') {
     const y0 = new Date().getFullYear();
     O.exam ||= obDay(56);
@@ -19159,33 +19269,10 @@ function obShow() {
         <div class="ob2-col" data-col="d" aria-label="Day">${Array.from({ length: 31 }, (_, k) => `<div>${k + 1}</div>`).join('')}</div>
         <div class="ob2-col" data-col="y" aria-label="Year">${[y0, y0 + 1, y0 + 2].map(y => `<div>${y}</div>`).join('')}</div></div>
       <div class="ob2-cd ob2-in" style="--i:3" id="ob2Cd"></div>
-      <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Next</button><button class="ob-link" data-ob="nodate">No date yet</button></div>`;
-  }
-  else if (step === 'chart') {
-    const lv = obLv(), left = obLeft(lv), m = O.goal || 10, per = Math.max(2, Math.round(m * .4)), wk = Math.max(1, Math.round(left / per / 7));
-    // 3.45.251 (ilkem picked A, and no yellow page): one red line steps up week by week to a jade flag with your word count. A long plan is drawn as 12 even steps
-    const CW = 318, CH = 220, n = Math.min(12, wk), cx = k => 6 + k / n * (CW - 12), cy = v => CH - 8 - v / left * (CH - 44);
-    let ln = `M${cx(0)} ${cy(0)}`; for (let k = 1; k <= n; k++) ln += `H${cx(k).toFixed(1)}V${cy(k === n ? left : wk > n ? left * k / n : Math.min(left, k * per * 7)).toFixed(1)}`;
-    const words = left.toLocaleString('en') + ' words', fw = Math.round(words.length * 6.7 + 20), fx = cx(n), fy = cy(left);
-    const ticks = [...new Set([Math.round(wk / 3), Math.round(wk * 2 / 3)])].filter(k => k > 0 && k < wk);
-    html = obTop() + `<h2 class="ob2-q ob2-in">${HSK_NAME(lv)} done in about ${plural(wk, 'week')}</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">${m} minutes a day · ${per} new words a day</p>
-      <div class="ob2-chart ob2-climb ob2-in" style="--i:2"><svg viewBox="0 0 ${CW} ${CH}" aria-hidden="true">
-        ${[0, 1, 2, 3].map(i => `<path d="M0 ${cy(left * i / 3).toFixed(1)}H${CW}" stroke="#27408B" stroke-opacity=".16" stroke-dasharray="3 4"/>`).join('')}
-        ${Array.from({ length: n - 1 }, (_, k) => `<path d="M${cx(k + 1).toFixed(1)} ${cy(0)}V${cy(left)}" stroke="#27408B" stroke-opacity=".07"/>`).join('')}
-        <path class="ar" d="${ln}V${cy(0)}Z" fill="rgba(39,64,139,.08)"/>
-        <path class="ln" pathLength="1" d="${ln}" fill="none" stroke="#27408B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        <circle cx="${cx(0)}" cy="${cy(0)}" r="5" fill="#27408B" stroke="#FFFFFF" stroke-width="2"/>
-        <g class="fl"><path d="M${fx} ${fy}V${fy - 34}" stroke="#3F7A5F" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M${fx} ${fy - 34}h-${fw - 5}a5 5 0 0 0-5 5v16a5 5 0 0 0 5 5h${fw - 5}z" fill="#3F7A5F"/>
-          <text x="${fx - fw / 2}" y="${fy - 21}" text-anchor="middle" font-weight="700" font-size="12" fill="#fff">${words}</text>
-          <circle cx="${fx}" cy="${fy}" r="5.5" fill="#3F7A5F" stroke="#FFFFFF" stroke-width="2"/></g>
-        <text x="${cx(0) + 2}" y="${cy(left) - 8}" font-weight="600" font-size="11.5" fill="#8790A0">${per * 7} new words a week</text>
-      </svg><div class="ob2-axis"><span>Today</span>${ticks.map(k => `<span>Week ${k}</span>`).join('')}<span>Week ${wk}</span></div></div>
-      <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
-      <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-seal" data-ob="next">Next</button><button class="ob-link" data-ob="nodate">No date yet</button></div>`;
   }
   else if (step === 'save') html = (O.night ? obWall() : obStory())   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
-    + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
+    + '<div class="ob-top"></div>' + `<div class="ob-hello">
       <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to <em>ShiKanji</em></h2><p>Read and write Japanese, a little every day</p>'
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
@@ -19198,8 +19285,8 @@ function obShow() {
         link: PP.trial ? '' : `<button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button>` });
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
-    + `<div class="ob-opts ob-lvs" data-pick="level">${obOpt(9, '<span class="ob-num ob-kana" lang="ja">あ</span>', 'I can’t read kana yet', 'Start with the hiragana and katakana charts, then N5', O.kana)}${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${HSK_NAME(v)}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v && !O.kana)).join('')}</div>
-    <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
+    + `<div class="ob-opts ob-lvs" data-pick="level">${obOpt(9, '<span class="ob-num ob-kana" lang="ja">あ</span>', 'I can’t read kana yet', 'Start with the hiragana and katakana charts, then N5', O.kana)}${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${HSK_NAME(v)}</span>`, HSK_NAME(v), `${t} · ${obLvTotal(v).toLocaleString('en')} words`, O.level === v && !O.kana)).join('')}</div>
+    <div class="ob-dock"><button class="btn btn-seal" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
   else if (step === 'check') html = obCheckHTML();
   else if (step === 'words') {
     if (!O.q) obQuizStart();
@@ -19236,15 +19323,16 @@ function obShow() {
       ${sigs.length > 1 ? `<div class="ob-sigs">${sigs.join('')}</div>` : ''}
       ${add}
       <p class="ob-next">${lv > 1 || chars ? 'Kanji of the day and your new words start here.' : 'Perfect, everyone starts here. Kanji of the day and your new words start with the basics.'}</p>
-      <div class="ob-dock"><button class="btn btn-primary" data-ob="next">Continue</button></div>`;
+      <div class="ob-dock"><button class="btn btn-seal" data-ob="next">Continue</button></div>`;
   }
   else if (step === 'goal') {
     const lv = obLv(), left = obLeft(lv);
     html = obTop() + obSay('up', 'How many minutes a day?', `More minutes means more new words each day, so you finish ${HSK_NAME(lv)} sooner.`)
       + `<div class="ob-opts" data-pick="goal">${GoalOpts(O.goal, lv, left, obExamWeeks())}</div>
       <p class="ob-note">Estimates. One round a day keeps your streak; the goal is extra.</p>
-      <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.goal ? '' : ' disabled'}>Commit to my goal</button></div>`;
+      <div class="ob-dock"><button class="btn btn-seal" data-ob="next"${O.goal ? '' : ' disabled'}>Commit to my goal</button></div>`;
   }
+  else if (step === 'widget') html = obTop() + obWidgetHTML();
   else if (step === 'habit') {
     if (canRemind() || O.replay) html = obTop() + `<h2 class="ob2-q ob2-in">Shi Shi reminds you before you forget</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">One message a day, only on days you haven’t practised.</p>
         <div class="ob2-perm ob2-pop" style="--d:.35s" aria-hidden="true"><b>“ShiKanji” wants to send you notifications</b><p>Alerts and sounds. You can change this in Settings.</p><div class="pb"><span>Don’t allow</span><span class="al">Allow</span></div></div>
@@ -19287,7 +19375,7 @@ const obExamWeeks = () => { const n = obExamDays(); return n > 0 ? Math.max(1, M
 const obHabit = () => S.ob.replay || canRemind() || !isInstalled();
 function obNext() {   // the next page, skipping the exam date for readers and the reminder page when there is nothing to ask
   const O = S.ob; let i = O.i + 1;
-  while (i < OB_STEPS.length - 1 && (OB_STEPS[i] === 'date' && O.for !== 'exam' || OB_STEPS[i] === 'habit' && !obHabit())) i++;
+  while (i < OB_STEPS.length - 1 && (OB_STEPS[i] === 'date' && O.for !== 'exam' || OB_STEPS[i] === 'habit' && !obHabit() || OB_STEPS[i] === 'widget' && !obWidgetOk())) i++;
   return OB_STEPS[i];
 }
 function obTeach() {   // the words the how-it-works pages show: one you know, one tricky one at your level, and a wall of your level's words
@@ -19328,9 +19416,10 @@ function tryExtra() {   // 3.45.251: a fourth card for the quick check: another 
   return O.tryW.x = r ? [{ h: r.h, en: obMean(r), p: r.p, lv }] : [];
 }
 const tryHz = h => h;   // ShiHanzi turns the word into the Chinese you picked here; Japanese has one form
+const tryProg = k => { const a = OB_PROG.plan, f = a + (OB_PROG.try - a) * Math.min(1, k / TRY_STEPS.length); S.ob.prog = f; return f; };   // 3.45.344: the lesson's share of the one onboarding bar; the next page's bar grows on from here
 function tryHTML() {
   const O = S.ob, T = O.les ||= { k: 0, xp: 0, combo: 0, grade: null };
-  return `<div class="tl-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button>${sbHtml(T, T.k / TRY_STEPS.length)}</div>
+  return `<div class="tl-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button>${sbHtml(T, tryProg(T.k), true)}</div>
     <div class="tl-body" id="tlBody"></div><div class="ob-dock tl-dock" id="tlDock"></div>`;
 }
 function tryCard(w, flipped) {   // the real flashcard: the character and its sound on the front, the meaning on the back
@@ -19347,7 +19436,7 @@ function tryPage(el) {
   if (!body) return;
   T.writer = null; T.ready = false;
   const say = (mood, txt) => `<div class="tl-say ob2-in">${obSay(mood, txt)}</div>`;
-  const next = (t = 'Continue', on = false) => `<button class="btn btn-primary tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
+  const next = (t = 'Continue', on = false) => `<button class="btn btn-seal tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
   const meet = i => { const w = W[i];
     body.innerHTML = say(i ? 'happy' : 'cheer', i === 0 ? 'Your first word. Tap the card to see what it means.' : i === 1 ? 'Word two. Tap to turn it.' : 'Last one. Tap it, then tell me if you knew it.') + tryCard(w)
       + `<p class="tl-hint" id="tlHint">Tap to flip</p>`;
@@ -19358,15 +19447,15 @@ function tryPage(el) {
       body.innerHTML = say('focus', `Now write <b>${esc(w.en)}</b> from memory.`)
         + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(PYR(w.h, w.p))}</span></div>
         <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
-        <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+        <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button><button class="tl-show" data-tl="show">${I.bulb}Show me</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
-      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div><button class="ob-link" data-tl="show">Show me</button>`;   // Check and Continue share one place
+      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(PYR(w.h, w.p))}</span></div>
       <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
-      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the grey strokes with your finger.'}</p>`;
+      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the red stroke with your finger.'}</p>`;
     dock.innerHTML = next();
     tryWrite(el, hz, s, memory); };
   if (step === 'meet0') meet(0);
@@ -19385,23 +19474,78 @@ function tryWrite(el, hz, s, memory) {
   const done = () => { boxEl.classList.add('judged-ok'); T.ready = true; tryRight(el, memory ? 'Correct! From memory, too.' : 'Nice strokes.'); };
   if (!window.HanziWriter) { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); return; }
   let misses = 0;
+  const say = txt => { const h = el.querySelector('#tlHint'); if (h && !T.ready) h.textContent = txt; };
+  const g = memory ? null : tryGuide(boxEl, hz, s);
   const w = T.writer = HanziWriter.create(host, hz, writerOpts(s, {
     showCharacter: false, showOutline: !memory, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : false, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // tracing: the red guide stroke (tryGuide) is the hint
     charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
-    onLoadCharDataError: () => { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
+    onLoadCharDataError: () => { g?.done(); host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
   }));
   w.quiz({
-    onMistake: () => { misses++; haptic(40); if (memory && misses === 2) { const h = el.querySelector('#tlHint'); if (h) h.textContent = 'The red stroke shows where to go next.'; } },
-    onCorrectStroke: () => haptic(10),
-    onComplete: () => { LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
+    onMistake: d => { misses++; haptic(40);
+      if (g) { g.show(d?.strokeNum ?? 0); say('Not quite. Follow the red stroke.'); }
+      else if (memory && misses === 2) say('The red stroke shows where to go next.'); },
+    onCorrectStroke: d => { haptic(10);
+      if (g && d?.strokesRemaining > 0) { g.later(d.strokeNum + 1); say('Now follow the grey strokes, in order.'); } },
+    onComplete: () => { g?.done(); LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
   });
+}
+/* The red guide stroke on the trace page: a stroke draws itself in red, ending in an arrowhead, over and over.
+   3.45.340 (ilkem: "the first stroke give an indicator, so the user knows what to do"): the first stroke shows from the start.
+   3.45.341 (ilkem: "get rid of the 1, and instead just have the stroke"): no numbered dot and no fingertip riding along it.
+   3.45.345 (ilkem: "there should always be a stroke indicator if the user takes a lil too long, or does a wrong stroke, to show which
+   would have been the correct one"): every stroke has one. It shows at once after a wrong stroke, and GUIDE_WAIT after the last right
+   stroke if you haven't started the next. It steps aside while your finger is down and goes as soon as a stroke is right.
+   Placed the way HanziWriter places the character (writerOpts' padding, the 1024 box, y flipped at 900) */
+const GUIDE_WAIT = 3000;
+function tryGuide(box, hz, s) {
+  let ref = null, want = -1, timer = 0;
+  const G = { on: true, el: null };
+  const off = () => { const e = G.el; G.el = null; if (e) { e.classList.add('off'); setTimeout(() => e.remove(), 300); } };
+  const press = () => { clearTimeout(timer); G.el?.classList.add('hold'); };
+  const lift = () => { if (!G.on) return; if (G.el) G.el.classList.remove('hold'); else if (want >= 0) G.later(want); };   // a touch too short to count: the wait starts again
+  const draw = k => {
+    const pp = Math.round(s * .09), kk = (s - 2 * pp) / 1024, P = ref.medians[k].map(([x, y]) => [pp + x * kk, pp + (900 - y) * kk]);
+    const len = P.reduce((a, q, j) => j ? a + Math.hypot(q[0] - P[j - 1][0], q[1] - P[j - 1][1]) : 0, 0), d = 'M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L');
+    const [ex, ey] = P[P.length - 1]; let j = P.length - 2; while (j > 0 && Math.hypot(ex - P[j][0], ey - P[j][1]) < 14) j--;
+    const a = Math.atan2(ey - P[Math.max(0, j)][1], ex - P[Math.max(0, j)][0]), r = s * .06, hx = ex + s * .05 * Math.cos(a), hy = ey + s * .05 * Math.sin(a), at = t => `${(hx + r * Math.cos(a + t)).toFixed(1)} ${(hy + r * Math.sin(a + t)).toFixed(1)}`;
+    const still = stillMotion(), D = 'dur="2.6s" repeatCount="indefinite"', sp = 'calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1;0 0 1 1"', kt = 'keyTimes="0;.5;.82;1"';
+    const fade = `<animate attributeName="opacity" values="1;1;1;0" ${kt} ${D}/>`;
+    const tmp = document.createElement('div');   // a new picture each time, so the stroke starts drawing from its beginning
+    tmp.innerHTML = `<svg class="tl-g1 off" viewBox="0 0 ${s} ${s}" aria-hidden="true">
+      <path class="g1-trail" d="${d}" stroke-width="${(s * .05).toFixed(1)}"${still ? '/>' : ` stroke-dasharray="${len + 1} ${len + 1}"><animate attributeName="stroke-dashoffset" values="${len + 1};0;0;0" ${kt} ${sp} ${D}/>${fade}</path>`}
+      <path class="g1-head" d="M${at(Math.PI - .6)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${at(Math.PI + .6)}"${still ? '/>' : `><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.5;.82;1" ${D}/></path>`}
+    </svg>`;
+    const e = tmp.firstElementChild; e.dataset.k = k; box.appendChild(e); e.getBoundingClientRect(); e.classList.remove('off'); return e;
+  };
+  G.show = k => {   // the guide for stroke k, now (once the character's strokes have loaded)
+    clearTimeout(timer); if (!G.on) return; if (!box.isConnected) return G.done();
+    want = k; if (!ref || !ref.medians[k]) return;
+    if (G.el && +G.el.dataset.k === k) { G.el.classList.remove('hold'); return; }
+    off(); G.el = draw(k);
+  };
+  G.later = (k, ms = GUIDE_WAIT) => { clearTimeout(timer); off(); want = k; if (G.on) timer = setTimeout(() => G.show(k), ms); };
+  G.done = () => { if (!G.on) return; G.on = false; clearTimeout(timer); off();
+    box.removeEventListener('pointerdown', press); removeEventListener('pointerup', lift); removeEventListener('pointercancel', lift); };
+  if (!window.HanziWriter) { G.on = false; return G; }
+  box.addEventListener('pointerdown', press); addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
+  loadRef(hz).then(r => { ref = r; if (G.on && want >= 0 && !timer) G.show(want); }).catch(() => {});
+  G.show(0);   // the first stroke shows from the start
+  return G;
+}
+const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
+function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
+  const b = el.querySelector('[data-tl="show"]'); if (!b || b.style.visibility === 'hidden' || b.classList.contains('nudge')) return !!b;
+  b.classList.add('nudge'); haptic(18); return true;
 }
 function tryFree(el, hz, s) {   // a free pad, the same pen as Write (penW, inkPaint): your strokes as you draw them
   const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
   box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
   const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
+  setTimeout(() => { if (T.free === F && el.isConnected && !box._strokes.length && !F.shown && !T.ready && tryNudge(el)) {
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Can’t remember it? Tap Show me.'; } }, NUDGE_WAIT);
   F.tools = () => { const has = box._strokes.length > 0, c = el.querySelector('[data-tl="check"]');
     el.querySelectorAll('[data-tl="undo"],[data-tl="clear"]').forEach(b => { b.disabled = !has || F.busy; });
     if (c) c.disabled = !has || F.busy; };
@@ -19425,8 +19569,8 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
   LOG.add('onboarding-try-free', { hz: F.hz, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
   if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
-    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools();
-    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${F.tries >= 2 && !F.shown ? 'Tap “Show me” to see it.' : 'Fix it, or clear and try again.'}`;
+    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
     return;
   }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
@@ -19459,7 +19603,7 @@ function tryRight(el, line) {   // a right answer: the bar fills, the run grows,
 }
 function tryBar(el) {
   const T = S.ob.les, a = el.querySelector('#sbar'), x = el.querySelector('#sxp'); if (!a || !x) return;
-  const tmp = document.createElement('div'); tmp.innerHTML = sbHtml(T, T.k / TRY_STEPS.length);
+  const tmp = document.createElement('div'); tmp.innerHTML = sbHtml(T, tryProg(T.k), true);
   a.replaceWith(tmp.children[0]); x.replaceWith(tmp.children[0]);
 }
 function tryGo(el, hit) {   // the next part of the lesson, in place (the page itself stays, so the bar moves on smoothly)
@@ -19469,7 +19613,11 @@ function tryGo(el, hit) {   // the next part of the lesson, in place (the page i
   LOG.add('onboarding-try', { step: TRY_STEPS[T.k] });
 }
 function tryClick(e, el) {
-  const b = e.target.closest('[data-tl]'); if (!b || !S.ob) return;
+  let b = e.target.closest('[data-tl]'); if (!S.ob) return;
+  // 3.45.343 (ilkem): a tap in the empty room under the card (or beside it) turns it too, as on the card itself
+  if (!b && /^meet/.test(TRY_STEPS[S.ob.les?.k]) && !e.target.closest('button, a, .tl-grades')) {
+    const w = el.querySelector('.tl-wrap'); if (w && e.clientY >= w.getBoundingClientRect().top) b = w; }
+  if (!b) return;
   const O = S.ob, T = O.les, a = b.dataset.tl, W = tryWords();
   if (a === 'flip') {
     if (e.target.closest('[data-act="say"]')) return;
@@ -19505,9 +19653,13 @@ function tryClick(e, el) {
   if (a === 'pick') {
     if (T.picked) return;
     const ok = b.dataset.w === W[2].h;
-    if (!ok) { b.classList.add('no'); haptic(55); buzz(); sbHit(T, false); tryBar(el); setTimeout(() => b.classList.remove('no'), 600); T.missed = true; return; }
-    T.picked = true; b.classList.add('yes'); el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) x.disabled = true; });
-    b.insertAdjacentHTML('beforeend', `<span class="py">${esc(W[2].p)}</span><span class="en">${esc(W[2].en)}</span>`);   // the right card shows its sound and meaning
+    /* 3.45.355 (ilkem: "the same settings" as Test's 2x2 grid): a wrong card shakes, then stays greyed out and can't be picked
+       again; the right card turns over like Test's, its pinyin over it in green and the meaning under it, and the rest fade */
+    if (!ok) { b.disabled = true; b.classList.add('gone', 'no'); haptic([45, 40, 45]); buzz(); if (!T.missed) { sbHit(T, false); tryBar(el); } T.missed = true; return; }
+    T.picked = true; el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) { x.disabled = true; if (!x.classList.contains('gone')) x.classList.add('off'); } });
+    const hz = tryHz(W[2].h), sz = Math.round([74, 74, 54, 40, 31][Math.min(4, [...hz].length)] * .74);
+    b.innerHTML = `<span class="qb-top">${esc(PY(W[2].h, W[2].p))}</span><b lang="zh" style="font-size:${sz}px">${esc(hz)}</b><span class="qb-more">${esc(W[2].en)}</span>`;
+    b.classList.add('yes');
     tryRight(el, T.missed ? 'That’s the one.' : 'Right!'); return;
   }
   if (a === 'end') { haptic(24); obGo(OB_STEPS[O.i + 1]); }
@@ -19519,17 +19671,22 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     W.forEach((w, i) => { if (have.has(w.h)) return;
       db.bank.push({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.en, added: now + i, hsk: w.lv,
         srs: { first: now, seen: now, iv: due[i], n: 1, miss: due[i] ? 0 : 1, due: due[i] ? dayStart(now, due[i]) : now } }); });
-    xpAdd(T.xp + XP_ROUND); save();
+    xpAdd(T.xp + XP_ROUND);
+    const day = db.days[dayKey(now)] ||= { decks: {} }; day.round = (day.round || 0) + 1;   // 3.45.333: the first lesson is a real round: your streak starts today (it said 0 on Decks after it)
+    save(); streakWidgetSync();
     LOG.add('onboarding-try-done', { lv: W[0].lv, words: W.map(w => w.h), grade: T.grade, xp: T.xp + XP_ROUND });
   }
   if (!T.endXp) { T.endXp = true; T.xp += XP_ROUND; T.xpUp = true; }
   T.k = TRY_STEPS.length; tryBar(el); T.k = TRY_STEPS.length - 1;
   const total = db.bank.length;
-  body.innerHTML = `<div class="tl-end">${obSay('cheer', 'Lesson done! These are yours now.')}
+  /* 3.45.355 (ilkem: "Shi Shi being happy and 太…了 … what comes after completing a lesson, without the mahjong tiles"): the
+     top is the deck round's end, Shi Shi cheering with confetti and the deck round's own cheer, in place of the speech bubble */
+  body.innerHTML = `<div class="tl-end"><section class="done-hero tl-hero"><div class="done-burst" aria-hidden="true">${confetti()}</div>
+    <div class="done-shi">${shiFace('cheer')}</div><h2 lang="ja">すごい！</h2><div class="done-py">sugoi · Great job!</div></section>
     <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="ja">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
     <div class="tl-bank" id="tlBank"><span class="tl-bk-pile" aria-hidden="true"><i class="e" style="--k:3"></i><i class="e" style="--k:2"></i><i class="e" style="--k:1"></i><b class="f" lang="ja"></b></span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
-    <p class="tl-xpl" id="tlXp">${xpSvg()}<b>+${T.xp} XP</b> in your first lesson</p></div>`;
-  dock.innerHTML = '<button class="btn btn-primary" data-tl="end" hidden>Continue</button>';
+    <div class="tl-xpl" id="tlXp"><span>${xpSvg()}<b>+${T.xp} XP</b></span><span class="tl-day on">${FLAME}<b>Day 1</b> of your streak</span></div></div>`;
+  dock.innerHTML = '<button class="btn btn-seal" data-tl="end" hidden>Continue</button>';
   const cards = [...body.querySelectorAll('.tl-mini')], bank = body.querySelector('#tlBank'), btn = dock.querySelector('[data-tl="end"]');
   let got = 0;
   const before = Math.max(0, total - 3), pf = body.querySelector('.tl-bk-pile .f'), edges = [...body.querySelectorAll('.tl-bk-pile .e')].reverse();
@@ -19540,9 +19697,10 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     if (drop) { void pf.offsetWidth; pf.classList.add('drop'); } };
   pile(before, before ? old?.hanzi && tryHz(old.hanzi) : '');
   const land = () => { got++; pile(before + got, tryHz(W[got - 1].h), true); body.querySelector('#tlBkC').textContent = '+' + got; body.querySelector('#tlBkN').textContent = plural(Math.max(0, total - 3) + got, 'word');
-    bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
+    bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(1.5); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
   if (stillMotion()) { cards.forEach(c => c.style.opacity = 0); for (let i = 0; i < 3; i++) land(); return; }
   cards.forEach((c, i) => obLater(el, 900 + i * 420, () => {
+    whoosh(.45, .7);   // 3.45.335 (ilkem): a whoosh as each card is swept into the word bank, loudest mid-air and fading out as it lands on the pile (the flight is 620ms)
     const a = c.getBoundingClientRect(), pr = body.querySelector('.tl-bk-pile').getBoundingClientRect(), dx = pr.left + pr.width / 2 - (a.left + a.width / 2), dy = pr.top + pr.height / 2 - (a.top + a.height / 2);
     c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .45 - 40}px) rotate(${(i - 1) * 8}deg) scale(.8)`, opacity: 1, offset: .55 },
       { transform: `translate(${dx}px,${dy}px) scale(.18)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' }).onfinish = land;
@@ -19647,6 +19805,7 @@ function obAnim(el, step) {
   }
   if (step === 'how4') obDraw(el, [...obTeach().hard.h][0], true);
   if (step === 'try') { el.querySelector('.ob-in').addEventListener('click', e => tryClick(e, el)); tryPage(el); }
+  if (step === 'widget') obWidgetRun(el);   // 3.45.333
   if (step === 'date') {
     const col = c => el.querySelector(`[data-col="${c}"]`), C = { m: col('m'), d: col('d'), y: col('y') }, y0 = new Date().getFullYear();
     C.m.scrollTop = O.exam.getMonth() * 40; C.d.scrollTop = (O.exam.getDate() - 1) * 40; C.y.scrollTop = Math.max(0, O.exam.getFullYear() - y0) * 40;
@@ -19659,10 +19818,6 @@ function obAnim(el, step) {
       const ix = c => Math.round(c.scrollTop / 40), y = y0 + ix(C.y), mo = Math.min(11, ix(C.m)), dim = new Date(y, mo + 1, 0).getDate();
       const d = new Date(y, mo, Math.min(dim, ix(C.d) + 1)); if (+d !== +O.exam) { O.exam = d; paint(true); } }, 90); }, { passive: true }));
     paint();
-  }
-  if (step === 'chart') {
-    obLater(el, 500, () => el.querySelector('.ob2-climb')?.classList.add('on'));   // 3.45.251: the line draws itself, then the flag lands
-    obBuzz(el, 1750, OB_THUD, true);
   }
 }
 /* count the level up one number at a time: quick ticks first, the last ones slower, every number landing whole */
@@ -19689,19 +19844,77 @@ function obUnder(open) {   // moka2 3.45.22: a pop-up opens over the last page a
 /* 3.45.152 (ilkem: no way in without signing up or logging in): the account page covers the app until you are signed in, and
    nothing on it leads past it. It shows at start-up, at the end of the welcome pages (end), and after you sign out or delete
    the account. Called again after every account change, it takes itself away once you are signed in. */
+/* 3.45.333 (ilkem: "a daily hanzi widget page ... just before the paywall, to make it even more alluring"): Word of the day on a
+   phone's home screen, with the learner's real word for today, which then waits under the gold on Decks too (obFinish).
+   Shown only where the widget exists: Android (real Add button) and the website (before its paywall preview or test).
+   The iPhone gets it once its widget is in the app (NAT.widget there); until then promising one would not be true. */
+const obWidgetOk = () => NAT ? !!NAT.widget : true;
+function obWotd() {   // today's word for the level picked, as Decks will show it (hotdChoose reads the saved level, so it is lent for a moment)
+  const O = S.ob, lv = obLv(); if (O.wotd?.lv === lv) return O.wotd;
+  if (!S.H) return null;
+  const keep = db.prefs.level; let r = null;
+  try { db.prefs.level = lv; r = hotdChoose(dayKey(Date.now()), new Set(db.hotd?.day === dayKey(Date.now()) ? [] : db.hotd?.past || []), knownWords()); } finally { db.prefs.level = keep; }
+  return r ? (O.wotd = { lv, h: r.h, p: r.p, e: r.e.trim(), en: meanOf(r).split(/\s*;\s*/)[0] }) : null;
+}
+function obWidgetHTML() {
+  const W = obWotd() || { ...tryWords()[0], en: tryWords()[0].en }, z = tryHz(W.h), now = new Date();
+  const time = now.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  const ic = (k, label) => `<span class="wg-ic">${label ? `<img src="icons/icon-192.png" alt=""><small>${label}</small>` : '<i></i><u></u>'}</span>`;
+  const add = !!NAT?.widget;
+  return `<h2 class="ob2-q ob2-in">Your kanji and streak,<br>on your home screen</h2>
+    <p class="ob2-sub ob2-c ob2-in" style="--i:1">A new word under gold every morning, and your streak where you see it all day.</p>
+    <div class="wg-hero ob2-in" style="--i:2" aria-hidden="true"><div class="wg-phone"><div class="wg-scr">
+      <div class="wg-bar"><span>${esc(time)}</span><span class="wg-bat"></span></div>
+      <div class="wg-grid">
+        <div class="wg-w" id="wgW">
+          <div class="wg-face"><b lang="ja"${[...z].length > 3 ? ' class="l4"' : [...z].length > 2 ? ' class="l3"' : [...z].length > 1 ? ' class="l2"' : ''}>${esc(z)}</b><i>${esc(PY(z, W.p))}</i><small>${esc(W.en)}</small></div>
+          <svg class="wg-gold" viewBox="0 0 100 100"><defs>
+            <mask id="wgM" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/>
+              <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M14 30L84 24L16 50L86 46L18 72L84 74" fill="none" stroke="#000" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><animate id="wgRubA" attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" begin="indefinite" fill="freeze"/></path></mask>
+            <linearGradient id="wgSh" x1="0" y1="0" x2="1" y2=".35"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <g mask="url(#wgM)"><image href="icons/widget-gold.png" width="100" height="100"/><rect class="wg-sheen" x="-100" y="0" width="100" height="100" fill="url(#wgSh)"/></g></svg>
+          <span class="wg-thumb"></span>
+        </div>
+        <span class="wg-st" id="wgSs"><img alt=""></span>
+        ${ic(0)}${ic(1, 'ShiKanji')}${ic(2)}${ic(3)}${ic(4)}${ic(5)}${ic(6)}${ic(7)}${ic(8)}${ic(9)}${ic(10)}${ic(11)}
+      </div></div></div></div>
+    ${store() ? `<p class="wg-plus ob2-in" style="--i:3">${PF_CK}Comes with ShiKanji Plus</p>` : ''}
+    <div class="ob-dock ob2-in" style="--i:4">${add ? `<button class="btn btn-seal" data-ob="widget-add">${S.ob.wgAdded ? 'Add the streak widget too' : 'Get my widgets'}</button><button class="ob-link" data-ob="next">Maybe later</button>`
+      : '<button class="btn btn-seal" data-ob="next">Get my widgets</button>'}</div>`;
+}
+function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three strokes, the word pops
+  const w = el.querySelector('#wgW'); if (!w) return;
+  if (stillMotion()) { w.classList.add('done'); return; }
+  obLater(el, 450, () => w.classList.add('shine'));
+  obLater(el, 1650, () => { w.classList.add('rub'); try { el.querySelector('#wgRubA')?.beginElement(); } catch (_) { w.classList.add('done'); } });
+  [1750, 2030, 2310, 2590, 2870].forEach(t => obBuzz(el, t, 7));   // a light tick for each sweep of the thumb
+  obLater(el, 3080, () => w.classList.add('done'));
+  obBuzz(el, 3120, [12, 50, 24], true);
+  obStreakPics(el).then(ok => { if (!ok) return;   // 3.45.334 (ilkem: the streak widgets too): they land one after the other once the word is out
+    [['#wgSs', 3700]].forEach(([q, t]) => { obLater(el, t, () => el.querySelector(q)?.classList.add('in')); obBuzz(el, t + 120, 16, true); }); });
+}
+async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), with today's real streak
+  try {
+    const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
+    const sm = await art(streakLook(streakAhead(0), practiceDays().size > 0), false, 3);   // 3.45.339: the small one only (ilkem: don't fill the whole screen with widgets)
+    if (!el.isConnected) return false;
+    el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
+    return true;
+  } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
+}
 function acctGate(end) {
   const O = S.ob, out = !CLOUD.user;
   if (out && !O) {
     S.ob = { i: OB_STEPS.indexOf('save'), hist: [], why: [], gate: end ? 'end' : 'open', prog: end ? OB_PROG.chart : 0 };
     LOG.add('account-page', { end: !!end }); obShow();
   } else if (!out && (O?.gate || O?.join) && !cloudLock) obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
-  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out;   // the Tab key can't reach the app behind the page either
+  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out || !!S.ob?.wall;   // the Tab key can't reach the app behind the page either
 }
 addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
 const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re already signed in as ' + (CLOUD.user.email || CLOUD.user.name)); return true; };
 function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
-  if (S.ob?.gate) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page has no answers of its own
+  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
     LOG.add('onboarding-done', { how, demo: true, for: S.ob.for, exam_days: obExamDays() || null, goal: S.ob.goal });
@@ -19724,6 +19937,10 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (another
   if (!O.replay) { db.prefs.ob2Seen = Date.now(); db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, kana: !!O.kana, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
     if (obExamDays() > 0) db.prefs.exam = { day: dayKey(+O.exam), lv: lv || 1 };
     if (lv && db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }   // today's character was picked before your level was known
+    const today = dayKey(Date.now()), wd = O.wotd;   // 3.45.333: the word on the widget page waits under the gold on Decks
+    if (wd && (wd.lv === lv || !lv) && !(db.hotd?.day === today && db.hotd.rev) && db.hotd?.h !== wd.h) {
+      db.hotd = { day: today, h: wd.h, p: wd.p, e: wd.e, lv: wd.lv, n: 0, rev: false, past: [wd.h, ...(db.hotd?.day === today ? (db.hotd.past || []).slice(1) : db.hotd?.past || []).filter(x => x !== wd.h)].slice(0, 60) };
+      widgetSync(db.hotd); }
     save(); }
   else if (lv) {   // a replay keeps your words and goal, but the level it finds becomes yours (it unlocks the HSK levels up to it)
     db.prefs.level = lv;
@@ -19781,6 +19998,7 @@ async function obClick(e) {
     if (!store()) { toast('Preview only. There is nothing to restore'); return; }
     await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored';
   }
+  if (a === 'test-off') { db.prefs.payTest = false; save(); LOG.add('dev', 'free version off (paywall)'); toast('Free version test off'); if (!plusGate() && S.ob === O && !O.wall) obShow(); return; }   // 3.45.333
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall ends the pages
     if (a === 'buy' && (!store() || O.dev && (store() === NAT || isPlus()))) toast('Preview only. Nothing was bought');   // 3.45.257: in the Developer replay too
@@ -19790,6 +20008,7 @@ async function obClick(e) {
       if (O.plan === 'year' && db.prefs.trialEnd) trialRemindOn();   // 3.45.254: the reminder is promised on its own page, so it is always on
     }
     if (O.only) { LOG.add('onboarding-done', { how: a, dev: 'plus' }); S.ob = null; closeLayer(); return; }   // the Developer's Plus pages on their own end here
+    if (O.wall) { if (!isPlus()) return; LOG.add('plus-wall-done', { how: O.how }); S.ob = null; if (CLOUD.user) closeLayer(() => { S.instant = true; render(); }); else acctGate(true); return; }   // 3.45.333: the hard paywall opens the app only with Plus
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
@@ -19828,6 +20047,13 @@ async function obClick(e) {
     if (installEvt) { installEvt.prompt(); const { outcome } = await installEvt.userChoice; installEvt = null; LOG.add('install', { outcome, from: 'onboarding' }); O.how = 'install-' + outcome; }
     else O.how = 'install-help';
     if (S.ob === O) obGo('pay'); return;
+  }
+  if (a === 'widget-add') {   // 3.45.333: Android: the home screen's own "add this widget?" question; 3.45.334: one tap for the word, another for the streak
+    const which = O.wgAdded ? 'streakSmall' : 'word'; LOG.add('onboarding-widget', { add: which }); b.disabled = true;
+    try { await NAT.pinWidget(which); } catch (_) {}
+    if (S.ob !== O) return;
+    if (which === 'word') { O.wgAdded = true; b.disabled = false; b.textContent = 'Add the streak widget too'; return; }
+    obGo(obNext()); return;
   }
   // next
   if (step === 'check') {
@@ -20075,7 +20301,7 @@ function plusStart() {   // at every start: what this Apple Account owns now (a 
   s.owned().then(plusSet, e => LOG.add('plus-error', String(e?.message || e).slice(0, 120)));
   if (s === NAT) NAT.onOwned = plusSet;
 }
-let plusProducts = null;   // [{ id, price, value, currency, period, trial }] once the shop answered
+let plusProducts = null, plusBuying = false;   // [{ id, price, value, currency, period, trial }] once the shop answered
 const plusLoad = () => { const s = store(); return s ? s.products(PLUS_IDS).then(l => (plusProducts = l), e => { LOG.add('plus-error', String(e?.message || e).slice(0, 120)); return []; }) : Promise.resolve([]); };
 /* the free limits: what is left today (Infinity with Plus, in the onboarding and its demo lesson) and counting a use */
 function freeDay() { const k = dayKey(Date.now()), F = db.free ||= {}; if (F.day !== k) Object.assign(F, { day: k, write: 0, cards: 0, draw: 0 }); return F; }
@@ -20084,6 +20310,25 @@ const freeLeft = k => freeOff() ? Infinity : Math.max(0, FREE[k] - (freeDay()[k]
 function freeUse(k, n = 1) { if (freeOff()) return; freeDay()[k] = (freeDay()[k] || 0) + n; save(); }
 const ownDecks = () => db.decks.filter(d => !d.seed && !d.topic);   // the starter deck doesn't count; topic decks are Plus anyway
 const plusNeed = why => { if (isPlus()) return true; paywall(why); return false; };   // true: go on; false: the paywall is up
+/* 3.45.333, the hard paywall (ilkem: "even more strict, a hard paywall ... without a not now option"). Where Plus can be bought
+   (the iPhone app, or the website's "Test: free version"), the app opens only with Plus: the welcome pages end on the Plus
+   pages with no way past them but the free week, a plan or Restore, and anyone without Plus later (a free week cancelled, a
+   plan run out, a new phone) meets the same pages over the app, at every start. The free limits below stay in the code but
+   are never reached. The website and Android sell nothing, so they stay open. */
+const plusHard = () => !!store() && !isPlus();
+function plusGate() {   // true: the paywall is up (or the welcome pages are on their way to it)
+  const O = S.ob;
+  if (!plusHard() || cloudLock || !db.prefs.ob) {   // Plus on (or nothing to sell): the wall goes, and the account page comes if you aren't signed in
+    if (O?.wall) { S.ob = null; closeLayer(() => { S.instant = true; render(); acctGate(); }); }
+    return false;
+  }
+  if (O && (O.wall || !O.gate)) return true;   // already up, or the welcome pages are running (their own Plus page comes)
+  if (!plusProducts) plusLoad().then(() => { if (S.ob?.wall && OB_STEPS[S.ob.i] === 'pay') obShow(); });
+  S.ob = { i: OB_STEPS.indexOf('pay'), hist: [], why: [], wall: true, plan: 'year', pp: 0, prog: 1, how: null };
+  LOG.add('plus-wall', { signedIn: !!CLOUD.user }); obShow();
+  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = true;
+  return true;
+}
 /* why the paywall opened: its title and line (each says what Free has, then what Plus adds) */
 const PW_WHY = {
   write: ['You wrote 3 kanji today', `Free has ${FREE.write} a day. With Plus, write every word you have, as often as you like.`, 'happy'],
@@ -20117,22 +20362,22 @@ const PF_BENS = [['No daily limits', 'Cards, writing and dictionary drawing, as 
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();
-  return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : `<span class="pf-tag">${st ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="pf-rest" ${rest}>Restore</button></div>`; };
+  return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : st ? '<button class="pf-tag" data-ob="test-off" aria-label="Test, nothing is charged. Tap to end the test">Test · nothing is charged ✕</button>' : '<span class="pf-tag">Preview · nothing is sold</span>'}<button class="pf-rest" ${rest}>Restore</button></div>`; };
 const pfBack = '<button class="icon-btn" data-ob="pf-back" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 const pfShort = PP => `${PP.trial} days free, then ${esc(PP.year)} a year (${esc(PP.perMonth)} a month)`;
 function pfOffer(PP, rest, left) {   // page 1: the offer. left: the Developer's close X
   const chip = (k, h, p, en) => { const z = tryHz(h); return `<div class="pf-chip c${k}" style="--k:${k}"><b lang="ja">${esc(z)}</b><small><i>${esc(PY(z, p))}</i>${en}</small></div>`; };
   return pfTop(left || '', rest) + `<h2 class="pf-h ${pfIn(0)}">We want you to try<br><em>ShiKanji Plus</em> for free.</h2>
     <div class="pf-hero" aria-hidden="true"><div class="pf-box"><div class="ob2-hw"></div></div>${chip(0, '日本', 'にほん', 'Japan')}${chip(1, '先生', 'せんせい', 'teacher')}${chip(2, '友達', 'ともだち', 'friend')}</div>
-    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta sheen ${pfIn(5)}" data-ob="pf-next">Try for ${esc(PP.zero)}</button>
-      <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p><button class="ob-link ${pfIn(7)}" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
+    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta sheen ${pfIn(5)}" data-ob="pf-next">Try for ${esc(PP.zero)}</button>
+      <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p>${store() ? '' : `<button class="ob-link ${pfIn(7)}" data-ob="done">Not now</button>`}</div>`;   // 3.45.333: a hard paywall; "Not now" only on the website's preview, where nothing can be bought
 }
 function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notification notifPlan really sends
   return pfTop(pfBack, rest) + `<h2 class="pf-h pf-low ${pfIn(0)}">We’ll remind you before<br>your free week ends.</h2>
     <div class="pf-nwrap"><div class="pf-note"><img src="icons/icon-192.png" alt=""><div><span><span>ShiKanji</span><span>now</span></span><b>Your free week ends in 2 days</b>
       <p>Then ShiKanji Plus is ${esc(PP.year)} a year. To cancel: Settings › your name › Subscriptions.</p></div></div>
       <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
-    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
+    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
 // from ShiHanzi 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
 const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''], ['year', 'Yearly', PP.year, '/yr', `Only ${PP.perMonth} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
@@ -20144,7 +20389,7 @@ function pfPlans(plan, PP, o) {   // page 3, and the page a daily limit opens. o
   return pfTop(o.left, o.rest) + (o.eye ? `<p class="pf-eye ${pfIn(0)}">${esc(o.eye)}</p>` : '') + `<h2 class="pf-h${o.eye ? ' pf-he' : ''} ${pfIn(0)}">${o.head}</h2>
     <div class="pf-bens">${PF_BENS.map(([t, d], i) => `<div class="pf-ben ${pfIn(2 + i)}">${PF_CK}<div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
     <div class="ob-dock pf-dock pf-pl"><div class="pf-tiles ${pfIn(5)}">${pfTiles(plan, PP)}</div><p class="pf-nopay ${pfIn(6)}">${PF_CK}<span>${pfNoPay(plan, PP)}</span></p>
-      <button class="pf-cta ${pfIn(7)}" ${o.buy}>${esc(pfBuyWord(plan, PP))}</button><p class="pf-fine ${pfIn(8)}">${pfFine(plan, PP)}</p>${o.link || ''}</div>`;
+      <button class="btn btn-seal wide pf-cta ${pfIn(7)}" ${o.buy}>${esc(pfBuyWord(plan, PP))}</button><p class="pf-fine ${pfIn(8)}">${pfFine(plan, PP)}</p>${o.link || ''}</div>`;
 }
 function pfPlanSet(el, plan) {   // another plan picked, or the shop's own prices arrived: the tiles, the tick line, the button and the small print
   const PP = plusPrices(), q = x => el.querySelector(x); if (!q('.pf-tiles')) return;
@@ -20163,7 +20408,7 @@ async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on
   const s = store(); if (!s || btn?.disabled) return false;
   const label = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Opening the App Store…'; }
   const trial = plusPrices().trial;
-  LOG.add('plus-buy', { plan, trial });
+  LOG.add('plus-buy', { plan, trial }); plusBuying = true;
   try {
     const r = await s.buy(PLUS_ID[plan]);
     if (r === 'pending') { toast('Waiting for approval. Plus opens once it’s approved'); return false; }
@@ -20175,7 +20420,7 @@ async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on
     LOG.add('plus-error', String(e?.message || e).slice(0, 120));
     toast(e?.code === 'MISSING' ? 'Plus isn’t in the App Store yet. Try again later' : 'The App Store didn’t answer. Try again');
     return false;
-  } finally { if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
+  } finally { plusBuying = false; if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
 }
 async function plusRestore(btn) {
   const s = store(); if (!s || btn?.disabled) return;

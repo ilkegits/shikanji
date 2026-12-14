@@ -15,6 +15,8 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 for (const f of await readdir(SITE)) if (!SKIP.has(f) && path.join(SITE, f) !== OUT)   // one by one: the out folder may sit inside the repo
   await cp(path.join(SITE, f), path.join(OUT, f), { recursive: true, filter: src => !SKIP.has(path.basename(src)) });
+await mkdir(path.join(OUT, 'ios-app'), { recursive: true });   // but the widgets' own drawing, which the onboarding's widget page shows (obStreakPics)
+await cp(path.join(SITE, 'ios-app', 'widget-art.js'), path.join(OUT, 'ios-app', 'widget-art.js'));
 
 const fonts = new Fonts(path.join(OUT, 'fonts'));
 const pages = (await readdir(OUT, { recursive: true })).filter(f => f.endsWith('.html'));
