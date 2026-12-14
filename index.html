@@ -5033,9 +5033,23 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-opt b{font:500 38px/1 var(--hanzi);color:var(--ink)}
 .kc-opt.long b{font-size:24px}
 .kc-opt.ro b{font:800 22px/1 var(--ui)}
-.kc-opt:disabled{opacity:.5}
+.kc-opt:disabled{opacity:.4}
 .kc-opt.ok{background:var(--jade-soft);box-shadow:0 0 0 3px var(--jade);opacity:1}.kc-opt.ok b{color:var(--jade)}
-.kc-opt.no{box-shadow:0 0 0 2px var(--sun);opacity:.85}
+.kc-opt.gone{box-shadow:var(--ring)}.kc-opt.no{box-shadow:0 0 0 2px var(--sun);animation:kcShake .3s}   /* 0.4.24: a wrong pick shakes with a red edge, then stays grey */
+@media (prefers-reduced-motion:reduce){.kc-opt.no{animation:none}}
+.kc-fb.no{color:var(--muted);font-weight:600}
+.kc-dock .btn.off{background:var(--fill);color:var(--muted);box-shadow:none;text-shadow:none;opacity:1}
+.kc-sc-g.two{font-size:19px;letter-spacing:-.06em}
+/* 0.4.24: tracing a new letter in a tianzige */
+.kw-x{font-family:var(--hanzi);color:var(--kc);font-weight:600;margin-left:4px}
+.kw-stage{display:grid;place-items:center;margin-top:22px}
+.kw-box{color:color-mix(in srgb,var(--kc) 30%,transparent)}
+.kw-ans{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);color:var(--jade);line-height:1}
+.kw-cap{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink-2)}
+.kw-show{display:flex;align-items:center;gap:6px;margin:4px auto 0;padding:8px 12px;font-size:14.5px;font-weight:700;color:var(--kc)}
+.kw-show svg{width:17px;height:17px}
+.kw-show[hidden]{display:none}
+.kp-exs.three>.kp-ex.two-ch>b{font-size:min(36px,9vw);letter-spacing:-.04em}   /* 0.4.24: きゃ, しゅ, ちょ three across fit a narrow phone */
 .kc-opt:not(:disabled):active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
 .kc-fb{margin:20px 0 0;font-size:16px;font-weight:700}
 .kc-fb.ok{color:var(--jade)}.kc-fb.no{color:var(--ink-2)}
@@ -9380,7 +9394,7 @@ function KcSlide(s) {
     <span class="kc-bar"><i style="width:${gBar(n / mine.length)}%"></i></span>
     <div class="kc-sl-row">${mine.map((x, i) => { const done = !!d[x.k], next = x === nx;
       return `<button class="kc-sc${done ? ' done' : ''}${next ? ' next' : ''}" data-act="kc-open" data-k="${x.k}">
-        <span class="kc-sc-top"><span class="kc-sc-g" lang="ja">${esc(x.g)}</span>${done ? `<i class="kc-sc-ok">${I.check}</i>` : ''}</span>
+        <span class="kc-sc-top"><span class="kc-sc-g${[...x.g].length > 1 ? ' two' : ''}" lang="ja">${esc(x.g)}</span>${done ? `<i class="kc-sc-ok">${I.check}</i>` : ''}</span>
         <span class="kc-sc-n">Lesson ${i + 1}</span><b class="kc-sc-t">${esc(x.t)}</b><small class="kc-sc-s" lang="ja">${esc(x.sub)}</small>
         ${next ? `<span class="kc-sc-go">${n ? 'Continue' : 'Start'}${I.chev}</span>` : ''}</button>`; }).join('')}</div>
   </section>`;
@@ -9419,7 +9433,7 @@ function kcStart(L) {   // the pages and the quick check, made fresh each time y
   const P = [], say = p => P.push({ t: 'say', h: p[0], b: p[1], ex: p[2] });
   if (L.intro) say(L.intro);
   (L.pages || []).forEach(say);
-  for (const x of L.L || []) P.push({ t: 'meet', x });
+  for (const x of L.L || []) P.push({ t: 'meet', x }, { t: 'write', x });   // 0.4.24 (ilkem: "let the ppl write the kana in a tianzige"): each new letter is traced right after it is met
   (L.after || []).forEach(say);
   if (L.W) for (const [h, en] of L.W) P.push({ t: 'word', h, en });
   return S.kc = { k: L.k, P, i: 0, Q: kcQuiz(L), qi: -1, right: 0, ans: null };
@@ -9467,13 +9481,23 @@ function kcPage(L, p) {
       <div class="kp-rorow"><b class="kp-ro">${esc(kcRo(p.h))}</b><p class="kp-how">${esc(p.en)}</p></div>
       <div class="kp-parts"><span class="kp-wl">Letter by letter</span><div>${kcBeats(p.h).map(b => /^[ーッっ]$/.test(b) ? `<span class="kp-part"><b lang="ja">${b}</b><small>${b === 'ー' ? 'long' : 'pause'}</small></span>`   // a long line or a pause has no sound of its own
         : `<button class="kp-part" ${say(b)}><b lang="ja">${esc(b)}</b><small>${esc(kcRo(b))}</small></button>`).join('')}</div></div>`;
-  return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-primary wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
+  else if (p.t === 'write') {   // trace the letter in a tianzige: grey outline, stroke by stroke; Next waits until it is written
+    const [x, ro] = p.x, done = G.wrote?.has(x), sz = Math.round(Math.max(200, Math.min(300, innerWidth - 90, innerHeight * .4)));
+    body = `<h1 class="kp-h">Now write it</h1><p class="kp-lead" lang="en">Trace the grey lines, stroke by stroke. <b lang="ja" class="kw-x">${x}</b> ${esc(ro)}</p>
+      <div class="kw-stage"><div class="tzg lw-box kw-box${done ? ' lw-done' : ''}" id="kwBox" style="--s:${sz}px">${TZG}<div class="quiz">${done ? `<span class="kw-ans" lang="ja" style="font-size:${Math.round(sz * .7)}px">${x}</span>` : ''}</div></div></div>
+      <p class="kw-cap" id="kwCap">${done ? 'Nicely written!' : '&nbsp;'}</p>
+      <button class="link-btn kw-show" data-act="kc-showme"${done ? ' hidden' : ''}>${I.bulb}Show me</button>`;
+    return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-seal wide${done ? '' : ' off'}" data-act="kc-next"${done ? '' : ' disabled'} id="kwNext">${G.i === G.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
+  }
+  return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-seal wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
 }
 function kcQ(L, q, G) {
   if (q.t === 'match') return kcMatch(L, q, G);
-  const done = G.ans != null, right = done && G.ans === q.h, long = h => [...h].length > 2 ? ' long' : '';
-  const mark = h => done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : '';
-  const opt = (h, face, cls = '') => `<button class="kc-opt${cls}${mark(h)}" data-act="kc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}>${face}</button>`;
+  /* 0.4.24 (ilkem: "in the concept of shi hanzi ... wrong = grey out, next try"): as in Test, a wrong pick shakes and greys
+     out and you pick again until you find it; only the first try counts. Continue is there from the start, grey until then */
+  const done = G.ans != null, W = q.wrong || [], long = h => [...h].length > 2 ? ' long' : '';
+  const mark = h => h === G.ans ? ' ok' : W.includes(h) ? ' gone' + (h === q.last && !done ? ' no' : '') : done ? ' off' : '';
+  const opt = (h, face, cls = '') => `<button class="kc-opt${cls}${mark(h)}" data-act="kc-ans" data-h="${esc(h)}"${done || W.includes(h) ? ' disabled' : ''}>${face}</button>`;
   const kana = h => opt(h, `<b lang="ja">${esc(h)}</b>`, long(h));
   let ask, opts;
   if (q.t === 'hear') {
@@ -9486,9 +9510,9 @@ function kcQ(L, q, G) {
     ask = `<p class="kc-qt">Which one is it?</p><button class="kc-show ro" data-act="kc-play" aria-label="Hear it again"><b>${esc(kcRo(q.h))}</b><i class="kc-snd">${I.sound}</i></button>`;
     opts = q.opts.map(kana).join('');
   }
-  const fb = done ? `<p class="kc-fb ${right ? 'ok' : 'no'}">${right ? 'Right!' : `It’s <b lang="ja">${esc(q.h)}</b>, ${esc(kcRo(q.h))}`}</p>` : '';
+  const fb = done ? `<p class="kc-fb ok">${W.length ? `There it is: <b lang="ja">${esc(q.h)}</b>, ${esc(kcRo(q.h))}` : 'Right!'}</p>` : W.length ? '<p class="kc-fb no">Not that one. Try again</p>' : '<p class="kc-fb">&nbsp;</p>';
   return `<div class="kc-pg fade-in">${ask}<div class="kc-opts">${opts}</div>${fb}</div>
-    <div class="kc-dock">${done ? `<button class="btn btn-primary wide" data-act="kc-goon">${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
+    <div class="kc-dock">${kcGo(G, done)}</div>`;
 }
 /* match the pairs: four kana on the left, their romaji on the right. A kana says itself when tapped */
 function kcMatch(L, q, G) {
@@ -9498,8 +9522,10 @@ function kcMatch(L, q, G) {
   return `<div class="kc-pg fade-in"><p class="kc-qt">Match the pairs</p>
     <div class="kc-match"><div>${q.L.map(h => btn('l', h)).join('')}</div><div>${q.R.map(h => btn('r', h)).join('')}</div></div>
     ${done ? `<p class="kc-fb ${q.miss ? 'no' : 'ok'}">${q.miss ? `All matched, with ${q.miss} wrong ${q.miss === 1 ? 'try' : 'tries'}` : 'Right!'}</p>` : ''}</div>
-    <div class="kc-dock">${done ? `<button class="btn btn-primary wide" data-act="kc-goon">${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
+    <div class="kc-dock">${kcGo(G, done)}</div>`;
 }
+/* the blue Continue under a question: grey and asleep until the answer is found */
+const kcGo = (G, on) => `<button class="btn btn-seal wide${on ? '' : ' off'}" data-act="kc-goon"${on ? '' : ' disabled'}>${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>`;
 function kcEnd(L, G) {
   const i = KC.indexOf(L), nx = KC[i + 1], known = KC.slice(0, i + 1).filter(x => x.s === L.s).reduce((a, x) => a + (x.L ? x.L.length : 0), 0);
   const line = !nx ? 'You can read hiragana and katakana. Every word in the app is open to you now.'
@@ -9518,7 +9544,7 @@ function mountKana() {
   if (!L) { $('#kcSide')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); }); kcSlideTo(); return; }
   if (!G || G.done || G.still) return;
   if (G.qi < 0) { const p = G.P[G.i]; if (p.t === 'meet' || p.t === 'word') setTimeout(() => { if (S.kc === G && G.P[G.i] === p && G.qi < 0) sayZh(p.t === 'meet' ? p.x[0] : p.h); }, 300);
-    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); return; }
+    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); if (p.t === 'write') kcTrace(p.x); return; }
   const q = G.Q[G.qi]; if (G.ans == null && (q.t === 'hear' || q.t === 'pick')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) sayZh(q.h); }, 300);
 }
 function kcWrite(box) {
@@ -9530,6 +9556,26 @@ function kcWrite(box) {
     box.classList.add('sw-on'); setTimeout(() => { if (host.isConnected) W.animateCharacter(); }, 250);
   }, () => {});   // no stroke file or offline: the printed letter stays
 }
+/* trace a letter: HanziWriter checks each stroke over the grey outline; a hint after two slips, Show me plays it through */
+function kcTrace([ch, ro]) {
+  const G = S.kc, box = $('#kwBox'), q = box?.querySelector('.quiz'), cap = $('#kwCap'), nx = $('#kwNext');
+  if (!G || !q || G.wrote?.has(ch)) return;
+  const free = () => { if (nx) { nx.disabled = false; nx.classList.remove('off'); } };
+  const off = () => { if (!box.isConnected) return; cap.textContent = 'Writing needs the internet. Tap Next to go on.'; $('.kw-show')?.setAttribute('hidden', ''); free(); };
+  if (!window.HanziWriter) return off();
+  const kc = getComputedStyle(box).getPropertyValue('--kc').trim() || css('--seal');
+  const W = G.writer = HanziWriter.create(q, ch, writerOpts(box.offsetWidth, { showCharacter: false, showOutline: true, outlineColor: css('--line'), strokeColor: kc,
+    drawingColor: css('--ink'), highlightColor: kc, drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    strokeAnimationSpeed: 1.4, delayBetweenStrokes: 140 }));
+  let N = 0;
+  G.wq = () => W.quiz({ markStrokeCorrectAfterMisses: 4, onMistake: () => haptic(30),   // never stuck: after 4 slips the stroke is drawn in for you
+   
+    onCorrectStroke: d => { haptic(10); if (d.strokesRemaining && N) cap.textContent = `Stroke ${d.strokeNum + 2} of ${N}`; },
+    onComplete: () => { if (G.writer !== W) return; (G.wrote ||= new Set()).add(ch); G.writer = null; chime(); haptic([22, 45, 34]); sayZh(ch);
+      box.classList.add('lw-done'); cap.textContent = 'Nicely written!'; $('.kw-show')?.setAttribute('hidden', ''); free(); LOG.add('kana-write', { ch }); } });
+  loadRef(ch).then(ref => { N = ref.strokes.length; if (G.writer === W) cap.textContent = `${plural(N, 'stroke')}. Start at the top`; }, off);
+  G.wq();
+}
 function kcPaint() {
   $('#app').innerHTML = KanaView(); mountKana();
   if (S.kc?.still) $$('#app .fade-in').forEach(e => e.classList.remove('fade-in')); else window.scrollTo(0, 0);   // an answer on the same question: no fade, no jump
@@ -9538,9 +9584,13 @@ function kcAct(k, t) {
   const G = S.kc, L = G && KC.find(x => x.k === G.k);
   if (!G) return;
   if (k === 'big') { sayZh(t.dataset.h); if (t._w) { t._w.hideCharacter(); t._w.animateCharacter(); } return; }
-  if (k === 'next') { G.still = false; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
+  if (k === 'next') { G.still = false; G.writer = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
   if (k === 'play') return sayZh(G.Q[G.qi].h);
-  if (k === 'ans') { if (G.ans != null) return; const q = G.Q[G.qi]; G.ans = t.dataset.h; G.still = true; if (G.ans === q.h) { G.right++; chime(); haptic([22, 45, 34]); } else { buzz(); haptic([45, 40, 45]); } sayZh(q.h); return kcPaint(); }
+  if (k === 'ans') { const q = G.Q[G.qi], h = t.dataset.h; if (G.ans != null || q.wrong?.includes(h)) return; G.still = true; sayZh(h);
+    if (h === q.h) { G.ans = h; if (!q.wrong?.length) G.right++; chime(); haptic([22, 45, 34]); }
+    else { (q.wrong ||= []).push(h); q.last = h; buzz(); haptic([45, 40, 45]); }
+    return kcPaint(); }
+  if (k === 'showme') { const W = G.writer; if (!W) return; haptic(10); W.cancelQuiz(); W.animateCharacter({ onComplete: () => { if (G.writer === W) W.hideCharacter().then(() => { if (G.writer === W) G.wq(); }); } }); return; }
   if (k === 'mt') {
     const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null;
     if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
@@ -16139,7 +16189,16 @@ async function rescueWithWord(word, chars, boxes, res, until = Infinity) {
 }
 const refCache = new Map();
 const strokeUrl = ch => `strokes/${ch.codePointAt(0).toString(16)}.json`;
-const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
+/* 0.4.24: animCJK cuts a stroke that crosses itself (the loop of あ, お, の, ね, る ...) into pieces that share one median,
+   and only the first piece's median is right. Hanzi Writer took each piece for a stroke, so the second could never be traced
+   and あ counted 4 strokes. Pieces whose medians end on the same two points are joined back into one stroke */
+function joinSplitStrokes(d) {
+  const S2 = [], M2 = [], same = (a, b) => a.length > 1 && b.length > 1 && String(a.slice(-2)) === String(b.slice(-2));
+  d.strokes.forEach((st, i) => { const m = d.medians[i];
+    if (M2.length && same(M2[M2.length - 1], m)) S2[S2.length - 1] += ' ' + st; else { S2.push(st); M2.push(m); } });
+  return S2.length === d.strokes.length ? d : { ...d, strokes: S2, medians: M2 };
+}
+const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).then(joinSplitStrokes).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
 async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // read: the box's reading (readBox), until: Check's deadline
   if (!strokes.length) return { ok: false, empty: true, shape: null, rank: -1, cands: [] };
   const [ref0, cands0] = await Promise.all([
@@ -18730,7 +18789,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.23';
+const APP_VERSION = '0.4.24';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21301,7 +21360,7 @@ const A = {
   'kc-open': t => { const k = t.dataset.k, L = KC.find(x => x.k === k); if (L) { S.kc = null; db.prefs.kanaSide = L.s; save(); } nav('#/kana' + (k ? '/' + k : '')); },   // 0.4.23: the kana lessons are back
   'kc-home': () => goBack('#/'), 'kc-side': t => kcSideSet(t.dataset.s), 'kc-course': () => nav('#/kana'), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; goBack('#/kana'); },
   'kc-down': () => { db.prefs.kcDown = Date.now(); save(); LOG.add('kc-down'); haptic(12); render(); },
-  'kc-next': () => kcAct('next'), 'kc-play': () => kcAct('play'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => kcAct('goon'),
+  'kc-next': () => { haptic(16); kcAct('next'); }, 'kc-play': () => kcAct('play'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => { haptic(16); kcAct('goon'); }, 'kc-showme': () => kcAct('showme'),
   'furi-sw': () => { haptic(12); furiSet(!furiOn()); if (!document.querySelector('.ps-furi')) render(); },
   'roma-sw': () => { haptic(12); romaSet(!romaOn()); render(); },
   'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
