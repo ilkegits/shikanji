@@ -979,16 +979,16 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.121 (ilkem: "move the practise button up"): Practise sits under the count, above the HSK levels; the + is alone in the dock, just above the tab bar */
 .dock.bk-lone .fab.fab-ink{bottom:calc(100% - 30px)}
 .bk-prac{flex:none;margin:-8px 0 28px}
-.fab-menu{position:absolute;right:max(18px,calc(50% - 222px));bottom:calc(12px + var(--tabh) + 16px + 76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:14px}
-.fab-opt{display:flex;align-items:center;gap:14px;margin-right:4px;text-align:right;opacity:0;transform:translateY(16px) scale(.94);transform-origin:right center;transition:opacity .16s,transform .16s}
+.fab-menu{position:absolute;right:max(18px,calc(50% - 222px));bottom:calc(12px + var(--tabh) + 16px + 76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:10px;width:228px}
+/* ShiHanzi 3.45.358 (ilkem picked D "Even stack" from HANZI/fab-menu-options): each choice is one white block, all the same width,
+   a line icon on the left and the title only; before, a word bubble and a separate character tile, all different widths */
+.fab-opt{display:flex;align-items:center;gap:12px;height:54px;margin-right:4px;padding:0 16px;border-radius:16px;background:var(--card);color:var(--ink);text-align:left;
+  box-shadow:0 0 0 1px rgba(120,95,60,.08),0 10px 22px -12px rgba(60,35,15,.45);opacity:0;transform:translateY(16px) scale(.94);transform-origin:right center;transition:opacity .16s,transform .16s}
 #fab-root.open .fab-opt{opacity:1;transform:none;pointer-events:auto;transition:opacity .24s,transform .4s cubic-bezier(.25,1.4,.5,1)}
 #fab-root.open .fab-opt:first-child{transition-delay:.05s}
-.fab-lab{display:flex;flex-direction:column;padding:9px 15px 10px;border-radius:14px;background:var(--card);box-shadow:var(--shadow-sm),var(--ring);transition:background .2s}
-.fab-lab b{font:600 16.5px/1.2 var(--display);color:var(--ink)}
-.fab-lab small{font-size:12.5px;line-height:1.3;color:var(--muted)}
-.fab-tile{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:var(--tzg) center/100% 100% no-repeat,var(--card);box-shadow:var(--shadow-sm),var(--ring);
-  font:400 26px/1 var(--hanzi);color:var(--seal);transition:background-color .2s}
-.fab-opt:active .fab-lab,.fab-opt:active .fab-tile{background-color:var(--paper-deep)}
+.fab-opt svg.i{flex:none;width:22px;height:22px;stroke-width:1.9;color:var(--seal)}
+.fab-opt b{font:700 16px/1 var(--ui)}
+.fab-opt:active{background:var(--paper-deep)}
 #frame.tabs .screen.has-fab{padding-bottom:calc(var(--tabh) + 100px + env(safe-area-inset-bottom))}
 /* v3.45.130 ready-made decks: the shelf row under Your decks, the Library (a list with rings) and a topic page
    (a card on top, every character under it) */
@@ -13891,12 +13891,14 @@ function GroupView(g) {
 function renderFab() {
   const root = $('#fab-root'); if (!root) return;
   const v = S.view, d = v === 'deck' && curDeck(), deck = d && db.decks.includes(d);
-  const opt = (act, hz, t, sub) => `<button class="fab-opt" data-act="${act}"><span class="fab-lab"><b>${t}</b><small>${sub}</small></span><span class="fab-tile" aria-hidden="true">${hz}</span></button>`;
+  const opt = (act, icon, t) => `<button class="fab-opt" data-act="${act}">${icon}<b>${t}</b></button>`;   // ShiHanzi 3.45.358: icon + title, one block each
+  const link = ic('<path d="M10.2 13.8a4 4 0 0 0 5.9.2l2.8-2.8a4 4 0 0 0-5.7-5.7l-1.4 1.4"/><path d="M13.8 10.2a4 4 0 0 0-5.9-.2l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.4-1.4"/>');
+  const moveIn = ic('<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2.2 2.4h7.2A2.5 2.5 0 0 1 21 9.9v7.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><path d="M12 10.5v6M9.4 14l2.6 2.6 2.6-2.6"/>');   // a folder with an arrow going in
   let html = '';
   if (deck) html = '';   // 3.45.43: a deck's Add sits in its bottom bar (DeckView), just above Flip and Write
   else if ((v === 'home' && !isNewbie()) || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
-      ? opt('get-deck', '受', 'Add a shared deck', 'From a link someone sent') + opt('new-group', '组', 'Create group', 'A folder for decks') + opt('new-deck', '卡', 'Create deck', 'Cards for your words')
-      : opt('group-add', '移', 'Add decks', 'Move decks you have here') + opt('new-deck', '卡', 'Create deck', 'A new deck in this group')}</div>
+      ? opt('get-deck', link, 'Add a shared deck') + opt('new-group', I.folder, 'Create group') + opt('new-deck', I.decks, 'Create deck')
+      : opt('group-add', moveIn, 'Add decks') + opt('new-deck', I.decks, 'Create deck')}</div>
     <button class="fab" data-act="fab" aria-label="Create" aria-expanded="false">${I.plus}</button>`;
   root.classList.remove('open');
   if (root._html !== html) { root.innerHTML = html; root._html = html; }
@@ -18234,7 +18236,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.19';
+const APP_VERSION = '0.4.20';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
