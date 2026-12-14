@@ -4786,154 +4786,26 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .fl-t b{font:700 15px/1.15 var(--hanzi);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-t span{font:600 12.5px/1.1 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-foot .tk-go{flex:none;align-self:auto}
-/* ShiKanji 0.4.0: the kana course. Hiragana letters in indigo, katakana in sun red; the rest is the app's quiet grey and white */
-.kc-les.kc-h,.kc.kc-h{--kc:var(--seal)}.kc-les.kc-k,.kc.kc-k{--kc:var(--sun)}
-.kc-tile{display:inline-flex;align-items:center;gap:2px;padding:14px 20px;border-radius:26px;background:var(--card);box-shadow:var(--ring),0 16px 32px -22px rgba(20,35,70,.45)}
-.kc-tile b{font:700 64px/1 var(--hanzi)}
-.kc-tile b.h,.kc-h2.h{color:var(--seal)}
-.kc-tile b.k,.kc-h2.k{color:var(--sun)}
-.kc-tile.sm{flex:none;gap:0;padding:7px 8px;border-radius:15px;background:var(--paper-deep);box-shadow:none}
-.kc-tile.sm b{font-size:21px}
-.kc-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 8px 10px}
-.kc-hero h1,.kc-chead h1{margin:22px 0 6px;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
-.kc-hero p,.kc-chead p{margin:0 0 18px;max-width:340px;color:var(--ink-2);font-size:15px;line-height:1.45}
-.kc-prog{display:flex;align-items:center;gap:10px;width:100%;max-width:340px;margin-bottom:16px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
-.kc-bar{position:relative;display:block;flex:1 1 auto;height:14px;border-radius:10px;background:var(--fill);overflow:hidden}   /* 0.4.12: the Test bar's look (thick, a shine on top), never empty */
-.kc-bar i{position:absolute;inset:0 auto 0 0;border-radius:10px;background:var(--kc,var(--seal));transition:width .6s cubic-bezier(.3,.85,.3,1)}
-.kc-bar i::after{content:"";position:absolute;left:8px;right:8px;top:3px;height:3px;border-radius:3px;background:rgba(255,255,255,.32)}
-.kc-top .kc-bar{height:18px}.kc-top .kc-bar i::after{left:9px;right:9px;top:4px;height:4px}
-.kc-card-d .kc-bar{flex:none}
-@media (prefers-reduced-motion:reduce){.kc-bar i{transition:none}}
+/* ShiKanji 0.4.14: Hiragana and Katakana, both charts on one page with the Read tab's switch. Hiragana letters in indigo, katakana in sun red */
+.kc.kc-h{--kc:var(--seal)}.kc.kc-k{--kc:var(--sun)}
+.kc-tile{display:inline-flex;align-items:center;gap:0;padding:7px 8px;border-radius:15px;background:var(--paper-deep);flex:none}
+.kc-tile b{font:700 21px/1 var(--hanzi)}
+.kc-tile b.h{color:var(--seal)}.kc-tile b.k{color:var(--sun)}
+.kc-shelf.top{margin:0 0 16px}
+.kc-top{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;padding:6px 0 2px}
+.kc-top .rd-swt{padding:8px 0}
+.kc-lead{margin:8px 2px 0;color:var(--ink-2);font-size:15px;line-height:1.45}
 .kc-h2{margin:22px 2px 8px;font-size:15px;font-weight:800;color:var(--ink-2)}
-.kc-list{margin-bottom:6px}
-.kc-row{gap:14px}
-.kc-g{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:13px;background:var(--paper-deep);font:700 21px/1 var(--hanzi)}
-.kc-g.h{color:var(--seal)}.kc-g.k{color:var(--sun)}
-.kc-g.chart{font-size:15px;letter-spacing:-.04em}
-.kc-g.done{background:var(--jade-soft);color:var(--jade)}
-.kc-g svg{width:22px;height:22px}
-.kc-row.next .row-t{color:var(--seal);font-weight:700}
-.kc-les{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
-.kc-top{display:flex;align-items:center;gap:12px;padding:6px 0 10px}
-.kc-body{flex:1;display:flex;flex-direction:column}
-.kc-pg{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 20px}
-.kc-dock{position:sticky;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%)}
-.kc-sw{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.kc-snd{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper-deep);color:var(--seal)}
-.kc-snd svg{width:17px;height:17px}
-.kc-how{margin:8px 0 0;max-width:320px;font-size:15.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-/* 0.4.13: the learning pages fill the screen (no card); Shi Shi explains on some of them */
-.kp{align-items:stretch;text-align:left;padding:8px 2px 18px}
-.kp-h{margin:12px 0 14px;font:800 31px/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
-.kp-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
-.kp-tell{display:flex;align-items:flex-end;gap:8px;margin:2px 0 0}
-.kp-shi{flex:none;width:78px;height:78px}
-.kp-shi .shi-face{width:100%;height:100%;display:block}
-.kp-bub{position:relative;flex:1;margin:0 0 22px;padding:14px 16px;border-radius:20px 20px 20px 6px;background:var(--card);box-shadow:var(--ring),0 12px 26px -20px rgba(20,35,70,.55);font-size:16px;line-height:1.45;color:var(--ink);word-break:keep-all}
-.kp-bub::before{content:"";position:absolute;left:-8px;bottom:0;width:14px;height:14px;background:var(--card);clip-path:polygon(100% 0,100% 100%,0 100%)}
-.kp-exa{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 4px}
-.kp-exs{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.kp-exs.three>.kp-ex{flex:0 0 calc((100% - 24px) / 3)}
-.kp-exs.two>.kp-ex{flex:0 0 min(calc((100% - 12px) / 2),19vh)}   /* a short phone keeps both rows above the button */
-.kp-ex{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:1/1.06;border-radius:24px;background:var(--card);
-  box-shadow:var(--ring),0 3px 0 var(--line),0 16px 28px -24px rgba(20,35,70,.55);transition:transform .12s}
-.kp-ex:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
-.kp-ex>b{font:500 58px/1 var(--hanzi);color:var(--kc,var(--ink))}
-.kp-exs.two>.kp-ex>b{font-size:min(80px,10.5vh)}
-.kp-ex.two-ch>b{font-size:42px}.kp-exs.two>.kp-ex.two-ch>b{font-size:58px}
-.kp-ex>small{font:700 16px/1 var(--ui);color:var(--muted)}
-.kp-ex>i{position:absolute;right:12px;top:12px;width:18px;height:18px;color:var(--seal);opacity:.45}.kp-ex>i svg{width:100%;height:100%}
-.kp-exs.one>.kp-ex{flex:1 1 100%;aspect-ratio:auto;padding:40px 16px 32px}
-.kp-exs.one>.kp-ex>b{font-size:min(60px,14vw);font-weight:600;color:var(--ink)}
-.kp-exs.one>.kp-ex>small{font-size:19px}
-.kp-exs.rows{flex-direction:column;flex-wrap:nowrap}
-.kp-exs.rows>.kp-ex{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:14px;aspect-ratio:auto;padding:22px 56px 22px 20px}
-.kp-exs.rows>.kp-ex>b{font-size:36px;font-weight:600;color:var(--ink)}
-.kp-exs.rows>.kp-ex>i{top:50%;right:20px;width:20px;height:20px;margin-top:-10px}
-.kp-big{position:relative;display:grid;place-items:center;flex:none;width:100%;height:min(300px,36vh);margin-top:6px;border-radius:28px;background:var(--card);box-shadow:var(--ring),0 18px 36px -26px rgba(20,35,70,.55);overflow:hidden}
-.kp-big:active{transform:scale(.985)}
-.kp-big>span{position:relative;font:500 min(196px,25vh)/1 var(--hanzi);color:var(--kc)}
-.kp-big.sw-on>span{visibility:hidden}   /* the stroke film draws the letter over its outline */
-.kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--kc) 14%,transparent);   /* a writing-practice square: a frame and a dashed cross */
-  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/100% 1.5px no-repeat,
-    repeating-linear-gradient(0deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/1.5px 100% no-repeat}
-.kp-snd{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--seal-soft);color:var(--seal)}
-.kp-snd svg{width:20px;height:20px}
-.kp-big.w{height:min(250px,31vh)}
-.kp-big.w>span{font-size:min(62px,14vw);font-weight:600;color:var(--ink)}
-.kp-big.w.long>span{font-size:min(50px,11.5vw)}
-.kp-rorow{display:flex;align-items:center;gap:16px;margin:24px 0 0}
-.kp-ro{flex:none;font:800 46px/1 var(--ui);letter-spacing:-.02em;color:var(--ink)}
-.kp-how{margin:0;font-size:16px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
-.kp-tip{margin:20px 0 22px;padding:2px 0 2px 14px;border-left:3px solid color-mix(in srgb,var(--kc) 40%,transparent);font-size:15.5px;line-height:1.45;color:var(--ink-2);word-break:keep-all}
-.kp-meet .kp-tell{margin:18px 0 8px}
-.kp-meet .kp-bub{margin-bottom:12px;font-size:15.5px}
-.kp-w{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;margin-top:auto;padding:14px 58px 14px 18px;border-radius:20px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line);text-align:left}
-.kp-w:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
-.kp-wl{font-size:12.5px;font-weight:700;color:var(--muted)}
-.kp-w b{font:600 28px/1.15 var(--hanzi);color:var(--ink)}
-.kp-w small{font-size:14px;color:var(--muted)}
-.kp-w>i{position:absolute;right:20px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--seal)}.kp-w>i svg{width:100%;height:100%}
-.kp-word .kp-rorow{flex-direction:column;align-items:flex-start;gap:8px}
-.kp-parts{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:22px}
-.kp-parts>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}   /* one row, however many sounds */
-.kp-part{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;padding:12px 10px 10px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line)}
-.kp-part:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
-.kp-part b{font:500 30px/1 var(--hanzi);color:var(--kc)}
-.kp-part small{font:700 13px/1 var(--ui);color:var(--muted)}
-.kc-qt{margin:18px 0 14px;font:800 22px/1.2 var(--display)}
-.kc-play{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--seal);color:#fff;box-shadow:0 14px 28px -16px rgba(39,64,139,.7)}
-.kc-play svg{width:38px;height:38px}
-.kc-play:active{transform:scale(.95)}
-.kc-show{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;border-radius:28px;background:var(--card);box-shadow:var(--ring);font:500 84px/1 var(--hanzi);color:var(--ink)}
-.kc-show.long{font-size:44px}
-.kc-show.ro{position:relative;min-width:200px}.kc-show.ro b{font:800 52px/1 var(--ui);color:var(--ink)}
-.kc-match{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:10px}
-.kc-match>div{display:flex;flex-direction:column;gap:10px}
-.kc-mt{display:grid;place-items:center;height:68px;padding:0 6px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line);transition:background .15s,box-shadow .15s}
-.kc-mt b{font:500 32px/1 var(--hanzi);color:var(--ink)}.kc-mt.r b{font:800 21px/1 var(--ui)}
-.kc-mt.long b{font-size:21px}.kc-mt.r.long b{font-size:16px}
-.kc-mt.picked{background:var(--seal-soft);box-shadow:0 0 0 3px var(--seal)}
-.kc-mt.no{box-shadow:0 0 0 3px var(--sun);animation:kcShake .3s}
-.kc-mt.ok{background:var(--jade-soft);box-shadow:none;opacity:1}.kc-mt.ok b{color:var(--jade)}
-@keyframes kcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-@media (prefers-reduced-motion:reduce){.kc-mt.no{animation:none}}
-.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;margin-top:24px}
-.kc-opt{display:grid;place-items:center;height:84px;padding:0 8px;border-radius:20px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line)}
-.kc-opt b{font:500 38px/1 var(--hanzi);color:var(--ink)}
-.kc-opt.long b{font-size:24px}
-.kc-opt.ro b{font:800 22px/1 var(--ui)}
-.kc-opt:disabled{opacity:.5}
-.kc-opt.ok{background:var(--jade-soft);box-shadow:0 0 0 3px var(--jade);opacity:1}.kc-opt.ok b{color:var(--jade)}
-.kc-opt.no{box-shadow:0 0 0 2px var(--sun);opacity:.85}
-.kc-opt:not(:disabled):active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
-.kc-fb{margin:20px 0 0;font-size:16px;font-weight:700}
-.kc-fb.ok{color:var(--jade)}.kc-fb.no{color:var(--ink-2)}
-.kc-fb b{font-family:var(--hanzi)}
-.kc-end{justify-content:center}
-.kc-shi{width:120px;height:120px}
-.kc-shi svg{width:100%;height:100%}
-.kc-end h2{margin:16px 0 6px;font:800 26px/1.2 var(--display)}
-.kc-score{margin:0;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
-.kc-score svg{width:18px;height:18px}
 .kc-chart{padding-bottom:30px}
 .kc-scroll{overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
 .kc-scroll::-webkit-scrollbar{display:none}
 .kc-grid{display:grid;grid-template-columns:30px repeat(var(--n),minmax(54px,1fr));gap:4px;min-width:max-content}
 .kc-gc{display:grid;place-items:center;height:58px;border-radius:12px;font:700 13px/1 var(--ui);color:var(--muted)}
 .kc-gc.vh{height:26px}
-.kc-gc.s{background:var(--card);box-shadow:var(--ring);align-content:center;gap:4px;padding:0 4px}
-.kc-gc.s b{font:500 22px/1 var(--hanzi);color:var(--kc,var(--ink))}
+.kc-gc.s{height:62px;background:var(--card);box-shadow:var(--ring);align-content:center;gap:6px;padding:0 4px}
+.kc-gc.s b{font:500 23px/1 var(--hanzi);color:var(--kc,var(--ink))}
 .kc-gc.s small{font:700 11px/1 var(--ui);color:var(--muted)}
-.kc-gc.s:active{background:var(--paper-deep)}
-.kc-gb{display:block;width:62%;height:3px;margin-top:1px;border-radius:2px;background:var(--paper-deep)}
-.kc-gc.got .kc-gb{background:var(--kc,var(--seal))}
-.kc-gc.s{height:64px}
-.kc-card-d{margin:0 0 18px;padding:18px 18px 16px;border-radius:24px;background:var(--card);box-shadow:var(--ring),0 14px 30px -24px rgba(20,35,70,.45);display:flex;flex-direction:column;gap:14px}
-.kc-cd-top{display:flex;align-items:center;gap:14px}
-.kc-cd-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.kc-cd-t b{font:800 18px/1.2 var(--display)}
-.kc-cd-t small{font-size:13px;color:var(--muted)}
+.kc-gc.s:active{background:var(--paper-deep);transform:scale(.96)}
 .ob-lvs .ob-kana{font-family:var(--hanzi);font-weight:700;color:var(--sun)}
 </style>
 </head>
@@ -5302,7 +5174,7 @@ function parse() {
   if (p[0] === 'deck' && p[1] === 'today') return p[2] === 'study' ? { view: 'study', deckId: 'today' } : { view: 'learn', deckId: null };
   if (p[0] === 'deck' && deckById(p[1])) return { view: p[2] || 'deck', deckId: p[1] };
   if (p[0] === 'lib') return { view: 'lib', deckId: null, topic: topicByKey(p[1]) ? p[1] : null };   // v3.45.130 ready-made decks
-  if (p[0] === 'kana') return { view: 'kana', deckId: null, part: p[1] || null };   // 0.4.0: the kana course
+  if (p[0] === 'kana') return { view: 'kana', deckId: null, part: p[1] || null };   // 0.4.14: the two kana charts
   if (p[0] === 'hsk') return { view: 'hsk', deckId: null, lv: Math.min(7, Math.max(0, +p[1] || 0)) || null };
   if (p[0] === 'basics') return { view: 'course', deckId: null, basics: true, part: p[1] || null };
   if (p[0] === 'course' && lvHas(+p[1])) { const lv = +p[1];   // v3.31: every level with lessons has a course: #/course/<level>, /unit/<unit>, /lesson/<lesson>, /test/<unit>
@@ -5705,7 +5577,7 @@ function render() {
 const TABS = [['decks', 'Decks', '#/'], ['read', 'Read', '#/read'], ['dict', 'Dictionary', '#/dict'], ['profile', 'Profile', '#/profile']];   // moka2: Map and Lessons are gone
 function renderTabs() {
   // picking words on an HSK level: its own bottom bar (Select all / Add) takes the tab bar's place, as in a select mode
-  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'gram' ? 'read' : S.view === 'kana' ? (S.cPart && !S.cPart.startsWith('chart') ? null : 'decks') : S.view;   // a unit's campaign is its own full page, without the tab bar
+  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view === 'gram' ? 'read' : S.view === 'kana' ? 'decks' : S.view;   // a unit's campaign is its own full page, without the tab bar
   const i = TABS.findIndex(t => t[0] === cur), bar = $('#tabbar'), frame = $('#frame');
   paintSide(i);
   const wasShown = frame.classList.contains('tabs');
@@ -9048,361 +8920,60 @@ function finishTest() {   // passing a level's last unit test finishes the level
   E.pct = pct; E.pass = pass; E.step = 'done'; save(); E.pay = takePay();
   LOG.add('unit-test-done', { unit: un, pct, pass, pts: E.pts, run: E.best, missed: [...E.missed].join(' ') });
 }
-/* ---------- The kana course (ShiKanji 0.4.0) ----------
-   ilkem: "for the shikanji, i want a hiragana and katakana lesson ... the same way you have a Hangul lesson in ShiHangul".
-   Built like ShiHangul's Hangul course: short lessons, one page per letter (the letter big, said and written stroke by stroke,
-   its romaji, a way to remember the shape, a word with it), a few pages that explain the rules, then a quick check of eight questions. Hiragana first (8
-   lessons), then katakana (7); each script has its chart. Hiragana letters are indigo, katakana sun red.
-   Progress lives in db.prefs.kc ({ done: { key: time } }).
-   Routes: #/kana (the course), #/kana/<key> (a lesson), #/kana/chart-h and #/kana/chart-k (tap a letter to hear it) */
-const KC = [
-  { k: 'h1', s: 'h', t: 'Vowels', sub: 'あ い う え お', g: 'あ',
-    intro: ['Five vowels, the start of every row', 'Japanese has just five vowels, always in this order: a, i, u, e, o. Every other letter is a consonant plus one of them.', ['あ', 'い', 'う', 'え', 'お']],
-    L: [['あ', 'a', 'like the a in “father”', 'A cross with a big loop round it, like an apple hanging from a branch.', 'あめ', 'rain; sweets'],
-      ['い', 'i', 'like the ee in “see”', 'Two short strokes side by side, like two eels.', 'いぬ', 'dog'],
-      ['う', 'u', 'like the oo in “moon”, lips relaxed', 'A dash over a hook, like a U lying on its side.', 'うみ', 'sea'],
-      ['え', 'e', 'like the e in “bed”', 'A dash over a zigzag with a kick at the end.', 'えき', 'station'],
-      ['お', 'o', 'like the o in “go”, short', 'Like あ, with one extra dash at the top right.', 'おかし', 'sweets; snacks']] },
-  { k: 'h2', s: 'h', t: 'K and S', sub: 'か き く け こ · さ し す せ そ', g: 'か',
-    intro: ['Learn a row, not a letter', 'Each row is one consonant with the five vowels, in the same order: ka ki ku ke ko. Two rows in this lesson.', ['か', 'き', 'く']],
-    L: [['か', 'ka', 'like “ca” in “car”', 'A bent arm with a dash beside it.', 'かさ', 'umbrella'],
-      ['き', 'ki', 'like “key”', 'Two bars and a curve: it looks like an old key.', 'きのこ', 'mushroom'],
-      ['く', 'ku', 'like “coo”', 'One bent line, like a bird’s open beak.', 'くつ', 'shoes'],
-      ['け', 'ke', 'like “ke” in “kettle”', 'A post, with a cross and a tail beside it.', 'けさ', 'this morning'],
-      ['こ', 'ko', 'like “co” in “cold”, short', 'Two short lines, like two koi lying side by side.', 'ここ', 'here'],
-      ['さ', 'sa', 'like “sa” in “salsa”', 'Like き with one bar fewer.', 'さかな', 'fish'],
-      ['し', 'shi', 'like “she”', 'One long hook, like a fishing line.', 'しお', 'salt'],
-      ['す', 'su', 'like “sue”', 'A cross with a loop in the middle, like a swing.', 'すし', 'sushi'],
-      ['せ', 'se', 'like “se” in “set”', 'A long bar with two posts, one bent into a hook.', 'せかい', 'the world'],
-      ['そ', 'so', 'like “so”', 'A zigzag that ends in a curve, like a thread being sewn.', 'そら', 'sky']] },
-  { k: 'h3', s: 'h', t: 'T and N', sub: 'た ち つ て と · な に ぬ ね の', g: 'た',
-    intro: ['Two rows that bend the rules', 'The t row says chi and tsu where you might expect ti and tu. The n row is regular.', ['た', 'ち', 'つ']],
-    L: [['た', 'ta', 'like “ta” in “tar”', 'A cross with a little こ beside it.', 'たこ', 'octopus; kite'],
-      ['ち', 'chi', 'like “chee” in “cheese”', 'A cross on a round belly.', 'ちず', 'map'],
-      ['つ', 'tsu', 'the ts in “cats”, then u', 'One rolling wave, like a tsunami.', 'つき', 'moon'],
-      ['て', 'te', 'like “te” in “ten”', 'A bar with a hand hanging from it. て also means hand.', 'てがみ', 'letter'],
-      ['と', 'to', 'like “to” in “tone”, short', 'A toe with a splinter stuck in it.', 'とけい', 'clock; watch'],
-      ['な', 'na', 'like “na” in “nachos”', 'A cross, a dash, and a knot tied below.', 'なつ', 'summer'],
-      ['に', 'ni', 'like “knee”', 'A post with two short lines beside it.', 'にく', 'meat'],
-      ['ぬ', 'nu', 'like “new”, lips relaxed', 'A bowl of noodles with a chopstick through it, curled at the end.', 'いぬ', 'dog'],
-      ['ね', 'ne', 'like “ne” in “net”', 'A post and a loop with a curled tail, like a cat’s.', 'ねこ', 'cat'],
-      ['の', 'no', 'like “no”', 'One swirl, like the slash on a no-entry sign.', 'のり', 'seaweed']] },
-  { k: 'h4', s: 'h', t: 'H and M', sub: 'は ひ ふ へ ほ · ま み む め も', g: 'は',
-    intro: ['Soft h, round m', 'ふ is between f and h: blow gently through loose lips. Every other letter here reads the way it looks.', ['は', 'ふ', 'ま']],
-    L: [['は', 'ha', 'like “ha”; said wa when it marks what a sentence is about', 'A post, then a cross with a loop: someone laughing ha!', 'はな', 'flower; nose'],
-      ['ひ', 'hi', 'like “he”', 'One wide grin: hee hee.', 'ひと', 'person'],
-      ['ふ', 'fu', 'between f and h, lips loose', 'Four little strokes, like Mount Fuji with clouds.', 'ふね', 'boat'],
-      ['へ', 'he', 'like “he” in “help”; said e when it means “to”', 'A low roof, or a gentle hill.', 'へや', 'room'],
-      ['ほ', 'ho', 'like “ho” in “hot”', 'Like は, with one more bar on top.', 'ほし', 'star'],
-      ['ま', 'ma', 'like “ma” in “mama”', 'A post with two bars and a loop at the foot.', 'まど', 'window'],
-      ['み', 'mi', 'like “me”', 'A loop with a tail, like 21 written in one go.', 'みみ', 'ear'],
-      ['む', 'mu', 'like “moo”, lips relaxed', 'A cow’s face: a loop, a tail and a horn. Moo.', 'むし', 'insect'],
-      ['め', 'me', 'like “me” in “met”', 'Like ぬ without the curl: an eye. め means eye.', 'めがね', 'glasses'],
-      ['も', 'mo', 'like “mo” in “more”', 'A fish hook with two bars: catch more.', 'もも', 'peach']] },
-  { k: 'h5', s: 'h', t: 'Y, R, W and N', sub: 'や ゆ よ · ら り る れ ろ · わ を ん', g: 'ら',
-    intro: ['The last letters', 'The y row has only ya, yu and yo. The r is a quick tap of the tongue, between r and l. Then わ, を and ん close the chart.', ['や', 'ら', 'ん']],
-    L: [['や', 'ya', 'like “ya” in “yard”', 'A curved horn with a stick through it.', 'やま', 'mountain'],
-      ['ゆ', 'yu', 'like “you”', 'A loop round a post, like a fish swimming round a reed.', 'ゆき', 'snow'],
-      ['よ', 'yo', 'like “yo” in “yoga”', 'A yo-yo hanging from a finger.', 'よる', 'night'],
-      ['ら', 'ra', 'a quick tap of the tongue', 'A dash over a 5 without its top.', 'さくら', 'cherry blossom'],
-      ['り', 'ri', 'a quick tap, then ee', 'Two strokes like reeds, the right one long.', 'りんご', 'apple'],
-      ['る', 'ru', 'a quick tap, then oo', 'A zigzag ending in a little loop.', 'くるま', 'car'],
-      ['れ', 're', 'a quick tap, then e', 'Like ね, but the tail kicks out straight.', 'れきし', 'history'],
-      ['ろ', 'ro', 'a quick tap, then o', 'Like る without the loop: an open road.', 'いろ', 'colour'],
-      ['わ', 'wa', 'like “wa” in “wand”', 'Like れ, with a round back.', 'わに', 'crocodile'],
-      ['を', 'o', 'said o; it only marks what a verb acts on', 'It sits between a thing and the verb: ほんを よむ, read a book.', 'ほんを よむ', 'read a book'],
-      ['ん', 'n', 'an n; ng before k and g', 'Like a handwritten n.', 'ほん', 'book']] },
-  { k: 'h6', s: 'h', t: 'Dots and circles', sub: 'が ざ だ ば ぱ', g: 'が',
-    pages: [['Two dots make it voiced', 'Two small dots ( ゛) turn k into g, s into z, t into d and h into b.', ['か', 'が', 'さ', 'ざ']],
-      ['A circle makes p', 'A small circle ( ゜) goes only on the h row: は ひ ふ へ ほ become ぱ ぴ ぷ ぺ ぽ.', ['は', 'ば', 'ぱ']],
-      ['Two pairs that sound alike', 'じ and ぢ are both ji, ず and づ both zu. Almost every word uses じ and ず.', ['じ', 'ぢ', 'ず', 'づ']],
-      ['In real words', 'Read each letter, dots and all: でんわ is den-wa, telephone. ぶた is bu-ta, pig.', ['でんわ', 'ぶた', 'かぎ']]],
-    B: ['が', 'ぎ', 'ぐ', 'げ', 'ご', 'ざ', 'じ', 'ず', 'ぜ', 'ぞ', 'だ', 'で', 'ど', 'ば', 'び', 'ぶ', 'べ', 'ぼ', 'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ'] },
-  { k: 'h7', s: 'h', t: 'Small letters and long sounds', sub: 'きゃ しゅ ちょ · きって · おばあさん', g: 'きゃ',
-    pages: [['A small ゃ ゅ ょ joins the letter before', 'After a letter ending in i, a small ゃ, ゅ or ょ makes one sound: き + ゃ is きゃ, kya. Big or small changes the word: びよういん is a beauty salon, びょういん a hospital.', ['きゃ', 'しゅ', 'ちょ']],
-      ['A small っ is a beat of silence', 'A small っ holds the next sound for a moment: きって is kit-te, a stamp. Say it with a little stop, like the middle of “hot tea”.', ['きって', 'がっこう']],
-      ['Two vowels in a row: say it long', 'おばあさん, grandmother, has a long a; おばさん, aunt, does not. おう and えい are usually a long o and a long e.', ['おばあさん', 'おばさん']]],
-    B: ['きゃ', 'きゅ', 'きょ', 'しゃ', 'しゅ', 'しょ', 'ちゃ', 'ちゅ', 'ちょ', 'にゃ', 'ひゃ', 'みょ', 'りゅ', 'ぎょ', 'じゃ', 'びょ'] },
-  { k: 'h8', s: 'h', t: 'Your first words', sub: 'Read real words in hiragana', g: 'ね',
-    pages: [['は and へ as little words', 'When は marks what a sentence is about, it is said wa. When へ means “to”, it is said e. That is why こんにちは ends in wa.', ['こんにちは']]],
-    W: [['ありがとう', 'thank you'], ['おはよう', 'good morning'], ['こんにちは', 'hello'], ['すし', 'sushi'], ['ねこ', 'cat'], ['いぬ', 'dog'], ['ともだち', 'friend'], ['がっこう', 'school'], ['でんしゃ', 'train'], ['おいしい', 'tasty']] },
-
-  { k: 'k1', s: 'k', t: 'Vowels', sub: 'ア イ ウ エ オ', g: 'ア',
-    intro: ['Five vowels, sharp lines', 'Katakana is written with straight, sharp strokes. It is used for words from other languages, like コーヒー, kōhī, coffee, and for foreign names. It starts with five vowels: a, i, u, e, o.', ['ア', 'イ', 'ウ', 'エ', 'オ']],
-    L: [['ア', 'a', 'like the a in “father”', 'An axe: a sharp hook with a handle.', 'アイス', 'ice cream'],
-      ['イ', 'i', 'like the ee in “see”', 'A person leaning on a post.', 'イルカ', 'dolphin'],
-      ['ウ', 'u', 'like the oo in “moon”, lips relaxed', 'A dash on top of a little hut.', 'ウサギ', 'rabbit'],
-      ['エ', 'e', 'like the e in “bed”', 'A steel beam, like the shaft of an elevator.', 'エレベーター', 'lift; elevator'],
-      ['オ', 'o', 'like the o in “go”, short', 'A cross with a kick at the bottom left: oh!', 'オレンジ', 'orange']] },
-  { k: 'k2', s: 'k', t: 'K and S', sub: 'カ キ ク ケ コ · サ シ ス セ ソ', g: 'カ',
-    intro: ['Learn a row, not a letter', 'Each row is one consonant with the five vowels, always in the same order: ka ki ku ke ko. Watch シ and ソ: only the direction of the long stroke tells them apart.', ['カ', 'サ', 'シ']],
-    L: [['カ', 'ka', 'like “ca” in “car”', 'A bent arm, like a strong karate arm.', 'カメラ', 'camera'],
-      ['キ', 'ki', 'like “key”', 'Two bars crossed by one long stroke, like an old key.', 'キウイ', 'kiwi'],
-      ['ク', 'ku', 'like “coo”', 'A sharp 7 with a short stroke at the top.', 'クラス', 'class'],
-      ['ケ', 'ke', 'like “ke” in “kettle”', 'A K with one arm grown long.', 'ケーキ', 'cake'],
-      ['コ', 'ko', 'like “co” in “cold”, short', 'A box with one side open, like a corner.', 'コアラ', 'koala'],
-      ['サ', 'sa', 'like “sa” in “salsa”', 'A bar with two posts, one curving down.', 'サッカー', 'football; soccer'],
-      ['シ', 'shi', 'like “she”', 'Two dashes on the left, a long stroke sweeping up from the bottom.', 'シャツ', 'shirt'],
-      ['ス', 'su', 'like “sue”', 'A stand with one leg kicked out.', 'スープ', 'soup'],
-      ['セ', 'se', 'like “se” in “set”', 'A long bar with a hook going down and a short post: a seat with a back.', 'セーター', 'jumper; sweater'],
-      ['ソ', 'so', 'like “so”', 'One dash, and a long stroke sweeping down from the top.', 'ソファ', 'sofa']] },
-  { k: 'k3', s: 'k', t: 'T and N', sub: 'タ チ ツ テ ト · ナ ニ ヌ ネ ノ', g: 'タ',
-    intro: ['Two rows that bend the rules', 'The t row says chi and tsu where you might expect ti and tu. Watch ツ: it looks like シ, but its long stroke comes down from the top.', ['タ', 'チ', 'ツ']],
-    L: [['タ', 'ta', 'like “ta” in “tar”', 'ク with one more dash inside.', 'タクシー', 'taxi'],
-      ['チ', 'chi', 'like “chee” in “cheese”', 'A tall cross with a slanted hat.', 'チーズ', 'cheese'],
-      ['ツ', 'tsu', 'the ts in “cats”, then u', 'Two dashes on top, the long stroke coming down from the top right.', 'ツアー', 'tour'],
-      ['テ', 'te', 'like “te” in “ten”', 'Two bars over one leg, like a table.', 'テレビ', 'TV'],
-      ['ト', 'to', 'like “to” in “tone”, short', 'A post with a short branch, like a toe sticking out.', 'トマト', 'tomato'],
-      ['ナ', 'na', 'like “na” in “nachos”', 'A cross with a long tail, like a knife cutting down.', 'ナイフ', 'knife'],
-      ['ニ', 'ni', 'like “knee”', 'Two lines: two, like the kanji 二.', 'テニス', 'tennis'],
-      ['ヌ', 'nu', 'like “new”, lips relaxed', 'Like ス with a chopstick through it.', 'カヌー', 'canoe'],
-      ['ネ', 'ne', 'like “ne” in “net”', 'A post with a hat and arms out.', 'ネクタイ', 'tie'],
-      ['ノ', 'no', 'like “no”', 'One sweep down to the left.', 'ノート', 'notebook']] },
-  { k: 'k4', s: 'k', t: 'H and M', sub: 'ハ ヒ フ ヘ ホ · マ ミ ム メ モ', g: 'ハ',
-    intro: ['Soft h, round m', 'フ is between f and h: blow gently through loose lips. Every other letter here reads the way it looks.', ['ハ', 'フ', 'マ']],
-    L: [['ハ', 'ha', 'like “ha”', 'Two strokes opening out, like arms thrown up laughing.', 'ハンバーガー', 'hamburger'],
-      ['ヒ', 'hi', 'like “he”', 'A short bar and a hook, like the heel of a shoe.', 'コーヒー', 'coffee'],
-      ['フ', 'fu', 'between f and h, lips loose', 'One sharp hook, like a flag in the wind.', 'フランス', 'France'],
-      ['ヘ', 'he', 'like “he” in “help”', 'A low roof, or a gentle hill.', 'ヘリコプター', 'helicopter'],
-      ['ホ', 'ho', 'like “ho” in “hot”', 'A cross with two little legs, like a small tree.', 'ホテル', 'hotel'],
-      ['マ', 'ma', 'like “ma” in “mama”', 'A 7 with a dash inside.', 'マスク', 'mask'],
-      ['ミ', 'mi', 'like “me”', 'Three slanted lines.', 'ミルク', 'milk'],
-      ['ム', 'mu', 'like “moo”, lips relaxed', 'A triangle with a little tail.', 'ゲーム', 'game'],
-      ['メ', 'me', 'like “me” in “met”', 'A long sweep crossed by a short one.', 'メロン', 'melon'],
-      ['モ', 'mo', 'like “mo” in “more”', 'Two bars on a post that bends at the foot.', 'メモ', 'memo; note']] },
-  { k: 'k5', s: 'k', t: 'Y, R, W and N', sub: 'ヤ ユ ヨ · ラ リ ル レ ロ · ワ ン', g: 'ン',
-    intro: ['The last letters', 'Short shapes for the last sounds. ヲ exists too, but you will hardly ever see it.', ['ヤ', 'ロ', 'ン']],
-    L: [['ヤ', 'ya', 'like “ya” in “yard”', 'A hook crossed by one slanted stroke, like a yak’s horn.', 'タイヤ', 'tyre'],
-      ['ユ', 'yu', 'like “you”', 'A hook standing on a floor.', 'ユニフォーム', 'uniform'],
-      ['ヨ', 'yo', 'like “yo” in “yoga”', 'A backwards E.', 'ヨーグルト', 'yoghurt'],
-      ['ラ', 'ra', 'a quick tap of the tongue', 'A lid over フ.', 'ラジオ', 'radio'],
-      ['リ', 'ri', 'a quick tap, then ee', 'Two strokes, the right one long, like reeds by a river.', 'リボン', 'ribbon'],
-      ['ル', 'ru', 'a quick tap, then oo', 'Two legs, the right one kicking up.', 'ルール', 'rule'],
-      ['レ', 're', 'a quick tap, then e', 'One stroke with a kick, like an L.', 'レモン', 'lemon'],
-      ['ロ', 'ro', 'a quick tap, then o', 'A square, like an open mouth.', 'ロボット', 'robot'],
-      ['ワ', 'wa', 'like “wa” in “wand”', 'ウ without the little dash on top.', 'ワイン', 'wine'],
-      ['ン', 'n', 'an n; ng before k and g', 'One dash, and a long stroke sweeping up from the bottom.', 'パン', 'bread']],
-    after: [['Four that look alike', 'シ and ン: the long stroke sweeps up, from the bottom. ツ and ソ: it comes down, from the top. シ and ツ have two dashes, ソ and ン one.', ['シ', 'ツ', 'ソ', 'ン']]] },
-  { k: 'k6', s: 'k', t: 'Dots, small letters, the long line', sub: 'ガ パ · ー · ファ ティ', g: 'パ',
-    pages: [['Two dots make it voiced', 'Two small dots ( ゛) turn k into g, s into z, t into d and h into b. A small circle ( ゜) on the h row makes p.', ['カ', 'ガ', 'ハ', 'パ']],
-      ['A line for a long sound', 'Katakana writes a long vowel with a line, ー: コーヒー is kōhī, coffee.', ['コーヒー', 'ケーキ']],
-      ['Small letters', 'A small ャ, ュ or ョ joins the letter before into one sound: キャ is kya. A small ッ is a beat of silence: ベッド is beddo, bed.', ['キャ', 'シュ', 'ベッド']],
-      ['New sounds for new words', 'Small ァ ィ ゥ ェ ォ make sounds Japanese did not have before: ファ fa, ティ ti, ウィ wi.', ['ファ', 'ティ', 'ウィ']]],
-    B: ['ガ', 'ギ', 'グ', 'ゴ', 'ザ', 'ジ', 'ズ', 'ゾ', 'ダ', 'デ', 'ド', 'バ', 'ビ', 'ブ', 'ベ', 'ボ', 'パ', 'ピ', 'プ', 'ペ', 'ポ', 'キャ', 'シュ', 'チョ', 'ファ', 'ティ', 'シェ'] },
-  { k: 'k7', s: 'k', t: 'Words from English', sub: 'Read real words in katakana', g: 'テ',
-    pages: [['Say it the Japanese way', 'Words from other languages take Japanese sounds: almost every consonant gets a vowel after it. Taxi becomes タクシー, ta-ku-shii.', ['タクシー']]],
-    W: [['コーヒー', 'coffee'], ['テレビ', 'TV'], ['パン', 'bread'], ['ホテル', 'hotel'], ['タクシー', 'taxi'], ['アイス', 'ice cream'], ['スマホ', 'smartphone'], ['コンビニ', 'corner shop'], ['アメリカ', 'America'], ['ハンバーガー', 'hamburger']] },
-];
+/* ---------- Hiragana and Katakana (ShiKanji 0.4.14) ----------
+   ilkem: "I dont want lessons anymore of hira and kana. I want the chart for both, where u can have double page like the
+   stories & grammar page. Thats it". So the kana course (0.4.0 to 0.4.13) is gone: one page, #/kana, with a
+   Hiragana | Katakana switch (the Read tab's Paper switch). The white thumb slides and the chart under it changes in place.
+   Tap a letter to hear it. Hiragana letters indigo, katakana sun red. The side you were on stays (db.prefs.kanaSide);
+   #/kana/k (and the old #/kana/chart-k) open on katakana */
 const KC_SCRIPT = { h: 'Hiragana', k: 'Katakana' };
-const KC_SAY = { 'こんにちは': 'konnichiwa', 'ほんを よむ': 'hon o yomu' };   // は and を as little words: romaji() spells the letters
-const kcRo = h => KC_SAY[h] || romaji(h);
-const kcDone = () => db.prefs.kc?.done || {};
-const kcNext = () => KC.find(L => !kcDone()[L.k]);
-const kcN = () => KC.filter(L => kcDone()[L.k]).length;
-const kcNum = L => KC.filter(x => x.s === L.s).indexOf(L) + 1;
-const kcFirst = () => !!db.prefs.ob?.kana && !!kcNext();   // can't read kana yet: on Decks the course is the one thing to do
 const kcKata = s => s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
+const kcRo = h => h === 'を' ? 'o' : romaji(h);
+const kcFirst = () => !!db.prefs.ob?.kana;   // "I can't read kana yet": on Decks the charts row sits at the top
 /* the two-script tile: あ in indigo beside ア in sun red */
 const kcTile = (sm, a = 'あ', b = 'ア') => `<span class="kc-tile${sm ? ' sm' : ''}" lang="ja" aria-hidden="true"><b class="h">${a}</b><b class="k">${b}</b></span>`;
-const kcGlyph = (L, done) => `<span class="kc-g ${L.s}${[...L.g].length > 1 ? ' chart' : ''}${done ? ' done' : ''}" lang="ja" aria-hidden="true">${done ? I.check : L.g}</span>`;
-
+const kcSide = () => { const p = S.cPart || ''; return /^(chart-)?k$/.test(p) ? 'k' : /^(chart-)?h$/.test(p) ? 'h' : db.prefs.kanaSide === 'k' ? 'k' : 'h'; };
+const KanaSwitch = side => `<div class="rd-swt"><div class="rd-sw${side === 'k' ? ' g' : ''}" role="tablist" aria-label="Kana"><span class="th"></span>`
+  + [['h', 'Hiragana'], ['k', 'Katakana']].map(([k, t]) => `<button role="tab" data-act="kc-side" data-s="${k}" aria-selected="${side === k}"${side === k ? ' class="on"' : ''}>${t}</button>`).join('') + '</div></div>';
 function KanaView() {
-  if (S.cPart === 'chart-h' || S.cPart === 'chart-k') return KanaChart(S.cPart.slice(-1));
-  const L = KC.find(x => x.k === S.cPart);
-  if (L) return KcLesson(L);
-  const n = kcN(), nx = kcNext();
-  const rows = s => KC.filter(x => x.s === s).map(x => { const d = kcDone()[x.k];
-    return `<button class="row kc-row${x === nx ? ' next' : ''}" data-act="kc-open" data-k="${x.k}">${kcGlyph(x, d)}
-      <span class="row-main"><span class="row-t">${kcNum(x)}. ${x.t}</span><span class="row-s" lang="ja">${esc(x.sub)}</span></span><span class="chev">${I.chev}</span></button>`; }).join('')
-    + `<button class="row kc-row" data-act="kc-open" data-k="chart-${s}"><span class="kc-g ${s} chart" lang="ja" aria-hidden="true">${s === 'h' ? 'あか' : 'アカ'}</span>
-      <span class="row-main"><span class="row-t">${KC_SCRIPT[s]} chart</span><span class="row-s">Every letter. Tap one to hear it</span></span><span class="chev">${I.chev}</span></button>`;
-  return `<div class="screen fade-in kc">
-    <div class="topbar"><button class="icon-btn" data-act="kc-home" aria-label="Back">${I.back}</button></div>
-    <section class="kc-hero">${kcTile()}
-      <h1>Hiragana and Katakana</h1><p>Japanese is written with two sets of 46 letters, one for each sound. Each letter is said, written and given in romaji. Hiragana first, then katakana: about five minutes a lesson.</p>
-      <div class="kc-prog"><span class="kc-bar"><i style="width:${gBar(n / KC.length)}%"></i></span><span>${n === KC.length ? 'All done' : `${plural(KC.length - n, 'lesson')} to go`}</span></div>
-      ${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">${n ? 'Next lesson: ' + nx.t : 'Start with the vowels'}${I.chev}</button>` : ''}</section>
-    <h2 class="kc-h2 h">Hiragana</h2><div class="group kc-list">${rows('h')}</div>
-    <h2 class="kc-h2 k">Katakana</h2><div class="group kc-list">${rows('k')}</div>
+  const s = kcSide();
+  return `<div class="screen fade-in kc kc-${s}">
+    <div class="kc-top"><button class="icon-btn" data-act="kc-home" aria-label="Back">${I.back}</button>${KanaSwitch(s)}<span></span></div>
+    <div id="kcSide">${KanaChart(s)}</div>
   </div>`;
 }
-
-/* ---- a lesson ---- */
-function kcStart(L) {   // the pages and the quick check, made fresh each time you open the lesson
-  const P = [], say = p => P.push({ t: 'say', h: p[0], b: p[1], ex: p[2] });
-  if (L.intro) say(L.intro);
-  (L.pages || []).forEach(say);
-  for (const x of L.L || []) P.push({ t: 'meet', x });
-  (L.after || []).forEach(say);
-  if (L.W) for (const [h, en] of L.W) P.push({ t: 'word', h, en });
-  return S.kc = { k: L.k, P, i: 0, Q: kcQuiz(L), qi: -1, right: 0, ans: null };
-}
-function kcQuiz(L) {   // 0.4.1: eight questions in Duolingo's way, always between a kana and its sound or romaji (never hiragana against katakana): hear it and pick it, see it and pick its romaji, see the romaji and pick it, match four pairs
-  const items = L.B ? L.B.map(h => ({ h })) : L.W ? L.W.map(([h, en]) => ({ h, en })) : L.L.map(x => ({ h: x[0] }));
-  const kinds = ['hear', 'read', 'pick', 'match', 'hear', 'read', 'pick', 'match'];
-  let order = shuffle(items); while (order.length < 8) order = order.concat(shuffle(items));
-  return kinds.map((t, i) => {
-    if (t === 'match') { const four = shuffle(items).slice(0, 4).map(o => o.h); return { t, four, L: shuffle(four), R: shuffle(four), got: [], sel: {}, miss: 0 }; }
-    const it = order[i], others = shuffle(items.filter(o => o.h !== it.h)).slice(0, 3);
-    return { t, h: it.h, en: it.en, opts: shuffle([it, ...others]).map(o => o.h) }; });
-}
-function KcLesson(L) {
-  const G = S.kc?.k === L.k ? S.kc : kcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
-  return `<div class="screen kc-les kc-${L.s}">
-    <div class="kc-top"><button class="icon-btn" data-act="kc-quit" aria-label="Close">${I.close}</button><span class="kc-bar"><i style="width:${gBar(G.done ? 1 : at / total)}%"></i></span></div>
-    <div class="kc-body">${G.done ? kcEnd(L, G) : G.qi < 0 ? kcPage(L, G.P[G.i]) : kcQ(L, G.Q[G.qi], G)}</div>
-  </div>`;
-}
-/* 0.4.13 (ilkem: "a full pager ... put Shi Shi as an explainer, not every slide but some"): the learning pages fill the
-   screen, no card. Text sits on the page, left-aligned; examples are big tiles. Shi Shi explains on the first page of a
-   lesson and on the look-alike pages, and gives the memory trick on every third letter. Elsewhere the text stands alone */
-const kcBeats = h => h.match(/[^ァィゥェォャュョぁぃぅぇぉゃゅょ][ァィゥェォャュョぁぃぅぇぉゃゅょ]?/gu) || [h];   // one tile per sound: a small ャ rides with the letter before it
-const kcShi = (mood, txt) => `<div class="kp-tell"><span class="kp-shi">${shiFace(mood)}</span><p class="kp-bub" lang="en">${txt}</p></div>`;
-function kcPage(L, p) {
-  const say = h => `data-act="say" data-h="${esc(h)}" aria-label="Hear ${esc(h)}"`, G = S.kc, len = h => [...h].length;
-  let body = '';
-  if (p.t === 'say') {
-    const shi = G.i === 0 || (L.after || []).some(a => a[0] === p.h), n = p.ex.length;
-    const kind = n === 1 ? 'one' : p.ex.some(h => len(h) > 2) ? 'rows' : n === 4 || n === 2 ? 'two' : 'three';
-    const tile = h => kind === 'rows'
-      ? `<button class="kp-ex" ${say(h)}><b lang="ja">${esc(h)}</b><small>${esc(kcRo(h))}</small><i>${I.sound}</i></button>`
-      : `<button class="kp-ex${len(h) > 1 ? ' two-ch' : ''}" ${say(h)}><i>${I.sound}</i><b lang="ja">${esc(h)}</b><small>${esc(kcRo(h))}</small></button>`;
-    body = `<h1 class="kp-h">${esc(p.h)}</h1>
-      ${shi ? kcShi(G.i === 0 ? 'happy' : 'peek', esc(p.b)) : `<p class="kp-lead" lang="en">${esc(p.b)}</p>`}
-      <div class="kp-exa"><div class="kp-exs ${kind}">${p.ex.map(tile).join('')}</div></div>`;
-  } else if (p.t === 'meet') {   // the letter is said and written stroke by stroke as the page opens; a tap does both again
-    const [x, ro, how, tip, w, en] = p.x, i = L.L.indexOf(p.x);
-    body = `<button class="kp-big" data-act="kc-big" data-h="${x}" data-sw="${x}" aria-label="Hear ${x} and watch it written"><i class="kp-grid" aria-hidden="true"></i><span lang="ja">${x}</span><i class="kc-sw" aria-hidden="true"></i><i class="kp-snd">${I.sound}</i></button>
-      <div class="kp-rorow"><b class="kp-ro">${esc(ro)}</b><p class="kp-how">${esc(how)}</p></div>
-      ${i % 3 === 0 ? kcShi(['wink', 'happy', 'up', 'cheer'][i / 3 % 4], esc(tip)) : `<p class="kp-tip" lang="en">${esc(tip)}</p>`}
-      <button class="kp-w" ${say(w)}><span class="kp-wl">In a word</span><b lang="ja">${esc(w)}</b><small>${esc(kcRo(w))} · ${esc(en)}</small><i>${I.sound}</i></button>`;
-  } else if (p.t === 'word') body = `<button class="kp-big w${len(p.h) > 5 ? ' long' : ''}" ${say(p.h)}><span lang="ja">${esc(p.h)}</span><i class="kp-snd">${I.sound}</i></button>
-      <div class="kp-rorow"><b class="kp-ro">${esc(kcRo(p.h))}</b><p class="kp-how">${esc(p.en)}</p></div>
-      <div class="kp-parts"><span class="kp-wl">Letter by letter</span><div>${kcBeats(p.h).map(b => /^[ーッっ]$/.test(b) ? `<span class="kp-part"><b lang="ja">${b}</b><small>${b === 'ー' ? 'long' : 'pause'}</small></span>`   // a long line or a pause has no sound of its own
-        : `<button class="kp-part" ${say(b)}><b lang="ja">${esc(b)}</b><small>${esc(kcRo(b))}</small></button>`).join('')}</div></div>`;
-  return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-primary wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Quick check' : 'Next'}</button></div>`;
-}
-function kcQ(L, q, G) {
-  if (q.t === 'match') return kcMatch(L, q, G);
-  const done = G.ans != null, right = done && G.ans === q.h, long = h => [...h].length > 2 ? ' long' : '';
-  const mark = h => done ? h === q.h ? ' ok' : h === G.ans ? ' no' : '' : '';
-  const opt = (h, face, cls = '') => `<button class="kc-opt${cls}${mark(h)}" data-act="kc-ans" data-h="${esc(h)}"${done ? ' disabled' : ''}>${face}</button>`;
-  const kana = h => opt(h, `<b lang="ja">${esc(h)}</b>`, long(h));
-  let ask, opts;
-  if (q.t === 'hear') {
-    ask = `<p class="kc-qt">Listen. Which one is it?</p><button class="kc-play" data-act="kc-play" aria-label="Play it again">${I.sound}</button>`;
-    opts = q.opts.map(kana).join('');
-  } else if (q.t === 'read') {
-    ask = `<p class="kc-qt">How do you say it?</p><div class="kc-show${long(q.h)}" lang="ja">${esc(q.h)}</div>`;
-    opts = q.opts.map(h => opt(h, `<b>${esc(kcRo(h))}</b>`, ' ro')).join('');
-  } else {   // pick: the romaji is shown and said, pick the kana
-    ask = `<p class="kc-qt">Which one is it?</p><button class="kc-show ro" data-act="kc-play" aria-label="Hear it again"><b>${esc(kcRo(q.h))}</b><i class="kc-snd">${I.sound}</i></button>`;
-    opts = q.opts.map(kana).join('');
-  }
-  const fb = done ? `<p class="kc-fb ${right ? 'ok' : 'no'}">${right ? 'Right!' : `It’s <b lang="ja">${esc(q.h)}</b>, ${esc(kcRo(q.h))}`}</p>` : '';
-  return `<div class="kc-pg fade-in">${ask}<div class="kc-opts">${opts}</div>${fb}</div>
-    <div class="kc-dock">${done ? `<button class="btn btn-primary wide" data-act="kc-goon">${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
-}
-/* match the pairs: four kana on the left, their romaji on the right. A kana says itself when tapped */
-function kcMatch(L, q, G) {
-  const done = q.got.length === q.four.length, long = q.four.some(h => [...h].length > 2) ? ' long' : '';
-  const btn = (side, h) => { const on = q.got.includes(h), cls = on ? ' ok' : q.sel[side] === h ? ' picked' : q.bad?.[side] === h ? ' no' : '';
-    return `<button class="kc-mt ${side}${long}${cls}" data-act="kc-mt" data-side="${side}" data-h="${esc(h)}"${on ? ' disabled' : ''}>${side === 'l' ? `<b lang="ja">${esc(h)}</b>` : `<b>${esc(kcRo(h))}</b>`}</button>`; };
-  return `<div class="kc-pg fade-in"><p class="kc-qt">Match the pairs</p>
-    <div class="kc-match"><div>${q.L.map(h => btn('l', h)).join('')}</div><div>${q.R.map(h => btn('r', h)).join('')}</div></div>
-    ${done ? `<p class="kc-fb ${q.miss ? 'no' : 'ok'}">${q.miss ? `All matched, with ${q.miss} wrong ${q.miss === 1 ? 'try' : 'tries'}` : 'Right!'}</p>` : ''}</div>
-    <div class="kc-dock">${done ? `<button class="btn btn-primary wide" data-act="kc-goon">${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>` : ''}</div>`;
-}
-function kcEnd(L, G) {
-  const i = KC.indexOf(L), nx = KC[i + 1], known = KC.slice(0, i + 1).filter(x => x.s === L.s).reduce((a, x) => a + (x.L ? x.L.length : 0), 0);
-  const line = !nx ? 'You can read hiragana and katakana. Every word in the app is open to you now.'
-    : nx.s !== L.s ? 'You can read hiragana. Next: katakana, the letters for words from other languages.'
-    : (L.L ? `You know ${known} ${KC_SCRIPT[L.s].toLowerCase()} now.` : 'One step closer to reading whole words.') + ` Next: ${esc(nx.t)}.`;
-  return `<div class="kc-pg kc-end fade-in"><div class="kc-shi">${shiFace('cheer')}</div>
-    <h2>${esc(L.t)}: done</h2><p class="kc-score">${G.right} of ${G.Q.length} right · ${xpSvg()}+10 XP</p>
-    <p class="kc-how">${line}</p></div>
-    <div class="kc-dock">${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="kc-decks">Go to your decks</button>`}
-      <button class="ob-link" data-act="kc-course">Back to the course</button></div>`;
-}
-/* the voice: a letter or word page says it as it opens, a listening question plays its sound, "Which one is it?" says the
-   romaji's sound. The letter is also written stroke by stroke (the app's own stroke files) over its printed shape */
-function mountKana() {
-  const G = S.kc, L = G && KC.find(x => x.k === S.cPart), app = $('#app');
-  app.querySelector('.kc-chart')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
-  if (!L || G.done || G.still) return;
-  if (G.qi < 0) { const p = G.P[G.i]; if (p.t === 'meet' || p.t === 'word') setTimeout(() => { if (S.kc === G && G.P[G.i] === p && G.qi < 0) sayZh(p.t === 'meet' ? p.x[0] : p.h); }, 300);
-    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); return; }
-  const q = G.Q[G.qi]; if (G.ans == null && (q.t === 'hear' || q.t === 'pick')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) sayZh(q.h); }, 300);
-}
-function kcWrite(box) {
-  if (!window.HanziWriter) return;
-  const ch = box.dataset.sw, host = box.querySelector('.kc-sw'), s = Math.round(Math.min(box.clientWidth, box.clientHeight) * .86);
-  loadRef(ch).then(() => { if (!host.isConnected) return;
-    const W = box._w = HanziWriter.create(host, ch, writerOpts(s, { showCharacter: false, showOutline: true, outlineColor: '#E6E9EF',
-      strokeColor: getComputedStyle(box).getPropertyValue('--kc').trim() || css('--seal'), strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160 }));
-    box.classList.add('sw-on'); setTimeout(() => { if (host.isConnected) W.animateCharacter(); }, 250);
-  }, () => {});   // no stroke file or offline: the printed letter stays
-}
-function kcPaint() {
-  $('#app').innerHTML = KanaView(); mountKana();
-  if (S.kc?.still) $$('#app .fade-in').forEach(e => e.classList.remove('fade-in')); else window.scrollTo(0, 0);   // an answer on the same question: no fade, no jump
-}
-function kcAct(k, t) {
-  const G = S.kc, L = G && KC.find(x => x.k === G.k);
-  if (!G) return;
-  if (k === 'big') { sayZh(t.dataset.h); if (t._w) { t._w.hideCharacter(); t._w.animateCharacter(); } return; }
-  if (k === 'next') { G.still = false; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
-  if (k === 'play') return sayZh(G.Q[G.qi].h);
-  if (k === 'ans') { if (G.ans != null) return; const q = G.Q[G.qi]; G.ans = t.dataset.h; G.still = true; if (G.ans === q.h) { G.right++; chime(); haptic([22, 45, 34]); } else { buzz(); haptic([45, 40, 45]); } sayZh(q.h); return kcPaint(); }
-  if (k === 'mt') {
-    const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null;
-    if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
-    q.sel[side] = q.sel[side] === h ? null : h; haptic(10);
-    if (q.sel.l && q.sel.r) {
-      if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); haptic(18); if (side === 'r') sayZh(q.sel.l); }
-      else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]); }
-      q.sel = {};
-      if (q.got.length === q.four.length) { G.ans = 'match'; if (!q.miss) G.right++; chime(); }
-    }
-    return kcPaint();
-  }
-  if (k === 'goon') { G.ans = null; G.still = false;
-    if (G.qi < G.Q.length - 1) G.qi++;
-    else { G.done = true; const d = (db.prefs.kc ||= { done: {} }).done; const first = !d[L.k]; d[L.k] = Date.now(); xpAdd(10); save(); LOG.add('kana-done', { k: L.k, right: G.right, first }); }
-    return kcPaint(); }
-}
-/* a chart: the rows of the script, a i u e o across; then the dotted rows and the small-letter sounds. As in Duolingo's
-   chart, a bar under each letter fills once you have had its lesson */
+/* a chart: the rows of the script, a i u e o across; then the dotted rows and the small-letter sounds */
 function KanaChart(s) {
   const T = s === 'k' ? kcKata : x => x, V = ['a', 'i', 'u', 'e', 'o'];
   const R = [['', 'あいうえお'], ['k', 'かきくけこ'], ['s', 'さしすせそ'], ['t', 'たちつてと'], ['n', 'なにぬねの'], ['h', 'はひふへほ'], ['m', 'まみむめも'], ['y', 'や ゆ よ'], ['r', 'らりるれろ'], ['w', 'わ   を'], ['', 'ん    ']];
   const R2 = [['g', 'がぎぐげご'], ['z', 'ざじずぜぞ'], ['d', 'だぢづでど'], ['b', 'ばびぶべぼ'], ['p', 'ぱぴぷぺぽ']];
   const Y = ['き', 'し', 'ち', 'に', 'ひ', 'み', 'り', 'ぎ', 'じ', 'び', 'ぴ'];
-  const mine = KC.filter(L => L.s === s), dots = mine.find(L => L.k === s + '6'), small = mine.find(L => L.k === (s === 'h' ? 'h7' : 'k6'));
-  const had = c => { const L = mine.find(L => L.L?.some(x => x[0] === c)) || ([...c].length > 1 ? small : dots); return !!(L && kcDone()[L.k]); };
-  const cell = h => h.trim() ? `<button class="kc-gc s${had(T(h)) ? ' got' : ''}" data-s="${T(h)}" lang="ja"><b>${T(h)}</b><small>${esc(kcRo(h))}</small><i class="kc-gb"></i></button>` : '<span class="kc-gc"></span>';
+  const cell = h => h.trim() ? `<button class="kc-gc s" data-s="${T(h)}" lang="ja" aria-label="${T(h)}, ${esc(kcRo(h))}"><b>${T(h)}</b><small>${esc(kcRo(h))}</small></button>` : '<span class="kc-gc"></span>';
   const grid = (rows, head) => `<div class="kc-grid" style="--n:${head.length}"><span class="kc-gc vh"></span>${head.map(v => `<span class="kc-gc vh">${v}</span>`).join('')}
     ${rows.map(([c, r]) => `<span class="kc-gc ch">${c}</span>${[...r].map(cell).join('')}`).join('')}</div>`;
-  return `<div class="screen fade-in kc kc-${s}">
-    <div class="topbar"><button class="icon-btn" data-act="kc-course" aria-label="Back">${I.back}</button></div>
-    <section class="kc-chead"><h1>${KC_SCRIPT[s]} chart</h1><p>A consonant down the side, a vowel across the top. Tap any letter to hear it. The bar under a letter fills once you have had its lesson.</p></section>
-    <div class="kc-chart"><h2 class="kc-h2">The basic letters</h2><div class="kc-scroll">${grid(R, V)}</div>
-      <h2 class="kc-h2">With dots and circles</h2><div class="kc-scroll">${grid(R2, V)}</div>
-      <h2 class="kc-h2">With small ya, yu, yo</h2><div class="kc-scroll">${grid(Y.map(c => [romaji(c).slice(0, -1), ['ゃ', 'ゅ', 'ょ'].map(y => c + y)]), ['ya', 'yu', 'yo'])}</div></div>
-  </div>`;
+  return `<div class="kc-chart"><p class="kc-lead">${s === 'k' ? 'Katakana writes words from other languages, like コーヒー, coffee.' : 'Hiragana writes Japanese words and the little endings on them.'} A consonant down the side, a vowel across the top. Tap a letter to hear it.</p>
+    <h2 class="kc-h2">The basic letters</h2><div class="kc-scroll">${grid(R, V)}</div>
+    <h2 class="kc-h2">With dots and circles</h2><div class="kc-scroll">${grid(R2, V)}</div>
+    <h2 class="kc-h2">With small ya, yu, yo</h2><div class="kc-scroll">${grid(Y.map(c => [romaji(c).slice(0, -1), ['ゃ', 'ゅ', 'ょ'].map(y => c + y)]), ['ya', 'yu', 'yo'])}</div></div>`;
 }
-/* on Decks: the course as the first card for someone who can't read kana yet, else a slim row under Topic decks */
-function KanaCard() {
-  const n = kcN(), nx = kcNext(); if (!nx) return '';
-  return `<section class="kc-card-d"><div class="kc-cd-top">${kcTile(true)}
-      <span class="kc-cd-t"><span class="hd-lbl">Kana course</span><b>${n ? 'Next: ' + KC_SCRIPT[nx.s] + ', ' + esc(nx.t) : 'Learn to read Japanese'}</b><small>${plural(KC.length - n, 'lesson')} to go · about 5 minutes each</small></span></div>
-    <span class="kc-bar"><i style="width:${gBar(n / KC.length)}%"></i></span>
-    <button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">${n ? 'Continue' : 'Start lesson 1'}${I.chev}</button></section>`;
+function mountKana() {
+  $('#kcSide')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); });
 }
-function KanaRow() {
-  const n = kcN();
-  return `<button class="lib-shelf kc-shelf" data-act="kc-open" data-k="">${kcTile(true)}
-    <span class="lib-m"><span class="lib-t">Hiragana and Katakana</span><span class="lib-s">${n === KC.length ? `All ${KC.length} lessons done · the charts` : n ? `${n} of ${KC.length} lessons done` : 'Learn the letters, then read the charts'}</span></span><span class="chev">${I.chev}</span></button>`;
+/* the Hiragana | Katakana switch: the white thumb slides over and the chart under it changes in place, as on the Read tab */
+function kcSideSet(s) {
+  s = s === 'k' ? 'k' : 'h'; if (kcSide() === s) return;
+  db.prefs.kanaSide = s; S.cPart = null; save(); LOG.add('kana-side', s); haptic(12);
+  const scr = $('.kc'), sw = $('.kc .rd-sw'), box = $('#kcSide'); if (!scr || !sw || !box) { render(); return; }
+  scr.classList.toggle('kc-h', s === 'h'); scr.classList.toggle('kc-k', s === 'k'); sw.classList.toggle('g', s === 'k');
+  $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  box.innerHTML = KanaChart(s);
+  box.classList.remove('rd-in'); box.offsetWidth; box.classList.add('rd-in');
+  if (location.hash !== '#/kana') history.replaceState(history.state, '', '#/kana');
+}
+/* on Decks: a slim row under Topic decks (at the top for someone who can't read kana yet) */
+function KanaRow(top) {
+  return `<button class="lib-shelf kc-shelf${top ? ' top' : ''}" data-act="kc-open">${kcTile(true)}
+    <span class="lib-m"><span class="lib-t">Hiragana and Katakana</span><span class="lib-s">The two charts. Tap a letter to hear it</span></span><span class="chev">${I.chev}</span></button>`;
 }
 
 /* Basics: a slim row on Learn, above HSK 1. The four topics (tones, pinyin chart, radicals, stroke order). Routes: #/basics, #/basics/tones … */
@@ -11684,7 +11255,7 @@ function Home() {
   return `<div class="screen fade-in has-fab">
     <div class="section-head cal-head pg-head"><h2 class="pg-logo"><span class="pg-mark"><b>Shi</b>Kanji</span><span class="pg-word">Decks</span></h2>
       <span class="pg-tr">${SysBtn(!isNewbie())}${XpBtn()}${StreakBtn()}</span></div>
-    ${WrBanner()}${kcFirst() ? KanaCard() : (isNewbie() && FirstStart()) || HotdStack()}
+    ${WrBanner()}${kcFirst() ? KanaRow(true) : (isNewbie() && FirstStart()) || HotdStack()}
     ${BankPile()}
     <div class="section-head"><h2>Your decks</h2></div>
     ${groups.length || loose.length ? `<div class="decks">${groups.map(GroupTile).join('')}${loose.map(DeckTile).join('')}</div>` : '<p class="dk-none">Tap + to make your first deck.</p>'}
@@ -18393,7 +17964,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.13';
+const APP_VERSION = '0.4.14';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19623,7 +19194,7 @@ function obShow() {
         link: PP.trial ? '' : `<button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button>` });
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
-    + `<div class="ob-opts ob-lvs" data-pick="level">${obOpt(9, '<span class="ob-num ob-kana" lang="ja">あ</span>', 'I can’t read kana yet', 'Learn hiragana and katakana first, then N5', O.kana)}${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${HSK_NAME(v)}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v && !O.kana)).join('')}</div>
+    + `<div class="ob-opts ob-lvs" data-pick="level">${obOpt(9, '<span class="ob-num ob-kana" lang="ja">あ</span>', 'I can’t read kana yet', 'Start with the hiragana and katakana charts, then N5', O.kana)}${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${HSK_NAME(v)}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v && !O.kana)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
   else if (step === 'check') html = obCheckHTML();
   else if (step === 'words') {
@@ -20196,7 +19767,7 @@ async function obClick(e) {
     if (k === 'for') { O.for = b.dataset.v; O.why = [O.for]; O.tw = null; $$('#ob [data-pick="for"] .ob-opt').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ob [data-ob="next"]').disabled = false; return; }
     if (k === 'why') { const v = b.dataset.v; O.why = O.why.includes(v) ? O.why.filter(x => x !== v) : [...O.why, v]; b.setAttribute('aria-pressed', O.why.includes(v)); $('#ob [data-ob="next"]').disabled = !O.why.length; return; }
     O[k] = k === 'sys' ? b.dataset.v : +b.dataset.v;
-    if (k === 'level') { O.kana = O.level === 9; if (O.kana) O.level = 1; }   // 0.4.0: "I can't read kana yet" starts at N5, with the kana course first
+    if (k === 'level') { O.kana = O.level === 9; if (O.kana) O.level = 1; }   // 0.4.0: "I can't read kana yet" starts at N5; since 0.4.14 the kana charts row sits at the top of Decks
     b.closest('[data-pick]').querySelectorAll('.ob-opt').forEach(x => x.setAttribute('aria-pressed', x === b));
     $('#ob [data-ob="next"]').disabled = false; return;
   }
@@ -20808,9 +20379,7 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'kc-open': t => { const k = t.dataset.k; if (k && !k.startsWith('chart')) S.kc = null; nav('#/kana' + (k ? '/' + k : '')); },   // 0.4.0: the kana course
-  'kc-course': () => nav('#/kana'), 'kc-home': () => goBack('#/'), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; goBack('#/kana'); },
-  'kc-next': () => kcAct('next'), 'kc-play': () => kcAct('play'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => kcAct('goon'),
+  'kc-open': () => nav('#/kana'), 'kc-home': () => goBack('#/'), 'kc-side': t => kcSideSet(t.dataset.s),   // 0.4.14: the two kana charts, no lessons
   'furi-sw': () => { haptic(12); furiSet(!furiOn()); if (!document.querySelector('.ps-furi')) render(); },
   'roma-sw': () => { haptic(12); romaSet(!romaOn()); render(); },
   'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
