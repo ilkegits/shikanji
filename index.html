@@ -731,6 +731,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-zh rt{font-family:var(--ui);font-weight:500;font-size:10.5px;letter-spacing:0;color:var(--muted)}
 .hdx-zh ruby.hz-me{color:var(--seal)}
 .hdx-zh ruby.hz-me rt{color:var(--seal);font-weight:700}
+.hdx-zh i.hz-me{font-style:normal;color:var(--seal)}
+.hdx-ro{display:block;font-size:13.5px;font-weight:600;color:var(--ink);opacity:.72}
 .hdx-tr{font-size:14.5px;line-height:1.35;color:var(--ink-2)}
 .hdx-none{text-align:center;font-size:14.5px;opacity:.85;margin:8px 0}
 .hdx-src{font-size:12px;opacity:.7;margin:12px 0 0}
@@ -11434,7 +11436,7 @@ function BankPile() {
   const k = Math.min(3, Math.max(0, n - 1));   // the edges of up to three cards under the top one (inkFit centres its word)
   const pile = `<span class="wbp-pile" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 4 ? ' l4' : len === 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="ja">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
   const face = w ? `${pile}
-      <span class="wbp-w"><b>${esc(PY(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
+      <span class="wbp-w"><b>${esc(kanaRoma(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
     : `${pile}<span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
   return `<button class="wbp pl" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
     <span class="wbp-face"><span class="wbp-top"><span>Word bank</span><span class="chev">${I.chev}</span></span>${face}
@@ -11762,8 +11764,8 @@ function loadSentences() {   // dict/sentences.tsv: character, sentence, English
     const m = new Map();
     for (const l of t.split('\n')) {
       if (!l || l[0] === '#') continue;
-      const [c, zh, en, , rb] = l.replace(/\r$/, '').split('\t'); if (!en) continue;
-      if (!m.has(c)) m.set(c, []); m.get(c).push({ zh, en, rb: rb || '' });
+      const [c, zh, en, , rb, tk] = l.replace(/\r$/, '').split('\t'); if (!en) continue;
+      if (!m.has(c)) m.set(c, []); m.get(c).push({ zh, en, rb: rb || '', tk: tk || '' });
     }
     return m;
   }).catch(e => { sentP = null; throw e; });
@@ -11820,7 +11822,7 @@ function HdxHTML(H, S2, S3) {
       </section>
       <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[3]}">
         ${words.length ? `<div class="hdx-lbl">${two ? `The kanji in ${esc(H.h)}` : `Words with ${esc(H.h)}`}</div>
-        <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(PY(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
+        <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(kanaRoma(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
         <div class="hdx-lbl">In a sentence</div>
         <div class="hdx-sents" id="hdxSents"><p class="hdx-none">Loading sentences…</p></div>
         <p class="hdx-src">Sentences from Tatoeba (tatoeba.org)</p>
@@ -11914,16 +11916,34 @@ function hzMarks(zh, h) {   // the places (counted in characters) of the sentenc
   if (w.length) for (let i = 0; i + w.length <= z.length; i++) if (w.every((c, j) => z[i + j] === c)) w.forEach((_, j) => on.add(i + j));
   return on;
 }
+/* 0.4.22 (ilkem: the kanji in the sentences were not blue): the sentence file had no readings, so nothing was marked.
+   tools/build_sentence_readings.py now writes them, and text outside a reading is marked too */
 function hdxRuby(zh, h, rb) {
   const on = hzMarks(zh, h), src = rb || zh, re = /([\p{Script=Han}々〆ヶ]+)\[([^\]]+)\]/gu;
   let out = '', at = 0, last = 0, m;
+  const plain = t => [...t].map(c => on.has(at++) ? `<i class="hz-me">${esc(c)}</i>` : esc(c)).join('');
   while ((m = re.exec(src))) {
-    const pre = src.slice(last, m.index), n = [...m[1]].length; out += esc(pre); at += [...pre].length;
+    const pre = src.slice(last, m.index), n = [...m[1]].length; out += plain(pre);
     const me = [...Array(n).keys()].some(j => on.has(at + j));
     out += `<ruby${me ? ' class="hz-me"' : ''}>${esc(m[1])}<rt>${esc(m[2])}</rt></ruby>`; at += n; last = re.lastIndex;
   }
-  return out + esc(src.slice(last));
+  return out + plain(src.slice(last));
 }
+/* 0.4.22 (ilkem: "the last slide of the kanji of the day, pls put the romaji always"): a sentence in romaji, from the
+   file's words column (食べ物|たべもの が|が …; particles は and へ come written わ and え), one space between words */
+function sentRoma(tk) {
+  if (!tk) return '';
+  const s = tk.split(' ').map(w => { const i = w.indexOf('|'); return romaji(w.slice(i + 1), w.slice(0, i)); }).join(' ')
+    .replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/。/g, '.').replace(/、/g, ',')
+    .replace(/[「『]/g, ' “').replace(/[」』]/g, '”').replace(/[・〜]/g, ' ').replace(/\s+/g, ' ').replace(/“ /g, '“').trim();
+  return s.replace(/^(“?)(\p{L})/u, (_, q, c) => q + c.toUpperCase());
+}
+/* 0.4.22 (ilkem: "next to the hiragana (no katakana of the kanji anymore pls) pls put the romaji"): kana and romaji,
+   always, whatever the Romaji switch says (the word bank, the Kanji of the day's last page). A word with kanji shows its
+   readings in hiragana only: 食's たべる・ショク shows たべる / しょく · taberu / shoku. A word written in katakana (コーヒー) keeps it */
+const kanaOnly = (hz, p) => HAN.test(hz || '') ? [...new Set(String(p || '').split('・').filter(Boolean).map(toHira))].join('・') : String(p || '');
+const kanaRoma = (hz, p) => { const ks = kanaOnly(hz, p).split('・').filter(Boolean), k = ks.join(' / '), r = k && KANA.test(k) ? ks.map(x => romaji(x, hz)).join(' / ') : '';
+  return !r ? k : toHira(k) === toHira(hz || '') ? r : `${k} · ${r}`; };
 function hdxPages(el, H) {   // the other pages fill in once the character is out
   mountHotdSheet(el, H); hdxTrace(el, H);
   const box = el.querySelector('#hdxSents');
@@ -11931,7 +11951,7 @@ function hdxPages(el, H) {   // the other pages fill in once the character is ou
     if (!el.isConnected) return;
     // v0.4.11, as ShiHanzi 3.45.331: a word of two or more characters gets only sentences with the whole word in them, never the characters' own
     const two = [...H.h].length > 1, L = two ? dcSentsFor(m, H.h).slice(0, 4) : m.get(H.h) || [];
-    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h, s.rb)}</span><span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
+    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h, s.rb)}</span>${s.tk ? `<span class="hdx-ro">${esc(sentRoma(s.tk))}</span>` : ''}<span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
       : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet. The words above use it.</p>`;
   }, () => { box.innerHTML = '<p class="hdx-none">The sentences need the internet. Try again when you are online.</p>'; });
 }
@@ -12041,10 +12061,13 @@ function mountHotdSheet(sh, H) {
   sh.querySelector('#hsAdd').onclick = e => {
     const b = e.currentTarget; if (bankHas(H.h)) return;
     H.mine = true;   // added from today's card, so it stays today's character (hotdPick)
-    db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
+    db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: kanaOnly(H.h, H.p), en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
     LOG.add('hotd-add', { hz: H.h }); bankBuzz();   // 3.45.276: felt
     b.outerHTML = HdxAdd(true, true);
-    say(`${H.h} is in your word bank now. It will come back in your daily cards.`, 'cheer');
+    /* 0.4.22 (ilkem, all three apps): once the word is in the bank the ticket closes, back to the home page, where the
+       Word bank card already shows it */
+    const pile = $('.wbp'); if (pile) { pile.outerHTML = BankPile(); inkFit($('.wbp').parentElement); }
+    setTimeout(() => { hdxClose(); toast(`${H.h} is in your word bank`); }, stillMotion() ? 0 : 380);
   };
   const cs = [...H.h], two = cs.length > 1;
   strokeFilm(sh, H, { log: 'hotd-play', auto: true, sound: true, onCount: total => {
@@ -17342,7 +17365,7 @@ function BankView() {
       ${n > 1 ? `<div class="bk-sort"><button class="bk-sort-btn" data-act="bank-sort" aria-label="Filter words: ${bankModeLabel(lvls)}. Change">${I.sort}${bankModeLabel(lvls)}</button></div>` : ''}
       <div id="bankWords">${groups.map(([lv, ws]) => `<section class="bk-sec">${byHsk ? `<h3 class="bk-gh">${lv ? HSK_NAME(lv) : 'Not in JLPT'}<span class="bk-gh-n">${ws.length}</span></h3>` : ''}
         <div class="group word-list">${ws.map(w => `<button class="row word word-row st-${wStage(w)}" style="--sep:76px" data-act="bank-word" data-id="${w.id}" data-st="${wStage(w)}" data-s="${esc((w.hanzi + ' ' + normPy(w.pinyin || '') + ' ' + (w.pinyin || '') + ' ' + (w.en || '')).toLowerCase())}">
-          <span class="hz">${esc(w.hanzi)}<i class="w-dot ${wStage(w)}" title="${wStage(w)}"></i></span><span class="row-main"><span class="wp">${esc(PYR(w.hanzi, w.pinyin))}</span><span class="we">${esc(w.en || '—')}</span></span>${w.hsk && !byHsk ? `<span class="row-val">${HSK_NAME(w.hsk)}</span>` : ''}<span class="chev">${I.chev}</span></button>`).join('')}</div></section>`).join('')}</div>
+          <span class="hz">${esc(w.hanzi)}<i class="w-dot ${wStage(w)}" title="${wStage(w)}"></i></span><span class="row-main"><span class="wp">${esc(kanaRoma(w.hanzi, w.pinyin))}</span><span class="we">${esc(w.en || '—')}</span></span>${w.hsk && !byHsk ? `<span class="row-val">${HSK_NAME(w.hsk)}</span>` : ''}<span class="chev">${I.chev}</span></button>`).join('')}</div></section>`).join('')}</div>
       <p class="bk-none" id="bankNone" hidden></p>
       <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from JMdict (edrdg.org, CC BY-SA 4.0)</p>
       <div class="bk-fabgap"></div>`
@@ -17459,7 +17482,7 @@ function charsSheet() {   // every character in your words, the first ones you l
 function wordSheet(id) {
   const w = db.bank.find(x => x.id === id); if (!w) return;
   const has = new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === w.hanzi)).map(d => d.id)), sel = new Set();
-  openSheet(`<div class="compose" style="margin-bottom:16px"><div class="qa-word"><div class="compose-hz">${esc(w.hanzi)}</div><div class="compose-py">${esc(PY(w.hanzi, w.pinyin))}</div>${w.src === 'lesson' && LES(w.les) ? `<div class="muted w-src">From ${HSK_NAME(LES(w.les).lv)} lesson ${LES(w.les).k} · ${esc(LES(w.les).title)}</div>` : ''}</div></div>
+  openSheet(`<div class="compose" style="margin-bottom:16px"><div class="qa-word"><div class="compose-hz">${esc(w.hanzi)}</div><div class="compose-py">${esc(kanaRoma(w.hanzi, w.pinyin))}</div>${w.src === 'lesson' && LES(w.les) ? `<div class="muted w-src">From ${HSK_NAME(LES(w.les).lv)} lesson ${LES(w.les).k} · ${esc(LES(w.les).title)}</div>` : ''}</div></div>
     <label class="field"><span class="lbl">Meaning · English</span><input class="input" id="wEn" value="${esc(w.en || '')}" placeholder="What it means" autocomplete="off"></label>
     <div class="group qa-decks"><button class="row" id="wDecks"><span class="row-main"><span class="row-t">Add to deck</span></span><span class="row-val" id="wDeckVal"></span><span class="chev">${I.chev}</span></button></div>
     <div class="row-btns" style="margin-top:6px"><button class="btn btn-ghost" id="wDel" style="flex:0 0 56px;padding:0;color:var(--seal)" aria-label="Remove from word bank">${I.trash}</button>
@@ -18249,7 +18272,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.21';
+const APP_VERSION = '0.4.22';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });

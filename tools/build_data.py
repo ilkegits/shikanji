@@ -15,7 +15,7 @@ Output (the app keeps ShiHanzi's column order, so "word, reading, meanings" stan
   dict/jlpt.tsv      level (5 = N5 .. 1 = N1) <TAB> word <TAB> reading <TAB> meanings <TAB> furigana (食:た,物:もの)
   dict/kanji.tsv     kanji <TAB> JLPT level (0 = none) <TAB> school grade <TAB> strokes <TAB> newspaper rank <TAB> on readings
                      <TAB> kun readings <TAB> meanings, then one field per example word: reading it shows|word|kana|meaning
-  dict/sentences.tsv kanji <TAB> japanese <TAB> english <TAB> tatoeba id <TAB> reading in kana
+  dict/sentences.tsv kanji <TAB> japanese <TAB> english <TAB> tatoeba id <TAB> reading in kana <TAB> words for romaji
   dict/parts.tsv     kanji <TAB> layout and parts <TAB> hint groups (part and its strokes, 0-based)
   strokes/<hex code point>.json   one file per character, in Hanzi Writer's format { strokes, medians }
 """
@@ -307,7 +307,8 @@ if 'sentences' in what:
             if lv(ch) > 5:
                 continue
             for _, _, ja, en, tid in sorted(best[ch])[:PER]:
-                f.write(f'{ch}\t{ja}\t{clean(en)}\t{tid}\t{READ.get(ja, "")}\n'); n += 1
+                rb, tk = READ.get(ja) or ('', '')   # sentence-readings.json: tools/build_sentence_readings.py
+                f.write(f'{ch}\t{ja}\t{clean(en)}\t{tid}\t{rb}\t{tk}\n'); n += 1
     print('  sentences.tsv', n)
 
 # ---- parts and strokes (animCJK) ----
