@@ -18120,7 +18120,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.17';
+const APP_VERSION = '0.4.18';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19041,7 +19041,7 @@ const OB_FOR = [['exam', '試', 'The JLPT exam', 'Words from the exam lists, pla
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'try', 'goal', 'widget', ...(ACCOUNTS ? ['save'] : [])];   // ShiHanzi 3.45.334: no 'chart' page; 3.45.333: 'widget', Word of the day and the streak on the home screen;   // ShiKanji 0.3.0: 'try', the first lesson, played, in place of how1-how4 (ShiHanzi 3.45.249); no language question and no Plus pages (nothing is sold); the sign-in page comes last
+const OB_STEPS = ['hi', 'hello', 'why', 'level', 'plan', 'try', 'goal', 'widget', 'pay', ...(ACCOUNTS ? ['save'] : [])];   // ShiHanzi 3.45.333 (ilkem, 2026-12-14: the hard paywall here too): the Plus pages after the widget page;   // ShiHanzi 3.45.334: no 'chart' page; 3.45.333: 'widget', Word of the day and the streak on the home screen;   // ShiKanji 0.3.0: 'try', the first lesson, played, in place of how1-how4 (ShiHanzi 3.45.249); no language question and no Plus pages (nothing is sold); the sign-in page comes last
 const OB_PROG = { why: .06, sys: .12, level: .2, plan: .28, try: .8, how1: .44, how2: .52, how3: .6, how4: .67, goal: .9, chart: .86, widget: 1, habit: .94, save: 1 };   // ShiHanzi 3.45.344 (ilkem: "1 bar from start to finish"): the first lesson fills plan to try (tryProg), the goal page .9, the widget page the rest; the sign-in page has no bar
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
@@ -19962,6 +19962,7 @@ function acctGate(end) {
     LOG.add('account-page', { end: !!end }); obShow();
   } else if (!out && (O?.gate || O?.join) && !cloudLock) obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
   for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out || !!S.ob?.wall;   // the Tab key can't reach the app behind the page either
+  if (!out && !cloudLock && (!S.ob || S.ob.gate)) plusGate();   // ShiHanzi 3.45.333: signed in without Plus: the paywall
 }
 addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
@@ -20347,7 +20348,7 @@ function plusSet(ids) {
   if (!Array.isArray(ids)) return;
   const was = isPlus(); plusOwned = ids.filter(id => PLUS_IDS.includes(id));
   try { localStorage.setItem(PLUS_KEY, JSON.stringify(plusOwned)); } catch (_) {}
-  if (was !== isPlus()) { LOG.add('plus', { on: isPlus(), ids: plusOwned }); if (!S.ob) render(); }
+  if (was !== isPlus()) { LOG.add('plus', { on: isPlus(), ids: plusOwned }); if (!S.ob) render(); if (!plusBuying) plusGate(); }   // a purchase closes the paywall itself, after its reminder and welcome
 }
 function plusStart() {   // at every start: what this Apple Account owns now (a renewal, a refund or a purchase on another phone)
   const s = store(); if (!s) return;
@@ -21017,6 +21018,7 @@ if (NAT) NAT.onNotif = notifTap;   // also hears the tap that started the app
 function begin() {
   if (cloudLock || S.ob && !S.ob.gate) return;
   if (!db.prefs.ob && (FRESH || !CLOUD.used)) obStart();
+  else if (plusGate()) {}   // ShiHanzi 3.45.333: the hard paywall comes first, then the account page (the order of the welcome pages)
   else if (!CLOUD.user) acctGate();
   else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
 }
