@@ -1095,6 +1095,19 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .dlg-ok{min-width:96px;background:var(--ink);color:var(--paper);transition:background .2s,color .2s}
 .dlg-ok:disabled{opacity:1;background:var(--fill);color:var(--muted)}
 .dlg-ok:not(:disabled):active{opacity:.75}
+/* 0.4.19 a deck someone shared: Add this deck? shows its name, card count and first words */
+.dk-card{padding:14px 14px 10px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.dk-card>b{display:block;font:600 19px/1.2 var(--display);color:var(--ink);overflow-wrap:anywhere}
+.dk-card>small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.dk-card ul{list-style:none;margin:10px 0 0;padding:0}
+.dk-card li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.dk-hz{flex:none;min-width:46px;font:500 22px/1.15 var(--hanzi);color:var(--ink)}
+.dk-w{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.dk-w i{font-style:normal;font-size:13px;color:var(--seal)}
+.dk-w em{font-style:normal;font-size:14px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-card p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.dk-hint{margin:10px 2px 0;font-size:13px;line-height:1.4;color:var(--muted)}
+.dk-hint.err{color:var(--seal)}
 /* a group on Decks: a folder in its colour with its decks' cards peeking out */
 /* v3.53 adding cards (like Anki's Add screen): the count of cards in the deck, what you just added, Done */
 /* v4.23: the heading (✕, Add card, Add) stays at the top while the pop-up scrolls, so Add is always in reach above the keyboard */
@@ -13882,7 +13895,7 @@ function renderFab() {
   let html = '';
   if (deck) html = '';   // 3.45.43: a deck's Add sits in its bottom bar (DeckView), just above Flip and Write
   else if ((v === 'home' && !isNewbie()) || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
-      ? opt('new-group', '组', 'Create group', 'A folder for decks') + opt('new-deck', '卡', 'Create deck', 'Cards for your words')
+      ? opt('get-deck', '受', 'Add a shared deck', 'From a link someone sent') + opt('new-group', '组', 'Create group', 'A folder for decks') + opt('new-deck', '卡', 'Create deck', 'Cards for your words')
       : opt('group-add', '移', 'Add decks', 'Move decks you have here') + opt('new-deck', '卡', 'Create deck', 'A new deck in this group')}</div>
     <button class="fab" data-act="fab" aria-label="Create" aria-expanded="false">${I.plus}</button>`;
   root.classList.remove('open');
@@ -13939,15 +13952,18 @@ function deckSide(d, at) {
   if (!d) return; const root = $('#dlg-root'), g = groupById(d.group);
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Deck options">
     <div class="side-top"><b>${esc(d.name)}</b><small>${plural(d.cards.length, 'card')}${g ? ` · in ${esc(g.name)}` : ''}</small></div>
-    ${d.cards.length ? `<button class="side-row" data-side="edit">${I.minus}<span>Edit deck</span></button>` : ''}
+    ${d.cards.length ? `<button class="side-row" data-side="edit">${I.minus}<span>Edit deck</span></button>
+    <button class="side-row" data-side="share">${I.share}<span>Share deck</span></button>` : ''}
     <button class="side-row" data-side="rename">${I.pen}<span>Rename</span></button>
     <button class="side-row" data-side="group">${I.folder}<span>${g ? 'Move to another group' : 'Add to group'}</span></button>
     <button class="side-row side-del" data-side="del">${I.trash}<span>Delete deck</span></button></aside>`;
   sidePlace(root, at);
+  let code = null; if (d.cards.length) deckPack(d).then(c => { code = c; });   // 0.4.19: ready before Share deck is tapped
   root.querySelector('.dlg-scrim').onclick = () => closeDlg();
   root.querySelector('.side').onclick = e => {
     const b = e.target.closest('[data-side]'); if (!b) return; const k = b.dataset.side;
-    if (k === 'edit') { closeDlg(true); S.dkEdit = d.id; S.dkEditIn = true; S.instant = true; LOG.add('deck-edit', { name: d.name }); render(); }
+    if (k === 'share') { closeDlg(true); deckShare(d, code); }
+    else if (k === 'edit') { closeDlg(true); S.dkEdit = d.id; S.dkEditIn = true; S.instant = true; LOG.add('deck-edit', { name: d.name }); render(); }
     else if (k === 'rename') { closeDlg(true); nameDialog('deck', d); }
     else if (k === 'group') { closeDlg(true); deckGroupSheet(d); }
     else { closeDlg(true);   // UX 5: goes at once, Undo on the toast
@@ -18008,6 +18024,104 @@ function libAddDeck() {
   nav('#/deck/' + d.id);
 }
 
+/* 0.4.19 sharing a deck by link (ilkem: share a deck with someone who isn't on the app, "without the social media aspect":
+   no friends, no profiles). The whole deck travels inside the link, after the #: its name and each card's characters, pinyin
+   and meaning, squeezed (deflate) and written in link-safe letters. Nothing is stored online, and the part after # never
+   reaches a server. deck.html shows the deck to anyone; its Add button opens this app with #get=<code>. In the app,
+   + > Add a shared deck takes a pasted link (the phone apps can't be opened by a link yet) */
+const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = SC_URL + 'deck.html#';
+const b64u = b => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const pipeBytes = (b, t) => new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer().then(x => new Uint8Array(x));
+async function deckPack(d) {
+  const raw = new TextEncoder().encode(JSON.stringify({ n: d.name, c: d.cards.slice(0, DK_MAX).map(c => [c.hanzi || '', c.pinyin || '', c.en || '']) }));
+  try { if (window.CompressionStream) return 'z' + b64u(await pipeBytes(raw, new CompressionStream('deflate-raw'))); } catch (_) {}
+  return 'j' + b64u(raw);
+}
+async function deckUnpack(text) {   // a code, or any pasted text that ends in a deck link; null when it holds no deck
+  let s = String(text || '').trim(); const h = s.lastIndexOf('#'); if (h >= 0) s = s.slice(h + 1);
+  s = s.replace(/^get=/, '').trim();
+  if (!/^[zj][A-Za-z0-9_-]{4,60000}$/.test(s)) return null;
+  try {
+    let b = unb64u(s.slice(1)); if (s[0] === 'z') b = await pipeBytes(b, new DecompressionStream('deflate-raw'));
+    if (b.length > 400000) return null;
+    const o = JSON.parse(new TextDecoder().decode(b)), str = (x, n) => String(x ?? '').trim().slice(0, n);
+    const cards = (Array.isArray(o?.c) ? o.c : []).slice(0, DK_MAX).filter(Array.isArray).map(c => [str(c[0], 40), str(c[1], 80), str(c[2], 200)]).filter(c => c[0]);
+    return cards.length ? { name: str(o?.n, 40) || 'Shared deck', cards } : null;
+  } catch (_) { return null; }
+}
+async function deckShare(d, code) {   // code: packed when the ··· opened, so the share pop-up opens inside the tap (Safari asks for that)
+  if (!d?.cards.length) return;
+  const url = DK_URL + (code || await deckPack(d)), n = Math.min(d.cards.length, DK_MAX), cut = d.cards.length > DK_MAX;
+  LOG.add('deck-share', { name: d.name, cards: d.cards.length, len: url.length });
+  if (navigator.share) {
+    try { await navigator.share({ title: d.name, text: `${d.name}: ${plural(n, 'Japanese word')} to learn with ShiKanji`, url }); if (cut) toast(`Shared the first ${DK_MAX} cards`); }
+    catch (e) { if (e?.name !== 'AbortError') deckCopy(url, cut); }
+    return;
+  }
+  deckCopy(url, cut);
+}
+function deckCopy(url, cut) {
+  navigator.clipboard.writeText(url).then(() => toast(cut ? `Link copied, with the first ${DK_MAX} cards` : 'Link copied. Paste it in any chat'), () => toast('Couldn’t copy the link'));
+}
+function takeDeckLink() {   // runs once at start-up: a link with a deck waits in storage through the welcome pages and sign-in
+  if (!location.hash.startsWith('#get=')) return;
+  try { localStorage.setItem(DK_KEY, location.hash.slice(5)); } catch (_) {}
+  history.replaceState(null, '', location.pathname + location.search + '#/');
+}
+function deckInTry() {   // a deck from a link shows once the app is open on Decks, signed in, with nothing over it
+  let code = null; try { code = localStorage.getItem(DK_KEY); } catch (_) {}
+  if (!code || S.view !== 'home' || ACCOUNTS && !CLOUD.user || S.ob || $('#ob') || cloudLock || $('#dlg-root')?.innerHTML || $('#sheet-root.open')) return false;
+  try { localStorage.removeItem(DK_KEY); } catch (_) {}
+  deckUnpack(code).then(dk => dk ? deckInDialog(dk) : toast('That link has no deck in it'));
+  return true;
+}
+function deckInDialog(dk) {   // Add this deck?: its name, card count and first words; Add deck makes it and opens it
+  const root = $('#dlg-root'), n = dk.cards.length, peek = dk.cards.slice(0, 4);
+  root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><div class="dlg" role="dialog" aria-modal="true" aria-label="Add this deck?">
+    <div class="dlg-top"><h3>Add this deck?</h3></div>
+    <div class="dk-card"><b>${esc(dk.name)}</b><small>${plural(n, 'card')}</small>
+      <ul>${peek.map(([h, p, e]) => `<li><span class="dk-hz">${esc(h)}</span><span class="dk-w"><i>${esc(p)}</i><em>${esc(e)}</em></span></li>`).join('')}</ul>
+      ${n > peek.length ? `<p>and ${n - peek.length} more</p>` : ''}</div>
+    <div class="dlg-act"><button type="button" class="dlg-x">Not now</button><button type="button" class="dlg-ok">Add deck</button></div></div></div>`;
+  root.querySelector('.dlg-x').onclick = () => { LOG.add('deck-in', { name: dk.name, add: false }); closeDlg(); };
+  root.querySelector('.dlg-scrim').onclick = () => closeDlg();
+  root.querySelector('.dlg-ok').onclick = () => {
+    if (!freeDeckGo()) { closeDlg(); return; }   // Free has one deck: the paywall says so
+    closeDlg(true);
+    const d = newDeckNamed(dk.name), now = Date.now(), seen = new Set(), max = freeOff() ? DK_MAX : FREE.deckCards;
+    dk.cards.forEach(([hanzi, pinyin, en]) => { if (seen.has(hanzi) || d.cards.length >= max) return; seen.add(hanzi);
+      d.cards.push({ id: uid(), en, hanzi, pinyin, created: now + d.cards.length, hist: [] }); });
+    save(); LOG.add('deck-in', { name: d.name, cards: d.cards.length, add: true }); haptic(14);
+    nav('#/deck/' + d.id); toast(`${d.name} is in your decks`);
+  };
+  root.offsetHeight; root.classList.add('open');
+  root.querySelector('.dlg-ok').focus({ preventScroll: true });
+  LOG.add('dialog-open', 'Add this deck?');
+}
+function deckPasteDialog() {   // + > Add a shared deck: paste the link someone sent
+  const root = $('#dlg-root');
+  root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Add a shared deck" novalidate>
+    <div class="dlg-top"><h3>Add a shared deck</h3></div>
+    <label class="fl"><input id="dkLink" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder=" "><span>Paste the link</span></label>
+    <p class="dk-hint">Someone with ShiKanji taps ··· on a deck, then Share deck, and sends you the link.</p>
+    <div class="dlg-act"><button type="button" class="dlg-x">Cancel</button><button type="submit" class="dlg-ok">Show deck</button></div></form></div>`;
+  const f = root.querySelector('.dlg'), inp = f.querySelector('#dkLink'), ok = f.querySelector('.dlg-ok'), hint = f.querySelector('.dk-hint');
+  const paint = () => { ok.disabled = !inp.value.trim(); };
+  ok.addEventListener('pointerdown', e => e.preventDefault());
+  inp.oninput = () => { paint(); hint.classList.remove('err'); hint.textContent = 'Someone with ShiKanji taps ··· on a deck, then Share deck, and sends you the link.'; }; paint();
+  f.querySelector('.dlg-x').onclick = () => closeDlg(); root.querySelector('.dlg-scrim').onclick = () => closeDlg();
+  f.onsubmit = async e => {
+    e.preventDefault(); const dk = await deckUnpack(inp.value);
+    if (!dk) { hint.classList.add('err'); hint.textContent = 'That link has no deck in it. Copy the whole link and paste it again.'; inp.focus(); return; }
+    closeDlg(true); deckInDialog(dk);
+  };
+  root.offsetHeight; root.classList.add('open');
+  inp.focus({ preventScroll: true });
+  LOG.add('dialog-open', 'Add a shared deck');
+}
+
 /* Shi Shi pops up to cheer: springs out of the bottom bar with a squash, two happy hops, a speech bubble and
    paper confetti from behind his mane, then drops back after about 3 s. Tap him to send him away early. */
 function cheer(n, say) {   // say: { zh, py, en } to replace the words-added message
@@ -18120,7 +18234,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.18';
+const APP_VERSION = '0.4.19';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20201,6 +20315,7 @@ function momentEarned(n) {
 /* called after a main page is drawn: shows at most one moment, the most important first */
 function moments() {
   if ($('#ob') || S.ob || $('#sheet-root.open') || !db.prefs.ob && FRESH) return;
+  if (deckInTry()) return;   // 0.4.19: a deck someone sent comes before any other pop-up
   const F = db.freeze, { n, today } = practiceStreak();
   if (db.earnDone) { const m = db.earnDone; db.earnDone = null; db.kept = dayKey(Date.now()); save(); LOG.add('moment', { what: 'earned-back', n: m }); return momentEarned(m); }
   if (F.saved) { const s = F.saved; F.saved = null; save(); LOG.add('moment', { what: 'saved', ...s }); return momentSaved(s); }
@@ -20541,6 +20656,7 @@ const A = {
   'open-deck': t => { S.instant = true; nav('#/deck/' + t.dataset.id); },   // 3.45.98: at once, no glide and no fade-in
   'new-deck': () => { haptic(14); fabShut(); nameDialog('deck'); },   // 3.45.276: the + and its choices are felt
   'new-group': () => { haptic(14); fabShut(); nameDialog('group'); },
+  'get-deck': () => { haptic(14); fabShut(); deckPasteDialog(); },   // 0.4.19
   'group-add': () => { fabShut(); groupPicker(curGroup()); },
   'toggle-group': t => groupToggle(t.dataset.id),
   'group-menu': t => groupSide(curGroup(), t),
@@ -21009,6 +21125,7 @@ setTimeout(async () => { try {
   LOG.add('fonts', { satoshi: 'missing', faces: sat.map(f => f.status).join(','), why, css, get, ui: getComputedStyle(document.body).fontFamily.slice(0, 60) });
 } catch (_) {} }, 6000);
 takePairLink();
+takeDeckLink();   // 0.4.19
 route();
 natPlan();
 plusStart();   // 3.45.249

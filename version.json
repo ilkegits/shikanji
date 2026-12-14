@@ -1,1 +1,1 @@
-{"version": "0.4.18", "notes": "The hard paywall from ShiHanzi: in the iPhone app the welcome pages end on the ShiKanji Plus pages with no way past them, then the account page, and opening the app again without Plus brings the paywall back. On the website it stays a preview you can leave."}
+{"version": "0.4.19", "notes": "Share a deck by link: tap ··· on a deck, then Share deck. The link opens a page with the words for anyone, and Add to ShiKanji puts the deck in their app. In the app, + then Add a shared deck takes a pasted link."}
