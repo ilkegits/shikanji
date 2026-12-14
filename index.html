@@ -10421,12 +10421,16 @@ function StoryBar(act) {
   const on = !!db.prefs.readPy;
   return `<header class="bar rd-bar"><button class="icon-btn" data-act="${act}" aria-label="Back">${I.back}</button><div class="bar-title"></div>
       <button class="aa-btn" data-act="read-aa" aria-label="Text size: tap for the next size">A<small>a</small></button>
-      <button class="rd-py" data-act="read-py" role="switch" aria-checked="${on}"><span class="py-glyph">あ</span>${PYN()}<span class="switch${on ? ' on' : ''}"></span></button></header>`;
+      <button class="rd-py" data-act="read-py" role="switch" aria-checked="${on}"><span class="py-glyph">a</span>Romaji<span class="switch${on ? ' on' : ''}"></span></button></header>`;
 }
+/* 0.4.15 (ilkem: "I don't want the top right corner to be for hiragana mode. I wanted the romaji"): the switch at the top
+   right of a story puts romaji over every word, kana words too (the kanji's kana are in the tap pop-up). は and へ standing
+   alone are the particles, said wa and e */
+const rdRoma = (h, p) => h === 'は' ? 'wa' : h === 'へ' ? 'e' : KANA.test(p || h) ? romaji(p || h, h) : '';
 function StoryCard(s, foot) {
   const on = !!db.prefs.readPy, fresh = new Set(storyNewWords(s).map(w => w.h));   // new for you: the words the end of the story asks and offers for your word bank
   const word = (t, li, wi) => READ_PUNCT.test(t.h) ? `<span class="rp">${esc(t.h)}</span>`
-    : `<button class="rw${fresh.has(t.h) ? ' new' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${HAN.test(t.h) ? esc(PY(t.h, t.p)) : "&nbsp;"}</span></button>`;
+    : `<button class="rw${fresh.has(t.h) ? ' new' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${esc(rdRoma(t.h, t.p)) || "&nbsp;"}</span></button>`;
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
   let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
   const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
@@ -10867,7 +10871,7 @@ function finishSheet() {
     const ask = () => {
       const Q = Qs[i];
       openSheet(`<h3>${Q.again ? 'Once more' : 'Quick check'}${Qs.length > 1 ? `<span class="rc-n">${i + 1} of ${Qs.length}</span>` : ''}</h3>
-        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(PY(Q.h, Q.p)) : ''}</span></div>
+        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(rdRoma(Q.h, Q.p)) : ''}</span></div>
         <p class="rc-ask">What does it mean in this story?</p>
         <div class="les-opts list rc-in" id="rcOpts">${Q.opts.map((m, k) => `<button class="les-opt" data-k="${k}"><span class="lo-en">${esc(m)}</span></button>`).join('')}</div>
         <p class="rc-fb" id="rcFb" aria-live="polite"></p>
@@ -17964,7 +17968,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.14';
+const APP_VERSION = '0.4.15';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
