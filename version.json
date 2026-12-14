@@ -1,1 +1,1 @@
-{"version": "0.4.20", "notes": "The + on Decks has a cleaner menu: Add a shared deck, Create group and Create deck are now even white buttons of the same width, each with a small icon."}
+{"version": "0.4.21", "notes": "A shared deck link only adds the deck in the app it came from: a ShiHanzi or ShiHangul deck can’t be added to ShiKanji any more, and the app says which app it belongs to."}

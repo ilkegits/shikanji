@@ -18032,12 +18032,24 @@ function libAddDeck() {
    reaches a server. deck.html shows the deck to anyone; its Add button opens this app with #get=<code>. In the app,
    + > Add a shared deck takes a pasted link (the phone apps can't be opened by a link yet) */
 const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = SC_URL + 'deck.html#';
+/* ShiHanzi 3.45.359 (ilkem: a ShiHanzi deck could be added in ShiKanji, "that should not be the case"): a deck link
+   only works in the app it came from. Which app: the link's address (/moka2/, /shikanji/, /shihangul/), else the app
+   name packed in with the deck (since 3.45.359), else the cards themselves (Hangul = ShiHangul, kana = ShiKanji) */
+const DK_APP = 'kanji', DK_APPS = { hanzi: 'ShiHanzi', kanji: 'ShiKanji', hangul: 'ShiHangul' };
+function deckAppOf(text, tag, cards) {
+  const u = String(text || '').match(/\/(moka2|shikanji|shihangul)\/deck\.html/);
+  if (u) return { moka2: 'hanzi', shikanji: 'kanji', shihangul: 'hangul' }[u[1]];
+  if (DK_APPS[tag]) return tag;
+  const all = cards.map(c => c[0] + c[1]).join('');
+  return /[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF]/.test(all) ? 'hangul' : /[\u3040-\u30FF]/.test(all) ? 'kanji' : 'hanzi';
+}
+const deckWrongApp = dk => `That’s a ${DK_APPS[dk.app]} deck. It can only be added in ${DK_APPS[dk.app]}.`;
 const b64u = b => { let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
   return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const pipeBytes = (b, t) => new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer().then(x => new Uint8Array(x));
 async function deckPack(d) {
-  const raw = new TextEncoder().encode(JSON.stringify({ n: d.name, c: d.cards.slice(0, DK_MAX).map(c => [c.hanzi || '', c.pinyin || '', c.en || '']) }));
+  const raw = new TextEncoder().encode(JSON.stringify({ a: DK_APP, n: d.name, c: d.cards.slice(0, DK_MAX).map(c => [c.hanzi || '', c.pinyin || '', c.en || '']) }));
   try { if (window.CompressionStream) return 'z' + b64u(await pipeBytes(raw, new CompressionStream('deflate-raw'))); } catch (_) {}
   return 'j' + b64u(raw);
 }
@@ -18050,7 +18062,7 @@ async function deckUnpack(text) {   // a code, or any pasted text that ends in a
     if (b.length > 400000) return null;
     const o = JSON.parse(new TextDecoder().decode(b)), str = (x, n) => String(x ?? '').trim().slice(0, n);
     const cards = (Array.isArray(o?.c) ? o.c : []).slice(0, DK_MAX).filter(Array.isArray).map(c => [str(c[0], 40), str(c[1], 80), str(c[2], 200)]).filter(c => c[0]);
-    return cards.length ? { name: str(o?.n, 40) || 'Shared deck', cards } : null;
+    return cards.length ? { name: str(o?.n, 40) || 'Shared deck', cards, app: deckAppOf(text, o?.a, cards) } : null;
   } catch (_) { return null; }
 }
 async function deckShare(d, code) {   // code: packed when the ··· opened, so the share pop-up opens inside the tap (Safari asks for that)
@@ -18076,7 +18088,7 @@ function deckInTry() {   // a deck from a link shows once the app is open on Dec
   let code = null; try { code = localStorage.getItem(DK_KEY); } catch (_) {}
   if (!code || S.view !== 'home' || ACCOUNTS && !CLOUD.user || S.ob || $('#ob') || cloudLock || $('#dlg-root')?.innerHTML || $('#sheet-root.open')) return false;
   try { localStorage.removeItem(DK_KEY); } catch (_) {}
-  deckUnpack(code).then(dk => dk ? deckInDialog(dk) : toast('That link has no deck in it'));
+  deckUnpack(code).then(dk => !dk ? toast('That link has no deck in it') : dk.app !== DK_APP ? toast(deckWrongApp(dk)) : deckInDialog(dk));
   return true;
 }
 function deckInDialog(dk) {   // Add this deck?: its name, card count and first words; Add deck makes it and opens it
@@ -18117,6 +18129,7 @@ function deckPasteDialog() {   // + > Add a shared deck: paste the link someone 
   f.onsubmit = async e => {
     e.preventDefault(); const dk = await deckUnpack(inp.value);
     if (!dk) { hint.classList.add('err'); hint.textContent = 'That link has no deck in it. Copy the whole link and paste it again.'; inp.focus(); return; }
+    if (dk.app !== DK_APP) { hint.classList.add('err'); hint.textContent = deckWrongApp(dk); inp.focus(); return; }
     closeDlg(true); deckInDialog(dk);
   };
   root.offsetHeight; root.classList.add('open');
@@ -18236,7 +18249,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.20';
+const APP_VERSION = '0.4.21';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
