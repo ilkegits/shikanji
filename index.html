@@ -229,14 +229,14 @@ html{overscroll-behavior-y:none}
 .btn:active{opacity:.7;transition:none}
 /* filled buttons share the Map's Build now look: a darker lip along the bottom, a thin light edge on top and a soft
    shadow in the button's own colour; pressing sinks the button onto its lip. --halo is an optional ring drawn outside */
-.btn-primary,.btn-seal,.btn-jade,.btn-ghost,.btn-ink,.hd-go{--edge:rgba(60,10,5,.3);--drop:rgba(120,30,20,.7);--halo:0 0 #0000;padding-bottom:4px;
+.btn-primary,.btn-seal,.btn-jade,.btn-ghost,.btn-ink,.hd-go{--edge:rgba(15,25,70,.35);--drop:rgba(30,55,140,.6);--halo:0 0 #0000;padding-bottom:4px;
   box-shadow:var(--halo),inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);transition:transform .08s,box-shadow .08s,background .2s}
 .btn-primary:active,.btn-seal:active,.btn-jade:active,.btn-ghost:active,.btn-ink:active,.hd-go:active{opacity:1;transform:translateY(3px);transition:transform .08s,box-shadow .08s;
   box-shadow:var(--halo),inset 0 -2px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 6px 12px -10px var(--drop)}
 .btn:disabled{box-shadow:var(--halo,0 0 #0000);transform:none}
 .btn-primary{background:var(--ink);color:var(--paper);--edge:rgba(0,0,0,.4);--drop:rgba(15,22,40,.6)}
 .btn-seal{background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink)}   /* the red buttons: v3.05 the bright pinkish red of the map's Play (#FF3040), brighter than the seal red of stamps and badges */
-.btn-seal{text-shadow:0 1.5px 0 rgba(90,10,5,.45)}   /* their white words sit on a small dark shadow of their own (not the map's Play: ilkem wants its words plain) */
+.btn-seal{text-shadow:0 1.5px 0 rgba(12,22,65,.45)}   /* 0.4.17: indigo lip, glow and word shadow (were ShiHanzi's red); their white words sit on a small dark shadow of their own (not the map's Play: ilkem wants its words plain) */
 .btn-jade{background:linear-gradient(#38C48E,var(--jade) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .btn-ghost{background:color-mix(in srgb,var(--paper) 88%,#785F3C);color:var(--ink);--edge:rgba(40,55,90,.2);--drop:rgba(20,35,70,.35)}   /* solid, so nothing shows through in the bottom bar */
 .btn-ink{background:linear-gradient(#3A302B,#1E1916 60%);color:#F4F6FA;--edge:rgba(0,0,0,.5);--drop:rgba(15,22,40,.6)}   /* 3.45.103 (ilkem): the Write buttons are black */
@@ -551,6 +551,18 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .cv-slip b{writing-mode:vertical-rl;font:600 17px/1 var(--hanzi);letter-spacing:.18em;color:#2A140D}
 .cv-slip.long b{font-size:14px;letter-spacing:.08em}
 .hd-cover .hd-lbl{color:#FFD9A0;font-size:13.5px;font-weight:700;opacity:1}
+/* Grammar note, 3.45.328 (ilkem picked look B, "One example", of five in HANZI/grammar-card-options): a third card in the deck.
+   One example of the day's note, each piece tinted like the note page's pattern, the English under it with its words underlined in
+   the same colours, and the note's title by one Read note button. A new note each day: the next one you have not marked learned */
+.gc-sent{position:absolute;left:16px;right:0;top:40px;white-space:nowrap;overflow:hidden;font:500 25px/1.25 var(--hanzi);color:var(--ink);
+  -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%);mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
+.gc-sent.m{top:42px;font-size:22px}.gc-sent.l{top:44px;font-size:19px}
+.gc-sent i{margin-right:3px}.gc-sent i.gr-kx{font-weight:700}
+.gc-en{position:absolute;left:16px;right:16px;top:79px;font:500 14px/1.3 var(--ui);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-en [class^=gr-q]{color:inherit;text-underline-offset:3px}
+.hd-gram .fl-foot{align-items:center}
+.gc-t{min-width:0;font:600 15px/1.2 var(--ui);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc-t em{font-style:normal;font-family:var(--hanzi)}
 .hd-cover .hd-zh{font-size:12.5px;opacity:.8}
 .hd-cover .hd-meta{margin:0}
 .hd-cover .hd-meta span{background:rgba(255,248,242,.16);color:#FFF3E4}
@@ -4028,7 +4040,7 @@ button.scene-tile:active svg{opacity:.92}
 /* 3.45.339 (ilkem: "it should look more tempting to finish"): the fill is the red buttons' own red, lighter on top with a darker
    edge, a light runs along it each time it grows, and Shi Shi waits at the finish (.ob-goal), cheering once the end is close */
 .ob-prog i{position:relative;display:block;height:100%;border-radius:9px;overflow:hidden;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 60%);
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(90,10,5,.2);transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(15,25,70,.35);transition:width .7s cubic-bezier(.3,1.3,.5,1)}
 .ob-prog i::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:obBarSheen 1.1s cubic-bezier(.4,0,.2,1) .7s both}
 @keyframes obBarSheen{to{left:110%}}
 .ob-goal{flex:none;width:42px;height:36px;display:grid;place-items:center}
@@ -4204,6 +4216,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-h.pf-he{margin-top:6px}
 .pf-eye{margin:8px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--pf)}
 #ob .pf-hero{flex:1;position:relative;display:grid;place-items:center;min-height:300px}   /* #ob: Profile has its own .pf-hero card */
+.pf-tile .pf-off{color:var(--pf);font-weight:700}
 .pf-box{position:relative;width:min(224px,27dvh);aspect-ratio:1;border-radius:6px;background:var(--card);border:1.5px solid rgba(39,64,139,.34);box-shadow:0 26px 36px -28px rgba(20,35,70,.5);
   opacity:0;transform:scale(.94);animation:pfBox .6s cubic-bezier(.2,.8,.3,1) .12s forwards}
 .pf-box::before,.pf-box::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(39,64,139,.3)}
@@ -4253,7 +4266,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
 .pf-tile[aria-pressed="true"] .r .pf-ck{opacity:1}
 .pf-tile .r .pf-ck path{animation-delay:.05s;animation-duration:.3s}
-.pf-t7{position:absolute;top:-11px;left:50%;height:22px;padding:0 10px;border-radius:7px;background:var(--pf);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;white-space:nowrap;
+.pf-t7{position:absolute;top:-11px;left:50%;height:22px;padding:0 10px 0 11px;border-radius:7px;background:var(--pf);color:#fff;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;display:grid;place-items:center;white-space:nowrap;
   transform:translateX(-50%);animation:pfPop .5s cubic-bezier(.3,1.6,.5,1) .85s backwards}
 .pf-tiles.still .pf-t7{animation:none}
 @keyframes pfPop{from{opacity:0;transform:translateX(-50%) scale(.5)}}
@@ -5027,6 +5040,7 @@ const I = {
   upload: ic('<path d="M12 14.5V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15.5v3A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-3"/>'),
   log: ic('<path d="M9 6.5h10.5M9 12h10.5M9 17.5h7"/><path d="M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5" stroke-width="2.6"/>'),
   code: ic('<path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/>'),
+  buzz: ic('<rect x="8" y="3.5" width="8" height="17" rx="2"/><path d="M4.5 9v6M19.5 9v6"/>'),
   bell: ic('<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'),
 };
 /* filled versions, shown on the active tab */
@@ -6171,6 +6185,9 @@ function loadPy() {
 const PY_AUDIO = 'https://cdn.jsdelivr.net/gh/hugolpz/audio-cmn@f759a0f18f27690742957619e1248ed91e9b3f2c/64k/syllabs/cmn-';
 let AC = null, pySrc = null;
 const acx = () => { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; };
+/* 3.45.351 (ilkem): Menu > Sound effects can turn every made-in-code sound off (chimes, buzzes, whooshes, coins, fanfares).
+   They all get their audio from sfx(), which throws when off, and each one sits in a try. Spoken words and syllables keep acx() */
+const sfx = () => { if (db.prefs.noSfx) throw 0; return acx(); };
 const pyBuf = new Map();
 function playPy(s, t) {
   let ctx; try { ctx = acx(); } catch (_) { return; }
@@ -6183,7 +6200,7 @@ function playPy(s, t) {
 /* the right-answer chime: two quick bell notes going up (A5 then E6), each with a little shimmer on top.
    up raises the whole chime: chime(1.5) is the same two notes a fifth higher (E6 then B6), the "done" ding */
 function chime(up = 1) {
-  try { const c = acx(), t = c.currentTime + .01;
+  try { const c = sfx(), t = c.currentTime + .01;
     for (const [f, d] of [[880, 0], [1318.5, .1]]) for (const [m, g] of [[1, .24], [2, .06], [3, .025]]) {
       const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m * up;
       v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g, t + d + .008); v.gain.exponentialRampToValueAtTime(.0001, t + d + .5);
@@ -6193,7 +6210,7 @@ function chime(up = 1) {
 }
 /* a book clapped shut: a short soft burst of noise, low and papery (no bell, so it reads as a pat, not a right answer) */
 function pat(g = .35) {
-  try { const c = acx(), t = c.currentTime + .005, n = c.sampleRate * .09 | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  try { const c = sfx(), t = c.currentTime + .005, n = c.sampleRate * .09 | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let k = 0; k < n; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / n) ** 4;
     const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 950; f.Q.value = .8;
     v.gain.value = g; s.connect(f).connect(v).connect(c.destination); s.start(t);
@@ -6201,7 +6218,7 @@ function pat(g = .35) {
 }
 /* a tile turning over: a soft rush of air that sweeps up in pitch and fades, like a card flicked through the air */
 function whoosh(g = .32, len = .34) {
-  try { const c = acx(), t = c.currentTime + .005, n = c.sampleRate * len | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  try { const c = sfx(), t = c.currentTime + .005, n = c.sampleRate * len | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1;
     const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = 1.4;
     f.frequency.setValueAtTime(380, t); f.frequency.exponentialRampToValueAtTime(2600, t + len * .7); f.frequency.exponentialRampToValueAtTime(1500, t + len);
@@ -6211,7 +6228,7 @@ function whoosh(g = .32, len = .34) {
 }
 /* a short celebration: a bright "ta-da" (G5 then a C6 chord) with a sparkle running up on top; shorter than the fanfare */
 function tada() {
-  try { const c = acx(), t = c.currentTime + .02;
+  try { const c = sfx(), t = c.currentTime + .02;
     const note = (f, d, len, g, type = 'triangle') => { for (const [m, k] of [[1, 1], [2, .2], [3, .07]]) {
       const o = c.createOscillator(), v = c.createGain(); o.type = m === 1 ? type : 'sine'; o.frequency.value = f * m;
       v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g * k, t + d + .01); v.gain.exponentialRampToValueAtTime(.0001, t + d + len);
@@ -6227,6 +6244,7 @@ const haptic = (() => {
   let lab;
   return (ms = 10) => {
     try {
+      if (db.prefs.noBuzz) return;
       if (navigator.vibrate) { navigator.vibrate(ms); return; }
       if (!lab) {
         lab = document.createElement('label'); lab.dataset.hap = ''; lab.setAttribute('aria-hidden', 'true'); lab.style.display = 'none';
@@ -6238,6 +6256,8 @@ const haptic = (() => {
     } catch (_) {}
   };
 })();
+/* 3.45.351 (ilkem): Menu > Vibration can turn every buzz off. All of them go through navigator.vibrate or haptic(), so both ask here */
+if (navigator.vibrate) { const vib = navigator.vibrate.bind(navigator); navigator.vibrate = p => db.prefs.noBuzz ? false : vib(p); }
 /* the streak flame catching (3 right in a row) and growing: a big excited shake that builds, stronger for each step up
    (Android). iPhone has only the one small tick, so it gets a quick run of ticks */
 function fireBuzz(tier = 2) {
@@ -6248,7 +6268,7 @@ function fireBuzz(tier = 2) {
 }
 /* the end of a lesson: a quick rising arpeggio (C5 E5 G5) into a bright held chord (C6 E6 G6), with a sparkle of high notes on top */
 function fanfare() {
-  try { const c = acx(), t = c.currentTime + .02;
+  try { const c = sfx(), t = c.currentTime + .02;
     const note = (f, d, len, g, type = 'triangle') => { for (const [m, k] of [[1, 1], [2, .22], [3, .08]]) {
       const o = c.createOscillator(), v = c.createGain(); o.type = m === 1 ? type : 'sine'; o.frequency.value = f * m;
       v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g * k, t + d + .012); v.gain.exponentialRampToValueAtTime(.0001, t + d + len);
@@ -6260,7 +6280,7 @@ function fanfare() {
 }
 /* the wrong-answer buzz: two low, dull notes going down (B♭3 then F♯3), each sagging a little in pitch, softened by a filter */
 function buzz() {
-  try { const c = acx(), t = c.currentTime + .01;
+  try { const c = sfx(), t = c.currentTime + .01;
     const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; lp.connect(c.destination);
     for (const [f, d] of [[233, 0], [185, .16]]) for (const [type, g] of [['square', .07], ['triangle', .22]]) {
       const o = c.createOscillator(), v = c.createGain(); o.type = type;
@@ -6287,7 +6307,7 @@ const bell = (c, t, f, len, g) => { for (const [m, k] of [[1, 1], [2, .25], [3, 
    the number rolls over with a quick run of rising ticks and lands on a bright two-note bell (.6s to 1.15s), then today's
    dot pops in (1.1s) and gets its tick (1.4s). Each beat has its own small buzz */
 function streakUpSfx() {
-  try { const c = acx(), t = c.currentTime + .02;
+  try { const c = sfx(), t = c.currentTime + .02;
     noiseHit(c, t + .5, .42, 300, 2400, .2, 1.2);   // the flame flares
     [0, .07, .14, .21, .28].forEach((d, i) => bell(c, t + .6 + d, 1046.5 * 2 ** (i * 2 / 12), .08, .045));   // the digits roll
     bell(c, t + .92, 1318.5, .7, .16); bell(c, t + 1.02, 1975.5, 1.1, .13);   // and land: E6 then B6
@@ -6301,7 +6321,7 @@ function streakUpSfx() {
    One looping noise, its filter and volume follow the speed; it dies away a moment after the finger stops */
 function scratchSfx() {
   let c, f, v, s;
-  try { c = acx(); const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  try { c = sfx(); const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let k = 0, y = 0; k < n; k++) { const x = Math.random() * 2 - 1; y = .6 * y + .4 * x; d[k] = Math.random() < .03 ? x * 2 : y; }   // grainy: rough noise with little clicks in it
     s = c.createBufferSource(); s.buffer = b; s.loop = true; f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .9; f.frequency.value = 2200;
     const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700;
@@ -6319,7 +6339,7 @@ function scratchSfx() {
 }
 /* the character uncovered: the last of the foil whooshes away, a run of sparkles rises, and a warm bell chord rings out */
 function revealSfx() {
-  try { const c = acx(), t = c.currentTime + .01;
+  try { const c = sfx(), t = c.currentTime + .01;
     noiseHit(c, t, .38, 600, 5200, .18, 1.1);
     [1568, 1760, 2093, 2349, 2637, 3136, 3520].forEach((f, i) => bell(c, t + .05 + i * .045, f, .35, .035));
     [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(c, t + .2 + i * .012, f, 1.5, .1));
@@ -6328,7 +6348,7 @@ function revealSfx() {
 /* one stroke of the brush, as long as the stroke takes to draw: the bristles touch the paper (a soft tap), drag across it
    (a papery hiss that dulls as the ink runs out), and lift off */
 function brushSfx(ms) {
-  try { const c = acx(), t = c.currentTime + .005, len = Math.max(.12, ms / 1000);
+  try { const c = sfx(), t = c.currentTime + .005, len = Math.max(.12, ms / 1000);
     noiseHit(c, t, .05, 900, 500, .16, 1.4);   // the touch
     const n = c.sampleRate * len | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let k = 0, y = 0; k < n; k++) { y = .8 * y + .2 * (Math.random() * 2 - 1); d[k] = y * 2.4; }   // a soft, darker noise: paper, not hiss
@@ -6349,7 +6369,7 @@ function bankBuzz() {
 }
 /* a soft wooden tap as the card drops in, then two small rising bells, quieter than the right-answer chime */
 function bankSfx() {
-  try { const c = acx(), t = c.currentTime + .01;
+  try { const c = sfx(), t = c.currentTime + .01;
     noiseHit(c, t, .045, 1500, 700, .14, 1.6);
     bell(c, t + .03, 1046.5, .32, .05); bell(c, t + .11, 1568, .42, .045);
   } catch (_) {}
@@ -8409,7 +8429,7 @@ function unitTableGrip(un) {
 
 /* one bite: a short soft crunch, a burst of noise through a low filter with a little drop in pitch under it */
 function uwChomp() {
-  try { const c = acx(), t = c.currentTime + .01, n = c.createBuffer(1, c.sampleRate * .09, c.sampleRate), d = n.getChannelData(0);
+  try { const c = sfx(), t = c.currentTime + .01, n = c.createBuffer(1, c.sampleRate * .09, c.sampleRate), d = n.getChannelData(0);
     for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * (1 - k / d.length) ** 2;
     const src = c.createBufferSource(), lp = c.createBiquadFilter(), g = c.createGain(); src.buffer = n; lp.type = 'lowpass'; lp.frequency.value = 1400; g.gain.value = .35;
     src.connect(lp).connect(g).connect(c.destination); src.start(t);
@@ -11545,7 +11565,8 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
    Swipe the top card away to either side: it flies off and slides in at the bottom, the card under it comes up.
    Once today's character is in your word bank the deck turns over by itself, so the story card is on top. */
 function HotdStack() {   // only the top two cards are drawn; the third sheet under them stands for the rest
-  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : '';
+  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : k === 'grammar' ? HotdGramCard() : '';
+  if (!grHas()) loadGram().then(() => { const st = $('#hdStack'); if (grHas() && st && !st.querySelector('.up')) st.outerHTML = HotdStack(); });   // 3.45.328: the Grammar card joins once the notes are in
   return `<div class="hd-stack" id="hdStack">${card(o[1])}${card(o[0])}</div>`;
 }
 /* ShiKanji 0.4.8, as ShiHanzi 3.45.312: two cards again, Word of the day and Story time; the Review card with its daruma is gone
@@ -11572,7 +11593,7 @@ function hdReview() {   // missed words due now, and how many lanterns are lit: 
   return { n, due: D, total, lit: done.size, done: !n && done.size > 0, show: n > 0 || done.size > 0, M };
 }
 function hdOrder() {
-  const H = db.hotd, have = ['hotd', 'story'];
+  const H = db.hotd, have = ['hotd', 'story', ...(grHas() ? ['grammar'] : [])];   // 3.45.328: Grammar is the third card, once its notes are loaded
   const o = (H?.deck || (H?.top === 'story' ? ['story', 'hotd'] : ['hotd', 'story'])).filter(k => have.includes(k));
   for (const k of have) if (!o.includes(k)) o.splice(o.length, 0, k);
   return o;
@@ -11596,6 +11617,30 @@ function HotdStoryCard() {
     <div class="fl-foot"><div class="fl-t"><b lang="ja">${esc(s ? s.zh : 'シシの話')}</b><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></div>
       <button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
+/* ShiHanzi 3.45.328: the note on the Grammar card. One a day (db.gram.card: { day, id }): the next note after yesterday's that you have
+   not marked learned, going up from your level, then the levels under it; once you have learned them all, the next one in turn */
+function hdGramPick() {
+  if (!grHas()) return null;
+  const today = dayKey(Date.now()), C = gramDb().card;
+  if (C?.day === today) { const g = grNote(C.id); if (g) return g; }
+  const me = grMe(), all = [...GR_LV.filter(l => l >= me), ...GR_LV.filter(l => l < me)].flatMap(l => GR.lv[l]?.notes || []);
+  if (!all.length) return null;
+  const from = all.findIndex(n => n.id === C?.id) + 1, turn = [...all.slice(from), ...all.slice(0, from)];
+  const n = turn.find(n => !gramDb().read[n.id]) || turn[0];
+  gramDb().card = { day: today, id: n.id }; save();
+  return grNote(n.id);
+}
+function HotdGramCard() {
+  const g = hdGramPick(); if (!g) return '';
+  const n = g.n, back = hdOrder()[0] !== 'grammar';
+  const ex = (n.examples || []).reduce((a, x) => !a || (zhLen(a) > 12 && zhLen(x) < zhLen(a)) ? x : a, null), len = ex ? zhLen(ex) : 0;
+  const title = esc(n.title).replace(/([぀-ヿ㐀-鿿]+)/g, '<em lang="ja">$1</em>');
+  return `<section class="hd-card rev hd-first hd-gram${back ? ' back' : ' front'}" id="hdGram" aria-label="Grammar note: ${esc(n.title)}"${back ? ' inert aria-hidden="true"' : ''}>
+    <div class="fl-top"><span class="hd-lbl">Grammar note</span></div>
+    ${ex ? `<div class="gc-sent gr-pz${len > 11 ? ' l' : len > 8 ? ' m' : ''}" lang="ja" aria-hidden="true">${grPz(ex.p)}</div><div class="gc-en gr-e">${grEn(ex.en)}</div>` : ''}
+    <div class="fl-foot"><div class="gc-t">${title}</div><button class="tk-go" data-act="gr-note" data-id="${esc(n.id)}">Read note${I.chev}</button></div></section>`;
+}
+const zhLen = x => x.p.reduce((a, [zh]) => a + [...zh].length, 0);
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
   const H = db.hotd, st = $('#hdStack'); if (!H || !st) return;
@@ -12463,7 +12508,7 @@ const payLine = P => `<p class="cp-gain${P.played ? ' done' : ''}" role="status"
   <small>${coinFmt(P.bal)} in Shi Shi's bag</small></p>`;
 const payRow = P => `<div class="cp-row">${bagShi('cheer')}${payLine(P)}</div>`;   // the small one, beside a page's own picture
 function clink(i = 0) {   // a coin landing on coins: a short bright ring, a little different each time
-  try { const c = acx(), t = c.currentTime + .005, f = 2350 + (i % 4) * 170 + Math.random() * 120;
+  try { const c = sfx(), t = c.currentTime + .005, f = 2350 + (i % 4) * 170 + Math.random() * 120;
     for (const [m, g, d] of [[1, .06, .08], [1.51, .035, .06], [2.4, .018, .04]]) {
       const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
       v.gain.setValueAtTime(g, t); v.gain.exponentialRampToValueAtTime(.0001, t + d + .06); o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .1); }
@@ -14277,7 +14322,7 @@ const lxFlat = look => { const a = lxArt(look); return `<svg viewBox="46 66 148 
 function lxSound(ctx) {
   const off = { arrive() {}, charge() {}, burst() {}, stop() {} };
   try {
-    const c = ctx || acx(), out = c.createGain(), comp = c.createDynamicsCompressor();
+    const c = ctx || sfx(), out = c.createGain(), comp = c.createDynamicsCompressor();
     comp.threshold.value = -14; comp.ratio.value = 6; comp.attack.value = .004; comp.release.value = .25;
     out.gain.value = .62; out.connect(comp).connect(c.destination);
     const rate = c.sampleRate, buf = (secs, ch, fn) => { const b = c.createBuffer(ch, secs * rate | 0, rate);
@@ -18075,7 +18120,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.16';
+const APP_VERSION = '0.4.17';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -18825,6 +18870,9 @@ function settingsRows(dr) {
     NAT || !own ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     own ? row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>') : '',
     own ? row('', I.upload, 'Import backup', '<small>Replaces everything on this device</small>', undefined, 'label', '<input type="file" id="sImp" accept="application/json,.json" hidden>') : '',
+    // ShiHanzi 3.45.351 (ilkem): switches for the sound effects and the buzzes. Spoken words are not sound effects, so they stay
+    row('sSfx', I.sound, 'Sound effects', '<small class="opt">Chimes and buzzes. The voice stays on</small>', `<span class="switch${db.prefs.noSfx ? '' : ' on'}"></span>`),
+    row('sBuzz', I.buzz, 'Vibration', '<small class="opt">The little buzz when you tap and answer</small>', `<span class="switch${db.prefs.noBuzz ? '' : ' on'}"></span>`),
     store() ? row('sPlus', '<span class="dr-plus">獅</span>', 'ShiKanji Plus', isPlus() ? '<small>On · Manage your subscription</small>' : '<small class="opt">Free version · see what Plus opens</small>') : '',   // 3.45.249
     store() || NAT?.restore ? row('sRest', I.refresh, 'Restore purchases', '<small class="opt">Get back what you bought with this Apple Account</small>') : '',
     row('sHelp', I.help, 'Help & support', '<small class="opt">Answers, and how to reach us</small>'),
@@ -18856,6 +18904,11 @@ function bindSettings(sh, dr) {
   const plusRow = sh.querySelector('#sPlus');   // 3.45.249: Plus on: Apple's own subscriptions page (cancel or change plan there); off: the paywall
   if (plusRow) plusRow.onclick = isPlus() ? () => open('https://apps.apple.com/account/subscriptions', '_blank', 'noopener') : leave(() => paywall());
   const del = sh.querySelector('#sDel'); if (del) del.onclick = leave(deleteSheet);
+  for (const [id, k] of [['#sSfx', 'noSfx'], ['#sBuzz', 'noBuzz']]) { const b = sh.querySelector(id); b.setAttribute('role', 'switch');
+    const paint = () => { b.querySelector('.switch').classList.toggle('on', !db.prefs[k]); b.setAttribute('aria-checked', String(!db.prefs[k])); }; paint();
+    b.onclick = () => { if (db.prefs[k]) delete db.prefs[k]; else db.prefs[k] = true; save(); paint(); LOG.add('settings', k, !!db.prefs[k]);
+      if (!db.prefs[k]) { if (k === 'noSfx') chime(); else haptic(18); } };   // turned back on: a taste of it
+  }
   if (sub) sh.querySelector('#sUpd').onclick = async () => {
     if (latest && isNewer(latest.version, APP_VERSION)) { applyUpdate(); return; }
     sub.textContent = 'Checking…'; side.className = 'side'; side.innerHTML = '<span class="spin"></span>';
@@ -20215,15 +20268,15 @@ addEventListener('visibilitychange', () => { if (document.hidden) iconBadge(); }
 /* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
    The tested parts: what Plus gives as a ticked list (3.45.250, in place of the trial timeline), the yearly plan picked
    first with its monthly price, a headline about your own goal, a close button and "Not now" in plain sight. */
-/* Prices in the buyer's own money (3.45.184). $5.99 a month, $39.99 a year. Like the app stores, each currency has its own
+/* Prices in the buyer's own money (3.45.184). $5.99 a month, $49.99 a year (3.45.356: was $39.99; ilkem wanted 30% off twelve months, each yearly here floors to 30% off). Like the app stores, each currency has its own
    round price point, not a live conversion (₺249.99, not ₺251.37). The country comes from the phone's time zone (where you
    are), then the language's region; a currency missing here shows US dollars. Each row: currency, a month, a year. */
-const PRICE_CUR = { USD: [5.99, 39.99], EUR: [5.99, 39.99], GBP: [4.99, 32.99], CAD: [7.99, 54.99], AUD: [8.99, 59.99], NZD: [9.99, 64.99],
-  CHF: [5.90, 39.00], SEK: [69, 449], NOK: [69, 449], DKK: [45, 299], PLN: [24.99, 169.99], CZK: [149, 999], HUF: [2390, 15990],
-  RON: [29.99, 199.99], TRY: [249.99, 1699.99], ILS: [22.90, 149.90], AED: [22.99, 149.99], SAR: [22.99, 149.99], ZAR: [109.99, 749.99],
-  JPY: [900, 5900], KRW: [8900, 59000], CNY: [38, 258], HKD: [46, 318], TWD: [190, 1290], SGD: [7.98, 54.98], MYR: [27.90, 179.90],
-  THB: [209, 1390], IDR: [99000, 649000], PHP: [349, 2290], VND: [149000, 999000], INR: [499, 3299], BRL: [32.90, 219.90],
-  MXN: [109, 749], CLP: [5900, 39900], COP: [24900, 164900], PEN: [22.90, 149.90], ARS: [5999, 39999], EGP: [299, 1999] };
+const PRICE_CUR = { USD: [5.99, 49.99], EUR: [5.99, 49.99], GBP: [4.99, 41.49], CAD: [7.99, 66.99], AUD: [8.99, 74.99], NZD: [9.99, 82.99],
+  CHF: [5.90, 49.00], SEK: [69, 579], NOK: [69, 579], DKK: [45, 375], PLN: [24.99, 208.99], CZK: [149, 1249], HUF: [2390, 19990],
+  RON: [29.99, 249.99], TRY: [249.99, 2089.99], ILS: [22.90, 189.90], AED: [22.99, 191.99], SAR: [22.99, 191.99], ZAR: [109.99, 919.99],
+  JPY: [900, 7500], KRW: [8900, 74000], CNY: [38, 318], HKD: [46, 384], TWD: [190, 1590], SGD: [7.98, 66.98], MYR: [27.90, 232.90],
+  THB: [209, 1750], IDR: [99000, 829000], PHP: [349, 2890], VND: [149000, 1249000], INR: [499, 4149], BRL: [32.90, 274.90],
+  MXN: [109, 909], CLP: [5900, 48900], COP: [24900, 207900], PEN: [22.90, 189.90], ARS: [5999, 49999], EGP: [299, 2499] };
 const CC_CUR = { US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', CH: 'CHF', LI: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK',
   HU: 'HUF', RO: 'RON', TR: 'TRY', IL: 'ILS', AE: 'AED', SA: 'SAR', ZA: 'ZAR', JP: 'JPY', KR: 'KRW', CN: 'CNY', HK: 'HKD', TW: 'TWD',
   SG: 'SGD', MY: 'MYR', TH: 'THB', ID: 'IDR', PH: 'PHP', VN: 'VND', IN: 'INR', BR: 'BRL', MX: 'MXN', CL: 'CLP', CO: 'COP', PE: 'PEN',
@@ -20353,12 +20406,14 @@ function plusPrices() {   // the shop's prices, or the buyer's country's list un
    "Soft paper", after another app's free-week slides: paper, one flat seal-red button with a soft shadow, soft shadows under
    the cards. A new learner gets three pages: the offer ("Try for €0.00"), the reminder (the real notification, as it will
    look) and the plans. A daily limit opens the plans page alone, with the limit as its red top line.
-   ilkem asked for Yearly as its monthly number ("so it seems less"): the tile says €3.33/mo with the billed €39.99 a year
+   ilkem asked for Yearly as its monthly number ("so it seems less"): the tile says €3.33/mo with the billed €39.99 a year (3.45.356: €49.99, so Save 30% · €4.16/mo)
    under it, and the line under the button says the billed price again. (Apple asks for the billed amount to be the clearest
    price: if a review turns this down, swap the two numbers in pfTiles.)
    Motion (ilkem: "make it look premium"): 好 writes itself, the word cards drift in and keep floating a little, the
    notification drops in like a real one, each tick draws itself, the "7 days free" tag pops. */
-const PF_BENS = [['No daily limits', 'Cards, writing and dictionary drawing, as much as you like'], ['Every deck', 'Your own decks and all 62 topic decks'], ['A new story every day', 'And streak freezes for the days you miss']];
+/* ShiHanzi 3.45.350 and 3.45.354 (ilkem: unlimited decks, unlimited reading, and grammar up to the top level): what Plus gives that Free doesn't */
+const PF_BENS = [['Unlimited decks', 'Make as many as you like, plus 62 ready-made topic decks'], ['Unlimited reading', 'A new story any time, made from your words'],
+  ['Grammar, JLPT N5 to N1', '145 short lessons with examples you can hear'], ['No daily limits', 'Cards, writing and dictionary drawing, as much as you like']];
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();
@@ -20380,8 +20435,10 @@ function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notificati
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
 // from ShiHanzi 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
-const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''], ['year', 'Yearly', PP.year, '/yr', `Only ${PP.perMonth} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
-  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${esc(sub)}</small><i class="r">${PF_CK}</i></button>`).join('');
+// 3.45.356: yearly is 30% under twelve months (ilkem: "not only 7 days free, but also a 30% discount"): the tag keeps the free week, the line under the price says Save 30% in red
+const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''],
+  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> · ${esc(PP.perMonth)}/mo` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
 const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
 const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
 const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch
