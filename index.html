@@ -9844,7 +9844,10 @@ async function kcFreeCheck() {
   F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
   if (F.q.page) {   // a Fill in the word page (Trace): the letter drops into its gap in jade, the word is said, Next wakes
     const p = F.q.page, [w, en] = p.w; F.ok = true; (G.wrote ||= new Set()).add(p.key);
-    F.host.innerHTML = `<span class="kw-ans" lang="ja" style="font-size:${Math.round(F.s * .7)}px">${esc(F.q.h)}</span>`;
+    F.host.innerHTML = '';   // 0.4.42 (ilkem: the light letter and the green one had different shapes): the same brush strokes as the light letter, in jade
+    if (window.HanziWriter) HanziWriter.create(F.host, F.q.h, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'),
+      onLoadCharDataError: () => { F.host.innerHTML = `<span class="kw-ans" lang="ja" style="font-size:${Math.round(F.s * .7)}px">${esc(F.q.h)}</span>`; } }));
+    else F.host.innerHTML = `<span class="kw-ans" lang="ja" style="font-size:${Math.round(F.s * .7)}px">${esc(F.q.h)}</span>`;
     F.cv.classList.add('gone'); F.box.classList.add('judged-ok'); chime(); haptic([22, 45, 34]); sayZh(w);
     $$('.kf-slot').forEach(sl => { sl.textContent = F.q.h; }); $('.kf-word')?.classList.add('done');
     cap.textContent = `${w}: ${en}`; $('#kfDock').innerHTML = kcNextBtn(G); LOG.add('kana-fill', { ch: F.q.h, w, tries: F.tries });
@@ -19233,7 +19236,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.41';
+const APP_VERSION = '0.4.42';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20656,6 +20659,29 @@ const skSmooth = P => {   // a smooth line through the stroke's centre points
   }
   return d;
 };
+/* 0.4.42 (ilkem: the dotted line "seems to go not straight thru the stroke"): some stored centre lines are only two points
+   (さ's first stroke) or sit off the brush shape. The arrow now runs through the middle of the stroke itself: walk the stored
+   line and, at each step, measure how far the middle of the brush's width lies to either side. Where the stroke crosses itself
+   or turns a corner the width is not clear, so those steps take their neighbours' shift; the shifts are smoothed so the line
+   never kinks. Only the arrow uses this; checking is unchanged */
+function medFit(ref, k) {
+  const C = ref._fit ||= [], m = ref.medians?.[k], d = ref.strokes?.[k]; if (C[k]) return C[k]; if (!m || !d || !window.Path2D) return m;
+  const P = new Path2D(d), ctx = (medFit.cv ||= document.createElement('canvas')).getContext('2d'), inside = (x, y) => ctx.isPointInPath(P, x, y);
+  const pts = []; for (let i = 0; i < m.length - 1; i++) { const [ax, ay] = m[i], [bx, by] = m[i + 1], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / 14));
+    for (let j = 0; j < n; j++) pts.push([ax + (bx - ax) * j / n, ay + (by - ay) * j / n]); }
+  pts.push(m[m.length - 1]); if (pts.length < 3) return C[k] = m;
+  const nor = pts.map((q, i) => { const a = pts[Math.max(0, i - 2)], b = pts[Math.min(pts.length - 1, i + 2)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; });
+  const cut = pts.map(([x, y], i) => { const [nx, ny] = nor[i]; if (!inside(x, y)) return null;   // the brush's width across the line here
+    let lo = 0, hi = 0; while (lo > -150 && inside(x + nx * (lo - 3), y + ny * (lo - 3))) lo -= 3; while (hi < 150 && inside(x + nx * (hi + 3), y + ny * (hi + 3))) hi += 3;
+    return { c: (lo + hi) / 2, w: hi - lo }; });
+  const ws = cut.filter(Boolean).map(q => q.w).sort((a, b) => a - b), wide = (ws[ws.length >> 1] || 60) * 1.5;
+  let off = cut.map(q => q && q.w <= wide ? q.c : null);
+  if (!off.some(v => v != null)) return C[k] = m;
+  off = off.map((v, i) => { if (v != null) return v; let a = i, b = i; while (a >= 0 && off[a] == null) a--; while (b < off.length && off[b] == null) b++;   // gaps: blend the neighbours
+    const va = a >= 0 ? off[a] : off[b], vb = b < off.length ? off[b] : off[a]; return a < 0 || b >= off.length ? va : va + (vb - va) * (i - a) / (b - a); });
+  for (let r = 0; r < 3; r++) off = off.map((v, i) => { let s = 0, n = 0; for (let j = i - 2; j <= i + 2; j++) if (off[j] != null) { s += off[j]; n++; } return s / n; });
+  return C[k] = pts.map(([x, y], i) => [x + nor[i][0] * off[i], y + nor[i][1] * off[i]]);
+}
 function strokeArrow(box, hz, s) {
   box.querySelector(':scope > .sk-arrow')?.remove();
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -20664,7 +20690,7 @@ function strokeArrow(box, hz, s) {
   const A = { k: 0, on: true, ref: null };
   const draw = () => {
     svg.innerHTML = '';
-    const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
+    const m = A.on && svg.isConnected && A.ref && medFit(A.ref, A.k); if (!m) return;
     const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
     const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
     const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
