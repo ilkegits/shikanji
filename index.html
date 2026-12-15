@@ -9452,7 +9452,101 @@ const KC = [
     W: [['コーヒー', 'coffee'], ['テレビ', 'TV'], ['パン', 'bread'], ['ホテル', 'hotel'], ['タクシー', 'taxi'], ['アイス', 'ice cream'], ['スマホ', 'smartphone'], ['コンビニ', 'corner shop'], ['アメリカ', 'America'], ['ハンバーガー', 'hamburger']] },
 ];
 const KC_SCRIPT = { h: 'Hiragana', k: 'Katakana' };
-const KC_SAY = { 'こんにちは': 'konnichiwa', 'ほんを よむ': 'hon o yomu' };   // は and を as little words: romaji() spells the letters
+const KC_SAY = { 'こんにちは': 'konnichiwa', 'ほんを よむ': 'hon o yomu', 'みずを のむ': 'mizu o nomu' };
+/* 0.4.36: each letter's second word, for its second Fill in the word page */
+const KC_W2 = {
+  'あ': ['あさ', 'morning'],
+  'い': ['いえ', 'house'],
+  'う': ['うた', 'song'],
+  'え': ['えび', 'shrimp'],
+  'お': ['おと', 'sound'],
+  'か': ['かお', 'face'],
+  'き': ['あき', 'autumn'],
+  'く': ['くち', 'mouth'],
+  'け': ['いけ', 'pond'],
+  'こ': ['こえ', 'voice'],
+  'さ': ['うさぎ', 'rabbit'],
+  'し': ['いし', 'stone'],
+  'す': ['いす', 'chair'],
+  'せ': ['あせ', 'sweat'],
+  'そ': ['うそ', 'a lie'],
+  'た': ['かた', 'shoulder'],
+  'ち': ['いち', 'one'],
+  'つ': ['つくえ', 'desk'],
+  'て': ['てんき', 'weather'],
+  'と': ['いと', 'thread'],
+  'な': ['なか', 'inside'],
+  'に': ['かに', 'crab'],
+  'ぬ': ['ぬの', 'cloth'],
+  'ね': ['おかね', 'money'],
+  'の': ['つの', 'horn'],
+  'は': ['はし', 'chopsticks; bridge'],
+  'ひ': ['ひかり', 'light'],
+  'ふ': ['ふく', 'clothes'],
+  'へ': ['へそ', 'belly button'],
+  'ほ': ['ほね', 'bone'],
+  'ま': ['くま', 'bear'],
+  'み': ['みせ', 'shop'],
+  'む': ['むね', 'chest'],
+  'め': ['ゆめ', 'dream'],
+  'も': ['くも', 'cloud; spider'],
+  'や': ['やさい', 'vegetables'],
+  'ゆ': ['ゆび', 'finger'],
+  'よ': ['よこ', 'side'],
+  'ら': ['からだ', 'body'],
+  'り': ['とり', 'bird'],
+  'る': ['はる', 'spring'],
+  'れ': ['これ', 'this'],
+  'ろ': ['しろ', 'white'],
+  'わ': ['かわ', 'river'],
+  'を': ['みずを のむ', 'drink water'],
+  'ん': ['みかん', 'mandarin orange'],
+  'ア': ['アニメ', 'anime'],
+  'イ': ['イギリス', 'the UK'],
+  'ウ': ['ウール', 'wool'],
+  'エ': ['エアコン', 'air conditioner'],
+  'オ': ['オムレツ', 'omelette'],
+  'カ': ['カレー', 'curry'],
+  'キ': ['キッチン', 'kitchen'],
+  'ク': ['クッキー', 'cookie'],
+  'ケ': ['ケチャップ', 'ketchup'],
+  'コ': ['コーラ', 'cola'],
+  'サ': ['サラダ', 'salad'],
+  'シ': ['タクシー', 'taxi'],
+  'ス': ['バス', 'bus'],
+  'セ': ['セット', 'set'],
+  'ソ': ['ソース', 'sauce'],
+  'タ': ['タオル', 'towel'],
+  'チ': ['チケット', 'ticket'],
+  'ツ': ['スーツ', 'suit'],
+  'テ': ['テスト', 'test'],
+  'ト': ['トイレ', 'toilet'],
+  'ナ': ['バナナ', 'banana'],
+  'ニ': ['ニュース', 'news'],
+  'ヌ': ['ヌードル', 'noodles'],
+  'ネ': ['ネット', 'the internet'],
+  'ノ': ['ピアノ', 'piano'],
+  'ハ': ['ハート', 'heart'],
+  'ヒ': ['ヒーター', 'heater'],
+  'フ': ['フォーク', 'fork'],
+  'ヘ': ['ヘルメット', 'helmet'],
+  'ホ': ['ホットドッグ', 'hot dog'],
+  'マ': ['マンガ', 'manga'],
+  'ミ': ['ミント', 'mint'],
+  'ム': ['ハム', 'ham'],
+  'メ': ['メール', 'email'],
+  'モ': ['モデル', 'model'],
+  'ヤ': ['カヤック', 'kayak'],
+  'ユ': ['ユーロ', 'euro'],
+  'ヨ': ['ヨット', 'yacht'],
+  'ラ': ['カメラ', 'camera'],
+  'リ': ['リモコン', 'remote control'],
+  'ル': ['ボール', 'ball'],
+  'レ': ['レストラン', 'restaurant'],
+  'ロ': ['メロン', 'melon'],
+  'ワ': ['ハワイ', 'Hawaii'],
+  'ン': ['ペン', 'pen'],
+};   // は and を as little words: romaji() spells the letters
 const kcRo = h => KC_SAY[h] || (h === 'を' ? 'o' : romaji(h));
 /* 0.4.33 (ilkem: "only 1 consonant + the vowels is in a lesson"): the two- and three-row lessons were cut into one lesson per
    row. A lesson finished before counts for every row it held */
@@ -9526,10 +9620,16 @@ function kcStart(L) {   // the pages and the quick check, made fresh each time y
   const P = [], say = p => P.push({ t: 'say', h: p[0], b: p[1], ex: p[2] });
   if (L.intro) say(L.intro);
   (L.pages || []).forEach(say);
-  for (const x of L.L || []) {
-    P.push({ t: 'meet', x }, { t: 'write', x });   // 0.4.24 (ilkem: "let the ppl write the kana in a tianzige"): each new letter is traced right after it is met
-    if (x[4].includes(x[0])) P.push({ t: 'fill', x });   // 0.4.30 (ilkem: "you learn te, and then you learn a word with te ... and then you have to write the te"): its word with the letter left out
-  }
+  /* 0.4.36 (ilkem: "introduce the consonant, make you guided mode it once, and make it traced mode once ... a third one where you
+     again do it in another example, and then after you have like ka and ki ... a slide where Shi Shi asks something and you say
+     it's ka or ki"): each letter is met, written in Guided, then filled into two words in Trace (0.4.30: "you learn te, and then
+     you learn a word with te"). From the second letter on, Shi Shi asks one of the letters so far: How do you say it? */
+  (L.L || []).forEach((x, i) => {
+    P.push({ t: 'meet', x }, { t: 'write', x });
+    [[x[4], x[5]], KC_W2[x[0]]].forEach((w, j) => { if (w?.[0].includes(x[0])) P.push({ t: 'fill', x, w, key: 'fg'[j] + x[0] }); });
+    if (i) { const so = L.L.slice(0, i + 1).map(y => y[0]), h = so[Math.floor(Math.random() * so.length)];
+      P.push({ t: 'q', q: { t: 'read', h, opts: shuffle([h, ...shuffle(so.filter(o => o !== h)).slice(0, 3)]) } }); }
+  });
   (L.after || []).forEach(say);
   if (L.W) for (const [h, en] of L.W) P.push({ t: 'word', h, en });
   return S.kc = { k: L.k, P, i: 0, Q: kcQuiz(L), qi: -1, right: 0, ans: null };
@@ -9564,7 +9664,7 @@ function KcLesson(L) {
   const G = S.kc?.k === L.k ? S.kc : kcStart(L), total = G.P.length + G.Q.length, at = G.qi < 0 ? G.i : G.P.length + G.qi;
   return `<div class="screen kc-les kc-${L.s}">
     <div class="kc-top"><button class="icon-btn" data-act="kc-quit" aria-label="Close">${I.close}</button><span class="kc-bar"><i style="width:${gBar(G.done ? 1 : at / total)}%"></i></span></div>
-    <div class="kc-body">${G.done ? kcEnd(L, G) : G.qi < 0 ? kcPage(L, G.P[G.i]) : kcQ(L, G.Q[G.qi], G)}</div>
+    <div class="kc-body">${G.done ? kcEnd(L, G) : G.qi < 0 ? G.P[G.i].t === 'q' ? kcQ(L, G.P[G.i].q, G) : kcPage(L, G.P[G.i]) : kcQ(L, G.Q[G.qi], G)}</div>
   </div>`;
 }
 /* 0.4.13 (ilkem: "a full pager ... put Shi Shi as an explainer, not every slide but some"): the learning pages fill the
@@ -9594,24 +9694,32 @@ function kcPage(L, p) {
       <div class="kp-rorow"><b class="kp-ro">${esc(kcRo(p.h))}</b><p class="kp-how">${esc(p.en)}</p></div>
       <div class="kp-parts"><span class="kp-wl">Letter by letter</span><div>${kcBeats(p.h).map(b => /^[ーッっ]$/.test(b) ? `<span class="kp-part"><b lang="ja">${b}</b><small>${b === 'ー' ? 'long' : 'pause'}</small></span>`   // a long line or a pause has no sound of its own
         : `<button class="kp-part" ${say(b)}><b lang="ja">${esc(b)}</b><small>${esc(kcRo(b))}</small></button>`).join('')}</div></div>`;
-  else if (p.t === 'write' || p.t === 'fill') {   // trace the letter in a tianzige: grey outline, stroke by stroke; Next waits until it is written
-    const [x, ro, , , w, en] = p.x, fill = p.t === 'fill', done = G.wrote?.has((fill ? 'f' : '') + x);
+  else if (p.t === 'write' || p.t === 'fill') {   // write the letter in a tianzige; Next waits until it is written
+    const [x, ro] = p.x, fill = p.t === 'fill', [w, en] = fill ? p.w : [], done = G.wrote?.has(fill ? p.key : x);
     const sz = Math.round(Math.max(fill ? 180 : 200, Math.min(fill ? 250 : 300, innerWidth - 90, innerHeight * (fill ? .3 : .4))));
     /* fill in the word: the word's other letters stay, the new letter is a gap with its romaji under it; you write it in the
-       box (Guided, as the page before: 0.4.33), then it drops into the gap and the whole word is said */
+       box in Trace (0.4.36, ilkem: "your own brush is visible on top of the proper brush"): the light letter, your own ink, then
+       Check reads it as Write does. Then it drops into the gap and the whole word is said */
     const word = () => `<button class="kf-word${done ? ' done' : ''}" ${say(w)}>${kcBeats(w).flatMap(b => b.includes(x) ? [...b] : [b]).map(b => b === ' ' ? '<i class="kf-sp"></i>'   // シャツ: the gap is シ (shi) on its own, the small ャ beside it
       : b === x ? `<span class="kf-t gap"><b lang="ja"><i class="kf-slot">${done ? x : ''}</i></b><small>${esc(ro)}</small></span>`
       : `<span class="kf-t"><b lang="ja">${esc(b)}</b><small>${/^[ーッっ]$/.test(b) ? (b === 'ー' ? 'long' : 'pause') : /^[ァィゥェォャュョぁぃぅぇぉゃゅょ]$/.test(b) ? 'small' : esc(kcRo(b))}</small></span>`).join('')}</button>
       <p class="kf-en"><b>${esc(kcRo(w))}</b> · ${esc(en)}</p>`;
-    body = fill ? `<h1 class="kp-h">Fill in the word</h1><p class="kp-lead" lang="en">Write the missing letter, <b class="kw-x">${esc(ro)}</b>, in the box.</p>${word()}`
-      : `<h1 class="kp-h">Now write it</h1><p class="kp-lead" lang="en">Follow the arrow, stroke by stroke. <b lang="ja" class="kw-x">${x}</b> ${esc(ro)}</p>`;
+    if (fill) {
+      body = `<h1 class="kp-h">Fill in the word</h1><p class="kp-lead" lang="en">Write the missing letter, <b class="kw-x">${esc(ro)}</b>, over the light one.</p>${word()}
+        <div class="kw-stage"><div class="tzg no-drag tl-tzg kf-pad${done ? ' judged-ok' : ''}" id="kfBox" style="--s:${sz}px">${TZG}<div class="quiz">${done ? `<span class="kw-ans" lang="ja" style="font-size:${Math.round(sz * .7)}px">${x}</span>` : ''}</div>${done ? '' : '<canvas aria-label="Writing pad"></canvas>'}</div></div>
+        <div class="tl-tools${done ? ' gone' : ''}"><button class="qa-tool" data-act="kc-fundo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-act="kc-fclear" aria-label="Clear" disabled>${I.trash}</button></div>
+        <p class="kw-cap" id="kfCap">${done ? `${esc(w)}: ${esc(en)}` : 'Write over the light letter, then tap Check.'}</p>`;
+      return `<div class="kc-pg kp kp-fill fade-in">${body}</div><div class="kc-dock" id="kfDock">${done ? kcNextBtn(G) : '<button class="btn btn-seal wide off" data-act="kc-fcheck" disabled>Check</button>'}</div>`;
+    }
+    body = `<h1 class="kp-h">Now write it</h1><p class="kp-lead" lang="en">Follow the arrow, stroke by stroke. <b lang="ja" class="kw-x">${x}</b> ${esc(ro)}</p>`;
     body += `<div class="kw-stage"><div class="tzg lw-box kw-box${done ? ' lw-done' : ''}" id="kwBox" style="--s:${sz}px">${TZG}<div class="quiz">${done ? `<span class="kw-ans" lang="ja" style="font-size:${Math.round(sz * .7)}px">${x}</span>` : ''}</div></div></div>
-      <p class="kw-cap" id="kwCap">${done ? (fill ? `${esc(w)}: ${esc(en)}` : 'Nicely written!') : '&nbsp;'}</p>
+      <p class="kw-cap" id="kwCap">${done ? 'Nicely written!' : '&nbsp;'}</p>
       <button class="link-btn kw-show" data-act="kc-showme"${done ? ' hidden' : ''}>${I.bulb}Show me</button>`;
     return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-seal wide${done ? '' : ' off'}" data-act="kc-next"${done ? '' : ' disabled'} id="kwNext">${G.i === G.P.length - 1 ? 'Practise' : 'Next'}</button></div>`;
   }
   return `<div class="kc-pg kp kp-${p.t} fade-in">${body}</div><div class="kc-dock"><button class="btn btn-seal wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Practise' : 'Next'}</button></div>`;
 }
+const kcNextBtn = G => `<button class="btn btn-seal wide" data-act="kc-next">${G.i === G.P.length - 1 ? 'Practise' : 'Next'}</button>`;
 function kcQ(L, q, G) {
   if (q.t === 'match') return kcMatch(L, q, G);
   if (q.t === 'free') return kcFreeQ(L, q, G);
@@ -9662,11 +9770,12 @@ function kcFreeQ(L, q, G) {
     <p class="kw-cap" id="kfCap">Draw it with your finger, then tap Check.</p></div>
     <div class="kc-dock" id="kfDock"><button class="btn btn-seal wide off" data-act="kc-fcheck" disabled>Check</button></div>`;
 }
-function kcFree(q) {   // the pad: your strokes as you draw them (the same pen as Write's Free and Trace)
+function kcFree(q, trace) {   // the pad: your strokes as you draw them (the same pen as Write's Free and Trace); trace: the light letter under them
   const G = S.kc, box = $('#kfBox'); if (!box) return;
   const cv = box.querySelector('canvas'), s = box.offsetWidth, dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
   box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = []; box._thick = true;
+  if (trace) traceFaint(box, q.h, s);
   const F = G.free = { q, box, cv, host: box.querySelector('.quiz'), s, tries: 0, shown: false, busy: false, ok: false };
   F.tools = () => { const has = box._strokes.length > 0, c = $('[data-act="kc-fcheck"]');
     $$('[data-act="kc-fundo"],[data-act="kc-fclear"]').forEach(b => { b.disabled = !has || F.busy || F.ok; });
@@ -9693,8 +9802,17 @@ async function kcFreeCheck() {
     cap.textContent = `Not quite: ${tryWhy(j.shape)}. ${F.shown ? 'Fix it, or clear and try again.' : 'Fix it, or tap Show me.'}`;
     return;
   }
+  F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
+  if (F.q.page) {   // a Fill in the word page (Trace): the letter drops into its gap in jade, the word is said, Next wakes
+    const p = F.q.page, [w, en] = p.w; F.ok = true; (G.wrote ||= new Set()).add(p.key);
+    F.host.innerHTML = `<span class="kw-ans" lang="ja" style="font-size:${Math.round(F.s * .7)}px">${esc(F.q.h)}</span>`;
+    F.cv.classList.add('gone'); F.box.classList.add('judged-ok'); chime(); haptic([22, 45, 34]); sayZh(w);
+    $$('.kf-slot').forEach(sl => { sl.textContent = F.q.h; }); $('.kf-word')?.classList.add('done');
+    cap.textContent = `${w}: ${en}`; $('#kfDock').innerHTML = kcNextBtn(G); LOG.add('kana-fill', { ch: F.q.h, w, tries: F.tries });
+    return;
+  }
   F.ok = true; G.ans = 'free'; if (F.tries === 1 && !F.shown) G.right++;   // right first time, from memory
-  $('.kp-free .tl-tools')?.classList.add('gone'); F.host.innerHTML = '';
+  F.host.innerHTML = '';
   if (window.HanziWriter) HanziWriter.create(F.host, F.q.h, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'),
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`; } }));
   else F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`;
@@ -9713,7 +9831,10 @@ function kcFreeShow() {   // the letter writes itself in grey, then stays as a g
   if (stillMotion()) w.showCharacter(); else w.animateCharacter();
 }
 /* the blue Continue under a question: grey and asleep until the answer is found */
-const kcGo = (G, on) => `<button class="btn btn-seal wide${on ? '' : ' off'}" data-act="kc-goon"${on ? '' : ' disabled'}>${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>`;
+const kcGo = (G, on) => G.qi < 0   // a question among the learning pages goes on to the next page
+  ? `<button class="btn btn-seal wide${on ? '' : ' off'}" data-act="kc-next"${on ? '' : ' disabled'}>${G.i === G.P.length - 1 ? 'Practise' : 'Continue'}</button>`
+  : `<button class="btn btn-seal wide${on ? '' : ' off'}" data-act="kc-goon"${on ? '' : ' disabled'}>${G.qi === G.Q.length - 1 ? 'Finish' : 'Continue'}</button>`;
+const kcCur = G => G.qi < 0 ? G.P[G.i].q : G.Q[G.qi];   // the question on screen
 function kcEnd(L, G) {
   const i = KC.indexOf(L), nx = KC[i + 1], known = KC.slice(0, i + 1).filter(x => x.s === L.s).reduce((a, x) => a + (x.L ? x.L.length : 0), 0);
   const line = !nx ? 'You can read hiragana and katakana. Every word in the app is open to you now.'
@@ -9732,7 +9853,7 @@ function mountKana() {
   if (!L) { $('#kcSide')?.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) sayZh(b.dataset.s); }); kcSlideTo(); return; }
   if (!G || G.done || G.still) return;
   if (G.qi < 0) { const p = G.P[G.i]; if (p.t === 'meet' || p.t === 'word') setTimeout(() => { if (S.kc === G && G.P[G.i] === p && G.qi < 0) sayZh(p.t === 'meet' ? p.x[0] : p.h); }, 300);
-    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); if (p.t === 'write' || p.t === 'fill') kcTrace(p.x, p.t === 'fill'); return; }
+    const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); if (p.t === 'write') kcTrace(p.x); if (p.t === 'fill' && !G.wrote?.has(p.key)) kcFree({ h: p.x[0], page: p }, true); return; }
   const q = G.Q[G.qi]; if (q.t === 'free' && G.ans == null) kcFree(q);
   if (G.ans == null && (q.t === 'hear' || q.t === 'pick' || q.t === 'free')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) sayZh(q.h); }, 300);
 }
@@ -9775,10 +9896,10 @@ function kcAct(k, t) {
   const G = S.kc, L = G && KC.find(x => x.k === G.k);
   if (!G) return;
   if (k === 'big') { sayZh(t.dataset.h); if (t._w) { t._w.hideCharacter(); t._w.animateCharacter(); } return; }
-  if (k === 'next') { G.still = false; G.writer = null; G.arrow?.done(); G.arrow = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
-  if (k === 'play') return sayZh(G.Q[G.qi].h);
-  if (k === 'ans') { const q = G.Q[G.qi], h = t.dataset.h; if (G.ans != null || q.wrong?.includes(h)) return; G.still = true; sayZh(h);
-    if (h === q.h) { G.ans = h; if (!q.wrong?.length) G.right++; chime(); haptic([22, 45, 34]); }
+  if (k === 'next') { G.still = false; G.writer = null; G.arrow?.done(); G.arrow = null; G.ans = null; G.free = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
+  if (k === 'play') { const q = kcCur(G); return q && sayZh(q.h); }
+  if (k === 'ans') { const q = kcCur(G), h = t.dataset.h; if (!q || G.ans != null || q.wrong?.includes(h)) return; G.still = true; sayZh(h);
+    if (h === q.h) { G.ans = h; if (!q.wrong?.length && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }   // the score counts the practice round only
     else { (q.wrong ||= []).push(h); q.last = h; buzz(); haptic([45, 40, 45]); }
     return kcPaint(); }
   if (k === 'showme') { const W = G.writer; if (!W) return; haptic(10); W.cancelQuiz(); W.animateCharacter({ onComplete: () => { if (G.writer === W) W.hideCharacter().then(() => { if (G.writer === W) G.wq(); }); } }); return; }
@@ -19072,7 +19193,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.35';
+const APP_VERSION = '0.4.36';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
