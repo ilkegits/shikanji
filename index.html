@@ -368,6 +368,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .tk-stub{order:1;position:relative;overflow:hidden;flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;background:#C4432E;color:#F6F8FF}
 .tk-word{position:relative;z-index:1;font-family:var(--hanzi);font-weight:600;font-size:56px;line-height:1;text-shadow:0 0 10px #C4432E,0 0 3px #C4432E}   /* a red halo keeps the word clear of the motif */
 .tk-two .tk-word{font-size:42px}
+.tk-n3 .tk-word{font-size:32px}.tk-n4 .tk-word{font-size:25px;letter-spacing:-.02em}   /* 0.4.27: words of three and four characters (食べる, コーヒー) */
 .tk-py{position:relative;z-index:1;max-width:100%;font:700 15px/1.1 var(--ui);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 6px #C4432E,0 0 2px #C4432E}
 .tk-stub.foil{background:linear-gradient(135deg,#E2AE3E,#FFE7A0 45%,#E9B949 60%,#C98F24)}
 .tk-q{position:relative;z-index:1;font:800 60px/1 "Baloo 2",var(--ui);color:#F4C14E;text-shadow:1.5px 1.5px 0 #A86A0C,-1px -1px 0 rgba(255,255,255,.6)}
@@ -390,7 +391,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .hd-tk.rev .hd-shi{animation:none}
 @media (max-width:389px){.hd-tk .hd-shi{right:calc(var(--s) - 5px);bottom:-20px;width:52px;height:52px}}   /* narrower phones: a smaller Shi Shi, so they stay clear of Learn now */
 @media (max-width:359px){.hd-tk .hd-shi{width:46px;height:46px}.hd-tk .tk-go{padding:0 12px 3px;font-size:15px}}
-@media (max-width:359px){.hd-tk{--s:100px}.tk-word{font-size:48px}.tk-two .tk-word{font-size:36px}.tk-main{padding:12px 12px 13px}}
+@media (max-width:359px){.hd-tk{--s:100px}.tk-word{font-size:48px}.tk-two .tk-word{font-size:36px}.tk-n3 .tk-word{font-size:28px}.tk-n4 .tk-word{font-size:21px}.tk-main{padding:12px 12px 13px}}
 .hd-card.just .tk-word{animation:hdStamp .55s cubic-bezier(.3,1.6,.5,1) .1s both}
 .hd-card.just .hd-shi{animation:hdUp .7s cubic-bezier(.3,1.5,.5,1) both,shiHop 1.4s ease-in-out .7s 1}
 @keyframes hdUp{from{transform:translateY(70px) scale(.7)}to{transform:none}}
@@ -673,12 +674,14 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-py{display:flex;align-items:center;gap:10px;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
 .hdx .hs-say{width:38px;height:38px;background:var(--seal-soft);color:var(--seal)}
 .hdx-en{margin-top:6px;font-size:15.5px;font-weight:600;line-height:1.35}
+.hdx-ro1{margin-top:2px;font:700 18px/1.2 var(--ui);color:var(--seal);letter-spacing:-.01em}   /* 0.4.27: the romaji of a word, under its kana */
 .hdx-en span{opacity:.6;margin:0 3px}
 .hdx-tile{--t:min(calc(100vw - 72px),290px,38vh);position:relative;width:var(--t);height:var(--t);border-radius:6px;overflow:hidden;background:var(--card);color:var(--grid);
   box-shadow:var(--shadow-sm);touch-action:none}   /* 3.45.243: the same tianzige as the writing box in a deck (.tzg) */
 .hdx-tile.pop,.hdx-tile.shown{touch-action:pan-x pan-y}
 .hdx-ch{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);font-weight:600;font-size:calc(var(--t) * .68);line-height:1;color:var(--ink);padding-bottom:calc(var(--t) * .03)}
 .hdx-tile.two .hdx-ch{font-size:calc(var(--t) * .37);letter-spacing:.06em}   /* a two-character word side by side in the box */
+.hdx-tile.n3 .hdx-ch{font-size:calc(var(--t) * .27);letter-spacing:.03em}.hdx-tile.n4 .hdx-ch{font-size:calc(var(--t) * .21);letter-spacing:.02em}
 .hs-tabs{display:flex;justify-content:center;gap:8px;margin:-4px 0 12px}   /* a two-character word: which character the film shows */
 .hs-tabs button{min-width:48px;height:44px;padding:0 10px;border-radius:12px;font:600 24px/1 var(--hanzi);background:var(--fill);color:var(--ink);transition:background .2s}
 .hs-tabs button.on{background:var(--seal);color:#fff}
@@ -5308,7 +5311,14 @@ const ZH = { k: 'jp', t: null, s: null, jp: null };
 const ZH_HAN = /[㐀-鿿豈-﫿々]/;
 const zhT = s => s, zhS = s => s, zhIn = ch => ch;
 const zhChars = w => [...(w || '')];
-const wChars = c => hanChars(c.hanzi);   // the characters to write for a card: its kanji only; the kana of the word is printed for you
+/* 0.4.27 (ilkem: "when it's a multiple hiragana word ... you will also have to do the hiragana in the tianzige ... free and
+   guided ... or katakana even"): every kanji AND every kana of a word gets its own box (食べる: 食, べ, る), and a word written
+   only in kana (ありがとう, コーヒー) can be written too. Every kana has a stroke file. Signs like 〜 or ・ stay printed */
+const WKANA = /[ぁ-ゖゝゞァ-ヺー-ヾ]/u;
+const wOk = c => HAN.test(c) || WKANA.test(c);
+const wList = s => [...(s || '')].filter(wOk);
+const wChars = c => wList(c.hanzi);   // the characters to write for a card: its kanji and its kana
+const wNoun = ch => HAN.test(ch) ? 'kanji' : 'kana';
 const hwLang = () => 'ja';   // the handwriting reader's language
 const PY = (hz, p) => p;
 const PYN = () => 'Reading';
@@ -10478,7 +10488,7 @@ function notifPlan(now = Date.now()) {
   if (!last) last = dayStart(db.roundFrom || now);
   const words = db.bank.length, pv = provenCount(), mile = WORD_MILES.find(m => m > pv);
   const H = S.H ? hotdPick() : db.hotd?.day === dayKey(now) ? db.hotd : null;   // today's word, picked now if Decks hasn't been seen today
-  const ahead = H && S.H ? hotdAhead(H) : [], nW = h => [...h].length === 1 ? 'one-character' : 'two-character';
+  const ahead = H && S.H ? hotdAhead(H) : [], nW = h => ['one', 'two', 'three', 'four'][[...h].length - 1] + '-character';
   const LINES = [   // the plain nudges, one a day in turn
     ['Shi Shi is waiting for you 🦁', 'A quick round keeps your Japanese warm.'],
     ['今日は勉強しましたか？', 'きょうはべんきょうしましたか。 Did you study today?'],
@@ -11971,9 +11981,29 @@ function hotdPick(fresh) {   // fresh: the Developer sheet's "Try another word",
   save(); LOG.add('hotd-pick', { hz: r.h, lv: r.lv });
   return db.hotd;
 }
+/* 0.4.27 (ilkem: "it should not just be kanji, because sometimes atsui, for example, is a word, or it's a mixture of kanji
+   and hiragana"): the days take turns. One day a kanji on its own, the next a word of kanji and kana (暑い, 食べる, お茶),
+   the next any other word of two to four characters (学校, コーヒー, ありがとう). Words come from the JLPT word lists of your level */
+const HD_KINDS = ['kanji', 'mix', 'word'];
+const hdKind = day => HD_KINDS[strHash('kind:' + day) % 3];
+const hdNoun = H => H && [...H.h].length === 1 && HAN.test(H.h) ? 'kanji' : 'word';
+function hdWordOk(r, kind) {
+  const cs = [...r.h], han = cs.some(c => HAN.test(c)), kana = cs.some(c => KANA.test(c));
+  if (cs.length < 2 || cs.length > 4 || !cs.every(wOk) || !r.e || !KANA.test(r.p || '') || /^(suffix|prefix|particle|counter)\b/i.test(r.e)) return false;
+  return kind === 'mix' ? han && kana : han ? !kana : cs.length >= 3;   // a kana-only word has three letters at least (いい would match half the sentences)
+}
 function hotdChoose(day, past, known, fresh) {   // the word for a day: past, known: Sets of words it may not be
   /* ShiKanji: one kanji a day from the JLPT kanji of your level (ilkem: "learn the daily kanji"), its everyday readings on the card */
   if (!S.K) return null;
+  const kind = hdKind(day);
+  if (kind !== 'kanji') {
+    if (!S.H) return null;   // the word lists are still loading: the card waits for them (render)
+    const all = [...S.H.byHz.values()].filter(r => hdWordOk(r, kind));
+    let wp = [];
+    for (const l of [1, 2, 3, 4, 5].filter(l => l >= (db.prefs.level || 1))) { wp = all.filter(r => r.lv === l && !known.has(r.h) && !past.has(r.h)); if (wp.length) break; }
+    const r = wp[(fresh ? Math.random() * wp.length | 0 : strHash(day)) % wp.length];
+    if (r) return { h: r.h, p: kanaOnly(r.h, r.p).split('・')[0], e: r.e, lv: r.lv };
+  }
   const ok = k => k.lv && k.en && (k.on.length || k.kun.length);
   let pool = [];
   for (const l of [1, 2, 3, 4, 5].filter(l => l >= (db.prefs.level || 1))) { pool = S.K.order.filter(k => k.lv === l && ok(k) && !known.has(k.ch) && !past.has(k.ch)); if (pool.length) break; }
@@ -12070,17 +12100,17 @@ const tkMotif = day => {   // day: a dayKey ('2026-10-24', month from 0); the da
   return TK_MOTIFS[((n % TK_MOTIFS.length) + TK_MOTIFS.length) % TK_MOTIFS.length] || TK_MOTIFS[0];
 };
 function HotdCard(just) {   // the card on Decks: a ticket, today's word on the tear-off stub (gold foil until uncovered), one red Learn now button
-  const H = hotdPick(), rev = !!H?.rev, mine = H && bankHas(H.h), back = hdOrder()[0] !== 'hotd', two = H && [...H.h].length > 1;
+  const H = hotdPick(), rev = !!H?.rev, mine = H && bankHas(H.h), back = hdOrder()[0] !== 'hotd', two = H && [...H.h].length > 1, nc = H ? Math.min(4, [...H.h].length) : 1;
   widgetSync(H);
   const meta = H ? `<div class="hd-meta"><span>${HSK_NAME(H.lv)}</span>${mine ? '<span>In your word bank ✓</span>' : ''}</div>` : '';
   const [mName, mArt] = H ? tkMotif(H.day) : TK_MOTIFS[0];
   const stub = !H ? '<span class="tk-stub foil" aria-hidden="true"><span class="tk-q">?</span></span>'
-    : rev ? `<button class="tk-stub${two ? ' tk-two' : ''}" data-act="hotd-open" data-motif="${mName}" tabindex="-1" aria-hidden="true">${mArt()}<span class="tk-word">${esc(H.h)}</span><span class="tk-py">${esc(PY(H.h, H.p))}</span></button>`
+    : rev ? `<button class="tk-stub${two ? ' tk-two' : ''}${nc > 2 ? ' tk-n' + nc : ''}" data-act="hotd-open" data-motif="${mName}" tabindex="-1" aria-hidden="true">${mArt()}<span class="tk-word">${esc(H.h)}</span><span class="tk-py">${esc(hdRead(H))}</span></button>`
     : '<button class="tk-stub foil" data-act="hotd-open" tabindex="-1" aria-hidden="true"><span class="hd-sheen"></span><span class="tk-q">?</span><small>Scratch me</small></button>';
   const txt = !H ? '<div class="tk-mean">Getting today’s kanji ready…</div>'
-    : rev ? `<div class="tk-mean">${esc(hotdMean(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">A new kanji is waiting</div>${meta}`;
-  return `<section class="hd-card hd-tk${rev ? ' rev' : ''}${just ? ' just' : ''}${back ? ' back' : ' front'}" id="hotd" aria-label="Kanji of the day"${H ? '' : ' data-wait="1"'}${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Kanji of the day</div>${txt}<div class="tk-gap"></div>
+    : rev ? `<div class="tk-mean">${esc(hotdMean(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">Your new ${hdNoun(H)}</div>${meta}`;
+  return `<section class="hd-card hd-tk${rev ? ' rev' : ''}${just ? ' just' : ''}${back ? ' back' : ' front'}" id="hotd" aria-label="Word of the day"${H ? '' : ' data-wait="1"'}${back ? ' inert aria-hidden="true"' : ''}>
+    <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Word of the day</div>${txt}<div class="tk-gap"></div>
       ${H ? `<button class="tk-go" data-act="hotd-open">Learn now${I.chev}</button>` : ''}</div></div>
     <span class="tk-tear" aria-hidden="true"></span></section>`;   // no Shi Shi on the ticket (ilkem: "get rid of shishi on the daily hanzi ticket")
 }
@@ -12282,13 +12312,21 @@ const HDX_PAGES = ['The kanji', 'Stroke order', 'Write it', 'Use it'], HDX_STEPS
 const HdxNext = (pg, t, fresh) => `<div class="hdx-dock${fresh ? ' new' : ''}"><button class="btn wide hdx-next" data-pg="${pg}">${t}${I.chev}</button></div>`;
 function hotdMeanings(H) {   // the hand-written meaning first (热情: warm-hearted, enthusiastic), then the dictionary's
   const mine = hotdMean(H).split(/\s*;\s*/), dict = H.e.split('; ').map(m => plainMeaning(m)).filter(m => m && !/^(CL|surname|variant of|old variant)/i.test(m));
-  return [...new Set([...mine, ...dict].filter(Boolean))].slice(0, 4);
+  const seen = new Set();   // 0.4.27: "Coffee" and "coffee" are one meaning
+  return [...mine, ...dict].filter(m => m && !seen.has(m.toLowerCase()) && seen.add(m.toLowerCase())).slice(0, 4);
 }
+/* the reading on today's ticket stub: a kanji its readings (as before), a word its kana (つめたい), a word in kana its romaji (kōhī) */
+const hdRead = H => !HAN.test(H.h) ? romaji(H.p || H.h, H.h) : hdNoun(H) === 'kanji' ? PY(H.h, H.p) : kanaOnly(H.h, H.p).split('・')[0];   // the stub is narrow: a word's kana only
 function HdxId(H) {   // page 1, once uncovered: the sound and the meaning above the box
-  return `<div class="hdx-py">${esc(PY(H.h, H.p))}<button class="hs-say" data-act="say" data-h="${esc(H.h)}" data-p="${esc(H.p || '')}" aria-label="Say it">${I.sound}</button></div>
+  // 0.4.27: a word of kanji and kana shows its kana big and the romaji on a quieter line under it (つめたい, then tsumetai)
+  const k2 = hdNoun(H) === 'word' && HAN.test(H.h), kn = k2 && kanaOnly(H.h, H.p).split('・')[0];
+  if (k2 && kn) return `<div class="hdx-py">${esc(kn)}<button class="hs-say" data-act="say" data-h="${esc(H.h)}" data-p="${esc(H.p || '')}" aria-label="Say it">${I.sound}</button></div>
+    <div class="hdx-ro1">${esc(romaji(kn, H.h))}</div><div class="hdx-en">${hotdMeanings(H).map(esc).join(' <span>·</span> ')}</div>`;
+  return `<div class="hdx-py">${esc(hdRead(H))}<button class="hs-say" data-act="say" data-h="${esc(H.h)}" data-p="${esc(H.p || '')}" aria-label="Say it">${I.sound}</button></div>
     <div class="hdx-en">${hotdMeanings(H).map(esc).join(' <span>·</span> ')}</div>`;
 }
-function hdxParts(H) {
+function hdxParts(H) {   // 0.4.27: the kanji of a word, each with its readings and meaning (食べる: 食 only; a word in kana has none)
+  if (S.K) return [...new Set(hanChars(H.h))].map(c => S.K.by.get(c)).filter(Boolean).map(k => ({ h: k.ch, p: kanjiMain(k), s: k.en.split('; ').slice(0, 2).join('; ') }));
   const cs = [...H.h], sy = String(H.p || '').trim().split(/\s+/);
   return cs.map((c, i) => { const r = S.H?.byHz.get(c);
     return { h: c, p: r?.p || (sy.length === cs.length ? sy[i] : ''), s: (r ? meanOf(r) : readMeaning(c)) || '' }; }).filter(r => r.p || r.s);
@@ -12302,13 +12340,13 @@ function HdxHTML(H, S2, S3) {
   const words = !S.H ? [] : two ? hdxParts(H)
     : [...S.H.byHz.values()].filter(r => r.h !== H.h && r.h.includes(H.h) && [...r.h].length <= 3).sort((a, b) => a.lv - b.lv || a.h.length - b.h.length).slice(0, 3);
   return `<div class="hdx-scrim"></div>
-  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Kanji of the day" tabindex="-1">
-    <header class="hdx-bar"><div class="hd-lbl">Kanji of the day</div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
+  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Word of the day" tabindex="-1">
+    <header class="hdx-bar"><div class="hd-lbl">Word of the day</div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
     <nav class="hdx-steps" aria-label="Pages">${HDX_STEPS.map((t, i) => `<button data-pg="${i}" aria-label="${HDX_PAGES[i]}"${i ? '' : ' class="on" aria-current="true"'}>${t}</button>`).join('')}</nav>
     <div class="hdx-pager${rev ? ' free' : ''}">
       <section class="hdx-pg hdx-p1" aria-label="${HDX_PAGES[0]}">
-        <div class="hdx-head" id="hdxHead">${rev ? HdxId(H) : '<div class="hdx-t">Today’s kanji is hiding</div><div class="hdx-s">Rub the gold off with your finger</div>'}</div>
-        <div class="hdx-tile${rev ? ' shown' : ''}${two ? ' two' : ''}" id="hdxTile"${rev ? '' : ' role="button" tabindex="0" aria-label="Scratch the gold to see today’s kanji"'}>${TZG}<span class="hdx-ch">${rev ? esc(H.h) : ''}</span>${rev ? '' : '<div class="hdx-foil"></div><canvas></canvas><div class="hd-sheen"></div>'}</div>
+        <div class="hdx-head" id="hdxHead">${rev ? HdxId(H) : `<div class="hdx-t">Today’s ${hdNoun(H)} is hiding</div><div class="hdx-s">Rub the gold off with your finger</div>`}</div>
+        <div class="hdx-tile${rev ? ' shown' : ''}${two ? ' two' : ''}${cs.length > 2 ? ' n' + Math.min(4, cs.length) : ''}" id="hdxTile"${rev ? '' : ` role="button" tabindex="0" aria-label="Scratch the gold to see today’s ${hdNoun(H)}"`}>${TZG}<span class="hdx-ch">${rev ? esc(H.h) : ''}</span>${rev ? '' : '<div class="hdx-foil"></div><canvas></canvas><div class="hd-sheen"></div>'}</div>
         ${rev ? `<div class="hdx-after" id="hdxAfter">${HdxAfter(H)}</div>${HdxNext(1, 'How to write it')}`
           : `<div class="hdx-hint" id="hdxHint"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">Shi Shi already peeked. No spoilers!</div></div><div class="hdx-after" id="hdxAfter"></div>`}
       </section>
@@ -12323,13 +12361,13 @@ function HdxHTML(H, S2, S3) {
       </section>
       <section class="hdx-pg hdx-pw" aria-label="${HDX_PAGES[2]}">
         <div class="hs-stage"><div class="tzg hdx-trace" id="trBox" style="--s:${S3}px">${TZG}<div class="quiz"></div></div></div>
-        <div class="hs-cap" id="trCap">Trace the light kanji, stroke by stroke</div>
+        <div class="hs-cap" id="trCap">Trace the light ${two ? 'lines' : hdNoun(H)}, stroke by stroke</div>
         <div class="hs-say-row"><div class="hs-shi" id="trShi">${shiFace('happy')}</div><div class="hs-bub" id="trBub">Follow the light lines. After two slips Shi Shi shows you the stroke.</div></div>
         <button class="btn wide hdx-btn hdx-again" id="trAgain">${I.refresh}Write it again</button>
         ${HdxNext(3, 'See it in use')}
       </section>
       <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[3]}">
-        ${words.length ? `<div class="hdx-lbl">${two ? `The kanji in ${esc(H.h)}` : `Words with ${esc(H.h)}`}</div>
+        ${words.length ? `<div class="hdx-lbl">${two ? `${words.length > 1 ? 'The kanji' : 'Its kanji'} in ${esc(H.h)}` : `Words with ${esc(H.h)}`}</div>
         <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(kanaRoma(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
         <div class="hdx-lbl">In a sentence</div>
         <div class="hdx-sents" id="hdxSents"><p class="hdx-none">Loading sentences…</p></div>
@@ -12458,8 +12496,12 @@ function hdxPages(el, H) {   // the other pages fill in once the character is ou
   loadSentences().then(m => {
     if (!el.isConnected) return;
     // v0.4.11, as ShiHanzi 3.45.331: a word of two or more characters gets only sentences with the whole word in them, never the characters' own
-    const two = [...H.h].length > 1, L = two ? dcSentsFor(m, H.h).slice(0, 4) : m.get(H.h) || [];
-    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h, s.rb)}</span>${s.tk ? `<span class="hdx-ro">${esc(sentRoma(s.tk))}</span>` : ''}<span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
+    // 0.4.27: a word of kanji and kana that changes its ending (暑い: 暑かった, 食べる: 食べた) is also found by its stem
+    const cs = [...H.h], two = cs.length > 1, stem = cs.length > 1 && HAN.test(H.h) && KANA.test(cs.at(-1)) ? cs.slice(0, -1).join('') : '';
+    let L = two ? dcSentsFor(m, H.h).slice(0, 4) : m.get(H.h) || [];
+    if (stem && L.length < 4) { const got = new Set(L.map(s => s.zh)); L = [...L, ...dcSentsFor(m, stem).filter(s => !got.has(s.zh))].slice(0, 4); }
+    const mk = s => s.zh.includes(H.h) || !stem ? H.h : stem;
+    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, mk(s), s.rb)}</span>${s.tk ? `<span class="hdx-ro">${esc(sentRoma(s.tk))}</span>` : ''}<span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
       : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet. The words above use it.</p>`;
   }, () => { box.innerHTML = '<p class="hdx-none">The sentences need the internet. Try again when you are online.</p>'; });
 }
@@ -12542,7 +12584,7 @@ function hdxTrace(el, H) {
   let writer = null, round = 0, miss = 0;
   const start = (ci = 0) => {
     writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
-    const me = round; cap.textContent = two ? `${of(ci)}trace it stroke by stroke` : 'Trace the light kanji, stroke by stroke';
+    const me = round; cap.textContent = two ? `${of(ci)}trace it stroke by stroke` : `Trace the light ${hdNoun(H)}, stroke by stroke`;
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
       showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
       drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
@@ -12581,7 +12623,7 @@ function mountHotdSheet(sh, H) {
   strokeFilm(sh, H, { log: 'hotd-play', auto: true, sound: true, onCount: total => {
     if (H.n !== total) { H.n = total; save(); }
     const nEl = sh.querySelector('#hsN'); if (nEl) nEl.textContent = plural(total, 'stroke');
-    say(two ? `${cs.length} kanji, ${total} strokes. Watch them, then write them yourself.`
+    say(two ? `${cs.length} ${hanChars(H.h).length === cs.length ? 'kanji' : 'characters'}, ${total} strokes. Watch them, then write them yourself.`
       : total <= 4 ? `Only ${total} strokes. Watch it, then write it yourself.` : `${total} strokes. Top to bottom, left to right. Tap the box to watch again.`);
   } });
 }
@@ -15235,7 +15277,7 @@ function stepCard(dir) {
    last new word, and once more if you miss it again. The score counts first tries. */
 function startWrite(ids) {
   const d = curDeck();
-  if (ids) ids = ids.filter(id => hanChars(cardById(d, id)?.hanzi).length);   // ShiKanji: only words with a kanji in them are written
+  if (ids) ids = ids.filter(id => wList(cardById(d, id)?.hanzi).length);   // ShiKanji 0.4.27: kana words are written too
   const one = !!(ids && S.write?.deckId === d.id && S.write.one);   // 3.45.166: Again / the missed one after writing one card stays one card
   if (ids || !S.write || S.write.deckId !== d.id || !S.write.order.every(id => cardById(d, id)))
     S.write = { deckId: d.id, ...freeWriteCap(d, ids || writePick(d)), i: 0, results: {}, tries: {}, last: {}, done: false, one };
@@ -15246,11 +15288,11 @@ function startWrite(ids) {
 function freeWriteCap(d, order) {   // 3.45.249: Free writes FREE.write characters a day; a round takes the words that fit (one at least)
   const left = freeLeft('write'); if (!isFinite(left)) return { order, cap: false };
   const out = []; let n = 0;
-  for (const id of order) { const k = Math.max(1, hanChars(cardById(d, id)?.hanzi || '').length); if (out.length && n + k > left) break; out.push(id); n += k; }
+  for (const id of order) { const k = Math.max(1, wList(cardById(d, id)?.hanzi || '').length); if (out.length && n + k > left) break; out.push(id); n += k; }
   return { order: out, cap: true };
 }
 function writePick(d) {   // word bank: N words, the ones you missed before today and the ones never practised first
-  const ids = shuffle(d.cards.filter(c => hanChars(c.hanzi).length).map(c => c.id)), n = db.prefs.writeN ?? 10;   // ShiKanji: a word written only in kana has nothing to write here
+  const ids = shuffle(d.cards.filter(c => wList(c.hanzi).length).map(c => c.id)), n = db.prefs.writeN ?? 10;   // ShiKanji 0.4.27: a word written only in kana is written too
   if (d.id !== 'bank' || !n || n >= ids.length) return ids;
   // 3.45.40: a word you already had today waits for another day, so "Next 10" brings new words, not the ones just missed
   const today = new Set(db.days[dayKey(Date.now())]?.decks?.bank?.cards || []);
@@ -15259,14 +15301,15 @@ function writePick(d) {   // word bank: N words, the ones you missed before toda
 }
 function resetCardState() { Object.assign(S.write, { revealed: false, pyShown: false, history: [], mistakes: 0, guidedDone: false, gaveUp: false, active: 0, writers: [], judge: null, checking: false, hints: 0, gNext: [], hg: [], miss: null, sounded: false, pg: 0, shownAt: Date.now() }); clearTimeout(S.write.pgT); }
 function promptHtml(c) {
-  const W = S.write, chars = hanChars(c.hanzi), ask = writeAsk(c), clue = writeClue(c), open = W.revealed || W.guidedDone;
+  const W = S.write, ask = writeAsk(c), clue = writeClue(c), open = W.revealed || W.guidedDone;
+  const kanaW = !HAN.test(c.hanzi || '') && KANA.test(c.hanzi || '');   // 0.4.27: a word in kana only: its reading is the answer, so the hint is its romaji
   const left = W.order.length - W.i;
   const clueT = clue && zhChars(clue.hz), clueHz = clue && [...clue.hz].map((x, i) => x === c.hanzi ? (open ? `<i class="w-gap fill">${esc(clueT[i])}</i>` : '<i class="w-gap"></i>') : esc(clueT[i])).join('');
   // 3.45.59: no "Write in hanzi · 1 character" line (ilkem: redundant); only a word coming back says so
   return `${W.i >= W.main ? `<div class="eyebrow">Once more · ${left === 1 ? 'last one' : left + ' left'}</div>` : ''}
       <div class="prompt-en" style="font-size:${Math.min(28, Math.round(enSize(ask.en) * .72))}px">${esc(ask.en)}</div>
       ${clue ? `<div class="w-clue" id="wclue">as in <span class="hz">${clueHz}</span>${W.pyShown || open ? `<span class="py">${esc(PY(clue.hz, clue.py))}</span>` : ''}<span>· ${esc(clue.en)}</span></div>` : ''}
-      <div class="reveal-line" id="rline">${open ? revealLine(c) : `<button class="link" data-act="py-hint">${W.pyShown ? esc(PY(c.hanzi, ask.py)) : 'Show ' + PYN().toLowerCase()}</button>`}</div>`;
+      <div class="reveal-line" id="rline">${open ? revealLine(c) : `<button class="link" data-act="py-hint">${W.pyShown ? esc(kanaW ? romaji(c.hanzi, c.hanzi) : PY(c.hanzi, ask.py)) : kanaW ? 'Show romaji' : 'Show ' + PYN().toLowerCase()}</button>`}</div>`;
 }
 function WriteView(d) {
   const W = S.write, n = W.order.length;
@@ -15286,12 +15329,11 @@ const zoomBtn = (cls = 'w-zoom') => { const all = layAll();   // in one per page
   return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
 function writeBody(c) {   // the prompt, the writing boxes, the note and the tools: the word bank's writing screen, also used inside lessons
   const chars = wChars(c), guided = db.prefs.writeMode === 'guided';
-  /* ShiKanji: you write the kanji; the kana of the word are printed for you (食べる: one box for 食, べる already there).
-     So the row above the English shows the word's shape from the start: its kana, and an open square for each kanji,
-     which fills in once that kanji is written and checked. A word of kanji only stays as in ShiHanzi: nothing until then */
-  const word = [...(c.hanzi || '')], mix = chars.length && word.some(x => !HAN.test(x)); let k = 0;
-  const slot = i => `<button class="w-ch" data-act="wpg" data-i="${i}" aria-label="Kanji ${i + 1}"><b></b></button>`;
-  return `<div class="w-chars${mix ? ' mix' : ''}" id="wpg">${mix ? word.map(x => HAN.test(x) ? slot(k++) : `<span class="w-kana">${esc(x)}</span>`).join('') : chars.map((ch, i) => slot(i)).join('')}</div>
+  /* ShiKanji 0.4.27: every kanji and kana is written (wChars). A sign that is not (〜, ・) is printed in the row above the
+     English, between the open squares, which fill in once their character is written and checked */
+  const word = [...(c.hanzi || '')], mix = chars.length && word.some(x => !wOk(x)); let k = 0;
+  const slot = i => `<button class="w-ch" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"><b></b></button>`;
+  return `<div class="w-chars${mix ? ' mix' : ''}" id="wpg">${mix ? word.map(x => wOk(x) ? slot(k++) : `<span class="w-kana">${esc(x)}</span>`).join('') : chars.map((ch, i) => slot(i)).join('')}</div>
     <section class="prompt" id="wprompt">${promptHtml(c)}</section>
     <div class="grid" id="grid"><div class="trk">${chars.map((ch, i) => `<div class="tzg" data-i="${i}" data-n="${i + 1}">${TZG}<canvas></canvas><div class="ans"></div><div class="quiz"></div></div>`).join('')}</div></div>
     ${chars.length > 1 && !layAll() ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots">${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div><p class="wp-cap" id="wcap">Box ${Math.min(chars.length, (S.write?.pg || 0) + 1)} of ${chars.length}</p></div>` : ''}
@@ -15315,7 +15357,7 @@ async function writeHint() {
     i = W.active; const H = W.hg[i], next = W.gNext[i] || 0;
     k = H.groups.findIndex((g, q) => !H.shown.has(q) && g.ix.some(s => s >= next));
   } else [i, k] = freeHintNext(W, boxes, refs);
-  if (i < 0 || k < 0) { toast('That’s the whole kanji'); return; }
+  if (i < 0 || k < 0) { toast(`That’s the whole ${chars.length > 1 ? 'word' : wNoun(chars[0])}`); return; }
   const H = W.hg[i], g = H.groups[k]; H.shown.add(k); W.hints++;
   hintPart(boxes[i], refs[i], g.ix, k);
   const where = chars.length > 1 && !pager() ? ` (box ${i + 1})` : '';
@@ -16166,7 +16208,7 @@ function readBox(box) {
   const st = box._strokes || [], k = inkKey(st);
   if (box._read?.key !== k || box._read.lang !== hwLang()) box._read = { key: k, lang: hwLang(), p: recognize(st, box._s).then(c => {
     // the reader's first guess, if it is another character, is checked against your drawing too (judgeChar): fetch its strokes now
-    if (c[0] && [...c[0]].length === 1 && HAN.test(c[0]) && window.HanziWriter) loadRef(c[0]).catch(() => {});
+    if (c[0] && [...c[0]].length === 1 && wOk(c[0]) && window.HanziWriter) loadRef(c[0]).catch(() => {});
     return c; }).catch(() => null) };
   return box._read.p;
 }
@@ -16207,10 +16249,10 @@ async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // r
   ]);
   const late = cands0 === LATE || ref0 === LATE, ref = ref0 === LATE ? null : ref0, cands = cands0 === LATE ? null : cands0;
   const shape = ref ? strokeCheck(strokes, ref, s) : null;
-  const rank = cands ? cands.indexOf(ch) : null;
+  const rank = cands ? wRank(cands, ch) : null;
   let ok = verdict(shape, rank);
   // The reader's first guess is another character: check your drawing against that one too.
-  const other = cands?.[0], isOther = other && other !== ch && [...other].length === 1 && HAN.test(other);
+  const other = cands?.[0], isOther = other && other !== ch && !wTwin(other, ch) && [...other].length === 1 && wOk(other);
   const oref0 = shape && isOther && (!ok || rank !== 0) ? await byTime(loadRef(other).catch(() => null), Math.max(until, Date.now() + 300)) : null;
   const oref = oref0 === LATE ? null : oref0, o = oref && strokeCheck(strokes, oref, s);
   // Look-alike guard: if your drawing fits that one better, it isn't green.
@@ -16222,6 +16264,16 @@ async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // r
     ? { ch: other, sure: o.ok } : null;
   return { shape, rank, cands: cands || [], ok, alt, late };
 }
+/* 0.4.27, kana in the boxes: the reader often gives the big kana for a small one (つ for っ), the kanji for its katakana
+   look-alike (口 for ロ, 二 for ニ) or a dash for ー. In one box alone they cannot be told apart, so they count as the same */
+const KTWIN = (() => { const m = new Map(), tie = (a, b) => { for (const x of a) m.set(x, (m.get(x) || x) + b); };
+  const small = 'ぁあぃいぅうぇえぉおっつゃやゅゆょよゎわゕかゖけァアィイゥウェエォオッツャヤュユョヨヮワヵカヶケ';
+  for (let i = 0; i < small.length; i += 2) { tie(small[i], small[i + 1]); tie(small[i + 1], small[i]); }
+  for (const g of ['ー一－—ｰ-|', 'ロ口', 'ニ二', 'エ工', 'カ力', 'タ夕', 'ト卜', 'ハ八', 'へヘ', 'べベ', 'ぺペ', 'りリ', 'もモ'])
+    for (const x of g) tie(x, g);
+  return m; })();
+const wTwin = (a, b) => a === b || !!KTWIN.get(b)?.includes(a);
+const wRank = (cands, ch) => KTWIN.has(ch) ? cands.findIndex(x => wTwin(x, ch)) : cands.indexOf(ch);
 function verdict(shape, rank) {
   if (!shape && rank === null) return null;                    // offline and no stroke data: the learner decides
   if (!shape) return rank === 0;
@@ -16248,7 +16300,7 @@ function judgeNote(chars) {
   const J = S.write.judge; if (!J) return '';
   if (J.ok === null) return 'Couldn’t check your writing (offline). Grade yourself.';
   if (J.ok) return '<span class="verdict ok">Correct ✓</span>';
-  const i = J.chars.findIndex(j => !j.ok), j = J.chars[i], ch = chars[i], where = chars.length > 1 ? `Box ${i + 1}` : 'Your kanji';
+  const i = J.chars.findIndex(j => !j.ok), j = J.chars[i], ch = chars[i], where = chars.length > 1 ? `Box ${i + 1}` : `Your ${wNoun(ch)}`;
   const sh = j.shape;
   const why = j.empty ? `${where} is empty`
     : sh && sh.badPart ? `${where}: the ${sh.badPart.pos === 'outside' ? 'outer frame' : sh.badPart.pos === 'inside' ? 'inner part' : sh.badPart.pos + ' part'}${sh.badPart.radical ? ' (radical)' : ''} is missing or wrong`
@@ -16458,7 +16510,7 @@ function gradeWrite(ok) {
   if (S.write?.les) return lesWriteGraded(ok);
   const W = S.write, d = curDeck(), id = W.order[W.i], c = cardById(d, id), first = !(id in W.results);
   if (!W.sounded) ok ? chime() : buzz();                              // graded by you (offline, or Show me): the sound now
-  if (first) { W.results[id] = ok; c.hist = [...(c.hist || []), ok ? 1 : 0].slice(-12); proveWord(c.hanzi, ok); xpAdd(ok ? 3 : 1, W); freeUse('write', Math.max(1, hanChars(c.hanzi).length)); }   // the score and the memory count first tries
+  if (first) { W.results[id] = ok; c.hist = [...(c.hist || []), ok ? 1 : 0].slice(-12); proveWord(c.hanzi, ok); xpAdd(ok ? 3 : 1, W); freeUse('write', Math.max(1, wList(c.hanzi).length)); }   // the score and the memory count first tries
   sbHit(W, ok);   // 3.45.27: the bar's run
   save(); noteDeck(d, c.id);
   W.tries[id] = (W.tries[id] || 0) + 1; W.last[id] = ok;
@@ -18789,7 +18841,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.26';
+const APP_VERSION = '0.4.27';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -18914,7 +18966,7 @@ function devSheet() {
       }, 300);
     };
     sh.querySelector('#devCover').onclick = go('cover', () => { back(); db.hotd.rev = false; }, () => toast(`${db.hotd.h} is under the foil again`));
-    sh.querySelector('#devNew').onclick = go('new', () => { hotdPick(true); }, () => toast('A new kanji is waiting'));
+    sh.querySelector('#devNew').onclick = go('new', () => { hotdPick(true); }, () => toast(`A new ${hdNoun(db.hotd)} is waiting`));
     sh.querySelector('#devOpen').onclick = go('open', back, () => hotdOpen());
     sh.querySelector('#devToss').onclick = go('toss', back, () => hdRotate(1));
   });
@@ -20047,7 +20099,7 @@ function obShow() {
         ${chars ? `<small class="ob-chars">You can read about ${chars.toLocaleString('en')} kanji</small>` : ''}</div>
       ${sigs.length > 1 ? `<div class="ob-sigs">${sigs.join('')}</div>` : ''}
       ${add}
-      <p class="ob-next">${lv > 1 || chars ? 'Kanji of the day and your new words start here.' : 'Perfect, everyone starts here. Kanji of the day and your new words start with the basics.'}</p>
+      <p class="ob-next">${lv > 1 || chars ? 'Word of the day and your new words start here.' : 'Perfect, everyone starts here. Word of the day and your new words start with the basics.'}</p>
       <div class="ob-dock"><button class="btn btn-seal" data-ob="next">Continue</button></div>`;
   }
   else if (step === 'goal') {
@@ -21368,7 +21420,7 @@ const A = {
   'roma-sw': () => { haptic(12); romaSet(!romaOn()); render(); },
   'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
   'write': () => {
-    if (!curDeck()?.cards.some(c => hanChars(c.hanzi).length)) { toast('No kanji to write in this deck yet'); return; }
+    if (!curDeck()?.cards.some(c => wList(c.hanzi).length)) { toast('Nothing to write in this deck yet'); return; }
     S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'tsay': t => { haptic(10); sayZh(t.dataset.h, t.dataset.p); t.classList.add('on'); clearTimeout(t._on); t._on = setTimeout(() => t.classList.remove('on'), 1600); },   // 3.45.288 the asked characters' speaker 'test-again': () => route(),   // 3.45.251
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
