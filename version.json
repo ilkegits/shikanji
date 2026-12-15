@@ -1,1 +1,1 @@
-{"version": "0.4.27", "notes": "Word of the day takes turns: a kanji, a word of kanji and kana (暑い), another word (コーヒー). Writing has a box for every kana too, in Free and Guided."}
+{"version": "0.4.28", "notes": "Writing has three modes, Free, Trace and Guided, behind one small button; Trace is where it starts, the welcome lesson traces the same way, and a thin red arrow shows each stroke in Guided."}

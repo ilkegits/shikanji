@@ -1370,9 +1370,35 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.106 (ilkem: "get rid of the free & guided one, or make it very small"): a small quiet switch at the top right */
 .screen > .w-mode{justify-content:flex-end;margin:0;position:relative;z-index:2}
 .screen > #wprompt{padding:6px 0 14px}   /* 3.45.107: the squares above take the room the padding had */
-.screen > .w-mode .seg{padding:1px;border-radius:7px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.screen > .w-mode .seg button{height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;color:var(--muted)}
-.screen > .w-mode .seg button.on{background:var(--fill);color:var(--ink-2);box-shadow:none;font-weight:600}
+/* 3.45.370 (ilkem picked G from HANZI-side mockups, "but ratio the check mark better"): one small button with the mode you are in;
+   tap it for a menu where each mode shows the character you are writing, drawn the way that mode shows it */
+.wm{position:relative}
+.wm-btn{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px 0 8px;border-radius:11px;background:var(--card);font:600 13.5px var(--ui);letter-spacing:-.01em;color:var(--ink);
+  box-shadow:0 0 0 .5px rgba(20,35,70,.1),0 1px 2px rgba(20,35,70,.06),0 6px 16px -8px rgba(20,35,70,.22);transition:transform .15s}
+.wm-btn:active{transform:scale(.96);transition:none}
+.wm-btn .wm-i{width:18px;height:18px;color:var(--ink-2)}
+.wm-chev{width:12px;height:12px;color:var(--muted);transition:transform .2s}
+.wm.open .wm-chev{transform:rotate(180deg)}
+.wm-i .wm-red,.wm-pv .wm-red{stroke:var(--seal)}
+.wm-i{overflow:visible}
+.wm-pop{position:absolute;right:0;top:40px;z-index:40;width:min(306px,calc(100vw - 32px));padding:6px;border-radius:20px;background:var(--card);transform-origin:top right;
+  box-shadow:0 0 0 .5px rgba(20,35,70,.12),0 24px 48px -18px rgba(20,35,70,.38),0 4px 12px -6px rgba(20,35,70,.12);animation:wmIn .18s cubic-bezier(.2,.8,.3,1)}
+.wm-pop[hidden]{display:none}
+@keyframes wmIn{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.wm-pop{animation:none}}
+.wm-row{display:flex;align-items:center;gap:13px;width:100%;padding:8px 10px 8px 8px;border-radius:14px;text-align:left;background:none;color:var(--ink)}
+.wm-row:active{background:var(--fill)}
+.wm-row.on{background:var(--seal-soft)}
+.wm-pv{flex:none;width:46px;height:46px}
+.wm-pv svg{display:block;width:100%;height:100%}
+.wm-row.on .wm-pv .fr{stroke:var(--seal);stroke-width:1.8}
+.wm-tx{display:block;min-width:0}
+.wm-tx b{display:block;font:700 16px/1.15 var(--ui);letter-spacing:-.015em}
+.wm-tx small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--ui);color:var(--muted)}
+.wm-tick{flex:none;width:22px;height:22px;margin-left:auto}
+.wm-tick circle{fill:var(--seal)}
+.screen > .w-mode.wm-up{z-index:40}
+.lw-mode.wm-up{position:relative;z-index:40}
 /* 3.45.111 (ilkem: "click, it goes 1 tianzige per page ... click again, as many as needed onto 1 page"): the layout switch beside Free / Guided */
 .screen > .w-mode{gap:6px;align-items:center}
 .w-ctl{display:flex;flex-direction:column;align-items:center;margin:8px 0 -8px;touch-action:pan-y}   /* 3.45.113: only the dots; the zoom button went into the tool row, so the boxes keep their room */
@@ -1432,6 +1458,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .w-gap.fill{border:0;width:auto;height:auto;color:var(--seal);font-style:normal}
 /* a hint: the next stroke drawn in faint red, in its writing direction, like a copybook */
 .tzg .hint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}
+.tzg .tr-faint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#E6E9EF}   /* 3.45.367: Trace's light character, under your pen */
+.tzg .tr-faint text{font:400 calc(var(--s,150px) * .74)/1 var(--hanzi)}
 .tzg .hint .hs{fill:none;stroke:color-mix(in srgb,var(--seal) 48%,transparent);stroke-width:150;stroke-linecap:round;stroke-linejoin:round;animation:hintDraw .8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes hintDraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.tzg .hint .hs{animation-duration:.01s}}
@@ -4599,11 +4627,12 @@ button.scene-tile:active svg{opacity:.92}
 .tl-show.nudge svg.i{color:#C9860B;fill:#FFD66B}
 @keyframes tlNudge{35%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
-/* 3.45.340: the red guide stroke on the trace page, where a stroke starts and which way it goes (tryGuide) */
-.tl-g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:opacity .25s}
-.tl-g1.hold,.tl-g1.off{opacity:0}
-.tl-g1 .g1-trail{fill:none;stroke:color-mix(in srgb,var(--seal) 50%,transparent);stroke-linecap:round;stroke-linejoin:round}
-.tl-g1 .g1-head{fill:none;stroke:var(--seal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+/* 3.45.365: the thin dashed red arrow along the stroke you are on, wherever you trace (strokeArrow) */
+.sk-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+/* 3.45.366 (ilkem: "i dont like the dot ... make the pointy arrow smaller ... a bit rounder too, on the cutesy"): no start dot, a smaller
+   arrowhead, and round ends on every dash and on the arrowhead */
+.sk-arrow path{fill:none;stroke:var(--seal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-arrow .sk-line{stroke-dasharray:6 5.5}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -5240,7 +5269,7 @@ function seed() {
   const now = Date.now();
   const mk = rows => rows.map(([en, hanzi, pinyin]) => ({ id: uid(), en, hanzi, pinyin, created: now, hist: [] }));
   return {
-    prefs: { englishFirst: true, writeMode: 'free', outline: true, outlineDefault: 1 },
+    prefs: { englishFirst: true, writeMode: 'trace', outline: true, outlineDefault: 1, wmTrace: 1 },
     decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, seed: true, cards: mk([
       ['Japan', '日本', 'にほん'], ['person', '人', 'ひと'], ['to eat', '食べる', 'たべる'], ['water', '水', 'みず'],
       ['mountain', '山', 'やま'], ['friend', '友達', 'ともだち'], ['teacher', '先生', 'せんせい'], ['today', '今日', 'きょう'],
@@ -5252,7 +5281,10 @@ let cloudHook = null, cloudLock = false;   // v4.47: the account (CLOUD, near th
 function save() { if (cloudLock) return; let s; try { s = JSON.stringify(db); localStorage.setItem(KEY, s); } catch (e) {} if (s && cloudHook) cloudHook(s); }
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();   // first time ShiHanzi opens on this phone: show the onboarding
 let db = load();
-db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs);
+db.prefs = Object.assign({ englishFirst: true, writeMode: 'trace', outline: true }, db.prefs);
+// 3.45.372 (ilkem: "it automatically should be on trace mode. but if the user switches, then last used"): once, everyone not on Guided
+// starts in Trace (Free was only the old default); from then on the mode you pick is kept, as before
+if (!db.prefs.wmTrace) { if (db.prefs.writeMode !== 'guided') db.prefs.writeMode = 'trace'; db.prefs.wmTrace = 1; }
 if (!db.prefs.outlineDefault) { db.prefs.outline = true; db.prefs.outlineDefault = 1; }   // 3.45.202 (ilkem: "when im on guided ... the hanzi should appear very lightly opaque alr so i trace em"): Guided starts with the faint character on, once for everyone; the Outline button still turns it off
 db.prefs.writeN ??= 10;   // word bank writing: how many at a time (0 = all)
 if (!db.prefs.enDefault) { db.prefs.englishFirst = true; db.prefs.enDefault = 1; }   // v1.86: Flip cards start on English for everyone, once; the switch still works after that
@@ -8938,9 +8970,10 @@ function lesWriteMount() {   // start the stroke-by-stroke writing box (HanziWri
     highlightOnComplete: true, highlightCompleteColor: css('--jade'), strokeAnimationSpeed: 2.2, delayBetweenStrokes: 70,   // "Show me how" plays quickly
     charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
   E.writer = W;
+  const A = trace ? strokeArrow(box, zhIn(Q.ch, Q.w.h), s) : null;   // 3.45.365: the red arrow on the stroke to trace
   E.wq = () => W.quiz({ onMistake: () => { miss++; },
-    onCorrectStroke: d => { if (d.strokesRemaining) cap.textContent = `Stroke ${d.strokeNum + 1} of ${N || d.strokeNum + 1 + d.strokesRemaining} ✓`; },
-    onComplete: () => lesWriteDone(Q, miss) });
+    onCorrectStroke: d => { A?.show(d.strokeNum + 1); if (d.strokesRemaining) cap.textContent = `Stroke ${d.strokeNum + 1} of ${N || d.strokeNum + 1 + d.strokesRemaining} ✓`; },
+    onComplete: () => { A?.done(); lesWriteDone(Q, miss); } });
   loadRef(zhIn(Q.ch, Q.w.h)).then(ref => { N = ref.strokes.length; if (E.writer === W && E.ans == null && !trace) cap.textContent = `${plural(N, 'stroke')}. A hint shows after 3 slips.`; }, off);
   E.wq();
 }
@@ -12581,9 +12614,10 @@ function hdxTrace(el, H) {
   if (!window.HanziWriter) { cap.textContent = 'Writing needs the internet. Try again when you are online.'; again.hidden = true;
     q.innerHTML = `<span class="ans-fallback" style="--s:${S3}px">${esc(H.h)}</span>`; return; }
   const cs = [...H.h], two = cs.length > 1, of = i => two ? `${cs[i]} (${i + 1} of ${cs.length}): ` : '';
-  let writer = null, round = 0, miss = 0;
+  let writer = null, round = 0, miss = 0, arrow = null;
   const start = (ci = 0) => {
     writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
+    arrow?.done(); arrow = strokeArrow(box, zhT(cs[ci]), S3);   // ShiHanzi 3.45.365: the red arrow on the stroke to trace
     const me = round; cap.textContent = two ? `${of(ci)}trace it stroke by stroke` : `Trace the light ${hdNoun(H)}, stroke by stroke`;
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
       showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
@@ -12592,8 +12626,8 @@ function hdxTrace(el, H) {
     writer.quiz({
       leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) miss++; },
-      onCorrectStroke: d => { cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
-      onComplete: () => {
+      onCorrectStroke: d => { arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
+      onComplete: () => { arrow.done();
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
         LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round });
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
@@ -15322,8 +15356,67 @@ function WriteView(d) {
     ${writeBody(c)}
     <div class="dock" id="wdock">${writeDock()}</div></div>`;
 }
-const writeSeg = () => { const guided = db.prefs.writeMode === 'guided';
-  return `<div class="seg"><button data-act="wmode" data-m="free" class="${guided ? '' : 'on'}">Free</button><button data-act="wmode" data-m="guided" class="${guided ? 'on' : ''}">Guided</button></div>`; };
+/* 3.45.367 (ilkem: "we're gonna have three natures. Free stays as free ... the second guided is gonna be as it was before ... just the
+   opaque Hanzi, but when you write on it ... it's gonna take the shape of your finger ... as it is in free"; picked "Check button, like Free"):
+   Trace is Free with the character in light grey under your pen. Same pen, Hint, Undo, Clear and Check; no arrow. Everything that
+   asks "is it Guided?" treats Trace as Free */
+const WM = [['free', 'Free', 'From memory'], ['trace', 'Trace', 'Write over the light character'], ['guided', 'Guided', 'An arrow shows each stroke']];
+const wmNow = () => WM.find(m => m[0] === db.prefs.writeMode) || WM[0];
+/* 3.45.371 (ilkem: "i dont like the icons of it"; picked C, thin pen icons like the app's other icons, and G1 for Guided): Free is a pen,
+   Trace a pen on a dotted line, Guided a pen on a red dotted line that ends in an arrow */
+const wmLn = p => `<svg class="wm-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const WM_PEN = '<path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/>', WM_PEN_UP = `<g transform="translate(1.2 -1.6) scale(.86)">${WM_PEN}</g>`;
+const WM_I = {
+  free: wmLn(WM_PEN),
+  trace: wmLn(WM_PEN_UP + '<path d="M3 21.2h18" stroke-dasharray=".1 3.2"/>'),
+  guided: wmLn(WM_PEN_UP + '<g class="wm-red"><path d="M3 21.2h15.4" stroke-dasharray=".1 3.2"/><path d="M17.6 18.9 20.4 21.2 17.6 23.5" stroke-width="1.6"/></g>'),
+};
+const WM_CHEV = '<svg class="wm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6 9 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// the tick: one stroke, 40% of the circle's width, its middle on the circle's middle (ilkem: "ratio the check mark better")
+const WM_TICK = '<svg class="wm-tick" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.6 11.3 9.6 14.2 15.4 8.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const writeSeg = () => { const [k, t] = wmNow();
+  return `<div class="wm"><button class="wm-btn" data-act="wmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Writing mode: ${t}">${WM_I[k]}${t}${WM_CHEV}</button>
+    <div class="wm-pop" role="menu" hidden>${WM.map(([m, tt, d]) => `<button class="wm-row${m === k ? ' on' : ''}" role="menuitemradio" aria-checked="${m === k}" data-act="wmode" data-m="${m}"><i class="wm-pv" data-m="${m}"></i><span class="wm-tx"><b>${tt}</b><small>${d}</small></span>${m === k ? WM_TICK : ''}</button>`).join('')}</div></div>`; };
+const wmChar = () => { try { const W = S.write, c = W.les ? S.les.wd.cards[0] : cardById(curDeck(), W.order[W.i]), cs = wChars(c); return cs[Math.min(W.pg || 0, cs.length - 1)] || '字'; } catch (_) { return '字'; } };
+function wmPrev(m, ref, ch, s = 46) {   // the menu's little box: the character in that mode (Free empty; Trace light with your own line on it; Guided with the arrow)
+  const p = Math.round(s * .09), k = (s - 2 * p) / 1024, px = ([x, y]) => [+(p + x * k).toFixed(1), +(p + (900 - y) * k).toFixed(1)];
+  const out = `<rect class="fr" x=".75" y=".75" width="${s - 1.5}" height="${s - 1.5}" rx="${Math.round(s * .14)}" fill="#FFFFFF" stroke="rgba(39,64,139,.38)" stroke-width="1.2"/>`
+    + `<path d="M${s / 2} 0V${s}M0 ${s / 2}H${s}" stroke="rgba(39,64,139,.32)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  let inner = '';
+  if (m !== 'free' && !ref) inner = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#E6E9EF" style="font:400 ${Math.round(s * .74)}px var(--hanzi)">${esc(ch)}</text>`;
+  else if (m !== 'free') {
+    const n = ref.strokes.length, at = Math.min(2, n - 1), g = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">`;
+    if (m === 'trace') inner = g + ref.strokes.map(d => `<path d="${d}" fill="#E6E9EF"/>`).join('') + '</g>'
+      + ref.medians.slice(0, at).map(q => `<path d="M${q.map(px).map(v => v.join(' ')).join('L')}" fill="none" stroke="#171B24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    else {
+      const q = ref.medians[at].map(px), e = q[q.length - 1], b = q[Math.max(0, q.length - 2)], a = Math.atan2(e[1] - b[1], e[0] - b[0]), h = 3.6;
+      const w = t => `${(e[0] - h * Math.cos(a + t)).toFixed(1)} ${(e[1] - h * Math.sin(a + t)).toFixed(1)}`;
+      inner = g + ref.strokes.map((d, i) => `<path d="${d}" fill="${i < at ? '#171B24' : '#E6E9EF'}"/>`).join('') + '</g>'
+        + `<g class="wm-red" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M${q.map(v => v.join(' ')).join('L')}" stroke-dasharray="2.6 2.4"/><path d="M${w(-.6)}L${e[0]} ${e[1]}L${w(.6)}"/></g>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${s} ${s}" aria-hidden="true">${out}${inner}</svg>`;
+}
+function wmOpen(btn, open) {   // the mode menu opens under its button; a tap anywhere else or Escape closes it
+  const wm = btn.closest('.wm'), pop = wm.querySelector('.wm-pop'); open ??= pop.hidden;
+  removeEventListener('pointerdown', wmOpen.out, true); removeEventListener('keydown', wmOpen.key, true);
+  pop.hidden = !open; wm.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); wm.parentElement?.classList.toggle('wm-up', open);
+  if (!open) return;
+  const ch = wmChar(), fill = ref => pop.querySelectorAll('.wm-pv').forEach(i => { i.innerHTML = wmPrev(i.dataset.m, ref, ch); });
+  fill(null); if (window.HanziWriter) loadRef(ch).then(r => { if (!pop.hidden) fill(r); }, () => {});
+  wmOpen.out = e => { if (!wm.isConnected || !wm.contains(e.target)) wmOpen(btn, false); };
+  wmOpen.key = e => { if (e.key === 'Escape') { e.stopPropagation(); wmOpen(btn, false); btn.focus(); } };
+  addEventListener('pointerdown', wmOpen.out, true); addEventListener('keydown', wmOpen.key, true);
+  LOG.add('write-mode-menu', { now: db.prefs.writeMode });
+}
+function traceFaint(box, ch, s) {   // Trace: the character in light grey, placed the way HanziWriter places it, under the pen's canvas
+  box.querySelector(':scope > .tr-faint')?.remove();
+  box.querySelector('canvas').insertAdjacentHTML('beforebegin', `<svg class="tr-faint" viewBox="0 0 ${s} ${s}" aria-hidden="true"></svg>`);
+  const svg = box.querySelector(':scope > .tr-faint'), p = Math.round(s * .09), k = (s - 2 * p) / 1024;
+  const glyph = () => { svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${esc(ch)}</text>`; };   // offline: the font's own character
+  if (!window.HanziWriter) return glyph();
+  loadRef(ch).then(r => { if (svg.isConnected) svg.innerHTML = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">${r.strokes.map(d => `<path d="${d}"/>`).join('')}</g>`; }, glyph);
+}
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
 const zoomBtn = (cls = 'w-zoom') => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
   return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
@@ -15539,7 +15632,8 @@ function mountWrite() {
     grid.classList.add('pg'); gridAt(grid, s + 20); boxes.forEach(b => b._s = s); pgGo(S.write.pg || 0, false); }
   else gridAt(grid, s);
   if (db.prefs.writeMode === 'guided') initGuided(boxes, chars, s);
-  else { boxes.forEach(b => initFreeBox(b, s)); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
+  else { boxes.forEach(b => { b._thick = true; initFreeBox(b, s); }); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
+  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => traceFaint(b, chars[i], s));   // never in a lesson's from-memory writing
   pgDots();
 }
 /* All on one page: the number of columns that gives the biggest boxes; a wider row wins when its boxes are nearly as big,
@@ -15732,9 +15826,14 @@ function initFreeBox(box, s) {
    points, nothing shortened or added at the end; 3.45.177's calmer pen was taken out in 3.45.188), and it is 2.4-3.6px wide (s / 32)
    again (3.45.172-187 were 4.5px, then 4px). Fast ink is drawn thinner, as before. Phone logs: cutting the quick jump at the end
    made strokes fall short (北's rising stroke stopped before the upright, 西's bottom line didn't close), so the ends stay as reported.
-   Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same. */
+   Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same.
+   3.45.369: Free and Trace now draw with the thicker tracing pen instead (boxPenW); penW stays for the Dictionary pad and Guided. */
 const penW = s => Math.max(2.5, Math.min(3.8, s / 30));   // 3.45.238: one width for the whole line, 2.5-3.8px by box size
-function redraw(box) { inkPaint(box, box._ctx, box._strokes, penW(box._s), css('--ink'), box._s); }
+/* 3.45.368 (ilkem: "the brush is too thin on the trace mode"): Trace writes with the lessons' tracing pen (LES_INK, about 9px on a
+   300px box), so your line fills the light character. 3.45.369 (ilkem: "can u also put the same brush ... on free mode"): Free and
+   the welcome lesson's write-from-memory pad (made to match Free) use it too. Other pads (the Dictionary's) keep penW */
+const boxPenW = box => box._thick ? LES_INK * (box._s - 2 * Math.round(box._s * .09)) / 1024 : penW(box._s);
+function redraw(box) { inkPaint(box, box._ctx, box._strokes, boxPenW(box), css('--ink'), box._s); }
 /* 3.45.237: every move of the finger used to draw every stroke on the pad again, so the line fell further behind the finger the
    fuller a character got (16 strokes, CPU slowed 6x: 4.2ms a move). Now the finished strokes are kept as a picture (host._bk, a
    canvas of the same size), and while a stroke grows only the patch around that stroke is wiped, filled from the picture and
@@ -16345,7 +16444,7 @@ function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
   const U = box._strokes.filter(st => st.length).map(st => alongLine(penLine(st, s), n));   // starts from the line you saw
-  const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
+  const w0 = boxPenW(box), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
   U.forEach((u, i) => R.forEach((r, j) => { const ur = [...u].reverse(), f = gap(u, r), b = gap(ur, r); pairs.push({ i, j, c: Math.min(f, b), u: b < f ? ur : u }); }));
@@ -16472,23 +16571,25 @@ function initGuided(boxes, chars, s) {
     showCharacter: false, showOutline: true,   // 3.45.205: the trace is always there, no Outline button
     // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
     // 3.45.232 (ilkem: "make it even more opaque" = more see-through): the trace is lighter, #C2B092 to #DDD3C1; 3.45.233 ("even more opaque") #E8E1D4
-    strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
+    strokeColor: css('--ink'), outlineColor: '#E6E9EF', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
   boxes.forEach((b, j) => b.classList.toggle('dim', j > 0));
+  W.gChars = chars; W.gS = s;
   startQuiz(0);
 }
 function startQuiz(i) {
   const W = S.write, boxes = $$('#grid .tzg');
   W.active = i; (W.gNext ||= [])[i] = 0; pgGo(i);
   boxes.forEach((b, j) => b.classList.toggle('dim', j !== i && !b.classList.contains('done-ok')));
+  W.arrow?.done(); W.arrow = W.gChars && strokeArrow(boxes[i], W.gChars[i], W.gS);   // 3.45.365: the red arrow on the stroke to trace
   W.writers[i].quiz({
     onMistake: () => { W.mistakes++; LOG.add('write-miss', { box: i + 1 }); $('#note').textContent = `${plural(W.mistakes, 'mistake')} so far`; },
-    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1;   // the stroke a Hint shows next; a hinted part you finished fades
+    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1; if (W.active === i) W.arrow?.show(d.strokeNum + 1);   // the stroke a Hint shows next; a hinted part you finished fades
       const H = W.hg[i]; if (H) for (const q of H.shown) if (!H.done.has(q) && H.groups[q].ix.every(s => s <= d.strokeNum)) { H.done.add(q); hintGone(boxes[i], q); } },
     onComplete: () => {
-      boxes[i].classList.add('done-ok'); boxes[i].classList.remove('dim'); pgDots();
+      W.arrow?.done(); boxes[i].classList.add('done-ok'); boxes[i].classList.remove('dim'); pgDots();
       if (i + 1 < W.writers.length) setTimeout(() => S.write === W && startQuiz(i + 1), 380);
       else finishGuided();
     },
@@ -16496,7 +16597,7 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots();
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done();
   if (!gaveUp) { W.sounded = true; chime(); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
@@ -18841,7 +18942,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.27';
+const APP_VERSION = '0.4.28';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19658,7 +19759,7 @@ function bindSettings(sh, dr) {
   };
   if (sh.querySelector('#sImp')) sh.querySelector('#sImp').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
+    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'trace', outline: true, wmTrace: 1 }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
     catch (_) { toast('That file isn’t a ShiKanji backup'); }
   };
 }
@@ -20229,12 +20330,15 @@ function tryPage(el) {
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
-    body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
+    // ShiHanzi 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
+    // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
+    body.innerHTML = say('happy', `Trace <b>${esc(hz)}</b>: write over the light ${[...hz].length === 1 && HAN.test(hz) ? 'kanji' : 'word'}.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(PYR(w.h, w.p))}</span></div>
-      <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
-      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the red stroke with your finger.'}</p>`;
-    dock.innerHTML = next();
-    tryWrite(el, hz, s, memory); };
+      <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
+      <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+      <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
+    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
+    tryFree(el, hz, s, true); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -20246,81 +20350,55 @@ function tryPage(el) {
     dock.innerHTML = next(); }
   else if (step === 'bank') tryBank(el);
 }
-function tryWrite(el, hz, s, memory) {
-  const O = S.ob, T = O.les, boxEl = el.querySelector('#tlBox'), host = boxEl.querySelector('.quiz');
-  const done = () => { boxEl.classList.add('judged-ok'); T.ready = true; tryRight(el, memory ? 'Correct! From memory, too.' : 'Nice strokes.'); };
-  if (!window.HanziWriter) { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); return; }
-  let misses = 0;
-  const say = txt => { const h = el.querySelector('#tlHint'); if (h && !T.ready) h.textContent = txt; };
-  const g = memory ? null : tryGuide(boxEl, hz, s);
-  const w = T.writer = HanziWriter.create(host, hz, writerOpts(s, {
-    showCharacter: false, showOutline: !memory, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : false, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // tracing: the red guide stroke (tryGuide) is the hint
-    charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
-    onLoadCharDataError: () => { g?.done(); host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
-  }));
-  w.quiz({
-    onMistake: d => { misses++; haptic(40);
-      if (g) { g.show(d?.strokeNum ?? 0); say('Not quite. Follow the red stroke.'); }
-      else if (memory && misses === 2) say('The red stroke shows where to go next.'); },
-    onCorrectStroke: d => { haptic(10);
-      if (g && d?.strokesRemaining > 0) { g.later(d.strokeNum + 1); say('Now follow the grey strokes, in order.'); } },
-    onComplete: () => { g?.done(); LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
-  });
-}
-/* The red guide stroke on the trace page: a stroke draws itself in red, ending in an arrowhead, over and over.
-   3.45.340 (ilkem: "the first stroke give an indicator, so the user knows what to do"): the first stroke shows from the start.
-   3.45.341 (ilkem: "get rid of the 1, and instead just have the stroke"): no numbered dot and no fingertip riding along it.
-   3.45.345 (ilkem: "there should always be a stroke indicator if the user takes a lil too long, or does a wrong stroke, to show which
-   would have been the correct one"): every stroke has one. It shows at once after a wrong stroke, and GUIDE_WAIT after the last right
-   stroke if you haven't started the next. It steps aside while your finger is down and goes as soon as a stroke is right.
-   Placed the way HanziWriter places the character (writerOpts' padding, the 1024 box, y flipped at 900) */
-const GUIDE_WAIT = 3000;
-function tryGuide(box, hz, s) {
-  let ref = null, want = -1, timer = 0;
-  const G = { on: true, el: null };
-  const off = () => { const e = G.el; G.el = null; if (e) { e.classList.add('off'); setTimeout(() => e.remove(), 300); } };
-  const press = () => { clearTimeout(timer); G.el?.classList.add('hold'); };
-  const lift = () => { if (!G.on) return; if (G.el) G.el.classList.remove('hold'); else if (want >= 0) G.later(want); };   // a touch too short to count: the wait starts again
-  const draw = k => {
-    const pp = Math.round(s * .09), kk = (s - 2 * pp) / 1024, P = ref.medians[k].map(([x, y]) => [pp + x * kk, pp + (900 - y) * kk]);
-    const len = P.reduce((a, q, j) => j ? a + Math.hypot(q[0] - P[j - 1][0], q[1] - P[j - 1][1]) : 0, 0), d = 'M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L');
-    const [ex, ey] = P[P.length - 1]; let j = P.length - 2; while (j > 0 && Math.hypot(ex - P[j][0], ey - P[j][1]) < 14) j--;
-    const a = Math.atan2(ey - P[Math.max(0, j)][1], ex - P[Math.max(0, j)][0]), r = s * .06, hx = ex + s * .05 * Math.cos(a), hy = ey + s * .05 * Math.sin(a), at = t => `${(hx + r * Math.cos(a + t)).toFixed(1)} ${(hy + r * Math.sin(a + t)).toFixed(1)}`;
-    const still = stillMotion(), D = 'dur="2.6s" repeatCount="indefinite"', sp = 'calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1;0 0 1 1"', kt = 'keyTimes="0;.5;.82;1"';
-    const fade = `<animate attributeName="opacity" values="1;1;1;0" ${kt} ${D}/>`;
-    const tmp = document.createElement('div');   // a new picture each time, so the stroke starts drawing from its beginning
-    tmp.innerHTML = `<svg class="tl-g1 off" viewBox="0 0 ${s} ${s}" aria-hidden="true">
-      <path class="g1-trail" d="${d}" stroke-width="${(s * .05).toFixed(1)}"${still ? '/>' : ` stroke-dasharray="${len + 1} ${len + 1}"><animate attributeName="stroke-dashoffset" values="${len + 1};0;0;0" ${kt} ${sp} ${D}/>${fade}</path>`}
-      <path class="g1-head" d="M${at(Math.PI - .6)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${at(Math.PI + .6)}"${still ? '/>' : `><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.5;.82;1" ${D}/></path>`}
-    </svg>`;
-    const e = tmp.firstElementChild; e.dataset.k = k; box.appendChild(e); e.getBoundingClientRect(); e.classList.remove('off'); return e;
+/* 3.45.365 (ilkem: "a lined arrow, very thin in red showing where to stroke ... always based on stroke order step by step ...
+   dotted arrow line go through the stroke"; from HANZI-side mockups ilkem picked the dashes, "slightly thicker and longer", with no
+   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from where the
+   pen starts to an open arrowhead where it lifts (3.45.366: no start dot, smaller head, round ends). A right stroke moves it to the next stroke. It replaces the onboarding's
+   red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
+   (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
+const skSmooth = P => {   // a smooth line through the stroke's centre points
+  if (P.length < 3) return 'M' + P.map(q => q.join(' ')).join('L');
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    d += `C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+};
+function strokeArrow(box, hz, s) {
+  box.querySelector(':scope > .sk-arrow')?.remove();
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'sk-arrow'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
+  box.appendChild(svg);
+  const A = { k: 0, on: true, ref: null };
+  const draw = () => {
+    svg.innerHTML = '';
+    const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
+    const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
+    const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
+    for (let t = t0; t <= L - head * .4; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
+    const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
+    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`;
+    svg.innerHTML = (pts.length > 1 ? `<path class="sk-line" d="M${pts.join('L')}"/>` : '')
+      + `<path class="sk-head" d="M${wing(-.6)}L${f(e.x)} ${f(e.y)}L${wing(.6)}"/>`;
   };
-  G.show = k => {   // the guide for stroke k, now (once the character's strokes have loaded)
-    clearTimeout(timer); if (!G.on) return; if (!box.isConnected) return G.done();
-    want = k; if (!ref || !ref.medians[k]) return;
-    if (G.el && +G.el.dataset.k === k) { G.el.classList.remove('hold'); return; }
-    off(); G.el = draw(k);
-  };
-  G.later = (k, ms = GUIDE_WAIT) => { clearTimeout(timer); off(); want = k; if (G.on) timer = setTimeout(() => G.show(k), ms); };
-  G.done = () => { if (!G.on) return; G.on = false; clearTimeout(timer); off();
-    box.removeEventListener('pointerdown', press); removeEventListener('pointerup', lift); removeEventListener('pointercancel', lift); };
-  if (!window.HanziWriter) { G.on = false; return G; }
-  box.addEventListener('pointerdown', press); addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-  loadRef(hz).then(r => { ref = r; if (G.on && want >= 0 && !timer) G.show(want); }).catch(() => {});
-  G.show(0);   // the first stroke shows from the start
-  return G;
+  A.show = k => { A.k = k; draw(); };
+  A.done = () => { A.on = false; svg.remove(); };
+  if (window.HanziWriter) loadRef(hz).then(r => { A.ref = r; draw(); }).catch(() => {});
+  return A;
 }
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
   const b = el.querySelector('[data-tl="show"]'); if (!b || b.style.visibility === 'hidden' || b.classList.contains('nudge')) return !!b;
   b.classList.add('nudge'); haptic(18); return true;
 }
-function tryFree(el, hz, s) {   // a free pad, the same pen as Write (penW, inkPaint): your strokes as you draw them
+function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Write (boxPenW, inkPaint): your strokes as you draw them; trace: the light character under it
   const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
-  box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
-  const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
+  box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = []; box._thick = true;
+  const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: trace, trace, busy: false };   // shown: no Show me nudges
+  if (trace) traceFaint(box, hz, s);
   setTimeout(() => { if (T.free === F && el.isConnected && !box._strokes.length && !F.shown && !T.ready && tryNudge(el)) {
     const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Can’t remember it? Tap Show me.'; } }, NUDGE_WAIT);
   F.tools = () => { const has = box._strokes.length > 0, c = el.querySelector('[data-tl="check"]');
@@ -20344,7 +20422,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   let j = null; try { j = await judgeChar(F.hz, F.box._strokes, F.s, null, Date.now() + READ.wait); } catch (_) {}
   if (!el.isConnected || S.ob?.les !== T) return;
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
-  LOG.add('onboarding-try-free', { hz: F.hz, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
+  LOG.add('onboarding-try-free', { hz: F.hz, trace: F.trace || undefined, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
   if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
     F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
     const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
@@ -20352,6 +20430,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
   btn?.remove(); el.querySelector('.tl-tools')?.classList.add('gone');
+  F.box.querySelector(':scope > .tr-faint')?.remove();   // the trace page's light character gives way to the jade one
   F.host.innerHTML = '';
   if (window.HanziWriter) HanziWriter.create(F.host, F.hz, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'), charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.hz)}</span>`; } }));
@@ -21460,11 +21539,13 @@ const A = {
     const st = S.study, d = curDeck();   // the card's sides depend on the mode, so draw it again, question side up
     $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d); st.angle = startAngle(); setAngle(false); showGrades(false);
   },
-  'wmode': t => { if (db.prefs.writeMode === t.dataset.m) return; db.prefs.writeMode = t.dataset.m; save(); resetCardState();
+  'wmenu': t => wmOpen(t),
+  'wmode': t => { const b = t.closest('.wm')?.querySelector('.wm-btn'); if (b) wmOpen(b, false);   // the menu closes either way
+    if (db.prefs.writeMode === t.dataset.m) return; db.prefs.writeMode = t.dataset.m; save(); resetCardState();
     const W = S.write, dock = $('#wdock');
     if (S.view !== 'write' || !dock || !W || W.done) return render();
     // 3.45.110 (ilkem: "there is reload lag when u switch between free and guided"): only the writing part is drawn again
-    $$('.w-mode .seg button').forEach(b => b.classList.toggle('on', b.dataset.m === t.dataset.m));
+    $$('.w-mode, .lw-mode').forEach(n => { n.innerHTML = writeSeg(); });   // the button now names the new mode
     $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i]))); dock.innerHTML = writeDock();
     mountWrite(); },
@@ -21536,7 +21617,7 @@ const PLUS_GATE = {
 /* 3.45.98: the flashcard buttons buzz (ms). In a flip round every button does; these also do outside one. */
 const TAP_BUZZ = { sgrade: 24, 'open-deck': 14, home: 14, study: 18, write: 18, 'learn-study': 18, 'learn-write': 18, 'today-start': 18, 'review-start': 18,
   'flip-front': 16, 'back-deck': 14, 'study-done': 18, 'study-again': 18, check: 18, grade: 24, undo: 14, clear: 14, skip: 14, giveup: 14,
-  whint: 14, 'py-hint': 14, outline: 14, wmode: 14, wlay: 14, wpg: 12, 'retry-missed': 18, 'write-again': 18, 'write-next': 18 };
+  whint: 14, 'py-hint': 14, outline: 14, wmenu: 12, wmode: 14, wlay: 14, wpg: 12, 'retry-missed': 18, 'write-again': 18, 'write-next': 18 };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const act = t.dataset.act, ms = TAP_BUZZ[act] || (S.view === 'study' && A[act] ? 16 : 0);
