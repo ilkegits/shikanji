@@ -18571,7 +18571,7 @@ function libAddDeck() {
    and meaning, squeezed (deflate) and written in link-safe letters. Nothing is stored online, and the part after # never
    reaches a server. deck.html shows the deck to anyone; its Add button opens this app with #get=<code>. In the app,
    + > Add a shared deck takes a pasted link (the phone apps can't be opened by a link yet) */
-const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = SC_URL + 'deck.html#';
+const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = 'https://shihanzi.vercel.app/deck/kanji/#';   // 0.4.25: on the website (was SC_URL + 'deck.html#', which now forwards there)
 /* ShiHanzi 3.45.359 (ilkem: a ShiHanzi deck could be added in ShiKanji, "that should not be the case"): a deck link
    only works in the app it came from. Which app: the link's address (/moka2/, /shikanji/, /shihangul/), else the app
    name packed in with the deck (since 3.45.359), else the cards themselves (Hangul = ShiHangul, kana = ShiKanji) */
@@ -18789,7 +18789,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.24';
+const APP_VERSION = '0.4.25';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
