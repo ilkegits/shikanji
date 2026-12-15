@@ -1417,6 +1417,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .w-sb{width:52px;height:52px;padding:0;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--ink);transition:transform .15s}
 .w-sb svg.i{width:23px;height:23px;stroke-width:2}
 .w-sb:active{transform:scale(.9)}
+/* 3.45.375 (ilkem: "the zoom out button let it be there no matter if its a multiple character word or not. if it isnt, then it should be greyed out") */
+.w-sb:disabled{opacity:.35;transform:none}
 .w-shut{width:84px;height:84px;padding:0;border-radius:50%;border:4px solid var(--jade);display:grid;place-items:center;background:var(--paper);transition:opacity .25s,transform .15s}
 .w-shut i{width:66px;height:66px;border-radius:50%;background:var(--jade);display:grid;place-items:center;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,40,30,.3)}
 .w-shut svg.i{width:32px;height:32px;stroke-width:2.5}
@@ -15421,8 +15423,8 @@ function traceFaint(box, ch, s) {   // Trace: the character in light grey, place
   loadRef(ch).then(r => { if (svg.isConnected) svg.innerHTML = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">${r.strokes.map(d => `<path d="${d}"/>`).join('')}</g>`; }, glyph);
 }
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
-const zoomBtn = (cls = 'w-zoom') => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
-  return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
+const zoomBtn = (cls = 'w-zoom', off = false) => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
+  return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}"${off ? ' disabled' : ''}>${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
 function writeBody(c) {   // the prompt, the writing boxes, the note and the tools: the word bank's writing screen, also used inside lessons
   const chars = wChars(c), guided = db.prefs.writeMode === 'guided';
   /* ShiKanji 0.4.27: every kanji and kana is written (wChars). A sign that is not (〜, ・) is printed in the row above the
@@ -15515,7 +15517,7 @@ function writeDock() {
   if (!guided && !W.revealed && !W.checking && !W.guidedDone) return `<div class="w-shrow">
     <button class="w-sb" data-act="whint" id="whint" aria-label="Hint">${I.bulb}</button><button class="w-sb" data-act="undo" aria-label="Undo">${I.undo}</button>
     <button class="w-shut w-check${onLast ? '' : ' wait'}" data-act="check" aria-label="Check"><i>${I.check}</i></button>
-    <button class="w-sb" data-act="clear" aria-label="Clear">${I.trash}</button>${n > 1 ? zoomBtn('w-sb') : '<span></span>'}</div>`;
+    <button class="w-sb" data-act="clear" aria-label="Clear">${I.trash}</button>${zoomBtn('w-sb', n < 2)}</div>`;
   if (W.revealed && W.checking) return `<button class="btn btn-seal wide" disabled><span class="spin"></span>Checking…</button>`;
   if (W.revealed && W.judge && W.judge.ok !== null)
     // 3.45.118 (ilkem): "I was right" only on a phone with the GitHub log connected, so ilkem's overrides get tracked;
@@ -15533,7 +15535,7 @@ function writeDock() {
     return `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Missed it</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Got it</button></div>`;
   // Guided: Free's row with only Hint (where Free's Hint is) and Zoom (where Free's Zoom is); the row keeps the Check button's height,
   // so the box and buttons sit where they do in Free and one box comes out the same size
-  return `<div class="w-shrow g"><button class="w-sb" data-act="whint" id="whint" aria-label="Hint">${I.bulb}</button><span></span><span></span><span></span>${n > 1 ? zoomBtn('w-sb') : '<span></span>'}</div>`;
+  return `<div class="w-shrow g"><button class="w-sb" data-act="whint" id="whint" aria-label="Hint">${I.bulb}</button><span></span><span></span><span></span>${zoomBtn('w-sb', n < 2)}</div>`;
 }
 /* Boxes never shrink below a comfortable writing size: 3–4 characters wrap into two rows (2 + 1, 2 + 2),
    each as big as a two-character word, and the size also fits the screen height so nothing scrolls. */
@@ -18945,7 +18947,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.31';
+const APP_VERSION = '0.4.32';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
