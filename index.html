@@ -5061,7 +5061,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .tqs-say.kc-hear{padding:16px 24px 16px 22px}
 .kc-hear .tq-spk{width:46px;height:46px;color:var(--kc,var(--seal))}
 .tqs-say.kc-said b{font:700 34px/1.1 var(--ui);letter-spacing:-.01em}
-.kc-dock .kc-mute{height:40px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kc-dock .kc-mute{display:block;height:40px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .tzg.kf-miss{box-shadow:0 0 0 4px var(--bad),var(--shadow-sm)}
 .kc-show{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;font:500 84px/1 var(--hanzi);color:var(--ink)}   /* 0.4.34 (ilkem): no white box behind it */
 .kc-show.long{font-size:44px}
@@ -5076,6 +5076,19 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-mt.no{box-shadow:0 0 0 3px var(--sun);animation:kcShake .3s}
 .kc-mt.ok{background:var(--jade-soft);box-shadow:none;opacity:1}.kc-mt.ok b{color:var(--jade)}
 @keyframes kcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* 0.4.43: listening and match in ShiHangul's (Test's) look; the listening cards and Shi Shi sit low, near Continue */
+.kc-les{--jade-hi:#12A672}
+.kc-tq{flex:1;display:flex;flex-direction:column;width:100%}
+.kc-tq>.tq-body{width:100%}
+.kc-tq .kc-mst{margin:auto 0 16px}.kc-mst .tqs-shi{width:min(124px,32vw)}
+.kc-tq .kc-mst~.qb-grid{margin-bottom:14px}.kc-tq .kc-mst~.qb-grid .qb-card{height:min(156px,18.5dvh)}
+.kc-tq .qb-card b{font-weight:500}
+.kc-mx{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;margin:10px auto auto}
+.kc-mx .tqs-opts{margin-top:0}
+.kc-tq .tqs-opt b[lang]{font:500 30px/1 var(--hanzi)}.kc-tq .tqs-opt.long b[lang]{font-size:21px}.kc-tq .tqs-opt.r.long b{font-size:16px}
+.kc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#DDE2E9)}
+.kc-tq .kc-qt{align-self:center}
+@media (prefers-reduced-motion:reduce){.kc-tq .qb-card.yes{animation:none}}
 @media (prefers-reduced-motion:reduce){.kc-mt.no{animation:none}}
 .kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:auto;padding-top:24px}   /* 0.4.34 (ilkem): the answers sit low, near the thumb */
 /* 0.4.34 (ilkem: "shishi saying the kana"): How do you say it? Shi Shi holds the kana up in his speech bubble */
@@ -5086,8 +5099,9 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-opt.ro b{font:800 22px/1 var(--ui)}
 .kc-opt:disabled{opacity:.4}
 .kc-opt.ok{background:var(--jade-soft);box-shadow:0 0 0 3px var(--jade);opacity:1}.kc-opt.ok b{color:var(--jade)}
-.kc-opt.gone{box-shadow:var(--ring)}.kc-opt.no{box-shadow:0 0 0 2px var(--sun);animation:kcShake .3s}   /* 0.4.24: a wrong pick shakes with a red edge, then stays grey */
-@media (prefers-reduced-motion:reduce){.kc-opt.no{animation:none}}
+.kc-opt.gone{box-shadow:var(--ring)}.kc-opt.no{box-shadow:0 0 0 2px var(--sun);animation:tqNo .4s}   /* 0.4.24: a wrong pick shakes with a red edge, then stays grey */
+.kc-opt.ok{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}   /* 0.4.43: the right one turns over, as in ShiHangul */
+@media (prefers-reduced-motion:reduce){.kc-opt.no,.kc-opt.ok{animation:none}}
 .kc-fb.no{color:var(--muted);font-weight:600}
 .kc-dock .btn.off{background:var(--fill);color:var(--muted);box-shadow:none;text-shadow:none;opacity:1}
 .kc-sc-g.two{font-size:28px;letter-spacing:-.06em}
@@ -9747,15 +9761,20 @@ function kcQ(L, q, G) {
      now" turns this question and the rest of the next 15 minutes' listening questions into reading ones: Shi Shi's bubble shows
      the romaji instead, nothing plays by itself */
   const mute = kcMute();
-  if (q.t === 'hear' && !mute) {
-    ask = `<p class="tq-hint tqs-hint">Listen. Which one is it?</p>
-      <div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><button class="tqs-say hear kc-hear" data-act="kc-play" aria-label="Play it again"><span class="tq-spk">${I.sound}</span></button></div>`;
-    opts = q.opts.map(kana).join('');
-  } else if (q.t === 'hear') {   // the reading version: the same question, the sound written as romaji
-    ask = `<p class="tq-hint tqs-hint">Which one is it?</p>
-      <div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><div class="tqs-say kc-said"><b>${esc(kcRo(q.h))}</b></div></div>`;
-    opts = q.opts.map(kana).join('');
-  } else if (q.t === 'read') {
+  if (q.t === 'hear') {
+    /* 0.4.43 (ilkem: "adapt japanese to korean layout, but move both downward"): ShiHangul's listening question, Test's four big
+       cards under Shi Shi and his bubble, all of it low near Continue. A wrong card greys out and shakes; the right one turns
+       over in jade with its romaji under it */
+    const st = h => h === G.ans ? ' yes' : W.includes(h) ? ' gone' + (h === q.last && !done ? ' no' : '') : '';
+    const big = (h, f) => Math.round([74, 74, 54, 40, 31, 26, 22][Math.min(6, [...h].length)] * (f ? .8 : 1));
+    const grid = `<div class="qb-grid">${q.opts.map(h => { const f = h === G.ans;
+      return `<button class="qb-card${st(h)}" data-act="kc-ans" data-h="${esc(h)}"${done || W.includes(h) ? ' disabled' : ''}><b lang="ja" style="font-size:${big(h, f)}px">${esc(h)}</b>${f ? `<span class="qb-more">${esc(kcRo(h))}</span>` : ''}</button>`; }).join('')}</div>`;
+    const say = mute ? `<div class="tqs-say kc-said"><b>${esc(kcRo(q.h))}</b></div>` : `<button class="tqs-say hear kc-hear" data-act="kc-play" aria-label="Play it again"><span class="tq-spk">${I.sound}</span></button>`;
+    return `<div class="tq kc-tq"><div class="tq-body${G.still ? ' calm' : ' fade-in'}"><p class="tq-hint tqs-hint">${mute ? '' : 'Listen. '}Which one is it?</p>
+      <div class="tqs-stage kc-mst"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span>${say}</div>${grid}</div></div>
+    <div class="kc-dock">${mute ? '' : done ? '<span class="kc-mute" aria-hidden="true"></span>' : '<button class="ob-link kc-mute" data-act="kc-mute">Can’t listen now</button>'}${kcGo(G, done)}</div>`;   // after the answer the link's room stays, so nothing moves
+  }
+  if (q.t === 'read') {
     /* 0.4.35 (ilkem: "u once made a screen like this for shihanzi, so copy its ratios"): the deck Test's "How does Shi Shi say it?"
        (testSay): the question big on the left, Shi Shi head to feet, the kana in his bubble at the same sizes */
     const n = [...q.h].length, fs = [40, 40, 36, 31, 26, 22][Math.min(5, n)];
@@ -9775,11 +9794,14 @@ const kcSay = h => { if (!kcMute()) sayZh(h); };
 /* match the pairs: four kana on the left, their romaji on the right. A kana says itself when tapped */
 function kcMatch(L, q, G) {
   const done = q.got.length === q.four.length, long = q.four.some(h => [...h].length > 2) ? ' long' : '';
-  const btn = (side, h) => { const on = q.got.includes(h), cls = on ? ' ok' : q.sel[side] === h ? ' picked' : q.bad?.[side] === h ? ' no' : '';
-    return `<button class="kc-mt ${side}${long}${cls}" data-act="kc-mt" data-side="${side}" data-h="${esc(h)}"${on ? ' disabled' : ''}>${side === 'l' ? `<b lang="ja">${esc(h)}</b>` : `<b>${esc(kcRo(h))}</b>`}</button>`; };
-  return `<div class="kc-pg fade-in"><p class="kc-qt">Match the pairs</p>
-    <div class="kc-match"><div>${q.L.map(h => btn('l', h)).join('')}</div><div>${q.R.map(h => btn('r', h)).join('')}</div></div>
-    ${done ? `<p class="kc-fb ${q.miss ? 'no' : 'ok'}">${q.miss ? `All matched, with ${q.miss} wrong ${q.miss === 1 ? 'try' : 'tries'}` : 'Right!'}</p>` : ''}</div>
+  /* 0.4.43 (ilkem: "take the outline ... of the Korean and match it to the Japanese ... and also the animation"): ShiHangul's
+     match, Test's rows with their edge and lip; a picked row gets a dark edge, a matched pair turns jade, a wrong pair greys
+     out and shakes */
+  const btn = (side, h) => { const on = q.got.includes(h), cls = on ? ' yes' : q.sel[side] === h ? ' hsel' : q.bad?.[side] === h ? ' gone no' : '';
+    return `<button class="tqs-opt ${side}${long}${cls}" data-act="kc-mt" data-side="${side}" data-h="${esc(h)}"${on || done ? ' disabled' : ''}>${side === 'l' ? `<b lang="ja">${esc(h)}</b>` : `<b>${esc(kcRo(h))}</b>`}</button>`; };
+  return `<div class="tq kc-tq"><div class="tq-body${G.still ? ' calm' : ' fade-in'}"><p class="kc-qt">Match the pairs</p>
+    <div class="kc-mx"><div class="tqs-opts">${q.L.map(h => btn('l', h)).join('')}</div><div class="tqs-opts">${q.R.map(h => btn('r', h)).join('')}</div></div>
+    ${done ? `<p class="kc-fb ${q.miss ? 'no' : 'ok'}">${q.miss ? `All matched, with ${q.miss} wrong ${q.miss === 1 ? 'try' : 'tries'}` : 'Right!'}</p>` : ''}</div></div>
     <div class="kc-dock">${kcGo(G, done)}</div>`;
 }
 /* 0.4.33, Free: write the letter from memory on an empty pad (the thick pen of Write), then Check reads it the way Write
@@ -9952,7 +9974,8 @@ function kcAct(k, t) {
     q.sel[side] = q.sel[side] === h ? null : h; haptic(10);
     if (q.sel.l && q.sel.r) {
       if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); haptic(18); if (side === 'r') sayZh(q.sel.l); }
-      else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]); }
+      else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]);   // as in ShiHangul: the wrong pair shakes, then lets go
+        setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && q.bad) { q.bad = null; kcPaint(); } }, 650); }
       q.sel = {};
       if (q.got.length === q.four.length) { G.ans = 'match'; if (!q.miss) G.right++; chime(); }
     }
@@ -19236,7 +19259,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.42';
+const APP_VERSION = '0.4.43';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
