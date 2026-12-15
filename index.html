@@ -140,10 +140,11 @@ html{overscroll-behavior-y:none}
 .fs-card{margin:14px 0 24px;padding:16px 16px 14px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.13),0 14px 26px -18px rgba(20,35,70,.35)}
 .fs-lbl{color:var(--seal);font-size:13.5px;font-weight:700}
 .fs-t{margin:4px 0 12px;font:600 22px/1.15 var(--display);color:var(--ink)}
-.fs-words{display:flex;gap:9px;margin-bottom:13px;padding-bottom:3px;overflow:hidden}   /* the padding keeps the tiles' bottom edge inside the clip */
+.fs-words{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:13px;padding-bottom:3px}   /* 0.4.44: tiles that don't fit go to a second row instead of being cut off at the card's edge */
 .fs-w,.fs-more{display:grid;place-items:center;flex:none;min-width:52px;height:48px;padding:0 9px;border-radius:9px;font:500 23px/1 var(--hanzi);color:var(--ink);
   background:#fff;box-shadow:inset 0 0 0 1px rgba(60,78,115,.18),0 3px 0 var(--line-2)}   /* 3.45.272 (ilkem picked B of six in HANZI/first-words-tiles-options): mini flashcards, white with the bottom edge of the cards you are about to flip */
 .fs-more{font:600 15px/1 var(--ui);color:var(--muted);background:var(--card-2)}
+@media (max-width:340px){.fs-words{gap:6px}.fs-w,.fs-more{min-width:44px;padding:0 7px;font-size:20px}.fs-more{font-size:14px}}   /* the smallest phones: three tiles and the +N fit in one row */
 .fs-go{width:100%;height:54px;font-size:17.5px}
 .fs-sub{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .pg-head + .hd-stack{margin-top:0}
@@ -809,6 +810,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .wbp-pile .f.l4{font-size:12.5px;letter-spacing:-.03em}
 .wbp-pile .f.none{background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .wbp.pl .wbp-w b{font-size:19px;color:var(--ink)}
+@media (max-width:340px){.wbp.pl .wbp-w b{font-size:16px}.wbp-w small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}   /* 0.4.44: the smallest phones: the Word bank card's text fits, its small line on two lines at most */
 .wbp-edge:nth-of-type(even){background:#EFE7D8}
 .wbp-edge:last-child{background:#E8DECC;box-shadow:0 0 0 1px rgba(60,78,115,.14),0 8px 12px -8px rgba(20,35,70,.35)}
 .dk-new{margin:-8px 0 30px}
@@ -899,6 +901,22 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body .yes .rm{color:var(--jade-hi)}
 .tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
+/* 0.4.44: short phones (568px to 640px tall): the Test's answers and spacing shrink a little, so Continue stays on the screen */
+@media (max-height:660px){
+  .tq-body .qb-card{height:min(196px,19.5dvh)}
+  .tq-body .tq-ask{padding-top:6px}
+  .tq-body .tq-ask b.zh{font-size:58px}
+  .tq-body .tq-hint{margin:6px 0 10px}
+  .tq-body .tq-hint:has(.tq-pyb){margin:8px 0 10px}
+  .tq-body .tq-dock{padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+  .tq-body .tqs-stage{margin:10px 0 12px}
+  .tq-body .tqs-shi{width:min(120px,32vw)}
+  .tq-body .tqs-shi svg{max-height:22dvh}
+  .tq-body .tqs-opts{gap:8px}
+  .tq-body .tqs-opt{min-height:0;padding:8px 16px;gap:4px}
+}
+@media (max-height:760px){.tq-body .tqs-stage{margin:10px 0 12px}.tq-body .tqs-shi{width:min(120px,32vw)}.tq-body .tqs-shi svg{max-height:22dvh}.tq-body .tqs-opts{gap:8px}}   /* ShiKanji's rows carry furigana and romaji, so Shi Shi makes room on mid-size phones too */
+@media (max-height:600px){.tq-body .tqs-opt{padding:4px 16px;gap:2px}}   /* the smallest phones: rows with furigana and romaji are three lines tall */
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
 .tqs-hint{align-self:stretch;justify-content:flex-start;text-align:left;margin:10px 2px 0;height:auto;font:700 24px/1.2 var(--ui);color:var(--ink);letter-spacing:-.015em}
 .tqs-stage{margin:26px 0 22px;width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
@@ -12016,8 +12034,7 @@ document.addEventListener('click', e => {
    stays silent, the word is pieced together from the recorded syllables (the same set the pinyin page uses). */
 const AW_AUDIO = PY_AUDIO.replace('/syllabs/cmn-', '/hsk/cmn-');
 let awP = null, AWS = null, sayN = 0, saySrc = [], yueEl = null;   // yueEl: the online Cantonese voice playing (3.45.59)
-const loadAw = () => awP ||= fetch('dict/audio-words.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then(t => AWS = new Set(t.split('\n').map(s => s.trim()).filter(Boolean)), e => { awP = null; throw e; });
+const loadAw = () => awP ||= Promise.resolve(AWS = new Set());   // 0.4.44: ShiKanji has no recorded word list (ShiHanzi's dict/audio-words.txt is Mandarin); asking for it was a failed request on every start
 loadAw().catch(() => {});
 const acBuf = new Map();
 function acLoad(url) {
@@ -17498,12 +17515,12 @@ function mountDict() {
      and a blinking cursor after it, so it reads as the place the writing goes */
   const paintBox = () => {
     const pend = !!(st.strokes.length && st.cands[0]), show = st.mode !== 'list' && document.activeElement !== inp;
-    const ph = k() === 'en' ? 'Type an English word' : 'Write below, or type kana or romaji';
+    const ph = k() === 'en' ? 'Type an English word' : 'Write, or type kana or romaji';
     txt.hidden = !show; inp.hidden = show;
     if (show) {
       txt.innerHTML = `${esc(st.text).replace(/\p{Script=Han}+/gu, m => `<span class="dc-th">${m}</span>`)}${pend ? `<mark>${esc(st.cands[0])}</mark>` : ''}<i class="dc-caret"></i>${st.text || pend ? '' : `<span class="dc-ph">${ph}</span>`}`;
       txt.setAttribute('aria-label', pend ? `Use ${st.cands[0]} and write the next kanji` : 'Type in the search bar');
-      txt.scrollLeft = txt.scrollWidth;
+      txt.scrollLeft = st.text || pend ? txt.scrollWidth : 0;   // an empty bar shows its hint from the start, never its end
     }
     if (inp.value !== st.text) inp.value = st.text;
     inp.classList.toggle('hz', HAN.test(st.text));
@@ -18356,7 +18373,7 @@ function BankView() {
       <p class="bk-none" id="bankNone" hidden></p>
       <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from JMdict (edrdg.org, CC BY-SA 4.0)</p>
       <div class="bk-fabgap"></div>`
-    : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Words from the lessons you finish land here by themselves. Already know some? Tick them in an JLPT level below, or tap + to add one.</p></div>${BankLadder()}`}
+    : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Words you add from stories and the word of the day land here. Already know some? Tick them in a JLPT level below, or tap + to add one.</p></div>${BankLadder()}`}
     <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
   </div>`;
 }
@@ -18908,7 +18925,7 @@ function HskView() {
   const inBank = new Set(db.bank.map(w => w.hanzi));
   if (!lv) return `<div class="screen fade-in">${head}
     <section class="deck-hero"><h1 class="deck-title">JLPT word lists</h1>
-      <div class="muted">Open a level and tick the words you already know. They go into your word bank as known; prove them with Prove words on the Map: each proven word earns coins for its monuments.</div></section>
+      <div class="muted">Open a level and tick the words you already know. They go into your word bank as known. Get a word right on two different days and it is proven.</div></section>
     <div class="group">${[1, 2, 3, 4, 5].map(l => {
       const L = H.levels[l] || [], k = L.filter(r => inBank.has(r.h)).length;
       return `<button class="row" data-act="hsk-level" data-lv="${l}" style="--sep:68px">${ring(HSK_NAME(l), L.length ? k / L.length : 0)}
@@ -19259,7 +19276,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.43';
+const APP_VERSION = '0.4.44';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
