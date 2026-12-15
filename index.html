@@ -1313,6 +1313,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .bar .fs-btn{flex:none;width:40px;height:40px;color:var(--ink-2)}
 .fs-btn>span{font:800 17px/1 var(--ui);letter-spacing:-.02em}
 .fs-btn>span small{font-size:12.5px;font-weight:800}
+/* 0.4.39 (ilkem: "make the upper panel more proportionate. The xp has too much place left and right", same as ShiHanzi 3.45.376): on the
+   cards' bar the XP hugs its lightning and number (no 58px slot, no 14px padding), and Aa is drawn in a 32px box that ends
+   where the X starts on the left (its finger area stays 44px, .icon-btn::after). The bar gets the room */
+.bar:has(.fs-btn) .les-xp{min-width:0;padding-right:0;justify-content:flex-start;gap:3px}
+.bar .fs-btn{width:32px;margin-right:6px}
 /* 3.45.55: the card counter sits above the card, so the progress bar gets the room in the top bar */
 .st-count{position:absolute;top:2px;left:0;right:0;margin:0;text-align:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
 .face .foot{position:absolute;bottom:14px;left:0;right:0;font-size:12.5px;color:var(--muted)}
@@ -19226,7 +19231,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.38';
+const APP_VERSION = '0.4.39';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
