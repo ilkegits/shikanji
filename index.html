@@ -5064,12 +5064,9 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-mt.ok{background:var(--jade-soft);box-shadow:none;opacity:1}.kc-mt.ok b{color:var(--jade)}
 @keyframes kcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.kc-mt.no{animation:none}}
-.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;margin-top:auto;padding-top:24px}   /* 0.4.34 (ilkem): the answers sit low, near the thumb */
+.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:auto;padding-top:24px}   /* 0.4.34 (ilkem): the answers sit low, near the thumb */
 /* 0.4.34 (ilkem: "shishi saying the kana"): How do you say it? Shi Shi holds the kana up in his speech bubble */
-.kc-tell{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%;margin-top:18px}
-.kc-tell .kp-shi{width:96px;height:96px}
-.kc-tell .kp-bub{flex:none;margin:0 0 40px;padding:16px 30px 20px;font:500 72px/1 var(--hanzi);border-radius:26px 26px 26px 8px}
-.kc-tell .kp-bub.long{padding:16px 22px 18px;font-size:34px}
+.kc-calm .tqs-shi,.kc-calm .tqs-say{animation:none}   /* an answer redraws the page: Shi Shi doesn't come in again */
 .kc-opt{display:grid;place-items:center;height:84px;padding:0 8px;border-radius:20px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line)}
 .kc-opt b{font:500 38px/1 var(--hanzi);color:var(--ink)}
 .kc-opt.long b{font-size:24px}
@@ -9629,14 +9626,18 @@ function kcQ(L, q, G) {
     ask = `<p class="kc-qt">Listen. Which one is it?</p><button class="kc-play" data-act="kc-play" aria-label="Play it again">${I.sound}</button>`;
     opts = q.opts.map(kana).join('');
   } else if (q.t === 'read') {
-    ask = `<p class="kc-qt">How do you say it?</p><div class="kc-tell"><span class="kp-shi">${shiFace('happy')}</span><div class="kp-bub${long(q.h)}" lang="ja">${esc(q.h)}</div></div>`;
+    /* 0.4.35 (ilkem: "u once made a screen like this for shihanzi, so copy its ratios"): the deck Test's "How does Shi Shi say it?"
+       (testSay): the question big on the left, Shi Shi head to feet, the kana in his bubble at the same sizes */
+    const n = [...q.h].length, fs = [40, 40, 36, 31, 26, 22][Math.min(5, n)];
+    ask = `<p class="tq-hint tqs-hint">How do you say it?</p>
+      <div class="tqs-stage${n >= 4 ? ' longer' : n === 3 ? ' long' : ''}"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><div class="tqs-say"><b class="zh" lang="ja" style="font-size:${fs}px">${esc(q.h)}</b></div></div>`;
     opts = q.opts.map(h => opt(h, `<b>${esc(kcRo(h))}</b>`, ' ro')).join('');
   } else {   // pick: the romaji is shown and said, pick the kana
     ask = `<p class="kc-qt">Which one is it?</p><button class="kc-show ro" data-act="kc-play" aria-label="Hear it again"><b>${esc(kcRo(q.h))}</b><i class="kc-snd">${I.sound}</i></button>`;
     opts = q.opts.map(kana).join('');
   }
   const fb = done ? `<p class="kc-fb ok">${W.length ? `There it is: <b lang="ja">${esc(q.h)}</b>, ${esc(kcRo(q.h))}` : 'Right!'}</p>` : W.length ? '<p class="kc-fb no">Not that one. Try again</p>' : '<p class="kc-fb">&nbsp;</p>';
-  return `<div class="kc-pg fade-in">${ask}<div class="kc-opts">${opts}</div>${fb}</div>
+  return `<div class="kc-pg${G.still ? ' kc-calm' : ''} fade-in">${ask}<div class="kc-opts">${opts}</div>${fb}</div>
     <div class="kc-dock">${kcGo(G, done)}</div>`;
 }
 /* match the pairs: four kana on the left, their romaji on the right. A kana says itself when tapped */
@@ -19071,7 +19072,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.34';
+const APP_VERSION = '0.4.35';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
