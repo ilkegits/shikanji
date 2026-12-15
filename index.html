@@ -1389,9 +1389,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .wm-row{display:flex;align-items:center;gap:13px;width:100%;padding:8px 10px 8px 8px;border-radius:14px;text-align:left;background:none;color:var(--ink)}
 .wm-row:active{background:var(--fill)}
 .wm-row.on{background:var(--seal-soft)}
-.wm-pv{flex:none;width:46px;height:46px}
-.wm-pv svg{display:block;width:100%;height:100%}
-.wm-row.on .wm-pv .fr{stroke:var(--seal);stroke-width:1.8}
+/* 3.45.374 (ilkem: "the small icons of the guided/trace/free, i want it to be the big icons too"): the menu shows each mode's pen icon, big */
+.wm-pv{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--fill);color:var(--ink-2)}
+.wm-pv svg{display:block;width:26px;height:26px}
+.wm-row.on .wm-pv{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--seal)}
 .wm-tx{display:block;min-width:0}
 .wm-tx b{display:block;font:700 16px/1.15 var(--ui);letter-spacing:-.015em}
 .wm-tx small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--ui);color:var(--muted)}
@@ -15376,34 +15377,12 @@ const WM_CHEV = '<svg class="wm-chev" viewBox="0 0 12 12" aria-hidden="true"><pa
 const WM_TICK = '<svg class="wm-tick" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.6 11.3 9.6 14.2 15.4 8.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const writeSeg = () => { const [k, t] = wmNow();
   return `<div class="wm"><button class="wm-btn" data-act="wmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Writing mode: ${t}">${WM_I[k]}${t}${WM_CHEV}</button>
-    <div class="wm-pop" role="menu" hidden>${WM.map(([m, tt, d]) => `<button class="wm-row${m === k ? ' on' : ''}" role="menuitemradio" aria-checked="${m === k}" data-act="wmode" data-m="${m}"><i class="wm-pv" data-m="${m}"></i><span class="wm-tx"><b>${tt}</b><small>${d}</small></span>${m === k ? WM_TICK : ''}</button>`).join('')}</div></div>`; };
-const wmChar = () => { try { const W = S.write, c = W.les ? S.les.wd.cards[0] : cardById(curDeck(), W.order[W.i]), cs = wChars(c); return cs[Math.min(W.pg || 0, cs.length - 1)] || '字'; } catch (_) { return '字'; } };
-function wmPrev(m, ref, ch, s = 46) {   // the menu's little box: the character in that mode (Free empty; Trace light with your own line on it; Guided with the arrow)
-  const p = Math.round(s * .09), k = (s - 2 * p) / 1024, px = ([x, y]) => [+(p + x * k).toFixed(1), +(p + (900 - y) * k).toFixed(1)];
-  const out = `<rect class="fr" x=".75" y=".75" width="${s - 1.5}" height="${s - 1.5}" rx="${Math.round(s * .14)}" fill="#FFFFFF" stroke="rgba(39,64,139,.38)" stroke-width="1.2"/>`
-    + `<path d="M${s / 2} 0V${s}M0 ${s / 2}H${s}" stroke="rgba(39,64,139,.32)" stroke-width="1" stroke-dasharray="3 3"/>`;
-  let inner = '';
-  if (m !== 'free' && !ref) inner = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#E6E9EF" style="font:400 ${Math.round(s * .74)}px var(--hanzi)">${esc(ch)}</text>`;
-  else if (m !== 'free') {
-    const n = ref.strokes.length, at = Math.min(2, n - 1), g = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">`;
-    if (m === 'trace') inner = g + ref.strokes.map(d => `<path d="${d}" fill="#E6E9EF"/>`).join('') + '</g>'
-      + ref.medians.slice(0, at).map(q => `<path d="M${q.map(px).map(v => v.join(' ')).join('L')}" fill="none" stroke="#171B24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
-    else {
-      const q = ref.medians[at].map(px), e = q[q.length - 1], b = q[Math.max(0, q.length - 2)], a = Math.atan2(e[1] - b[1], e[0] - b[0]), h = 3.6;
-      const w = t => `${(e[0] - h * Math.cos(a + t)).toFixed(1)} ${(e[1] - h * Math.sin(a + t)).toFixed(1)}`;
-      inner = g + ref.strokes.map((d, i) => `<path d="${d}" fill="${i < at ? '#171B24' : '#E6E9EF'}"/>`).join('') + '</g>'
-        + `<g class="wm-red" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M${q.map(v => v.join(' ')).join('L')}" stroke-dasharray="2.6 2.4"/><path d="M${w(-.6)}L${e[0]} ${e[1]}L${w(.6)}"/></g>`;
-    }
-  }
-  return `<svg viewBox="0 0 ${s} ${s}" aria-hidden="true">${out}${inner}</svg>`;
-}
+    <div class="wm-pop" role="menu" hidden>${WM.map(([m, tt, d]) => `<button class="wm-row${m === k ? ' on' : ''}" role="menuitemradio" aria-checked="${m === k}" data-act="wmode" data-m="${m}"><i class="wm-pv">${WM_I[m]}</i><span class="wm-tx"><b>${tt}</b><small>${d}</small></span>${m === k ? WM_TICK : ''}</button>`).join('')}</div></div>`; };
 function wmOpen(btn, open) {   // the mode menu opens under its button; a tap anywhere else or Escape closes it
   const wm = btn.closest('.wm'), pop = wm.querySelector('.wm-pop'); open ??= pop.hidden;
   removeEventListener('pointerdown', wmOpen.out, true); removeEventListener('keydown', wmOpen.key, true);
   pop.hidden = !open; wm.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); wm.parentElement?.classList.toggle('wm-up', open);
   if (!open) return;
-  const ch = wmChar(), fill = ref => pop.querySelectorAll('.wm-pv').forEach(i => { i.innerHTML = wmPrev(i.dataset.m, ref, ch); });
-  fill(null); if (window.HanziWriter) loadRef(ch).then(r => { if (!pop.hidden) fill(r); }, () => {});
   wmOpen.out = e => { if (!wm.isConnected || !wm.contains(e.target)) wmOpen(btn, false); };
   wmOpen.key = e => { if (e.key === 'Escape') { e.stopPropagation(); wmOpen(btn, false); btn.focus(); } };
   addEventListener('pointerdown', wmOpen.out, true); addEventListener('keydown', wmOpen.key, true);
@@ -18942,7 +18921,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.28';
+const APP_VERSION = '0.4.29';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
