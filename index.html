@@ -4989,7 +4989,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-how{margin:8px 0 0;max-width:320px;font-size:15.5px;line-height:1.4;color:var(--ink-2);word-break:keep-all}
 /* 0.4.13: the learning pages fill the screen (no card); Shi Shi explains on some of them */
 .kp{align-items:stretch;text-align:left;padding:8px 2px 18px}
-.kp-h{margin:12px 0 14px;font:800 31px/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.kp-h{margin:12px 0 14px;font:700 24px/1.2 var(--ui);color:var(--ink);letter-spacing:-.015em;text-wrap:balance}   /* 0.4.38 (ilkem): the same font as How do you say it? (tqs-hint), not the round display font */
 .kp-lead{margin:0;font-size:17px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
 .kp-tell{display:flex;align-items:flex-end;gap:8px;margin:2px 0 0}
 .kp-shi{flex:none;width:78px;height:78px}
@@ -5046,7 +5046,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kp-part:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
 .kp-part b{font:500 30px/1 var(--hanzi);color:var(--kc)}
 .kp-part small{font:700 13px/1 var(--ui);color:var(--muted)}
-.kc-qt{margin:18px 0 14px;font:800 22px/1.2 var(--display)}
+.kc-qt{margin:18px 0 14px;font:700 24px/1.2 var(--ui);letter-spacing:-.015em}
 .kc-play{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--seal);color:#fff;box-shadow:0 14px 28px -16px rgba(39,64,139,.7)}
 .kc-play svg{width:38px;height:38px}
 .kc-play:active{transform:scale(.95)}
@@ -19226,7 +19226,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.37';
+const APP_VERSION = '0.4.38';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
