@@ -18789,7 +18789,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.25';
+const APP_VERSION = '0.4.26';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -18937,6 +18937,9 @@ function devSheet() {
      Now st.owner always names the account this device's save belongs to, and swap() changes the whole save when another
      account signs in, before anything syncs. A save that never belonged to an account joins the first one that signs in. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
+// which app asked for an emailed code: the server's mail sender (tools/cloud/supabase/functions/send-email in ShiHanzi) reads it
+// to send from this app's own Gmail with this app's name. A fixed web address, so the iPhone and Android apps send the same
+const MAIL_APP = 'https://ilkegits.github.io/shikanji/';
 /* Continue with Google without Supabase's address (0.3.6, from ShiHanzi 3.45.305 and 3.45.307). Google's page names the place its
    answer goes back to, and with Supabase's own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google
    itself (Google Cloud project shicards, web client, the same one as ShiHanzi) and Supabase is handed Google's signed token
@@ -19188,9 +19191,9 @@ const CLOUD = (() => {
        ('code'). Signing in to an account whose code was never typed sends a fresh code the same way. */
     async email(email, password, create) {
       await lib();
-      const r = create ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+      const r = create ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: MAIL_APP } }) : await sb.auth.signInWithPassword({ email, password });
       if (r.error) {
-        if (!create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email }).catch(() => {}); LOG.add('cloud-code-sent', { why: 'sign-in' }); return 'code'; }
+        if (!create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: MAIL_APP } }).catch(() => {}); LOG.add('cloud-code-sent', { why: 'sign-in' }); return 'code'; }
         throw r.error;
       }
       if (!r.data.session) {
@@ -19201,7 +19204,7 @@ const CLOUD = (() => {
       return 'ok';
     },
     async drop() { await lib(); await sb.auth.signOut({ scope: 'local' }).catch(() => {}); LOG.add('cloud-code-dropped'); },
-    async resendCode(email) { await lib(); const { error } = await sb.auth.resend({ type: 'signup', email }); if (error) throw error; LOG.add('cloud-code-sent', { why: 'again' }); },
+    async resendCode(email) { await lib(); const { error } = await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: MAIL_APP } }); if (error) throw error; LOG.add('cloud-code-sent', { why: 'again' }); },
     // the code is right: the account is real and signed in online, but the app takes it over only in finish() (after the name)
     async confirm(email, token) {
       await lib();
@@ -19214,7 +19217,7 @@ const CLOUD = (() => {
     },
     // Forgot password (v4.51): the email carries a 6-digit code, typed back into the app, so it works on any device and
     // inside the installed app (a link would open the browser instead)
-    async sendReset(email) { await lib(); const { error } = await sb.auth.resetPasswordForEmail(email); if (error) throw error; LOG.add('cloud-reset-sent'); },
+    async sendReset(email) { await lib(); const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: MAIL_APP }); if (error) throw error; LOG.add('cloud-reset-sent'); },
     async reset(email, token, password) {
       await lib();
       const v = await sb.auth.verifyOtp({ email, token, type: 'recovery' }); if (v.error) throw v.error;

@@ -1,1 +1,1 @@
-{"version": "0.4.25", "notes": "Shared deck links now start with shihanzi.vercel.app/deck/kanji/ instead of the long github.io address. Links sent before still open."}
+{"version": "0.4.26", "notes": "Sign-up and password codes are sent by ShiKanji's own email and name only ShiKanji."}
