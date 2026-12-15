@@ -5050,6 +5050,12 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-play{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--seal);color:#fff;box-shadow:0 14px 28px -16px rgba(39,64,139,.7)}
 .kc-play svg{width:38px;height:38px}
 .kc-play:active{transform:scale(.95)}
+/* 0.4.37: the listening question as Duolingo's: Shi Shi's bubble holds only the speaker, in the lesson's colour */
+.tqs-say.kc-hear{padding:16px 24px 16px 22px}
+.kc-hear .tq-spk{width:46px;height:46px;color:var(--kc,var(--seal))}
+.tqs-say.kc-said b{font:700 34px/1.1 var(--ui);letter-spacing:-.01em}
+.kc-dock .kc-mute{height:40px;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tzg.kf-miss{box-shadow:0 0 0 4px var(--bad),var(--shadow-sm)}
 .kc-show{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;font:500 84px/1 var(--hanzi);color:var(--ink)}   /* 0.4.34 (ilkem): no white box behind it */
 .kc-show.long{font-size:44px}
 .kc-show.ro{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;height:auto;padding:12px 0}.kc-show.ro b{font:800 52px/1 var(--ui);color:var(--ink)}
@@ -9730,8 +9736,17 @@ function kcQ(L, q, G) {
   const opt = (h, face, cls = '') => `<button class="kc-opt${cls}${mark(h)}" data-act="kc-ans" data-h="${esc(h)}"${done || W.includes(h) ? ' disabled' : ''}>${face}</button>`;
   const kana = h => opt(h, `<b lang="ja">${esc(h)}</b>`, long(h));
   let ask, opts;
-  if (q.t === 'hear') {
-    ask = `<p class="kc-qt">Listen. Which one is it?</p><button class="kc-play" data-act="kc-play" aria-label="Play it again">${I.sound}</button>`;
+  /* 0.4.37 (ilkem, after Duolingo's listening question): Shi Shi says it, his speech bubble holds only a speaker. "Can't listen
+     now" turns this question and the rest of the next 15 minutes' listening questions into reading ones: Shi Shi's bubble shows
+     the romaji instead, nothing plays by itself */
+  const mute = kcMute();
+  if (q.t === 'hear' && !mute) {
+    ask = `<p class="tq-hint tqs-hint">Listen. Which one is it?</p>
+      <div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><button class="tqs-say hear kc-hear" data-act="kc-play" aria-label="Play it again"><span class="tq-spk">${I.sound}</span></button></div>`;
+    opts = q.opts.map(kana).join('');
+  } else if (q.t === 'hear') {   // the reading version: the same question, the sound written as romaji
+    ask = `<p class="tq-hint tqs-hint">Which one is it?</p>
+      <div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span><div class="tqs-say kc-said"><b>${esc(kcRo(q.h))}</b></div></div>`;
     opts = q.opts.map(kana).join('');
   } else if (q.t === 'read') {
     /* 0.4.35 (ilkem: "u once made a screen like this for shihanzi, so copy its ratios"): the deck Test's "How does Shi Shi say it?"
@@ -9746,8 +9761,10 @@ function kcQ(L, q, G) {
   }
   const fb = done ? `<p class="kc-fb ok">${W.length ? `There it is: <b lang="ja">${esc(q.h)}</b>, ${esc(kcRo(q.h))}` : 'Right!'}</p>` : W.length ? '<p class="kc-fb no">Not that one. Try again</p>' : '<p class="kc-fb">&nbsp;</p>';
   return `<div class="kc-pg${G.still ? ' kc-calm' : ''} fade-in">${ask}<div class="kc-opts">${opts}</div>${fb}</div>
-    <div class="kc-dock">${kcGo(G, done)}</div>`;
+    <div class="kc-dock">${q.t === 'hear' && !mute && !done ? '<button class="ob-link kc-mute" data-act="kc-mute">Can’t listen now</button>' : ''}${kcGo(G, done)}</div>`;
 }
+const kcMute = () => (S.kcMute || 0) > Date.now();   // "Can't listen now": no listening questions and no sound by itself for 15 minutes
+const kcSay = h => { if (!kcMute()) sayZh(h); };
 /* match the pairs: four kana on the left, their romaji on the right. A kana says itself when tapped */
 function kcMatch(L, q, G) {
   const done = q.got.length === q.four.length, long = q.four.some(h => [...h].length > 2) ? ' long' : '';
@@ -9797,9 +9814,24 @@ async function kcFreeCheck() {
   if (G.free !== F || !F.box.isConnected) return;
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
   LOG.add('kana-free', { ch: F.q.h, ok: j?.ok ?? null, tries: F.tries, shown: F.shown, strokes: F.box._strokes.length });
+  /* 0.4.37 (ilkem: you had to "figure out you have to basically delete everything yourself"): wrong wipes your ink by itself.
+     On a word page you try again over the light letter. From memory: the right letter writes itself in the box, Continue goes
+     on, and the letter comes back to write a few questions later (twice at most), as Duolingo does */
   if (j?.ok === false) {
-    F.box.classList.add('judged-no'); haptic([45, 40, 45]); buzz(); F.tools();
-    cap.textContent = `Not quite: ${tryWhy(j.shape)}. ${F.shown ? 'Fix it, or clear and try again.' : 'Fix it, or tap Show me.'}`;
+    haptic([45, 40, 45]); buzz(); F.box._strokes = []; redraw(F.box);
+    if (F.q.page) { F.box.classList.add('judged-no'); F.tools(); cap.textContent = `Not quite: ${tryWhy(j.shape)}. Try again over the light letter.`; return; }
+    const q = F.q, kc = getComputedStyle(F.box).getPropertyValue('--kc').trim() || css('--seal');
+    F.ok = true; G.ans = 'missed'; F.cv.classList.add('gone'); F.box.classList.add('kf-miss'); $('.kc-pg .tl-tools')?.classList.add('gone');
+    F.host.innerHTML = '';
+    if (window.HanziWriter) { const w = HanziWriter.create(F.host, q.h, writerOpts(F.s, { showCharacter: false, showOutline: true, outlineColor: '#E6E9EF', strokeColor: kc,
+        strokeAnimationSpeed: 1.2, delayBetweenStrokes: 150, onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(q.h)}</span>`; } }));
+      if (stillMotion()) w.showCharacter(); else setTimeout(() => { if (F.host.isConnected) w.animateCharacter(); }, 350); }
+    else F.host.innerHTML = `<span class="ans-fallback">${esc(q.h)}</span>`;
+    kcSay(q.h);
+    const again = (q.again || 0) < 2;
+    if (again) G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 });
+    cap.innerHTML = `Not quite: ${tryWhy(j.shape)}. This is how <b>${esc(q.ro)}</b> is written.${again ? ' You’ll write it again soon.' : ''}`;
+    $('#kfDock').innerHTML = kcGo(G, true);
     return;
   }
   F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
@@ -9841,7 +9873,7 @@ function kcEnd(L, G) {
     : nx.s !== L.s ? 'You can read hiragana. Next: katakana, the letters for words from other languages.'
     : (L.L ? `You know ${known} ${KC_SCRIPT[L.s].toLowerCase()} now.` : 'One step closer to reading whole words.') + ` Next: ${esc(nx.t)}.`;
   return `<div class="kc-pg kc-end fade-in"><div class="kc-shi">${shiFace('cheer')}</div>
-    <h2>${esc(L.t)}: done</h2><p class="kc-score">${G.right} of ${G.Q.length} right · ${xpSvg()}+10 XP</p>
+    <h2>${esc(L.t)}: done</h2><p class="kc-score">${G.right} of ${G.Q.filter(q => !q.again).length} right · ${xpSvg()}+10 XP</p>
     <p class="kc-how">${line}</p></div>
     <div class="kc-dock">${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="kc-decks">Go to your decks</button>`}
       <button class="ob-link" data-act="kc-course">Back to the charts</button></div>`;
@@ -9855,7 +9887,7 @@ function mountKana() {
   if (G.qi < 0) { const p = G.P[G.i]; if (p.t === 'meet' || p.t === 'word') setTimeout(() => { if (S.kc === G && G.P[G.i] === p && G.qi < 0) sayZh(p.t === 'meet' ? p.x[0] : p.h); }, 300);
     const box = app.querySelector('.kp-big[data-sw]'); if (box) kcWrite(box); if (p.t === 'write') kcTrace(p.x); if (p.t === 'fill' && !G.wrote?.has(p.key)) kcFree({ h: p.x[0], page: p }, true); return; }
   const q = G.Q[G.qi]; if (q.t === 'free' && G.ans == null) kcFree(q);
-  if (G.ans == null && (q.t === 'hear' || q.t === 'pick' || q.t === 'free')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) sayZh(q.h); }, 300);
+  if (G.ans == null && (q.t === 'hear' || q.t === 'pick' || q.t === 'free')) setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && G.ans == null) kcSay(q.h); }, 300);
 }
 function kcWrite(box) {
   if (!window.HanziWriter) return;
@@ -9897,8 +9929,9 @@ function kcAct(k, t) {
   if (!G) return;
   if (k === 'big') { sayZh(t.dataset.h); if (t._w) { t._w.hideCharacter(); t._w.animateCharacter(); } return; }
   if (k === 'next') { G.still = false; G.writer = null; G.arrow?.done(); G.arrow = null; G.ans = null; G.free = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
-  if (k === 'play') { const q = kcCur(G); return q && sayZh(q.h); }
-  if (k === 'ans') { const q = kcCur(G), h = t.dataset.h; if (!q || G.ans != null || q.wrong?.includes(h)) return; G.still = true; sayZh(h);
+  if (k === 'play') { const q = kcCur(G); if (!q) return; sayZh(q.h); t.classList.add('on'); clearTimeout(t._on); t._on = setTimeout(() => t.classList.remove('on'), 1500); return; }
+  if (k === 'mute') { S.kcMute = Date.now() + 15 * 60e3; haptic(14); G.still = true; LOG.add('kana-mute', { k: G.k }); toast('Listening is off for 15 minutes'); return kcPaint(); }
+  if (k === 'ans') { const q = kcCur(G), h = t.dataset.h; if (!q || G.ans != null || q.wrong?.includes(h)) return; G.still = true; kcSay(h);
     if (h === q.h) { G.ans = h; if (!q.wrong?.length && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }   // the score counts the practice round only
     else { (q.wrong ||= []).push(h); q.last = h; buzz(); haptic([45, 40, 45]); }
     return kcPaint(); }
@@ -19193,7 +19226,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.36';
+const APP_VERSION = '0.4.37';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21745,7 +21778,7 @@ const A = {
   'kc-open': t => { const k = t.dataset.k, L = KC.find(x => x.k === k); if (L) { S.kc = null; db.prefs.kanaSide = L.s; save(); } nav('#/kana' + (k ? '/' + k : '')); },   // 0.4.23: the kana lessons are back
   'kc-home': () => goBack('#/'), 'kc-side': t => kcSideSet(t.dataset.s), 'kc-course': () => nav('#/kana'), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; goBack('#/kana'); },
   'kc-down': () => { db.prefs.kcDown = Date.now(); save(); LOG.add('kc-down'); haptic(12); render(); },
-  'kc-next': () => { haptic(16); kcAct('next'); }, 'kc-play': () => kcAct('play'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => { haptic(16); kcAct('goon'); }, 'kc-showme': () => kcAct('showme'), 'kc-fcheck': () => kcAct('fcheck'), 'kc-fshow': () => kcAct('fshow'), 'kc-fundo': () => kcAct('fundo'), 'kc-fclear': () => kcAct('fclear'),
+  'kc-next': () => { haptic(16); kcAct('next'); }, 'kc-play': t => kcAct('play', t), 'kc-mute': () => kcAct('mute'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => { haptic(16); kcAct('goon'); }, 'kc-showme': () => kcAct('showme'), 'kc-fcheck': () => kcAct('fcheck'), 'kc-fshow': () => kcAct('fshow'), 'kc-fundo': () => kcAct('fundo'), 'kc-fclear': () => kcAct('fclear'),
   'furi-sw': () => { haptic(12); furiSet(!furiOn()); if (!document.querySelector('.ps-furi')) render(); },
   'roma-sw': () => { haptic(12); romaSet(!romaOn()); render(); },
   'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
