@@ -5089,8 +5089,8 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kf-t b{display:flex;align-items:center;font:500 min(46px,10vw)/1 var(--hanzi);color:var(--ink)}
 .kf-t small{font:700 13px/1 var(--ui);color:var(--muted)}
 .kf-t.gap small{color:var(--kc)}
-.kf-slot{display:grid;place-items:center;width:1.15em;height:1.15em;border-radius:10px;border:2px dashed var(--kc);background:color-mix(in srgb,var(--kc) 8%,transparent);font-style:normal}
-.kf-word.done .kf-slot{border:2px solid var(--jade);background:var(--jade-soft);color:var(--jade)}
+.kf-slot{display:grid;place-items:center;width:1em;height:1.1em;margin:0 .08em;border-bottom:3px solid var(--kc);font-style:normal}   /* 0.4.31, ilkem: a line under the missing letter, not a box */
+.kf-word.done .kf-slot{border-bottom-color:var(--jade);color:var(--jade)}
 .kf-sp{width:10px}
 .kf-en{margin:10px 0 0;font-size:15px;color:var(--muted)}.kf-en b{color:var(--ink-2)}
 .kp-fill .kw-stage{margin-top:16px}
@@ -18945,7 +18945,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.30';
+const APP_VERSION = '0.4.31';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
