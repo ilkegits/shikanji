@@ -5026,7 +5026,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kp-big:not(.w){width:auto;aspect-ratio:1;align-self:center}   /* 0.4.40 (ilkem): a letter's card is square, the tianzige's shape, not as wide as the page */
 .kp-big>span{position:relative;font:500 min(196px,25vh)/1 var(--hanzi);color:var(--kc)}
 .kp-big.sw-on>span{visibility:hidden}   /* the stroke film draws the letter over its outline */
-.kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--kc) 14%,transparent);   /* a writing-practice square: a frame and a dashed cross */
+.kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;   /* a writing-practice square: a dashed cross (0.4.41, ilkem: no frame round it) */
   background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/100% 1.5px no-repeat,
     repeating-linear-gradient(0deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/1.5px 100% no-repeat}
 .kp-snd{position:absolute;right:6px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--seal-soft);color:var(--seal)}
@@ -19233,7 +19233,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.40';
+const APP_VERSION = '0.4.41';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
