@@ -4985,6 +4985,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 @media (prefers-reduced-motion:reduce){.kc-bar i{transition:none}}
 .kc-les{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding-bottom:0}
 .kc-les .kc-top{display:flex;align-items:center;gap:12px;padding:6px 0 10px}
+.kc-les .kc-top::after{content:"";flex:none;width:42px}   /* 0.4.40 (ilkem: "make the progress bar not reach the right end too much"): as much room after the bar as the X takes before it */
 .kc-body{flex:1;display:flex;flex-direction:column}
 .kc-pg{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 4px 20px}
 .kc-dock{position:sticky;bottom:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%)}
@@ -5022,6 +5023,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kp-exs.rows>.kp-ex>i{top:50%;right:20px;width:20px;height:20px;margin-top:-10px}
 .kp-big{position:relative;display:grid;place-items:center;flex:none;width:100%;height:min(300px,36vh);margin-top:6px;border-radius:28px;background:var(--card);box-shadow:var(--ring),0 18px 36px -26px rgba(20,35,70,.55);overflow:hidden}
 .kp-big:active{transform:scale(.985)}
+.kp-big:not(.w){width:auto;aspect-ratio:1;align-self:center}   /* 0.4.40 (ilkem): a letter's card is square, the tianzige's shape, not as wide as the page */
 .kp-big>span{position:relative;font:500 min(196px,25vh)/1 var(--hanzi);color:var(--kc)}
 .kp-big.sw-on>span{visibility:hidden}   /* the stroke film draws the letter over its outline */
 .kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--kc) 14%,transparent);   /* a writing-practice square: a frame and a dashed cross */
@@ -19231,7 +19233,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.39';
+const APP_VERSION = '0.4.40';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
