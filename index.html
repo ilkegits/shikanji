@@ -5050,9 +5050,10 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-play{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--seal);color:#fff;box-shadow:0 14px 28px -16px rgba(39,64,139,.7)}
 .kc-play svg{width:38px;height:38px}
 .kc-play:active{transform:scale(.95)}
-.kc-show{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;border-radius:28px;background:var(--card);box-shadow:var(--ring);font:500 84px/1 var(--hanzi);color:var(--ink)}
+.kc-show{display:grid;place-items:center;min-width:150px;height:150px;padding:0 24px;font:500 84px/1 var(--hanzi);color:var(--ink)}   /* 0.4.34 (ilkem): no white box behind it */
 .kc-show.long{font-size:44px}
-.kc-show.ro{position:relative;min-width:200px}.kc-show.ro b{font:800 52px/1 var(--ui);color:var(--ink)}
+.kc-show.ro{display:flex;align-items:center;justify-content:center;gap:14px;min-width:0;height:auto;padding:12px 0}.kc-show.ro b{font:800 52px/1 var(--ui);color:var(--ink)}
+.kc-show.ro .kc-snd{position:static}
 .kc-match{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:360px;margin-top:10px}
 .kc-match>div{display:flex;flex-direction:column;gap:10px}
 .kc-mt{display:grid;place-items:center;height:68px;padding:0 6px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line);transition:background .15s,box-shadow .15s}
@@ -5063,7 +5064,12 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-mt.ok{background:var(--jade-soft);box-shadow:none;opacity:1}.kc-mt.ok b{color:var(--jade)}
 @keyframes kcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.kc-mt.no{animation:none}}
-.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;margin-top:24px}
+.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:360px;margin-top:auto;padding-top:24px}   /* 0.4.34 (ilkem): the answers sit low, near the thumb */
+/* 0.4.34 (ilkem: "shishi saying the kana"): How do you say it? Shi Shi holds the kana up in his speech bubble */
+.kc-tell{display:flex;align-items:flex-end;justify-content:center;gap:6px;width:100%;margin-top:18px}
+.kc-tell .kp-shi{width:96px;height:96px}
+.kc-tell .kp-bub{flex:none;margin:0 0 40px;padding:16px 30px 20px;font:500 72px/1 var(--hanzi);border-radius:26px 26px 26px 8px}
+.kc-tell .kp-bub.long{padding:16px 22px 18px;font-size:34px}
 .kc-opt{display:grid;place-items:center;height:84px;padding:0 8px;border-radius:20px;background:var(--card);box-shadow:var(--ring),0 3px 0 var(--line)}
 .kc-opt b{font:500 38px/1 var(--hanzi);color:var(--ink)}
 .kc-opt.long b{font-size:24px}
@@ -5074,7 +5080,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 @media (prefers-reduced-motion:reduce){.kc-opt.no{animation:none}}
 .kc-fb.no{color:var(--muted);font-weight:600}
 .kc-dock .btn.off{background:var(--fill);color:var(--muted);box-shadow:none;text-shadow:none;opacity:1}
-.kc-sc-g.two{font-size:19px;letter-spacing:-.06em}
+.kc-sc-g.two{font-size:28px;letter-spacing:-.06em}
 /* 0.4.24: tracing a new letter in a tianzige */
 .kw-x{font-family:var(--hanzi);color:var(--kc);font-weight:600;margin-left:4px}
 .kw-stage{display:grid;place-items:center;margin-top:22px}
@@ -5097,7 +5103,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kf-en{margin:10px 0 0;font-size:15px;color:var(--muted)}.kf-en b{color:var(--ink-2)}
 .kp-fill .kw-stage{margin-top:16px}
 /* 0.4.33: Free writing in the practice round */
-.kc-show.kf-ask{height:auto;min-width:150px;padding:14px 56px 14px 28px}.kc-show.kf-ask b{font-size:40px}
+.kc-show.kf-ask{padding:4px 0}.kc-show.kf-ask b{font-size:44px}
 .kp-free .kw-stage{margin-top:16px}
 .kf-pad canvas{transition:opacity .45s ease-out}
 .kf-pad canvas.gone{opacity:0;pointer-events:none}
@@ -5130,14 +5136,14 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
   box-shadow:var(--ring),0 3px 0 var(--line);text-align:left;color:var(--ink);transition:transform .12s}
 .kc-sc:active{transform:translateY(2px);box-shadow:var(--ring),0 1px 0 var(--line)}
 .kc-sc-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;margin-bottom:10px}
-.kc-sc-g{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--paper-deep);font:600 27px/1 var(--hanzi);color:var(--kc)}
+.kc-sc-g{display:grid;place-items:center start;height:48px;font:600 36px/1 var(--hanzi);color:var(--kc)}   /* 0.4.34 (ilkem): no square behind the letter */
 .kc-sc-ok{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--jade-soft);color:var(--jade)}
 .kc-sc-ok svg{width:14px;height:14px}
 .kc-sc-n{font-size:12px;font-weight:700;color:var(--muted)}
 .kc-sc-t{font:800 16.5px/1.2 var(--display)}
 .kc-sc-s{font-size:12.5px;line-height:1.35;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kc-sc.next{background:var(--kc);box-shadow:0 3px 0 color-mix(in srgb,var(--kc) 70%,#000),0 16px 28px -20px var(--kc);color:#fff}
-.kc-sc.next .kc-sc-g{background:rgba(255,255,255,.18);color:#fff}
+.kc-sc.next .kc-sc-g{color:#fff}
 .kc-sc.next .kc-sc-n,.kc-sc.next .kc-sc-s{color:rgba(255,255,255,.78)}
 .kc-sc-go{display:flex;align-items:center;gap:2px;margin-top:auto;padding-top:8px;font-size:14px;font-weight:800}
 .kc-sc-go svg{width:16px;height:16px}
@@ -9623,7 +9629,7 @@ function kcQ(L, q, G) {
     ask = `<p class="kc-qt">Listen. Which one is it?</p><button class="kc-play" data-act="kc-play" aria-label="Play it again">${I.sound}</button>`;
     opts = q.opts.map(kana).join('');
   } else if (q.t === 'read') {
-    ask = `<p class="kc-qt">How do you say it?</p><div class="kc-show${long(q.h)}" lang="ja">${esc(q.h)}</div>`;
+    ask = `<p class="kc-qt">How do you say it?</p><div class="kc-tell"><span class="kp-shi">${shiFace('happy')}</span><div class="kp-bub${long(q.h)}" lang="ja">${esc(q.h)}</div></div>`;
     opts = q.opts.map(h => opt(h, `<b>${esc(kcRo(h))}</b>`, ' ro')).join('');
   } else {   // pick: the romaji is shown and said, pick the kana
     ask = `<p class="kc-qt">Which one is it?</p><button class="kc-show ro" data-act="kc-play" aria-label="Hear it again"><b>${esc(kcRo(q.h))}</b><i class="kc-snd">${I.sound}</i></button>`;
@@ -19065,7 +19071,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.33';
+const APP_VERSION = '0.4.34';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
