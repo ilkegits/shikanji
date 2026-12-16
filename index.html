@@ -6564,6 +6564,7 @@ const haptic = (() => {
     try {
       if (db.prefs.noBuzz) return;
       if (navigator.vibrate) { navigator.vibrate(ms); return; }
+      if (!buzzGate()) return;   // iPhone Safari: the same one-buzz-per-button-tap rule as navigator.vibrate below
       if (!lab) {
         lab = document.createElement('label'); lab.dataset.hap = ''; lab.setAttribute('aria-hidden', 'true'); lab.style.display = 'none';
         lab.innerHTML = '<input type="checkbox" switch tabindex="-1">';
@@ -6575,7 +6576,22 @@ const haptic = (() => {
   };
 })();
 /* 3.45.351 (ilkem): Menu > Vibration can turn every buzz off. All of them go through navigator.vibrate or haptic(), so both ask here */
-if (navigator.vibrate) { const vib = navigator.vibrate.bind(navigator); navigator.vibrate = p => db.prefs.noBuzz ? false : vib(p); }
+/* 2026-12-16 (ilkem, all three apps): "Only the buttons have haptic feedback ... Keep it singular". A buzz plays only right after
+   you tap a button, once for that tap, as one single pulse. Drawing, rubbing and things that move by themselves never buzz, and
+   a tap that asked for two buzzes (the button's own, then the answer's or the end of a round) gets one. Big buttons (.btn)
+   always buzz, also those that had none of their own (Word of the day's Write it yourself and Next) */
+const BUZZ_TAP = 'button,[role="button"],a[href],label,input,select,summary,[data-act]';
+let buzzTap = null, buzzClickAt = -1e9;   // the tap a buzz may answer: { at, done }
+addEventListener('click', e => {
+  const now = performance.now(); if (!e.isTrusted || now - buzzClickAt < 80) return;   // a label's click on its own input is the same tap
+  buzzClickAt = now; const b = e.target.closest?.(BUZZ_TAP);
+  buzzTap = b && !b.disabled && !b.closest('[data-hap]') ? { at: now, done: false } : null;
+}, true);
+document.addEventListener('click', e => { if (e.isTrusted && buzzTap && !buzzTap.done && e.target.closest?.('.btn:not(:disabled)')) haptic(22); });
+function buzzGate() { const t = buzzTap; if (!t || t.done || performance.now() - t.at > 450) return false; t.done = true; return true; }
+const buzzOne = p => Array.isArray(p) ? Math.min(40, Math.max(0, ...p.filter((_, i) => !(i % 2)))) : p;   // a pattern: its strongest pulse, once
+if (navigator.vibrate) { const vib = navigator.vibrate.bind(navigator);
+  navigator.vibrate = p => !p || (Array.isArray(p) && !p.length) ? vib(0) : db.prefs.noBuzz || !buzzGate() ? false : vib(buzzOne(p)); }
 /* ShiKanji 0.4.55 / ShiHangul 0.1.43 (ilkem: a right pair in Match the pairs "does nothing basically ... I want the haptic feedback"): a
    right pair gives a short double buzz on Android and two quick ticks on iPhone, so it feels different from a plain tap */
 function pairBuzz() {
@@ -12862,7 +12878,7 @@ addEventListener('keydown', e => {
 function mountHdx(el, H) {
   const pager = el.querySelector('.hdx-pager'), dots = [...el.querySelectorAll('.hdx-steps button')];
   el._go = i => { if (!pager.classList.contains('free') || i < 0 || i >= HDX_PAGES.length) return; pager.scrollTo({ left: i * pager.clientWidth, behavior: stillMotion() ? 'auto' : 'smooth' }); };
-  el.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) el._go(+b.dataset.pg); });
+  el.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) { haptic(22); el._go(+b.dataset.pg); } });   // Meet, Write, Use and Next: a buzz
   el.querySelector('.hdx-close').onclick = () => hdxClose();
   el.querySelector('.hdx-scrim').onclick = () => hdxClose();
   pager.addEventListener('scroll', () => {
@@ -19325,7 +19341,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.57';
+const APP_VERSION = '0.4.58';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
