@@ -3835,7 +3835,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .lxo.lit .lxo-sum{opacity:1;transition:opacity .4s .3s}
 .lxo-dock{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));opacity:0;transform:translateY(16px);pointer-events:none}
 .lxo.done .lxo-dock{opacity:1;transform:none;pointer-events:auto;transition:opacity .35s,transform .4s ease-out}
-.lxo-dock .btn{width:100%;height:54px;font-size:17px;background:linear-gradient(#FFE79A,#FFD15C 55%);color:#7E1D19;text-shadow:none;--edge:rgba(150,90,10,.55);--drop:rgba(60,8,4,.7)}
+.lxo-dock .btn{width:100%;height:54px;font-size:17px;background:#D8362C;color:#fff;text-shadow:none;--edge:rgba(120,22,16,.6);--drop:rgba(8,12,40,.6)}   /* ShiKanji: sun red, the red of the gift envelope's 祝 seal and cord (the Chinese 利是 had gold) */
 /* moka2: the mahjong tiles from the real app (v4.15-v4.30), used by the end of a deck round */
 /* 3.45.47 carved ink (ilkem picked design 6 of 8, on the normal paper): no sunburst, stone tiles with the characters cut in, dark ink-green sides */
 .lt-row{display:flex;gap:18px;justify-content:center;margin:40px 0 0}
@@ -11668,7 +11668,7 @@ function rcOpen(then) {
   (db.rc.open ||= {})[st.no] = { t: Date.now(), xp: RC_XP };   // moka2: XP, not coins
   save(); LOG.add('lixi', { card: st.no, xp: RC_XP, total: xpTotal(), from: 'reading-card' });
   const el = $('.rc-prize svg'), r = el?.getBoundingClientRect(), seen = r && r.bottom > 0 && r.top < innerHeight;
-  lxShow('fu', RC_XP, seen ? el : null, () => { render(); then?.(); }, true);
+  lxShow('noshi', RC_XP, seen ? el : null, () => { render(); then?.(); }, true);
 }
 /* every story you finished, newest first, once each; tap one to read it again (or to pick which time, when you read it more often) */
 function storiesSheet() {
@@ -15435,7 +15435,7 @@ function lxShow(look, n, from, done, xp) {   // moka2: xp = the envelope gives X
   const fr = $('#frame') || document.body, still = stillMotion(), fh = fr.clientHeight || innerHeight, fw = fr.clientWidth || innerWidth, f0 = fr.getBoundingClientRect();
   const W = Math.round(Math.min(140, fh * .19, fw * .34)), H = W * 10 / 7, cy = Math.round(fh * .44), top = Math.round(cy - H / 2), cz = Math.round(W * .21), th = cz * .2;
   const real = $(xp ? '.hm-xp' : '.uc-coins'), shown = !xp && real && real.offsetParent ? parseInt((real.querySelector('b')?.textContent || '').replace(/\D/g, '')) : NaN, bal0 = isFinite(shown) ? shown : xp ? Math.max(0, xpTotal() - n) : coinBal();
-  const o = document.createElement('div'); o.className = 'lxo'; o.tabIndex = -1; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', `Red envelope, ${n} ${xp ? 'XP' : 'coins'}`);
+  const o = document.createElement('div'); o.className = 'lxo'; o.tabIndex = -1; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', `Reward envelope, ${n} ${xp ? 'XP' : 'coins'}`);
   o.style.cssText = `--W:${W}px;--cy:${cy}px;--top:${top}px;--cz:${cz}px`;
   o.innerHTML = `<div class="lxo-bg"></div><div class="lxo-fly">${lx3(look)}</div><div class="lxo-flash"></div>
     <p class="lxo-tap" aria-live="polite"></p>
@@ -19341,7 +19341,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.58';
+const APP_VERSION = '0.4.59';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19453,7 +19453,7 @@ function devSheet() {
     sh.querySelector('#devFree').onclick = () => {   // 3.45.249: switching it on starts with nothing bought and nothing used today
       db.prefs.payTest = !db.prefs.payTest; if (db.prefs.payTest) { [FAKE_KEY, FAKE_KEY + 'T', PLUS_KEY].forEach(k => localStorage.removeItem(k)); plusOwned = []; db.free = {}; }
       save(); LOG.add('dev', 'free version ' + (db.prefs.payTest ? 'on' : 'off')); closeSheet(); toast(db.prefs.payTest ? 'Free version on' : 'Free version off'); render(); };
-    sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('fu', RC_XP, null, () => render(), true); });   // 3.45.59
+    sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('noshi', RC_XP, null, () => render(), true); });   // 3.45.59
     sh.querySelector('#devWr').onclick = play(function wrapped() { wrOpen({ y: wrSeason() || new Date().getFullYear() }); });   // 3.45.170
     sh.querySelector('#devWrDemo').onclick = play(function wrappedSample() { wrOpen({ demo: 1 }); });
     const back = () => { const X = db.hotd; delete X.off; delete X.storyOff; delete X.done; delete X.top; delete X.deck; delete X.revSunk; };
