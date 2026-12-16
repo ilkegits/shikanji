@@ -6697,6 +6697,16 @@ function bankSfx() {
     bell(c, t + .03, 1046.5, .32, .05); bell(c, t + .11, 1568, .42, .045);
   } catch (_) {}
 }
+/* 2026-12-16 (ilkem, all three apps: after tracing the Word of the day "some sort of like bling ... not the end one"): the word
+   written in full on the Write page. A quick glitter of high bells running up into one bright bell that rings out: no whoosh
+   (the reveal has one), and brighter and longer than the word bank's tap and two bells. A light double buzz with it */
+function writtenSfx() {
+  try { const c = sfx(), t = c.currentTime + .01;
+    [2093, 2637, 3136, 3951, 4186].forEach((f, i) => bell(c, t + i * .035, f, .22, .03));
+    bell(c, t + .19, 1975.5, 1.2, .12); bell(c, t + .2, 2960, 1, .06);
+  } catch (_) {}
+  try { navigator.vibrate ? navigator.vibrate([14, 40, 22]) : haptic(); } catch (_) {}
+}
 
 /* radicals: the building blocks inside characters, by stroke count, each with characters that contain it */
 const RADICALS = [
@@ -13029,7 +13039,7 @@ function hdxTrace(el, H) {
       onCorrectStroke: d => { fill?.right(d.strokeNum); arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
       onComplete: () => { arrow.done(); fill?.done();
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
-        LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round });
+        LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round }); writtenSfx();   // the bling: the word is written
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
         say(miss ? `いいね! You wrote ${H.h}. ${plural(miss, 'slip')}, so once more?` : `すごい! Every stroke of ${H.h} right.`, 'cheer'); },
     });
@@ -19315,7 +19325,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.56';
+const APP_VERSION = '0.4.57';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
