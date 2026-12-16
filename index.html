@@ -16943,9 +16943,10 @@ function startQuiz(i) {
   W.active = i; (W.gNext ||= [])[i] = 0; pgGo(i);
   boxes.forEach((b, j) => b.classList.toggle('dim', j !== i && !b.classList.contains('done-ok')));
   W.arrow?.done(); W.arrow = W.gChars && strokeArrow(boxes[i], W.gChars[i], W.gS);   // 3.45.365: the red arrow on the stroke to trace
+  W.fill?.done(); W.fill = W.gChars && strokeFill(boxes[i], W.gChars[i], W.gS, css('--ink'));   // the letter fills in under your finger
   W.writers[i].quiz({
-    onMistake: () => { W.mistakes++; LOG.add('write-miss', { box: i + 1 }); $('#note').textContent = `${plural(W.mistakes, 'mistake')} so far`; },
-    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1; if (W.active === i) W.arrow?.show(d.strokeNum + 1);   // the stroke a Hint shows next; a hinted part you finished fades
+    onMistake: () => { if (W.active === i) W.fill?.miss(); W.mistakes++; LOG.add('write-miss', { box: i + 1 }); $('#note').textContent = `${plural(W.mistakes, 'mistake')} so far`; },
+    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1; if (W.active === i) { W.fill?.right(d.strokeNum); W.arrow?.show(d.strokeNum + 1); }   // the stroke a Hint shows next; a hinted part you finished fades
       const H = W.hg[i]; if (H) for (const q of H.shown) if (!H.done.has(q) && H.groups[q].ix.every(s => s <= d.strokeNum)) { H.done.add(q); hintGone(boxes[i], q); } },
     onComplete: () => {
       W.arrow?.done(); boxes[i].classList.add('done-ok'); boxes[i].classList.remove('dim'); pgDots();
@@ -16956,7 +16957,7 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done();
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done(); if (gaveUp) { W.fill?.done(); W.fill = null; }
   if (!gaveUp) { W.sounded = true; chime(); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
@@ -19301,7 +19302,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.51';
+const APP_VERSION = '0.4.52';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20774,9 +20775,12 @@ function strokeArrow(box, hz, s) {
    stroke nearest your finger; your own line stays unseen. The fill is a wide line along the stroke's centre, clipped to the
    stroke's outline and cut off at your progress (how HanziWriter itself draws strokes in), so it is never thinner or thicker
    than the letter. HanziWriter still judges the stroke when you lift. show(k): stroke k is next (-1: none); right(k): stroke k
-   was accepted, it stays full until HanziWriter has drawn it; miss(): the fill fades away; done(): gone */
+   was accepted, it stays full until HanziWriter has drawn it; miss(): the fill fades away; done(): gone.
+   Since ShiKanji 0.4.52, ShiHanzi 3.45.382, ShiHangul 0.1.40 (ilkem: "I want this for all guided decks and the word bank ... across all the platforms"):
+   Write's Guided mode (decks and the word bank) in ShiHanzi, ShiKanji and ShiHangul, and the kana / Hangul lessons */
 function strokeFill(box, hz, s, color) {
-  box.querySelector(':scope > .sk-fill')?.remove();
+  box._skf?.done(); box.querySelector(':scope > .sk-fill')?.remove();
+  const ac = new AbortController(), on = (t, f, el = box) => el.addEventListener(t, f, { capture: true, signal: ac.signal });   // move and lift on the window: the deck pager takes the pointer over after a few moves
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), id = 'skf' + (strokeFill.n = (strokeFill.n || 0) + 1);
   const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, RUN = 100;   // RUN: run-up before the first centre point and after the last, so the brush's ends fill
   svg.setAttribute('class', 'sk-fill'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
@@ -20807,18 +20811,18 @@ function strokeFill(box, hz, s, color) {
     if (best < 0) return; F.at = F.arc[best] >= F.L - RUN - 12 ? F.L : F.arc[best]; paint();
   };
   const fade = () => { ink.style.transition = 'opacity .2s'; ink.style.opacity = 0; const k = F.k; F.lift = setTimeout(() => { if (F.k === k && F.pid == null) setK(k); }, 220); };
-  box.addEventListener('pointerdown', e => { if (!F.pts || F.pid != null) return; setK(F.k); F.pid = e.pointerId; follow(e, true); }, true);
-  box.addEventListener('pointermove', e => { if (e.pointerId === F.pid) follow(e); }, true);
+  on('pointerdown', e => { if (!F.pts || F.pid != null) return; setK(F.k); F.pid = e.pointerId; follow(e, true); });
+  on('pointermove', e => { if (e.pointerId === F.pid) follow(e); }, window);
   const up = e => { if (e.pointerId !== F.pid) return; F.pid = null; const k = F.k; F.lift = setTimeout(() => { if (F.k === k) fade(); }, 150); };   // no verdict: it fades
-  box.addEventListener('pointerup', up, true); box.addEventListener('pointercancel', up, true);
+  on('pointerup', up, window); on('pointercancel', up, window);
   F.show = k => { doneG.innerHTML = ''; setK(k); };
   F.right = k => { clearTimeout(F.lift); const d = F.ref?.strokes?.[k];
     if (d) { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); doneG.appendChild(e); setTimeout(() => e.remove(), 900); }   // full, until HanziWriter has drawn it in
     setK(k + 1); };
   F.miss = () => { clearTimeout(F.lift); fade(); };
-  F.done = () => { clearTimeout(F.lift); svg.remove(); };
+  F.done = () => { clearTimeout(F.lift); ac.abort(); svg.remove(); if (box._skf === F) box._skf = null; };
   if (window.HanziWriter) loadRef(hz).then(r => { F.ref = r; if (svg.isConnected) setK(F.k); }).catch(() => {});
-  return F;
+  return box._skf = F;
 }
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
