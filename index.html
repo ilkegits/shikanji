@@ -5116,8 +5116,9 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-opt:disabled{opacity:.4}
 .kc-opt.ok{background:var(--jade-soft);box-shadow:0 0 0 3px var(--jade);opacity:1}.kc-opt.ok b{color:var(--jade)}
 .kc-opt.gone{box-shadow:var(--ring)}.kc-opt.no{box-shadow:0 0 0 2px var(--sun);animation:tqNo .4s}   /* 0.4.24: a wrong pick shakes with a red edge, then stays grey */
-.kc-opt.ok{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}   /* 0.4.43: the right one turns over, as in ShiHangul */
-@media (prefers-reduced-motion:reduce){.kc-opt.no,.kc-opt.ok{animation:none}}
+/* 0.4.xx (ilkem: "if there's nothing behind ... there should not be a spinning option"): these buttons show nothing new once
+   found, so the right one only turns jade. A card turns over only where its back holds more: the listening question's romaji */
+@media (prefers-reduced-motion:reduce){.kc-opt.no{animation:none}}
 .kc-fb.no{color:var(--muted);font-weight:600}
 .kc-dock .btn.off{background:var(--fill);color:var(--muted);box-shadow:none;text-shadow:none;opacity:1}
 .kc-sc-g.two{font-size:28px;letter-spacing:-.06em}
@@ -9957,7 +9958,7 @@ function kcTrace([ch, ro, , , w, en], fill) {   // fill: the letter's gap in its
   if (!window.HanziWriter) return off();
   const kc = getComputedStyle(box).getPropertyValue('--kc').trim() || css('--seal');
   const W = G.writer = HanziWriter.create(q, ch, writerOpts(box.offsetWidth, { showCharacter: false, showOutline: true, outlineColor: '#E6E9EF', strokeColor: kc,
-    drawingColor: 'rgba(0,0,0,0)', highlightColor: kc, drawingWidth: freeInkW(box.offsetWidth), showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    drawingColor: kc, highlightColor: kc, drawingWidth: freeInkW(box.offsetWidth), showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // the ink follows the finger as you write
     strokeAnimationSpeed: 1.4, delayBetweenStrokes: 140 }));
   let N = 0; G.arrow?.done(); const A = G.arrow = strokeArrow(box, ch, box.offsetWidth);
   G.wq = () => { A.show(0); W.quiz({ markStrokeCorrectAfterMisses: 4, onMistake: () => haptic(30),   // never stuck: after 4 slips the stroke is drawn in for you
@@ -19266,7 +19267,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.46';
+const APP_VERSION = '0.4.47';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
