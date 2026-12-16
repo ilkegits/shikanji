@@ -10075,11 +10075,11 @@ function kcAct(k, t) {
     if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
     q.sel[side] = q.sel[side] === h ? null : h; haptic(10);
     if (q.sel.l && q.sel.r) {
-      if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); q.hop = q.sel.l; pairBuzz(); if (side === 'r') sayZh(q.sel.l); }   // 0.4.55: a right pair buzzes and hops
+      if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); q.hop = q.sel.l; pairBuzz(); chime(); if (side === 'r') sayZh(q.sel.l); }   // 0.4.55: a right pair buzzes and hops; 0.4.60 (ilkem): and chimes, each pair, not only at the end
       else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]);   // as in ShiHangul: the wrong pair shakes, then lets go
         setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && q.bad) { q.bad = null; kcPaint(); } }, 650); }
       q.sel = {};
-      if (q.got.length === q.four.length) { G.ans = 'match'; if (!q.miss) G.right++; chime(); }
+      if (q.got.length === q.four.length) { G.ans = 'match'; if (!q.miss) G.right++; }   // the last pair's own chime is the end one
     }
     return kcPaint();
   }
@@ -19341,7 +19341,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.59';
+const APP_VERSION = '0.4.60';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
