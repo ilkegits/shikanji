@@ -2520,7 +2520,11 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dc-flag .flag{width:34px;height:23px;border-radius:6px;box-shadow:0 0 0 1px rgba(15,22,40,.08)}
 .dc-flag:active{transform:scale(.9);transition:none}   /* the click: a quick press, nothing else (3.45.69) */
 .dc-flag{transition:transform .12s}
-.dc-foot{position:absolute;left:0;right:0;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding-right:14px;pointer-events:none}   /* 3.45.73: Pleco's bottom row */
+.dc-foot{position:absolute;left:0;right:0;bottom:calc(var(--tabh) + 20px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:8px;padding-right:14px;pointer-events:none}   /* 3.45.73: Pleco's bottom row */
+/* 0.4.51 (ilkem, same as ShiHanzi 3.45.380-381: Undo was "way too high up there"; "put the back button above the delete"):
+   the right side is a column under the thumb, Undo on top, Delete, then Done; Delete keeps its place when Undo is hidden */
+.dc-act{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.dc-ed{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .dc-foot>*{pointer-events:auto}
 .dc-cands{flex:1;min-width:0;display:flex;align-items:center;height:56px;padding-left:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .dc-cands:empty{pointer-events:none}
@@ -2546,12 +2550,13 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 #frame.tabs .screen.dc{padding-bottom:0}
 #frame:has(.screen.dc) #tab-guard{display:none}
 #dcInk{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.dc-undo{position:absolute;top:8px;right:12px}
+.dc-undo{width:46px;height:46px;border-radius:14px;background:var(--fill);color:var(--ink)}
+.dc-undo:active{opacity:.6}
 .dc-hint{position:absolute;left:24px;right:24px;bottom:calc(var(--tabh) + 86px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:12.5px;line-height:1.5;color:var(--muted);pointer-events:none}
-.dc-bk{flex:none;width:54px;height:50px;display:grid;place-items:center;border-radius:14px;background:var(--fill);color:var(--ink)}
+.dc-bk{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--fill);color:var(--ink)}
 .dc-bk:active{opacity:.6}
 .dc-bk:disabled,.dc-done:disabled{opacity:.4}
-.dc-done{flex:none;height:50px;padding:0 20px;border-radius:14px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700}
+.dc-done{flex:none;width:100px;height:50px;padding:0;border-radius:14px;background:var(--ink);color:var(--paper);font-size:16px;font-weight:700}
 .dc-done:active{opacity:.75}
 /* 3.45.72 the results list, after Pleco's */
 .dc-list{flex:1;min-height:0;margin:0 -20px;border-top:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(var(--tabh) + 96px + env(safe-area-inset-bottom))}
@@ -17511,11 +17516,11 @@ function DictView() {
       <div class="dc-empty" id="dcEmpty" aria-hidden="true"><span class="dc-elab">Write a kanji here</span></div>
       <canvas id="dcInk" aria-label="Writing pad"></canvas>
       <div class="dc-try" id="dcTry"><span>Try</span>${['日本', '食べる', '猫', 'arigatou'].map(q => `<button data-q="${q}"${/[a-z]/.test(q) ? ' class="py"' : ''}>${q}</button>`).join('')}</div>
-      <button class="dc-undo icon-btn" id="dcUndo" aria-label="Undo last stroke" hidden>${I.undo}</button>
       <p class="dc-hint" id="dcHint">Tap with two fingers to clear<br>Tap again when clear to delete</p>
       <div class="dc-foot"><div class="dc-cands" id="dcCands" aria-label="Guesses"></div>
-        <button class="dc-bk" id="dcBk" aria-label="Delete last character">${I.bksp}</button>
-        <button class="dc-done" id="dcDone">Done</button></div>
+        <div class="dc-act"><div class="dc-ed"><button class="dc-undo icon-btn" id="dcUndo" aria-label="Undo last stroke" hidden>${I.undo}</button>
+          <button class="dc-bk" id="dcBk" aria-label="Delete last character">${I.bksp}</button></div>
+          <button class="dc-done" id="dcDone">Done</button></div></div>
     </div>
     <div class="dc-list" id="dcList" hidden></div>
     <button class="dc-write" id="dcWrite" aria-label="Write a kanji" hidden>${I.dict}</button>
@@ -19296,7 +19301,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.50';
+const APP_VERSION = '0.4.51';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
