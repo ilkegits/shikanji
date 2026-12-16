@@ -10073,7 +10073,7 @@ function kcAct(k, t) {
   if (k === 'mt') {
     const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null; q.hop = null;
     if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
-    q.sel[side] = q.sel[side] === h ? null : h; haptic(10);
+    q.sel[side] = q.sel[side] === h ? null : h; if (!(q.sel.l && q.sel.r)) haptic(10);   // 0.4.61: only one buzz per tap, so the tap tick must not use up the pair's buzz
     if (q.sel.l && q.sel.r) {
       if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); q.hop = q.sel.l; pairBuzz(); chime(); if (side === 'r') sayZh(q.sel.l); }   // 0.4.55: a right pair buzzes and hops; 0.4.60 (ilkem): and chimes, each pair, not only at the end
       else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]);   // as in ShiHangul: the wrong pair shakes, then lets go
@@ -19341,7 +19341,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.60';
+const APP_VERSION = '0.4.61';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
