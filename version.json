@@ -1,1 +1,1 @@
-{"version": "0.4.52", "notes": "Guided writing in your decks and the word bank fills in the letter itself as your finger moves along each stroke, as in the kana lessons."}
+{"version": "0.4.53", "notes": "Closing a kana lesson with X always takes you back to the chart, also after Next lesson. Before, it went back to the lesson you had just finished."}

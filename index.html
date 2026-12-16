@@ -5646,7 +5646,14 @@ function route() {
 }
 function nav(h) { const d = (history.state?.d || 0) + 1; history.pushState({ d }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
 function goBack(fallback) { if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
-addEventListener('popstate', route);
+/* 0.4.53 (ilkem: "when you click X, no matter what, it should go to the chart"): quitTo steps back one page and, when that page is
+   not the one asked for (the lesson you finished before Next lesson, or wherever the lesson was opened from), swaps it for that
+   page before anything is drawn. navSwap opens a page in place of this one: Next lesson takes the finished lesson's place */
+let quitGoal = null;
+function quitTo(h, ok) { if ((history.state?.d || 0) > 0) { quitGoal = { h, ok }; history.back(); } else { history.replaceState({ d: 0 }, '', h); route(); } }
+function navSwap(h) { history.replaceState({ d: history.state?.d || 0 }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
+addEventListener('popstate', () => { const q = quitGoal; quitGoal = null; if (q && !q.ok(location.hash)) history.replaceState(history.state, '', q.h); route(); });
+const kanaHome = h => /^#\/kana(\/(chart-)?[hk])?$/.test(h);   // the chart page, either side
 
 /* ---------- activity log ----------
    Off unless switched on in the side menu (tap the menu button on Decks). While on, it notes what you do (pages, taps, swipes, flips,
@@ -9941,7 +9948,7 @@ function kcEnd(L, G) {
   return `<div class="kc-pg kc-end fade-in"><div class="kc-shi">${shiFace('cheer')}</div>
     <h2>${esc(L.t)}: done</h2><p class="kc-score">${G.right} of ${G.Q.filter(q => !q.again).length} right · ${xpSvg()}+10 XP</p>
     <p class="kc-how">${line}</p></div>
-    <div class="kc-dock">${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="kc-decks">Go to your decks</button>`}
+    <div class="kc-dock">${nx ? `<button class="btn btn-seal wide" data-act="kc-open" data-k="${nx.k}" data-swap="1">Next lesson${I.chev}</button>` : `<button class="btn btn-seal wide" data-act="kc-decks">Go to your decks</button>`}
       <button class="ob-link" data-act="kc-course">Back to the charts</button></div>`;
 }
 /* 0.4.50 (ilkem: "some sound effect when he finishes it. Shi Shi can move a bit ... like in the others"): the deck lessons'
@@ -19302,7 +19309,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.52';
+const APP_VERSION = '0.4.53';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21936,8 +21943,8 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'kc-open': t => { const k = t.dataset.k, L = KC.find(x => x.k === k); if (L) { S.kc = null; db.prefs.kanaSide = L.s; save(); } nav('#/kana' + (k ? '/' + k : '')); },   // 0.4.23: the kana lessons are back
-  'kc-home': () => goBack('#/'), 'kc-side': t => kcSideSet(t.dataset.s), 'kc-course': () => nav('#/kana'), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; goBack('#/kana'); },
+  'kc-open': t => { const k = t.dataset.k, L = KC.find(x => x.k === k); if (L) { S.kc = null; db.prefs.kanaSide = L.s; save(); } (t.dataset.swap ? navSwap : nav)('#/kana' + (k ? '/' + k : '')); },   // 0.4.23: the kana lessons are back
+  'kc-home': () => goBack('#/'), 'kc-side': t => kcSideSet(t.dataset.s), 'kc-course': () => quitTo('#/kana', kanaHome), 'kc-decks': () => nav('#/'), 'kc-quit': () => { S.kc = null; quitTo('#/kana', kanaHome); },
   'kc-down': () => { db.prefs.kcDown = Date.now(); save(); LOG.add('kc-down'); haptic(12); render(); },
   'kc-next': () => { haptic(16); kcAct('next'); }, 'kc-play': t => kcAct('play', t), 'kc-mute': () => kcAct('mute'), 'kc-ans': t => kcAct('ans', t), 'kc-mt': t => kcAct('mt', t), 'kc-big': t => kcAct('big', t), 'kc-goon': () => { haptic(16); kcAct('goon'); }, 'kc-showme': () => kcAct('showme'), 'kc-fcheck': () => kcAct('fcheck'), 'kc-fshow': () => kcAct('fshow'), 'kc-fundo': () => kcAct('fundo'), 'kc-fclear': () => kcAct('fclear'),
   'furi-sw': () => { haptic(12); furiSet(!furiOn()); if (!document.querySelector('.ps-furi')) render(); },
