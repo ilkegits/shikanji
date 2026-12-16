@@ -1,1 +1,1 @@
-{"version": "0.4.53", "notes": "Closing a kana lesson with X always takes you back to the chart, also after Next lesson. Before, it went back to the lesson you had just finished."}
+{"version": "0.4.54", "notes": "A kana lesson you finish moves to the back of the lesson row. The lessons still to do come first, so the next one is always at the front."}

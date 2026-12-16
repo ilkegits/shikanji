@@ -9642,12 +9642,15 @@ function KanaView() {
 }
 /* the lesson slide: this script's lessons as cards in a row that scrolls sideways. Done ones get a tick, the next one is
    filled in the script's colour and says Start or Continue; the bar counts down what is left and never starts empty */
+/* 0.4.54 (ilkem): a finished lesson goes to the back of the line. Lessons still to do come first in course order, then
+   the finished ones in the order they were finished, so the one just done (or done again) is last. Numbers stay the course's */
 function KcSlide(s) {
   const mine = KC.filter(x => x.s === s), d = kcDone(), n = mine.filter(x => d[x.k]).length, nx = mine.find(x => !d[x.k]);
+  const line = [...mine.filter(x => !d[x.k]), ...mine.filter(x => d[x.k]).sort((a, b) => (+d[a.k] || 0) - (+d[b.k] || 0))];
   return `<section class="kc-sl">
     <div class="kc-sl-h"><h2>Lessons</h2><span>${nx ? `${plural(mine.length - n, 'lesson')} to go` : 'All done'}</span></div>
     <span class="kc-bar"><i style="width:${gBar(n / mine.length)}%"></i></span>
-    <div class="kc-sl-row">${mine.map((x, i) => { const done = !!d[x.k], next = x === nx;
+    <div class="kc-sl-row">${line.map(x => { const done = !!d[x.k], next = x === nx, i = mine.indexOf(x);
       return `<button class="kc-sc${done ? ' done' : ''}${next ? ' next' : ''}" data-act="kc-open" data-k="${x.k}">
         <span class="kc-sc-top"><span class="kc-sc-g${[...x.g].length > 1 ? ' two' : ''}" lang="ja">${esc(x.g)}</span>${done ? `<i class="kc-sc-ok">${I.check}</i>` : ''}</span>
         <span class="kc-sc-n">Lesson ${i + 1}</span><b class="kc-sc-t">${esc(x.t)}</b><small class="kc-sc-s" lang="ja">${esc(x.sub)}</small>
@@ -19309,7 +19312,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.53';
+const APP_VERSION = '0.4.54';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
