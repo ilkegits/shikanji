@@ -4781,6 +4781,7 @@ button.scene-tile:active svg{opacity:.92}
 @keyframes wgPop{40%{transform:scale(1.06)}}
 .wg-st{grid-column:span 2;align-self:center;opacity:0;transform:scale(.55)}
 .wg-st img{display:block;width:100%;height:auto;border-radius:7.6%/12%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.wg-st.sq img{border-radius:13%}   /* 0.4.45: iPhone: the streak widget is a square there, rounded as the word's square is */
 .wg-st.in{animation:wgAdd .6s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes wgAdd{to{opacity:1;transform:none}}
 .wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
@@ -19276,7 +19277,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.44';
+const APP_VERSION = '0.4.45';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21060,7 +21061,9 @@ function obUnder(open) {   // moka2 3.45.22: a pop-up opens over the last page a
 /* 3.45.333 (ilkem: "a daily hanzi widget page ... just before the paywall, to make it even more alluring"): Word of the day on a
    phone's home screen, with the learner's real word for today, which then waits under the gold on Decks too (obFinish).
    Shown only where the widget exists: Android (real Add button) and the website (before its paywall preview or test).
-   The iPhone gets it once its widget is in the app (NAT.widget there); until then promising one would not be true. */
+   The iPhone gets it once its widget is in the app (NAT.widget there); until then promising one would not be true.
+   0.4.45: the iPhone has its widgets. An iPhone app can't ask the home screen to add one (no NAT.pinWidget there), so
+   its button shows the three taps that add it, then goes on. */
 const obWidgetOk = () => NAT ? !!NAT.widget : true;
 function obWotd() {   // today's word for the level picked, as Decks will show it (hotdChoose reads the saved level, so it is lent for a moment)
   const O = S.ob, lv = obLv(); if (O.wotd?.lv === lv) return O.wotd;
@@ -21069,13 +21072,14 @@ function obWotd() {   // today's word for the level picked, as Decks will show i
   try { db.prefs.level = lv; r = hotdChoose(dayKey(Date.now()), new Set(db.hotd?.day === dayKey(Date.now()) ? [] : db.hotd?.past || []), knownWords()); } finally { db.prefs.level = keep; }
   return r ? (O.wotd = { lv, h: r.h, p: r.p, e: r.e.trim(), en: meanOf(r).split(/\s*;\s*/)[0] }) : null;
 }
+const WG_HOW = 'Hold an empty spot on your home screen, tap Edit, then Add Widget, and choose ShiKanji.';
 function obWidgetHTML() {
   const W = obWotd() || { ...tryWords()[0], en: tryWords()[0].en }, z = tryHz(W.h), now = new Date();
   const time = now.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
   const ic = (k, label) => `<span class="wg-ic">${label ? `<img src="icons/icon-192.png" alt=""><small>${label}</small>` : '<i></i><u></u>'}</span>`;
-  const add = !!NAT?.widget;
+  const add = !!NAT?.pinWidget, how = !!NAT?.widget && !add;   // how: iPhone, where only the person can add a widget
   return `<h2 class="ob2-q ob2-in">Your kanji and streak,<br>on your home screen</h2>
-    <p class="ob2-sub ob2-c ob2-in" style="--i:1">A new word under gold every morning, and your streak where you see it all day.</p>
+    <p class="ob2-sub ob2-c ob2-in" style="--i:1" id="wgSub">${how && S.ob.wgHow ? WG_HOW : 'A new word under gold every morning, and your streak where you see it all day.'}</p>
     <div class="wg-hero ob2-in" style="--i:2" aria-hidden="true"><div class="wg-phone"><div class="wg-scr">
       <div class="wg-bar"><span>${esc(time)}</span><span class="wg-bat"></span></div>
       <div class="wg-grid">
@@ -21093,7 +21097,7 @@ function obWidgetHTML() {
       </div></div></div></div>
     ${store() ? `<p class="wg-plus ob2-in" style="--i:3">${PF_CK}Comes with ShiKanji Plus</p>` : ''}
     <div class="ob-dock ob2-in" style="--i:4">${add ? `<button class="btn btn-seal" data-ob="widget-add">${S.ob.wgAdded ? 'Add the streak widget too' : 'Get my widgets'}</button><button class="ob-link" data-ob="next">Maybe later</button>`
-      : '<button class="btn btn-seal" data-ob="next">Get my widgets</button>'}</div>`;
+      : `<button class="btn btn-seal" data-ob="${how && !S.ob.wgHow ? 'widget-how' : 'next'}">${how && S.ob.wgHow ? 'Continue' : 'Get my widgets'}</button>`}</div>`;
 }
 function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three strokes, the word pops
   const w = el.querySelector('#wgW'); if (!w) return;
@@ -21109,8 +21113,10 @@ function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three st
 async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), with today's real streak
   try {
     const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
-    const sm = await art(streakLook(streakAhead(0), practiceDays().size > 0), false, 3);   // 3.45.339: the small one only (ilkem: don't fill the whole screen with widgets)
+    const sq = !!NAT?.widget && !NAT.pinWidget;   // 0.4.45: iPhone: its small widget is a square, so the page shows that one
+    const sm = await art(streakLook(streakAhead(0), practiceDays().size > 0), sq ? 'square' : false, 3);   // 3.45.339: the small one only (ilkem: don't fill the whole screen with widgets)
     if (!el.isConnected) return false;
+    el.querySelector('#wgSs').classList.toggle('sq', sq);
     el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
     return true;
   } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
@@ -21261,6 +21267,11 @@ async function obClick(e) {
     if (installEvt) { installEvt.prompt(); const { outcome } = await installEvt.userChoice; installEvt = null; LOG.add('install', { outcome, from: 'onboarding' }); O.how = 'install-' + outcome; }
     else O.how = 'install-help';
     if (S.ob === O) obGo('pay'); return;
+  }
+  if (a === 'widget-how') {   // 0.4.45: iPhone: how to add them yourself, in the page's own line; the button then goes on
+    LOG.add('onboarding-widget', { how: true }); O.wgHow = true;
+    const sub = $('#wgSub'); if (sub) sub.textContent = WG_HOW;
+    b.dataset.ob = 'next'; b.textContent = 'Continue'; return;
   }
   if (a === 'widget-add') {   // 3.45.333: Android: the home screen's own "add this widget?" question; 3.45.334: one tap for the word, another for the streak
     const which = O.wgAdded ? 'streakSmall' : 'word'; LOG.add('onboarding-widget', { add: which }); b.disabled = true;

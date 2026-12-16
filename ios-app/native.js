@@ -12,6 +12,10 @@ import { widgetAfter, streakArt } from './widget-art.js';
 const SignIn = registerPlugin('SignIn'), System = registerPlugin('System');
 const ANDROID = Capacitor.getPlatform() === 'android';
 const SCHEME = 'com.shikanji.app';
+/* iPhone, until they are set up: PLUS: ShiKanji Plus is sold (its two subscriptions exist in App Store Connect); APPLE: Sign in
+   with Apple is switched on for app.shikanji.ios in Supabase. While off, the app has no Plus pages, Restore row or Apple button,
+   as on Android, and everything in it is open */
+const PLUS = false, APPLE = false;
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
 /* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view
@@ -145,7 +149,7 @@ LocalNotifications.addListener('localNotificationActionPerformed', e => {
    is uncovered, in the app or by scratching the widget itself (ScratchActivity.java); then the word as a flashcard: drawn
    here, with the app's fonts, and handed over as a picture (widget-art.js). The app hands over today's word and the next
    six days' (3.45.206), so the gold can be scratched before the app is opened that day; the same news twice is sent once ---------- */
-const Widget = ANDROID ? registerPlugin('Widget') : null;
+const Widget = registerPlugin('Widget');   // Android: WidgetPlugin.java; iPhone: ios/App/App/WidgetPlugin.swift
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
 /* the reading under the word, in Latin letters (2026-12-12, ilkem: "instead of the katakana pls put romaji"): the app's own
@@ -162,7 +166,7 @@ async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [mean
     for (const day of days) {
       const d = { ...day, py: wReading(day) };
       const pk = d.h + '|' + d.py + '|' + (d.en || []).join(';');
-      if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d)).toDataURL('image/png').split(',')[1]);
+      if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d, 480, ANDROID)).toDataURL('image/png').split(',')[1]);
       out.push({ day: d.day, h: d.h, p: d.p || '', e: d.e || '', lv: d.lv || 0, rev: !!d.rev, png: wPics.get(pk) });
     }
     if (wPics.size > 30) [...wPics.keys()].slice(0, wPics.size - 30).forEach(k => wPics.delete(k));
@@ -194,7 +198,9 @@ async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame 
   if (key === sShown) return;
   sShown = key;
   try {
-    const pic = async (d, wide) => (await streakArt(d, wide)).toDataURL('image/webp', .92).split(',')[1], out = [];
+    // iPhone: its own square and medium shapes, as JPEG (its web view can't make WebP; with square corners nothing has to be see-through)
+    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide)).toDataURL('image/webp', .92)
+      : (await streakArt(d, wide ? 'medium' : 'square', 3)).toDataURL('image/jpeg', .9)).split(',')[1], out = [];
     for (const d of days) out.push({ day: d.day, small: await pic(d, false), wide: await pic(d, true) });
     if (key !== sShown) return;   // newer news came while these were drawn
     const n = (await Widget.setStreak({ days: out })).widgets;   // how many streak widgets are on the home screen
@@ -213,22 +219,24 @@ window.SHI_NATIVE = {
   pending: async () => (await LocalNotifications.getPending()).notifications.length,
   // iPhone only (null on Android, and the app then leaves out their buttons). restore: what this Apple Account bought;
   // null when the person closes Apple's sign-in. Google Play has nothing to restore until something is sold there
-  restore: ANDROID ? null : () => System.restore().then(r => r.ids, cancelled),
+  restore: ANDROID || !PLUS ? null : () => System.restore().then(r => r.ids, cancelled),
   // ShiKanji Plus (iPhone only, null on Android). products: [{ id, price, value, currency, period, trial }] as Apple sells
   // them here (trial: free days this account can still get). buy: Apple's pay sheet; what the account owns after it, null
   // when closed, 'pending' when it waits for a parent's OK. owned: what it owns now. onOwned: told whenever that changes
-  products: ANDROID ? null : ids => System.products({ ids }).then(r => r.list),
-  buy: ANDROID ? null : id => System.buy({ id }).then(r => r.ids, e => e?.code === 'PENDING' ? 'pending' : cancelled(e)),
-  owned: ANDROID ? null : () => System.owned().then(r => r.ids),
-  set onOwned(f) { if (!ANDROID) System.addListener('owned', r => f(r.ids)); },
-  apple: ANDROID ? null : () => SignIn.apple().catch(cancelled),
+  products: ANDROID || !PLUS ? null : ids => System.products({ ids }).then(r => r.list),
+  buy: ANDROID || !PLUS ? null : id => System.buy({ id }).then(r => r.ids, e => e?.code === 'PENDING' ? 'pending' : cancelled(e)),
+  owned: ANDROID || !PLUS ? null : () => System.owned().then(r => r.ids),
+  set onOwned(f) { if (!ANDROID && PLUS) System.addListener('owned', r => f(r.ids)); },
+  apple: ANDROID || !APPLE ? null : () => SignIn.apple().catch(cancelled),
   // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,
   web: url => SignIn.web({ url, scheme: SCHEME }).then(r => r.url, cancelled),
-  // Android only (null on iPhone): the home-screen widget. onWidget: what to do when it is tapped, also for the tap that
-  // started the app, before the app was ready to hear it. pinWidget: the home screen's own "add this widget?" question
-  widget: ANDROID ? widget : null,
-  streakWidget: ANDROID ? streakWidget : null,
+  // the home-screen widgets (Android and iPhone). onWidget: what to do when one is tapped, also for the tap that started
+  // the app, before the app was ready to hear it. pinWidget (Android only; an iPhone app can't offer to add a widget):
+  // the home screen's own "add this widget?" question
+  widget,
+  streakWidget,
+  streakArt,   // the streak widgets' own picture, for the widget page of the welcome pages
   set onWidget(f) { wOpen = f; if (f && wTapped) { const what = wTapped; wTapped = false; f(what); } },   // f('word' | 'streak')
   // today's word scratched off the widget on the home screen ({ day, h, p, e, lv }, or null), and what to do when that is new
   get widgetSeen() { return wSeen; },

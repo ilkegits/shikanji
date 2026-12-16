@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!-- the app's own group first, so its other keychain items stay where they were; then the one it shares with its
+	     widgets (Shared/ShiWidgetData.swift) -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)app.shikanji.ios</string>
+		<string>$(AppIdentifierPrefix)app.shikanji.shared</string>
+	</array>
+</dict>
+</plist>

@@ -1,1 +1,1 @@
-{"version": "0.4.44", "notes": "Small fixes: on short phones the Test's Continue button stays on the screen, the Dictionary's search hint is no longer cut off, the first words on Decks are never cut off, and the word bank and word list texts no longer mention the Map or coins."}
+{"version": "0.4.45", "notes": "A first iPhone app with home-screen widgets (Kanji of the day and Streak). In the Android app, the welcome page shows your streak widget again."}

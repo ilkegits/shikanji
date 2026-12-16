@@ -7,10 +7,11 @@
 const UI = '"Satoshi",system-ui,sans-serif', HZ = '"Noto Sans JP","Hiragino Sans",sans-serif', PYF = '"Satoshi","Noto Sans JP","Hiragino Sans",sans-serif';   // PYF: the reading line, kana or Hangul among Latin letters
 const INK = '#171B24', INK2 = '#434B5A', MUTED = '#8790A0', CARD = '#FFFFFF', GOLD_INK = '#7A4A00', SEAL = '#27408B';
 
-function sheet(px) {   // a square of px pixels with the widget's round corners; the corners stay see-through
+function sheet(px, round = true) {   // a square of px pixels with the widget's round corners (Android); the corners stay see-through.
+  // round false (iPhone): square corners, as the iPhone rounds every widget itself
   const cv = document.createElement('canvas'); cv.width = cv.height = px;
   const c = cv.getContext('2d'); c.scale(px / 200, px / 200);
-  c.beginPath(); c.roundRect(0, 0, 200, 200, 26); c.clip();
+  c.beginPath(); c.roundRect(0, 0, 200, 200, round ? 26 : 0); c.clip();
   c.textAlign = 'center';
   return [cv, c];
 }
@@ -47,9 +48,9 @@ function engrave(c, ch, font, cy) {
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(cut, 0, 0); c.restore();
 }
 
-export async function widgetBefore(px = 480) {
+export async function widgetBefore(px = 480, round = true) {
   await Promise.all([document.fonts.load(SIGN_FONT, SIGN), document.fonts.load('700 12px Satoshi', 'Tap')]);
-  const [cv, c] = sheet(px);
+  const [cv, c] = sheet(px, round);
   // the foil: the app's gold (.hdx-foil), fine lines, one band of light
   let g = c.createLinearGradient(0, 0, 200, 200);
   [[0, '#E2AE3E'], [.45, '#FFE7A0'], [.6, '#E9B949'], [1, '#C98F24']].forEach(s => g.addColorStop(...s)); c.fillStyle = g; c.fillRect(0, 0, 200, 200);
@@ -88,11 +89,11 @@ export function widgetShine(x, px = 160) {
    the pinyin and English larger and closer in size to each other, as on the app's card (20px pinyin, 18px English), and
    the lot centred in the whole square */
 const PY = 20, EN = 17;
-export async function widgetAfter(w, px = 480) {
+export async function widgetAfter(w, px = 480, round = true) {
   const n = [...w.h].length, f = n === 1 ? 80 : n === 2 ? 60 : Math.floor(144 / n);
   await Promise.all([document.fonts.load(`400 ${f}px "Noto Sans JP"`, w.h), document.fonts.load(`500 ${PY}px Satoshi`, 'a'), document.fonts.load(`500 ${PY}px "Noto Sans JP"`, w.py || 'a'), document.fonts.load(`500 ${EN}px Chillax`, 'tea'),
     document.fonts.load(CORNER_FONT, SIGN)]);
-  const [cv, c] = sheet(px);
+  const [cv, c] = sheet(px, round);
   c.fillStyle = CARD; c.fillRect(0, 0, 200, 200);
   // the gold's sign, kept faintly in the corner once it's scratched off (option B)
   c.font = CORNER_FONT; c.fillStyle = 'rgba(39,64,139,.2)'; c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(SIGN, 186, 13); c.textAlign = 'center';
@@ -116,18 +117,24 @@ export async function widgetAfter(w, px = 480) {
          wk: Monday to Sunday, each 'on' practised | 'ice' saved by a freeze | 'off' missed | 'now' today, not yet |
              'done' today, practised | 'up' still to come,
          face, flame: Shi Shi and the flame as SVG text, from the app (index.html, streakLook) }
-   Measured in the mock-up's own units: wide 264 by 158, small 126 by 75. */
+   Measured in the mock-up's own units: wide 264 by 158, small 126 by 75.
+   shape: false 'small' and true 'wide' (Android), 'square' and 'medium' (iPhone: its small and medium widgets, 158 by 158
+   and 338 by 158 points on a 6.1-inch iPhone, with square corners, as the iPhone rounds widgets itself). The medium one is
+   the wide one with more room; the square one has the small one's parts, larger, with the streak in the app's language on
+   a line of its own. */
 const svgPic = svg => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('a widget picture did not load'));
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/^<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"')); });
 const DAYS = '月火水木金土日';   // Monday to Sunday
 
-export async function streakArt(st, wide, scale = 4) {
+export async function streakArt(st, shape, scale = 4) {
+  const k = shape === true ? 'wide' : shape === false ? 'small' : shape, wide = k === 'wide' || k === 'medium', square = k === 'square';
   // Measured on ilkem's home screen (2026-12-08), where the small one sits beside the Word of the day square, three columns
   // wide to its two, in a space as tall as its own: both shrink to fit their width and are centred up and down, so the small
   // one is 118 wide (was 126) to come out exactly as tall as the square, top and bottom in line (3.45.216). r, the corners
   // ("like the hanzi of the day widget"): the square's corner there is about 41 pixels, which is 9 of these units (3.45.216)
-  const W = wide ? 264 : 118, H = wide ? 158 : 75, done = st.mode === 'done', n = String(st.n);
-  const m = wide ? { r: 14, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: .8, numMax: 104 }
+  const W = { wide: 264, medium: 338, square: 158, small: 118 }[k], H = k === 'small' ? 75 : 158, done = st.mode === 'done', n = String(st.n);
+  const m = wide ? { r: k === 'medium' ? 0 : 14, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: k === 'medium' ? .86 : .8, numMax: 104 }
+    : square ? { r: 0, px: 16, py: 16, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 104, sr: 22, sb: 28, gx: .8, numMax: 96 }
     : { r: 9, px: 11, py: 11, fl: 20, gap: 3, num: 27, lbl: 10, lblGap: 3, shi: 68, sr: 13, sb: 22, gx: .84, numMax: 46 };
   await Promise.all([document.fonts.load(`600 ${m.num}px Chillax`, n), document.fonts.load('700 12px Satoshi', 'day streak'),
     document.fonts.load('900 12px "Noto Sans JP"', '日' + n + '連続'), document.fonts.load('600 10px "Noto Sans JP"', DAYS)]);
@@ -163,8 +170,8 @@ export async function streakArt(st, wide, scale = 4) {
   // "day streak", and in the wide one the same in the app's language
   const ly = m.py + m.num + m.lblGap + m.lbl / 2; c.textBaseline = 'middle';
   c.font = `700 ${m.lbl}px ${UI}`; c.fillStyle = done ? 'rgba(255,255,255,.92)' : INK2; c.fillText('day streak', m.px, ly + .5);
-  if (wide && st.n) { const x = m.px + c.measureText('day streak').width + 5;   // never a streak of 0
-    c.font = `900 ${m.lbl}px ${HZ}`; c.fillStyle = done ? '#FFD15C' : SEAL; c.fillText(`${n}日連続`, x, ly + .5); }
+  if ((wide || square) && st.n) { const x = square ? m.px : m.px + c.measureText('day streak').width + 5;   // never a streak of 0
+    c.font = `900 ${m.lbl}px ${HZ}`; c.fillStyle = done ? '#FFD15C' : SEAL; c.fillText(`${n}日連続`, x, ly + .5 + (square ? m.lbl + 6 : 0)); }
 
   // this week
   if (wide) {

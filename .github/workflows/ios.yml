@@ -1,0 +1,70 @@
+# Builds the iPhone app (ios-app/) on a Mac, starts it in an iPhone simulator, runs ios-app/selftest.js and takes
+# screenshots. Nothing is signed or sent to Apple. The app itself is never uploaded: Fontshare's licence allows its fonts
+# inside the app, but not offered as a download. Only screenshots and the log are kept.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios-app/**', '!ios-app/android/**', '!ios-app/android.sh', 'tools/fonts.mjs', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-15-intel   # the Apple-chip Macs (macos-26) were full on 2026-12-01: two builds never started; Intel ones started at once
+    timeout-minutes: 75
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Newest Xcode (Apple takes uploads only from Xcode 26 or later)
+        run: |
+          X=$(ls -d /Applications/Xcode_[0-9]*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          [ "$(xcodebuild -version | awk 'NR==1 {print int($2)}')" -ge 26 ]
+      - run: npm ci
+      - name: Version people will get builds for a real iPhone (unsigned)
+        run: |
+          npm run sync
+          ! grep -q selftest www/index.html
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build -quiet
+          du -sh "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app
+          test -f "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app/PlugIns/ShiWidgets.appex/ShiWidgets || { echo "the widgets are not inside the app"; exit 1; }
+      - name: Crash-report symbols (dSYM) match the app, privacy manifest is inside
+        run: |
+          P="$RUNNER_TEMP/device/Build/Products/Release-iphoneos"
+          test -d "$P/App.app.dSYM" || { echo "no App.app.dSYM: Apple could not turn crash reports into readable lines"; exit 1; }
+          A=$(dwarfdump --uuid "$P/App.app/App" | awk '{print $2}' | sort)
+          D=$(dwarfdump --uuid "$P/App.app.dSYM" | awk '{print $2}' | sort)
+          echo "app $A"; echo "dSYM $D"
+          [ -n "$A" ] && [ "$A" = "$D" ]
+          plutil -lint ios/App/ExportOptions.plist
+          test -f "$P/App.app/PrivacyInfo.xcprivacy" && plutil -lint "$P/App.app/PrivacyInfo.xcprivacy"
+          [ "$(plutil -extract uploadSymbols raw ios/App/ExportOptions.plist)" = "true" ]
+      - name: Test version builds for the simulator
+        env:
+          SHI_SELFTEST: '1'
+        run: |
+          npm run sync
+          # signed for this computer only ("-"), so the app and its widgets carry their keychain group (Shared/ShiWidgetData.swift)
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build -quiet
+          A="$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
+          for B in "$A" "$A/PlugIns/ShiWidgets.appex"; do echo "$B"; codesign -d --entitlements :- "$B" 2>/dev/null | grep -A3 keychain || true; done
+      - name: Run it in an iPhone simulator
+        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result/iphone" iphone
+      - name: Run it in an iPad simulator
+        if: success() || failure()
+        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result/ipad" ipad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-check
+          path: ${{ runner.temp }}/result
+          retention-days: 14
