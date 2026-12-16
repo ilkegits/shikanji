@@ -1,1 +1,1 @@
-{"version": "0.4.54", "notes": "A kana lesson you finish moves to the back of the lesson row. The lessons still to do come first, so the next one is always at the front."}
+{"version": "0.4.55", "notes": "In katakana lessons the tracing arrow is red, a letter you finish in Guided turns green, and a right pair in Match the pairs hops and buzzes."}

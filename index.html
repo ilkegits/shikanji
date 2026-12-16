@@ -973,6 +973,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#DDE2E9)}
 .tq-body .gone b,.tq-body .gone b.en,.tq-body .gone .py{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
 .tq-body .gone.no{animation:tqNo .4s}
+/* 0.4.55 (ilkem: "once you have it correct, should slightly just jump ... a few millimeters high ... like in Duolingo"): a matched
+   pair hops up and lands, both rows at once */
+.tq-body .tqs-opt.hop{animation:mtHop .42s cubic-bezier(.3,.7,.4,1)}
+@keyframes mtHop{0%,100%{translate:0}35%{translate:0 -11px}70%{translate:0 0}85%{translate:0 -2px}}
+@media (prefers-reduced-motion:reduce){.tq-body .tqs-opt.hop{animation:none}}
 @keyframes tqNo{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
 .tq-body.calm .tqs-shi,.tq-body.calm .tqs-say{animation:none}   /* 3.45.291: a guess redraws the answers only, not Shi Shi coming in */
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
@@ -4660,8 +4665,10 @@ button.scene-tile:active svg{opacity:.92}
 .sk-fill{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 /* 3.45.366 (ilkem: "i dont like the dot ... make the pointy arrow smaller ... a bit rounder too, on the cutesy"): no start dot, a smaller
    arrowhead, and round ends on every dash and on the arrowhead */
-.sk-arrow path{fill:none;stroke:var(--seal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-arrow path{fill:none;stroke:var(--kc,var(--seal));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sk-arrow .sk-line{stroke-dasharray:6 5.5}
+/* 0.4.55 (ilkem: "for katakana ... because it's red, the aesthetic, I want the dotted line also to be red"): in the kana lessons the arrow takes
+   the lesson colour (--kc): sun red for katakana, indigo for hiragana; everywhere else it stays --seal */
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -5144,6 +5151,9 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kw-stage{display:grid;place-items:center;margin-top:22px}
 .kw-box{color:color-mix(in srgb,var(--kc) 30%,transparent)}
 .kw-ans{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);color:var(--jade);line-height:1}
+/* 0.4.55 (ilkem: "it should turn green for hiragana and katakana also ... only in the guided version ... you already do it in the
+   traceable version"): a letter finished in Guided turns jade and stays, as a right Trace does (judged-ok) */
+.kw-box.lw-done .quiz svg path,.kw-box.lw-done .sk-fill *{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
 .kw-cap{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink-2)}
 .kw-show{display:flex;align-items:center;gap:6px;margin:4px auto 0;padding:8px 12px;font-size:14.5px;font-weight:700;color:var(--kc)}
 .kw-show svg{width:17px;height:17px}
@@ -6566,6 +6576,11 @@ const haptic = (() => {
 })();
 /* 3.45.351 (ilkem): Menu > Vibration can turn every buzz off. All of them go through navigator.vibrate or haptic(), so both ask here */
 if (navigator.vibrate) { const vib = navigator.vibrate.bind(navigator); navigator.vibrate = p => db.prefs.noBuzz ? false : vib(p); }
+/* ShiKanji 0.4.55 / ShiHangul 0.1.43 (ilkem: a right pair in Match the pairs "does nothing basically ... I want the haptic feedback"): a
+   right pair gives a short double buzz on Android and two quick ticks on iPhone, so it feels different from a plain tap */
+function pairBuzz() {
+  try { if (navigator.vibrate) { navigator.vibrate([20, 40, 28]); return; } haptic(); setTimeout(() => haptic(), 80); } catch (_) {}
+}
 /* the streak flame catching (3 right in a row) and growing: a big excited shake that builds, stronger for each step up
    (Android). iPhone has only the one small tick, so it gets a quick run of ticks */
 function fireBuzz(tier = 2) {
@@ -9841,7 +9856,7 @@ function kcMatch(L, q, G) {
   /* 0.4.43 (ilkem: "take the outline ... of the Korean and match it to the Japanese ... and also the animation"): ShiHangul's
      match, Test's rows with their edge and lip; a picked row gets a dark edge, a matched pair turns jade, a wrong pair greys
      out and shakes */
-  const btn = (side, h) => { const on = q.got.includes(h), cls = on ? ' yes' : q.sel[side] === h ? ' hsel' : q.bad?.[side] === h ? ' gone no' : '';
+  const btn = (side, h) => { const on = q.got.includes(h), cls = on ? ' yes' + (q.hop === h ? ' hop' : '') : q.sel[side] === h ? ' hsel' : q.bad?.[side] === h ? ' gone no' : '';
     return `<button class="tqs-opt ${side}${long}${cls}" data-act="kc-mt" data-side="${side}" data-h="${esc(h)}"${on || done ? ' disabled' : ''}>${side === 'l' ? `<b lang="ja">${esc(h)}</b>` : `<b>${esc(kcRo(h))}</b>`}</button>`; };
   return `<div class="tq kc-tq"><div class="tq-body${G.still ? ' calm' : ' fade-in'}"><p class="kc-qt">Match the pairs</p>
     <div class="kc-mx"><div class="tqs-opts">${q.L.map(h => btn('l', h)).join('')}</div><div class="tqs-opts">${q.R.map(h => btn('r', h)).join('')}</div></div>
@@ -10030,11 +10045,11 @@ function kcAct(k, t) {
     return kcPaint(); }
   if (k === 'showme') { const W = G.writer; if (!W) return; haptic(10); W.cancelQuiz(); G.fill?.show(-1); W.animateCharacter({ onComplete: () => { if (G.writer === W) W.hideCharacter().then(() => { if (G.writer === W) G.wq(); }); } }); return; }
   if (k === 'mt') {
-    const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null;
+    const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null; q.hop = null;
     if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
     q.sel[side] = q.sel[side] === h ? null : h; haptic(10);
     if (q.sel.l && q.sel.r) {
-      if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); haptic(18); if (side === 'r') sayZh(q.sel.l); }
+      if (q.sel.l === q.sel.r) { q.got.push(q.sel.l); q.hop = q.sel.l; pairBuzz(); if (side === 'r') sayZh(q.sel.l); }   // 0.4.55: a right pair buzzes and hops
       else { q.miss++; q.bad = { ...q.sel }; buzz(); haptic([45, 40, 45]);   // as in ShiHangul: the wrong pair shakes, then lets go
         setTimeout(() => { if (S.kc === G && G.Q[G.qi] === q && q.bad) { q.bad = null; kcPaint(); } }, 650); }
       q.sel = {};
@@ -19312,7 +19327,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.54';
+const APP_VERSION = '0.4.55';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
