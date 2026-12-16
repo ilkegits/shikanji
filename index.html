@@ -4652,6 +4652,7 @@ button.scene-tile:active svg{opacity:.92}
 @media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
 /* 3.45.365: the thin dashed red arrow along the stroke you are on, wherever you trace (strokeArrow) */
 .sk-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.sk-fill{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 /* 3.45.366 (ilkem: "i dont like the dot ... make the pointy arrow smaller ... a bit rounder too, on the cutesy"): no start dot, a smaller
    arrowhead, and round ends on every dash and on the arrowhead */
 .sk-arrow path{fill:none;stroke:var(--seal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -9958,11 +9959,11 @@ function kcTrace([ch, ro, , , w, en], fill) {   // fill: the letter's gap in its
   if (!window.HanziWriter) return off();
   const kc = getComputedStyle(box).getPropertyValue('--kc').trim() || css('--seal');
   const W = G.writer = HanziWriter.create(q, ch, writerOpts(box.offsetWidth, { showCharacter: false, showOutline: true, outlineColor: '#E6E9EF', strokeColor: kc,
-    drawingColor: kc, highlightColor: kc, drawingWidth: freeInkW(box.offsetWidth), showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // the ink follows the finger as you write
+    drawingColor: 'rgba(0,0,0,0)', highlightColor: kc, drawingWidth: freeInkW(box.offsetWidth), showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // your line stays unseen: strokeFill fills the letter itself as you go
     strokeAnimationSpeed: 1.4, delayBetweenStrokes: 140 }));
-  let N = 0; G.arrow?.done(); const A = G.arrow = strokeArrow(box, ch, box.offsetWidth);
-  G.wq = () => { A.show(0); W.quiz({ markStrokeCorrectAfterMisses: 4, onMistake: () => haptic(30),   // never stuck: after 4 slips the stroke is drawn in for you
-    onCorrectStroke: d => { haptic(10); A.show(d.strokeNum + 1); if (d.strokesRemaining && N) cap.textContent = `Stroke ${d.strokeNum + 2} of ${N}`; },
+  let N = 0; G.arrow?.done(); G.fill?.done(); const A = G.arrow = strokeArrow(box, ch, box.offsetWidth), Fi = G.fill = strokeFill(box, ch, box.offsetWidth, kc);
+  G.wq = () => { A.show(0); Fi.show(0); W.quiz({ markStrokeCorrectAfterMisses: 4, onMistake: () => { haptic(30); Fi.miss(); },   // never stuck: after 4 slips the stroke is drawn in for you
+    onCorrectStroke: d => { haptic(10); Fi.right(d.strokeNum); A.show(d.strokeNum + 1); if (d.strokesRemaining && N) cap.textContent = `Stroke ${d.strokeNum + 2} of ${N}`; },
     onComplete: () => { if (G.writer !== W) return; A.done(); (G.wrote ||= new Set()).add(key); G.writer = null; chime(); haptic([22, 45, 34]); sayZh(fill ? w : ch);
       if (fill) { $$('.kf-slot').forEach(s => { s.textContent = ch; }); $('.kf-word')?.classList.add('done'); }   // the letter drops into its gap
       box.classList.add('lw-done'); cap.textContent = fill ? `${w}: ${en}` : 'Nicely written!'; $('.kw-show')?.setAttribute('hidden', ''); free(); LOG.add(fill ? 'kana-fill' : 'kana-write', { ch }); } }); };
@@ -9977,14 +9978,14 @@ function kcAct(k, t) {
   const G = S.kc, L = G && KC.find(x => x.k === G.k);
   if (!G) return;
   if (k === 'big') { sayZh(t.dataset.h); if (t._w) { t._w.hideCharacter(); t._w.animateCharacter(); } return; }
-  if (k === 'next') { G.still = false; G.writer = null; G.arrow?.done(); G.arrow = null; G.ans = null; G.free = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
+  if (k === 'next') { G.still = false; G.writer = null; G.arrow?.done(); G.arrow = null; G.fill?.done(); G.fill = null; G.ans = null; G.free = null; if (G.i < G.P.length - 1) G.i++; else G.qi = 0; return kcPaint(); }
   if (k === 'play') { const q = kcCur(G); if (!q) return; sayZh(q.h); t.classList.add('on'); clearTimeout(t._on); t._on = setTimeout(() => t.classList.remove('on'), 1500); return; }
   if (k === 'mute') { S.kcMute = Date.now() + 15 * 60e3; haptic(14); G.still = true; LOG.add('kana-mute', { k: G.k }); toast('Listening is off for 15 minutes'); return kcPaint(); }
   if (k === 'ans') { const q = kcCur(G), h = t.dataset.h; if (!q || G.ans != null || q.wrong?.includes(h)) return; G.still = true; kcSay(h);
     if (h === q.h) { G.ans = h; if (!q.wrong?.length && G.qi >= 0) G.right++; chime(); haptic([22, 45, 34]); }   // the score counts the practice round only
     else { (q.wrong ||= []).push(h); q.last = h; buzz(); haptic([45, 40, 45]); }
     return kcPaint(); }
-  if (k === 'showme') { const W = G.writer; if (!W) return; haptic(10); W.cancelQuiz(); W.animateCharacter({ onComplete: () => { if (G.writer === W) W.hideCharacter().then(() => { if (G.writer === W) G.wq(); }); } }); return; }
+  if (k === 'showme') { const W = G.writer; if (!W) return; haptic(10); W.cancelQuiz(); G.fill?.show(-1); W.animateCharacter({ onComplete: () => { if (G.writer === W) W.hideCharacter().then(() => { if (G.writer === W) G.wq(); }); } }); return; }
   if (k === 'mt') {
     const q = G.Q[G.qi], side = t.dataset.side, h = t.dataset.h; G.still = true; q.bad = null;
     if (side === 'l') sayZh(h);   // the kana says itself; the romaji side stays quiet, it is the question
@@ -19267,7 +19268,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.48';
+const APP_VERSION = '0.4.49';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20734,6 +20735,57 @@ function strokeArrow(box, hz, s) {
   A.done = () => { A.on = false; svg.remove(); };
   if (window.HanziWriter) loadRef(hz).then(r => { A.ref = r; draw(); }).catch(() => {});
   return A;
+}
+/* 0.4.49 (ilkem: "not show my stroke itself, still fill in the character in its font as it is, just according to where my thumb
+   is at ... like a progress"): on Guided writing the stroke you are on fills in with its own brush shape up to the point of the
+   stroke nearest your finger; your own line stays unseen. The fill is a wide line along the stroke's centre, clipped to the
+   stroke's outline and cut off at your progress (how HanziWriter itself draws strokes in), so it is never thinner or thicker
+   than the letter. HanziWriter still judges the stroke when you lift. show(k): stroke k is next (-1: none); right(k): stroke k
+   was accepted, it stays full until HanziWriter has drawn it; miss(): the fill fades away; done(): gone */
+function strokeFill(box, hz, s, color) {
+  box.querySelector(':scope > .sk-fill')?.remove();
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), id = 'skf' + (strokeFill.n = (strokeFill.n || 0) + 1);
+  const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, RUN = 100;   // RUN: run-up before the first centre point and after the last, so the brush's ends fill
+  svg.setAttribute('class', 'sk-fill'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = `<defs><clipPath id="${id}"><path/></clipPath></defs><g transform="translate(${p} ${p + 900 * sc}) scale(${sc} ${-sc})">`
+    + `<g class="skf-done" fill="${color}"></g><path class="skf-ink" clip-path="url(#${id})" fill="none" stroke="${color}" stroke-width="220" stroke-linejoin="round"/></g>`;
+  const arrow = box.querySelector(':scope > .sk-arrow'); arrow ? box.insertBefore(svg, arrow) : box.appendChild(svg);
+  const clip = svg.querySelector('clipPath path'), ink = svg.querySelector('.skf-ink'), doneG = svg.querySelector('.skf-done');
+  const F = { k: 0, ref: null, pts: null, arc: null, L: 0, at: -1, pid: null, lift: 0 };
+  const paint = () => ink.setAttribute('stroke-dashoffset', F.at < 0 ? F.L + 1 : Math.max(0, F.L - F.at));
+  const setK = k => {
+    F.k = k; F.at = -1; F.pid = null; clearTimeout(F.lift); ink.style.transition = 'none'; ink.style.opacity = 1;
+    const m = k >= 0 && F.ref?.medians?.[k]; F.pts = null; if (!m) { ink.removeAttribute('d'); return; }
+    const a = m[0], b = m[Math.min(1, m.length - 1)], y = m[m.length - 1], z = m[Math.max(0, m.length - 2)];
+    const u = (q, r) => { const l = Math.hypot(q[0] - r[0], q[1] - r[1]) || 1; return [(q[0] - r[0]) / l, (q[1] - r[1]) / l]; };
+    const ua = u(a, b), uz = u(y, z), line = [[a[0] + ua[0] * RUN, a[1] + ua[1] * RUN], ...m, [y[0] + uz[0] * RUN, y[1] + uz[1] * RUN]];
+    const pts = [], arc = []; let t = 0;
+    for (let i = 0; i < line.length - 1; i++) { const [ax, ay] = line[i], [bx, by] = line[i + 1], d = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(d / 8));
+      for (let j = 0; j < n; j++) { pts.push([ax + (bx - ax) * j / n, ay + (by - ay) * j / n]); arc.push(t + d * j / n); } t += d; }
+    pts.push(line[line.length - 1]); arc.push(t);
+    F.pts = pts; F.arc = arc; F.L = t; clip.setAttribute('d', F.ref.strokes[k]);
+    ink.setAttribute('d', 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L')); ink.setAttribute('stroke-dasharray', `${t} ${t + 10}`); paint();
+  };
+  const follow = (e, first) => {   // the point of the stroke nearest the finger, looking only a little behind and ahead, so a loop never jumps
+    if (!F.pts) return; const r = svg.getBoundingClientRect(); if (!r.width) return;
+    const cx = ((e.clientX - r.left) * s / r.width - p) / sc, cy = 900 - ((e.clientY - r.top) * s / r.width - p) / sc;
+    const lo = first ? 0 : F.at - 200, hi = first ? RUN + 260 : F.at + 260; let best = -1, bd = 280 * 280;
+    for (let i = 0; i < F.pts.length; i++) { if (F.arc[i] < lo || F.arc[i] > hi) continue; const dx = F.pts[i][0] - cx, dy = F.pts[i][1] - cy, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+    if (best < 0) return; F.at = F.arc[best] >= F.L - RUN - 12 ? F.L : F.arc[best]; paint();
+  };
+  const fade = () => { ink.style.transition = 'opacity .2s'; ink.style.opacity = 0; const k = F.k; F.lift = setTimeout(() => { if (F.k === k && F.pid == null) setK(k); }, 220); };
+  box.addEventListener('pointerdown', e => { if (!F.pts || F.pid != null) return; setK(F.k); F.pid = e.pointerId; follow(e, true); }, true);
+  box.addEventListener('pointermove', e => { if (e.pointerId === F.pid) follow(e); }, true);
+  const up = e => { if (e.pointerId !== F.pid) return; F.pid = null; const k = F.k; F.lift = setTimeout(() => { if (F.k === k) fade(); }, 150); };   // no verdict: it fades
+  box.addEventListener('pointerup', up, true); box.addEventListener('pointercancel', up, true);
+  F.show = k => { doneG.innerHTML = ''; setK(k); };
+  F.right = k => { clearTimeout(F.lift); const d = F.ref?.strokes?.[k];
+    if (d) { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', d); doneG.appendChild(e); setTimeout(() => e.remove(), 900); }   // full, until HanziWriter has drawn it in
+    setK(k + 1); };
+  F.miss = () => { clearTimeout(F.lift); fade(); };
+  F.done = () => { clearTimeout(F.lift); svg.remove(); };
+  if (window.HanziWriter) loadRef(hz).then(r => { F.ref = r; if (svg.isConnected) setK(F.k); }).catch(() => {});
+  return F;
 }
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
