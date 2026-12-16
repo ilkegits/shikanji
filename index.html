@@ -661,8 +661,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
   display:flex;flex-direction:column;align-items:center;padding:8px 20px 12px}
 .hdx-pg>*{flex-shrink:0}
-/* the four steps instead of dots: a bar each, the page's name under it; the step you are on in red, the ones done paler */
-.hdx-steps{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:16px 20px 2px}
+/* the three steps instead of dots: a bar each, the page's name under it; the step you are on in red, the ones done paler */
+.hdx-steps{position:relative;flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:16px 20px 2px}
 .hdx-steps button{padding:0 0 6px;text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);transition:color .25s}
 .hdx-steps button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px;transition:background .25s,opacity .25s}
 .hdx-steps button.on{color:var(--seal)}.hdx-steps button.on::before{background:var(--seal)}
@@ -12747,7 +12747,9 @@ function loadSentences() {   // dict/sentences.tsv: character, sentence, English
     return m;
   }).catch(e => { sentP = null; throw e; });
 }
-const HDX_PAGES = ['The kanji', 'Stroke order', 'Write it', 'Use it'], HDX_STEPS = ['Meet', 'Strokes', 'Write', 'Use'];
+/* ilkem 2026-12-16: three steps, Meet, Write, Use. The Strokes page is gone: Write is Guided writing (the arrow, and the stroke
+   fills in under your finger), so it shows the strokes one by one itself */
+const HDX_PAGES = ['The kanji', 'Write it', 'Use it'], HDX_STEPS = ['Meet', 'Write', 'Use'];
 const HdxNext = (pg, t, fresh) => `<div class="hdx-dock${fresh ? ' new' : ''}"><button class="btn wide hdx-next" data-pg="${pg}">${t}${I.chev}</button></div>`;
 function hotdMeanings(H) {   // the hand-written meaning first (热情: warm-hearted, enthusiastic), then the dictionary's
   const mine = hotdMean(H).split(/\s*;\s*/), dict = H.e.split('; ').map(m => plainMeaning(m)).filter(m => m && !/^(CL|surname|variant of|old variant)/i.test(m));
@@ -12786,26 +12788,17 @@ function HdxHTML(H, S2, S3) {
       <section class="hdx-pg hdx-p1" aria-label="${HDX_PAGES[0]}">
         <div class="hdx-head" id="hdxHead">${rev ? HdxId(H) : `<div class="hdx-t">Today’s ${hdNoun(H)} is hiding</div><div class="hdx-s">Rub the gold off with your finger</div>`}</div>
         <div class="hdx-tile${rev ? ' shown' : ''}${two ? ' two' : ''}${cs.length > 2 ? ' n' + Math.min(4, cs.length) : ''}" id="hdxTile"${rev ? '' : ` role="button" tabindex="0" aria-label="Scratch the gold to see today’s ${hdNoun(H)}"`}>${TZG}<span class="hdx-ch">${rev ? esc(H.h) : ''}</span>${rev ? '' : '<div class="hdx-foil"></div><canvas></canvas><div class="hd-sheen"></div>'}</div>
-        ${rev ? `<div class="hdx-after" id="hdxAfter">${HdxAfter(H)}</div>${HdxNext(1, 'How to write it')}`
+        ${rev ? `<div class="hdx-after" id="hdxAfter">${HdxAfter(H)}</div>${HdxNext(1, 'Write it yourself')}`
           : `<div class="hdx-hint" id="hdxHint"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">Shi Shi already peeked. No spoilers!</div></div><div class="hdx-after" id="hdxAfter"></div>`}
       </section>
-      <section class="hdx-pg hdx-p2" aria-label="${HDX_PAGES[1]}">
-        ${two ? `<div class="hs-tabs" id="hsTabs" role="tablist">${cs.map((c, i) => `<button role="tab" data-ci="${i}"${i ? '' : ' class="on" aria-selected="true"'}>${esc(zhChars(c).join(''))}</button>`).join('')}</div>` : ''}
-        <div class="hs-stage"><div class="tzg hs-tzg" id="hsBox" style="--s:${S2}px">${TZG}<svg class="hs-svg" viewBox="-70 -70 1164 1164" aria-hidden="true"></svg><div class="quiz"></div></div></div>
-        <div class="hs-ctl" hidden><button class="icon-btn hs-play" id="hsPlay" aria-label="Play the strokes">${I.play}</button></div>
-        <div class="hs-cap" id="hsCap">Loading the strokes…</div>
-        <div class="hs-strip" id="hsStrip"></div>
-        <div class="hs-say-row"><div class="hs-shi" id="hsShi">${shiFace('happy')}</div><div class="hs-bub" id="hsBub">Watch it once, then write it yourself.</div></div>
-        ${HdxNext(2, 'Write it yourself')}
-      </section>
-      <section class="hdx-pg hdx-pw" aria-label="${HDX_PAGES[2]}">
+      <section class="hdx-pg hdx-pw" aria-label="${HDX_PAGES[1]}">
         <div class="hs-stage"><div class="tzg hdx-trace" id="trBox" style="--s:${S3}px">${TZG}<div class="quiz"></div></div></div>
-        <div class="hs-cap" id="trCap">Trace the light ${two ? 'lines' : hdNoun(H)}, stroke by stroke</div>
-        <div class="hs-say-row"><div class="hs-shi" id="trShi">${shiFace('happy')}</div><div class="hs-bub" id="trBub">Follow the light lines. After two slips Shi Shi shows you the stroke.</div></div>
+        <div class="hs-cap" id="trCap">Follow the arrow, stroke by stroke</div>
+        <div class="hs-say-row"><div class="hs-shi" id="trShi">${shiFace('happy')}</div><div class="hs-bub" id="trBub">Follow the arrow. Each stroke fills in as your finger moves.</div></div>
         <button class="btn wide hdx-btn hdx-again" id="trAgain">${I.refresh}Write it again</button>
-        ${HdxNext(3, 'See it in use')}
+        ${HdxNext(2, 'See it in use')}
       </section>
-      <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[3]}">
+      <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[2]}">
         ${words.length ? `<div class="hdx-lbl">${two ? `${words.length > 1 ? 'The kanji' : 'Its kanji'} in ${esc(H.h)}` : `Words with ${esc(H.h)}`}</div>
         <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(kanaRoma(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
         <div class="hdx-lbl">In a sentence</div>
@@ -12865,7 +12858,6 @@ function mountHdx(el, H) {
   pager.addEventListener('scroll', () => {
     const i = Math.round(pager.scrollLeft / pager.clientWidth); if (i === el._page) return;
     el._page = i; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('was', j < i); d.toggleAttribute('aria-current', j === i); });
-    if (i !== 1) el._film?.stop();   // 3.45.291 (ilkem): off the Strokes page, the film and its brush sounds stop
     LOG.add('hotd-page', { hz: H.h, page: i + 1 });
   }, { passive: true });
   // a finger swipes the pages anywhere on its own (scroll snapping); a mouse drags them the same way
@@ -13005,13 +12997,14 @@ function hdxReveal(el, H, box, how) {
   const head = el.querySelector('#hdxHead'), after = el.querySelector('#hdxAfter');
   head.innerHTML = HdxId(H); head.classList.add('new');
   el.querySelector('#hdxHint')?.remove();
-  after.innerHTML = HdxAfter(H); after.insertAdjacentHTML('afterend', HdxNext(1, 'How to write it', true));
+  after.innerHTML = HdxAfter(H); after.insertAdjacentHTML('afterend', HdxNext(1, 'Write it yourself', true));
   el.querySelector('.hdx-pager').classList.add('free');
   setTimeout(() => { if (!box.isConnected) return; box.querySelector('canvas')?.remove(); box.querySelector('.hd-sheen')?.remove(); box.querySelector('.hdx-foil')?.remove(); box.classList.add('shown'); }, stillMotion() ? 0 : 480);
   hdxPages(el, H);
 }
-/* the Write it page: a tianzige with the character in light grey; trace it stroke by stroke. A right stroke turns
-   to clean ink, a wrong one fades; after two slips on a stroke Shi Shi flashes where it goes, and the third try counts. */
+/* the Write it page: Guided writing, as in decks and the word bank (ilkem 2026-12-16). The character lies in light grey, the
+   arrow runs along the stroke you are on, and that stroke fills in with its own brush shape as your finger moves (strokeFill);
+   your own line stays unseen. A wrong stroke fades; after two slips Shi Shi flashes where it goes, and the third try counts. */
 function hdxTrace(el, H) {
   const box = el.querySelector('#trBox'), q = box.querySelector('.quiz'), cap = el.querySelector('#trCap'), again = el.querySelector('#trAgain');
   const bub = el.querySelector('#trBub'), shi = el.querySelector('#trShi'), S3 = box.offsetWidth || 260;
@@ -13020,34 +13013,32 @@ function hdxTrace(el, H) {
   if (!window.HanziWriter) { cap.textContent = 'Writing needs the internet. Try again when you are online.'; again.hidden = true;
     q.innerHTML = `<span class="ans-fallback" style="--s:${S3}px">${esc(H.h)}</span>`; return; }
   const cs = [...H.h], two = cs.length > 1, of = i => two ? `${cs[i]} (${i + 1} of ${cs.length}): ` : '';
-  let writer = null, round = 0, miss = 0, arrow = null;
+  let writer = null, round = 0, miss = 0, arrow = null, fill = null;
   const start = (ci = 0) => {
     writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
     arrow?.done(); arrow = strokeArrow(box, zhT(cs[ci]), S3);   // ShiHanzi 3.45.365: the red arrow on the stroke to trace
-    const me = round; cap.textContent = two ? `${of(ci)}trace it stroke by stroke` : `Trace the light ${hdNoun(H)}, stroke by stroke`;
+    fill?.done(); fill = strokeFill(box, zhT(cs[ci]), S3, css('--ink'));   // the stroke fills in under your finger
+    const me = round; cap.textContent = two ? `${of(ci)}follow the arrow, stroke by stroke` : 'Follow the arrow, stroke by stroke';
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
-      showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
+      showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: '#E6E9EF', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
       drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
       charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
     writer.quiz({
       leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
-      onMistake: () => { if (me === round) miss++; },
-      onCorrectStroke: d => { arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
-      onComplete: () => { arrow.done();
+      onMistake: () => { if (me === round) { miss++; fill?.miss(); } },
+      onCorrectStroke: d => { fill?.right(d.strokeNum); arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
+      onComplete: () => { arrow.done(); fill?.done();
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
         LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round });
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
         say(miss ? `いいね! You wrote ${H.h}. ${plural(miss, 'slip')}, so once more?` : `すごい! Every stroke of ${H.h} right.`, 'cheer'); },
     });
   };
-  again.onclick = () => { start(0); say('Once more! Follow the light lines.', 'happy'); };
+  again.onclick = () => { start(0); say('Once more! Follow the arrow.', 'happy'); };
   start();
 }
-/* the stroke order page (one quick animation) and the word bank button */
+/* the stroke count under the word, and the word bank button (the stroke order page was dropped 2026-12-16) */
 function mountHotdSheet(sh, H) {
-  const bub = sh.querySelector('#hsBub'), shi = sh.querySelector('#hsShi');
-  const say = (txt, mood) => { bub.textContent = txt; bub.classList.remove('new'); void bub.offsetWidth; bub.classList.add('new');
-    if (mood) { shi.innerHTML = shiFace(mood); shi.classList.remove('hop'); void shi.offsetWidth; if (mood === 'cheer') shi.classList.add('hop'); } };
   sh.querySelector('#hsAdd').onclick = e => {
     const b = e.currentTarget; if (bankHas(H.h)) return;
     H.mine = true;   // added from today's card, so it stays today's character (hotdPick)
@@ -13059,13 +13050,10 @@ function mountHotdSheet(sh, H) {
     const pile = $('.wbp'); if (pile) { pile.outerHTML = BankPile(); inkFit($('.wbp').parentElement); }
     setTimeout(() => { hdxClose(); toast(`${H.h} is in your word bank`); }, stillMotion() ? 0 : 380);
   };
-  const cs = [...H.h], two = cs.length > 1;
-  strokeFilm(sh, H, { log: 'hotd-play', auto: true, sound: true, onCount: total => {
-    if (H.n !== total) { H.n = total; save(); }
+  if (window.HanziWriter) hdRefs(H).then(refs => {
+    const total = hdCount(refs); if (H.n !== total) { H.n = total; save(); }
     const nEl = sh.querySelector('#hsN'); if (nEl) nEl.textContent = plural(total, 'stroke');
-    say(two ? `${cs.length} ${hanChars(H.h).length === cs.length ? 'kanji' : 'characters'}, ${total} strokes. Watch them, then write them yourself.`
-      : total <= 4 ? `Only ${total} strokes. Watch it, then write it yourself.` : `${total} strokes. Top to bottom, left to right. Tap the box to watch again.`);
-  } });
+  }, () => {});
 }
 /* the stroke order film (Word of the day, and the Dictionary card): #hsBox draws each stroke in red with the brush, in order;
    #hsPlay plays the whole word, a tap on the box this character again, #hsTabs picks the character of a longer word.
@@ -19327,7 +19315,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.55';
+const APP_VERSION = '0.4.56';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
