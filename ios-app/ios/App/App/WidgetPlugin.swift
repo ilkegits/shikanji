@@ -34,7 +34,8 @@ class WidgetPlugin: CAPInstancePlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "seen", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setStreak", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "render", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "reveal", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "reveal", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "tap", returnType: CAPPluginReturnPromise)
     ]
     #else
     let pluginMethods: [CAPPluginMethod] = [
@@ -138,6 +139,14 @@ class WidgetPlugin: CAPInstancePlugin, CAPBridgedPlugin {
             call.resolve(["png": png.base64EncodedString(), "day": word.day, "have": word.have, "open": word.open,
                           "own": ShiShared.streakPicture(word.day, wide: wide) != nil])
         }
+    }
+
+    /// Self-test only: what a tap on a widget does, given the widget's own link ({ url }). The simulator can't tap a
+    /// widget, and opening the link from outside (simctl openurl) stops at the system's "Open in …?" question, which a
+    /// tap on a widget never shows. Gives { heard }
+    @objc func tap(_ call: CAPPluginCall) {
+        guard let url = URL(string: call.getString("url") ?? "") else { call.reject("no link"); return }
+        DispatchQueue.main.async { call.resolve(["heard": WidgetTaps.heard(url)]) }
     }
 
     /// Self-test only: what a tap on the gold does (RevealWord), for today

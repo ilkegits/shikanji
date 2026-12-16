@@ -200,7 +200,8 @@
     });
     const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
     await check('streakWidget', async () => {
-      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture before any was sent');
+      await wait(1500); await NAT.streakWidget([]);   // the app sent its own week when it opened (streakWidgetSync): none, as after signing out
+      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture is left after none were sent');
       db.roundFrom = 1; for (const back of [0, 1, 2]) db.days[dayKey(dayStart(t, -back))] = { decks: {}, round: 1 };   // practised today and the two days before
       const days = week();
       must(days[0].n === 3 && days[0].mode === 'done' && days[1].mode === 'wait' && days.length === 7, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
@@ -215,7 +216,7 @@
     document.getElementById('wTest')?.remove();
     await check('widgetTap', async () => {   // what a tap on the word widget does: the app opens on today's word
       nav('#/read'); await wait(1200);
-      console.log('SIM openurl shikanji-widget://word');
+      must((await W.tap({ url: 'shikanji-widget://word' })).heard, 'the app does not know the widget’s link');   // WidgetPlugin.tap: as App.swift hears a tap
       for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
       return must(document.querySelector('.hdx') && location.hash === '#/', 'today’s word did not open, on ' + location.hash);
     });
@@ -223,7 +224,7 @@
     hdxClose(true); await wait(700);
     await check('streakTap', async () => {
       nav('#/read'); await wait(1200);
-      console.log('SIM openurl shikanji-widget://streak');
+      must((await W.tap({ url: 'shikanji-widget://streak' })).heard, 'the app does not know the widget’s link');   // WidgetPlugin.tap: as App.swift hears a tap
       for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
       return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
     });

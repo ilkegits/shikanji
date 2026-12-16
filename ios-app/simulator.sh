@@ -22,14 +22,11 @@ for _ in 1 2 3 4 5; do xcrun simctl spawn "$SIM" pluginkit -m -v -p com.apple.wi
 cat "$OUT/widgets.txt"
 grep -q "$ID.widgets" "$OUT/widgets.txt" || { echo "The system does not list the widgets ($ID.widgets)"; exit 1; }
 xcrun simctl launch --console-pty --terminate-running-process "$SIM" "$ID" > "$LOG" 2>&1 &
-seen=0; opened=0
+seen=0
 for _ in $(seq 1 600); do   # at most 10 minutes, plus the screenshots
   while IFS= read -r name; do
     xcrun simctl io "$SIM" screenshot "$OUT/$name.png" > /dev/null 2>&1; seen=$((seen + 1)); echo "screenshot $name"
   done < <(grep -oE 'SHOT [0-9a-z-]+' "$LOG" | awk '{print $2}' | tail -n +$((seen + 1)))
-  while IFS= read -r url; do   # "SIM openurl address": as a tap on a widget does
-    xcrun simctl openurl "$SIM" "$url" || echo "could not open $url"; opened=$((opened + 1)); echo "opened $url"
-  done < <(grep -oE 'SIM openurl [a-z-]+://[a-z]+' "$LOG" | awk '{print $3}' | tail -n +$((opened + 1)))
   grep -q '"done":true' "$LOG" && break
   sleep 1
 done
