@@ -5116,7 +5116,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-opt:disabled{opacity:.4}
 .kc-opt.ok{background:var(--jade-soft);box-shadow:0 0 0 3px var(--jade);opacity:1}.kc-opt.ok b{color:var(--jade)}
 .kc-opt.gone{box-shadow:var(--ring)}.kc-opt.no{box-shadow:0 0 0 2px var(--sun);animation:tqNo .4s}   /* 0.4.24: a wrong pick shakes with a red edge, then stays grey */
-/* 0.4.xx (ilkem: "if there's nothing behind ... there should not be a spinning option"): these buttons show nothing new once
+/* 0.4.48 (ilkem: "if there's nothing behind ... there should not be a spinning option"): these buttons show nothing new once
    found, so the right one only turns jade. A card turns over only where its back holds more: the listening question's romaji */
 @media (prefers-reduced-motion:reduce){.kc-opt.no{animation:none}}
 .kc-fb.no{color:var(--muted);font-weight:600}
@@ -19267,7 +19267,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.47';
+const APP_VERSION = '0.4.48';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
