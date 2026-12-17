@@ -12044,7 +12044,7 @@ function momentRead(s, added, was, isNew, pay) {
   LOG.add('moment', { what: fullNow ? 'shelf-full' : goldNow ? 'shelf-gold' : 'story', story: s.zh, added, streak: n, kept, shelf: got, gold });
   const el = layer(`<div class="ob-top"></div><div class="mo-hero clap"><div class="done-burst" aria-hidden="true">${confetti()}</div><div class="mo-book mo-clap">${shiClap(s.zh, i, mine > 1)}</div></div>
     <p class="mo-kicker">${fullNow ? 'Shelf complete' : goldNow ? 'Golden shelf' : isNew ? 'New on your shelf' : toGold ? 'Gold book' : 'Read again'}</p>
-    <h2 class="mo-title">${fullNow ? `书架满了！ All ${total} stories` : goldNow ? '金书架！ Every story, twice' : '读完了！ Story finished'}</h2>
+    <h2 class="mo-title">${fullNow ? `All ${total} stories` : goldNow ? 'Every story, twice' : 'Story finished'}</h2>
     <p class="mo-text">${fullNow ? 'Every story is on your shelf. Read one again, with new words, and its book turns gold.'
       : goldNow ? `You read all ${total} stories twice. Your whole shelf is gold.`
       : kept ? (n > 1 ? `That keeps your streak going: day ${n}.` : 'That starts your streak: day 1.')
@@ -19342,7 +19342,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.65';
+const APP_VERSION = '0.4.66';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
