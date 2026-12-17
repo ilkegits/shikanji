@@ -1585,6 +1585,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tzg.morphing canvas{opacity:1}
 .tzg.dim{opacity:.45;transform:scale(.96)}
 .tzg.done-ok{box-shadow:0 0 0 2px var(--jade), var(--shadow-sm)}
+.tzg.w-pulse{animation:wGreen .6s cubic-bezier(.3,.7,.4,1) both}
+@keyframes wGreen{0%{transform:scale(1)}40%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.tzg.w-pulse{animation:none}}
 .tzg.judged-ok{box-shadow:0 0 0 calc(4px / var(--z,1)) var(--jade), var(--shadow-sm)}   /* 3.45.165 (ilkem picked G of 8, HANZI/correct-box-options): a thicker ring in the same old jade (3.45.115), and the character turns jade */
 .tzg .ans svg path{transition:fill .5s ease-out, stroke .5s ease-out}   /* 3.45.169 (ilkem: "make the detection to wrong/correct animation on write smoother"): the character fades to green or red */
 .tzg.judged-ok .ans svg path{fill:var(--jade)!important;stroke:var(--jade)!important}
@@ -16971,11 +16974,14 @@ function initGuided(boxes, chars, s) {
     // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
     // 3.45.232 (ilkem: "make it even more opaque" = more see-through): the trace is lighter, #C2B092 to #DDD3C1; 3.45.233 ("even more opaque") #E8E1D4
     strokeColor: css('--ink'), outlineColor: '#E6E9EF', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: false,   // no jade flash per box; the whole word turns jade together (finishGuided)
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
   boxes.forEach((b, j) => b.classList.toggle('dim', j > 0));
   W.gChars = chars; W.gS = s;
+  if (W.guidedDone && !W.gaveUp) {   // drawn again after the word was written: it stays jade
+    W.writers.forEach(w => { w.updateColor('strokeColor', css('--jade'), { duration: 0 }); w.updateColor('radicalColor', css('--jade'), { duration: 0 }); w.showCharacter({ duration: 0 }); w.hideOutline({ duration: 0 }); });
+    boxes.forEach(b => { b.classList.remove('dim'); b.classList.add('done-ok', 'w-green'); }); return; }
   startQuiz(0);
 }
 function startQuiz(i) {
@@ -16997,8 +17003,12 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done(); if (gaveUp) { W.fill?.done(); W.fill = null; }
-  if (!gaveUp) { W.sounded = true; chime(); }
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done(); W.fill?.done(); W.fill = null;
+  if (!gaveUp) { W.sounded = true; chime();
+    // as in ShiHangul 0.1.53 (ilkem: "I want all the characters which have been involved to blink green. And not once, it should stay green, because you
+    // wrote it correctly"): every box's character turns jade at once, with one soft pulse, and stays jade
+    W.writers.forEach(w => { w.updateColor('strokeColor', css('--jade'), { duration: 350 }); w.updateColor('radicalColor', css('--jade'), { duration: 350 }); });   // the radical has its own colour in HanziWriter
+    $$('#grid .tzg').forEach(b => { b.classList.add('w-green'); b.classList.remove('w-pulse'); void b.offsetWidth; b.classList.add('w-pulse'); }); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
   $('#wprompt').innerHTML = promptHtml(c);
@@ -19342,7 +19352,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.66';
+const APP_VERSION = '0.4.67';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
