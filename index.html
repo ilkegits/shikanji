@@ -1331,6 +1331,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .face .fc-en{font-family:var(--display);font-weight:500;letter-spacing:0;color:var(--muted);padding:0 8px}
 .fc-en{font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
 .fc-q{font-weight:500;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}   /* 3.45.260 (ilkem: "I still like the current design on the English side of the card, it's just too bold"): medium, was bold (700). 500 also exists in Android's Roboto, so it shows lighter even where Satoshi is missing */
+.fc-ch-sm{margin-top:18px;letter-spacing:.04em}
 /* 3.45.55: the Aa button in the cards' top bar: each tap makes the card's words the next size up, and after the biggest
    back to the smallest (db.prefs.cardScale). 3.45.121 (ilkem: "i only want Aa, no grey box, no dots"): just the letters */
 .bar .fs-btn{flex:none;width:40px;height:40px;color:var(--ink-2)}
@@ -15196,8 +15197,9 @@ function Faces(c, d) {   // English on one side; the character and its pinyin (t
     : furiOn() ? `<div class="fc-ch fu" lang="ja" style="${fs(hzSize(n), Math.floor(290 / n))}">${furi(c.hanzi, c.pinyin)}</div>` : hz;   // 0.3.1: furigana over the kanji while you think, unless it is switched off
   const py = `<span class="fc-py">${esc(PYR(c.hanzi, c.pinyin))}<button class="icon-btn" data-act="say" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it">${I.sound}</button></span>`, foot = `<span class="foot">${esc(d.name)}</span>`;
   const ans = enF ? `${hz}${py}${foot}`   // English first: the answer is the character and its pinyin
-    : `<div class="fc-ch" style="${fs(Math.round(hzSize(n) * .8), Math.floor(290 / n))}">${esc(c.hanzi)}</div>${py}
-      <span class="fc-en" style="${fs(Math.max(16, Math.min(19, Math.round(enSize(c.en) * .5))))}">${esc(c.en)}</span>${foot}`;
+    // Japanese first (ilkem): the back looks like the English-first front, the English big, with the word and its reading small under it
+    : `<div class="fc-q" style="${fs(enSize(c.en))}">${esc(c.en)}</div>
+      <div class="fc-ch fc-ch-sm" style="${fs(Math.min(34, Math.floor(200 / n)), Math.floor(290 / n))}">${esc(c.hanzi)}</div>${py}${foot}`;
   // English first starts turned round (startAngle 180), so the question goes on the back face
   return `<div class="face front"><div class="face-in">${enF ? ans : q}</div></div>
     <div class="face back"><div class="face-in">${enF ? q : ans}</div></div>`;
@@ -19352,7 +19354,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.67';
+const APP_VERSION = '0.4.68';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
