@@ -19341,7 +19341,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.62';
+const APP_VERSION = '0.4.63';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21227,11 +21227,11 @@ function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three st
   obStreakPics(el).then(ok => { if (!ok) return;   // 3.45.334 (ilkem: the streak widgets too): they land one after the other once the word is out
     [['#wgSs', 3700]].forEach(([q, t]) => { obLater(el, t, () => el.querySelector(q)?.classList.add('in')); obBuzz(el, t + 120, 16, true); }); });
 }
-async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), with today's real streak
+async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), shown a week in
   try {
     const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
-    const sq = !!NAT?.widget && !NAT.pinWidget;   // 0.4.45: iPhone: its small widget is a square, so the page shows that one
-    const sm = await art(streakLook(streakAhead(0), practiceDays().size > 0), sq ? 'square' : false, 3);   // 3.45.339: the small one only (ilkem: don't fill the whole screen with widgets)
+    const sq = !NAT?.pinWidget;   // the pictured phone is an iPhone, which has no two-by-one widget: the square, except in the Android app
+    const sm = await art(streakLook({ n: 7, mode: 'done' }), sq ? 'square' : false, 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
     if (!el.isConnected) return false;
     el.querySelector('#wgSs').classList.toggle('sq', sq);
     el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
