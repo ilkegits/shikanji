@@ -143,7 +143,7 @@ export async function streakArt(st, shape, scale = 4) {
   const c = cv.getContext('2d'); c.scale(scale, scale);
   c.beginPath(); c.roundRect(0, 0, W, H, m.r); c.clip();
 
-  // the ground: white, or the app's own colour with faint writing squares and a gold glow behind Shi Shi
+  // the ground: white, or the app's own colour with faint writing squares and a paler glow of the same colour behind Shi Shi
   if (done) {
     let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3A57AE'); g.addColorStop(.6, '#27408B'); g.addColorStop(1, '#1D3170'); c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1;
@@ -152,7 +152,7 @@ export async function streakArt(st, shape, scale = 4) {
     for (let x = 0; x < W; x += 36) for (let y = 0; y < H; y += 36) { c.moveTo(x + 18, y + 3); c.lineTo(x + 18, y + 33); c.moveTo(x + 3, y + 18); c.lineTo(x + 33, y + 18); }
     c.stroke(); c.setLineDash([]);
     const gx = W * m.gx, gy = H * .78, far = Math.hypot(Math.max(gx, W - gx), Math.max(gy, H - gy));
-    const glow = c.createRadialGradient(gx, gy, 0, gx, gy, far * .52); glow.addColorStop(0, 'rgba(255,214,90,.5)'); glow.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
+    const glow = c.createRadialGradient(gx, gy, 0, gx, gy, far * .52); glow.addColorStop(0, 'rgba(150,200,255,.5)'); glow.addColorStop(1, 'rgba(150,200,255,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
   } else { c.fillStyle = CARD; c.fillRect(0, 0, W, H); }
 
   // Shi Shi, cut off by the corner

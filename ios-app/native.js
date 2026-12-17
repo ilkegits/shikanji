@@ -190,7 +190,7 @@ Widget?.addListener('open', e => { const what = e?.what || 'word'; seenFirst.the
 /* The streak widgets (Android; StreakWidget.java), small and wide. They have to be right on days the app is not opened, so
    the app hands over a week of pictures at once: today's, and each of the next six days as it will look if nothing more is
    practised (index.html, streakAhead). The phone shows the one for the day it is. Lossy WebP keeps the fourteen pictures small */
-const S_KEY = 'shikanji.streakWidget', S_LOOK = 3;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
+const S_KEY = 'shikanji.streakWidget', S_LOOK = 4;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
 let sShown = null;
 try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
 async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame }], today first; none: back to the empty picture
