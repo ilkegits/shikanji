@@ -31,7 +31,7 @@
   await check('accountsLibrary', async () => must(typeof (await import('./vendor/supabase.js')).createClient === 'function', 'no createClient'));
   await check('accountsReachable', async () => must((await fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } })).ok, 'no answer'));
   await check('handwritingReader', async () => { const s = 200, c = await recognize([[20, 60, 100, 140, 180].map((x, i) => ({ x, y: 100, t: i * 40 }))], s); return must(c?.some?.(x => /[一ー－]/.test(x)) || /[一ー－]/.test(String(c)), JSON.stringify(c)); });
-  await check('vibrate', () => AND ? must(typeof navigator.vibrate === 'function', 'no') : must(navigator.vibrate([10, 20, 10]) === true, 'no'));   // Android's own: it only buzzes after a first tap
+  await check('vibrate', () => must(typeof navigator.vibrate === 'function' && (AND || Capacitor.isPluginAvailable('Haptics')), 'no'));   // only a button tap buzzes, so the test can't ask for one
   if (AND) await check('voice', async () => {   // native.js's stand-in for speechSynthesis; whether the emulator has a Chinese voice is only reported
     must(Capacitor.isPluginAvailable('Speech') && 'speechSynthesis' in window && window.SpeechSynthesisUtterance, 'no voice part');
     for (let i = 0; i < 16 && !speechSynthesis.getVoices().length; i++) await wait(500);
