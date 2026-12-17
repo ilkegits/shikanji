@@ -4451,6 +4451,7 @@ button.scene-tile:active svg{opacity:.92}
 #ob.obs-save:not(.night) .ob-in>:not(.ob-bg){position:relative;z-index:1}
 #ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
 #ob.obs-save:not(.night) .ob-hello .ob-seal{width:62px;height:62px;filter:drop-shadow(0 6px 12px rgba(120,40,20,.22))}
+.ob-hello .ob-appicon{border-radius:24%}   /* 0.4.70 (ilkem: the sign-in page still showed the old logo): the app icon, Shi Shi peeking, not the seal */
 #ob.obs-save:not(.night) .ob-hello h2{color:var(--ink)} #ob.obs-save:not(.night) .ob-hello h2 em{color:var(--seal-btn)}
 #ob.obs-save:not(.night) .acct-g{background:#fff;color:var(--ink);--edge:rgba(40,55,90,.16);--drop:rgba(20,35,70,.3)}
 #ob.obs-save:not(.night) .acct-apple{margin:0}   /* 3.45.192 (ilkem: "make apple button black"): the Apple button keeps its own black */
@@ -19354,7 +19355,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.69';
+const APP_VERSION = '0.4.70';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20563,7 +20564,7 @@ function obShow() {
   }
   else if (step === 'save') html = (O.night ? obWall() : obStory())   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
     + '<div class="ob-top"></div>' + `<div class="ob-hello">
-      <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to <em>ShiKanji</em></h2><p>Read and write Japanese, a little every day</p>'
+      <img class="ob-seal ob-appicon" src="icons/icon-192.png" alt="ShiKanji">${O.gate === 'open' ? '<h2>Welcome to <em>ShiKanji</em></h2><p>Read and write Japanese, a little every day</p>'
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
