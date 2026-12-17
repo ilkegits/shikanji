@@ -18167,13 +18167,13 @@ function newDeckNamed(name) {
 }
 /* a second pop-up on top of the current one: every deck in a tick list, plus New deck. `sel` is the set of picked deck ids;
    `has` = decks that already have the word (shown ticked and greyed, not tappable) */
-function deckPicker(sel, onChange, has = new Set(), single = false, bank = null) {   // single: pick one deck, a tap picks it and closes
+function deckPicker(sel, onChange, has = new Set(), single = false, bank = null, ok = '') {   // single: pick one deck, a tap picks it and closes. ok: the button's name; then only that button calls onChange
   /* 3.45.137 bank: a Word bank row on top. 'pick' = ticked to start, tap to untick (id 'bank' in sel); 'lock' = always added; 'has' = already in it */
   const root = $('#sheet-root');
   root.querySelector('.picker')?.remove();
   const wrap = document.createElement('div'); wrap.className = 'picker';
   wrap.innerHTML = `<div class="scrim"></div><div class="sheet" role="dialog"><div class="handle"></div><h3>${single ? 'Deck' : 'Add to deck'}</h3>
-    <div class="group" id="pkList"></div>${single ? '' : '<button class="btn btn-primary wide" id="pkDone">Done</button>'}</div>`;
+    <div class="group" id="pkList"></div>${single ? '' : `<button class="btn btn-primary wide" id="pkDone">${ok || 'Done'}</button>`}</div>`;
   root.appendChild(wrap);
   const list = wrap.querySelector('#pkList'), sh = wrap.querySelector('.sheet'), scrim = wrap.querySelector('.scrim');
   const paint = () => {
@@ -18187,10 +18187,10 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null)
         <span class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">${plural(d.cards.length, 'card')}</span></span><span class="tick">${I.check}</span></button>`).join('')
       + `<button class="row pk-new" data-new="1">${I.plus}<span class="row-main"><span class="row-t">New deck</span></span></button>`;
   };
-  const close = () => {
+  const close = done => {
     if (!wrap.isConnected || !wrap.classList.contains('on')) return;
     wrap.classList.remove('on'); LOG.add('deck-picker', { picked: sel.size });
-    setTimeout(() => wrap.remove(), 380); onChange();
+    setTimeout(() => wrap.remove(), 380); if (!ok || done === true) onChange();
   };
   list.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -18204,7 +18204,7 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null)
     row.querySelector('button').onclick = make; inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); make(); } };
     inp.focus();
   };
-  scrim.onclick = close; if (!single) wrap.querySelector('#pkDone').onclick = close; wrap._close = close;
+  scrim.onclick = close; if (!single) wrap.querySelector('#pkDone').onclick = () => close(true); wrap._close = close;
   sheetDrag(sh, scrim, close);
   paint(); wrap.offsetHeight; wrap.classList.add('on');
 }
@@ -19116,7 +19116,7 @@ function libAddWords(js) {   // the words at these places in the list: into the 
     const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
     toast(`Added ${ws.length === 1 ? ws[0][0] : plural(ws.length, 'word')} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
     S.libSel = null; libSelPaint();
-  }, has, false, allBank ? 'has' : 'pick');
+  }, has, false, allBank ? 'has' : 'pick', 'Add');
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
 }
 function libAddDeck() {
@@ -19354,7 +19354,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.68';
+const APP_VERSION = '0.4.69';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
