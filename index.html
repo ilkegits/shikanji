@@ -17929,13 +17929,22 @@ function kanjiEntry(ch) {
     <div id="kjAddWrap"></div></div>`, sh => {
     const wrap = sh.querySelector('#kjAddWrap'), body = sh.querySelector('#kjBody');
     let K = null;
-    const paint = () => { wrap.innerHTML = has() ? `<p class="dc-in">${I.check}In your word bank</p>` : `<button class="btn btn-seal wide" id="kjAdd">Add ${esc(ch)} to word bank</button>`; };
+    /* (ilkem, as in the Dictionary's words: "Add to", Word bank ticked to start, and any of your decks too) */
+    const inDecks = () => new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === ch)).map(d => d.id));
+    const paint = () => { wrap.innerHTML = has() && inDecks().size === db.decks.length ? `<p class="dc-in">${I.check}In your word bank</p>` : `<button class="btn btn-seal wide" id="kjAdd">Add to</button>`; };
     paint();
     wrap.onclick = e => {
-      if (!e.target.closest('#kjAdd') || has() || !K) return;
-      const reading = kanjiMain(K);
-      db.bank.unshift({ id: uid(), hanzi: ch, pinyin: reading, en: K.en.split('; ').slice(0, 2).join('; '), added: Date.now(), hsk: K.lv || 0, kj: 1 }); save();
-      LOG.add('kanji-add', { hz: ch }); haptic(10); toast(`Added ${ch} to your word bank`); paint();
+      if (!e.target.closest('#kjAdd') || !K) return;
+      const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
+      deckPicker(sel, () => {
+        const w = { hanzi: ch, pinyin: kanjiMain(K), en: K.en.split('; ').slice(0, 2).join('; ') }, nb = sel.has('bank') && !has();
+        if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: K.lv || 0, kj: 1 });
+        const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
+        if (!nb && !into.length) return;
+        save(); LOG.add('kanji-add', { hz: ch, bank: nb ? 1 : 0, decks: into.length || undefined }); bankBuzz();
+        const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
+        toast(`Added ${ch} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`); paint();
+      }, inDecks(), false, inBank ? 'has' : 'pick', 'Add');
     };
     body.onclick = e => {
       const b = e.target.closest('.kj-w'); if (!b) return;
@@ -17998,12 +18007,23 @@ function dictEntry(r) {
       loadKanji().then(({ by }) => { if (kjs.isConnected) kjs.querySelectorAll('[data-kj]').forEach(b => { const K = by.get(b.dataset.kj); if (K) b.querySelector('span').textContent = K.en.split('; ').slice(0, 2).join(', '); }); }, () => {});
     }
     dcSentMount(sh, r);
-    const paint = () => { wrap.innerHTML = has() ? `<p class="dc-in">${I.check}In your word bank</p>` : '<button class="btn btn-seal wide" id="dcAdd">Add to word bank</button>'; };
+    /* (ilkem: "the button should say add to, the way it is with the topic decks. Word bank by default but also able to add to decks"):
+       Add to opens the deck picker, Word bank ticked to start, every deck below it. Once the word is in the word bank and in every deck, the card says so */
+    const inDecks = () => new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === r.h)).map(d => d.id));
+    const paint = () => { wrap.innerHTML = has() && inDecks().size === db.decks.length ? `<p class="dc-in">${I.check}In your word bank</p>` : '<button class="btn btn-seal wide" id="dcAdd">Add to</button>'; };
     paint();
     wrap.onclick = e => {
-      if (!e.target.closest('#dcAdd') || has()) return;
-      db.bank.unshift({ id: uid(), hanzi: r.h, pinyin: r.p, en: shortMeaning(r.e), added: Date.now(), hsk: S.H ? S.H.byHz.get(r.h)?.lv || 0 : undefined }); save();
-      LOG.add('dict-add', { hz: r.h }); bankBuzz(); toast(`Added ${hz} to your word bank`); paint();
+      if (!e.target.closest('#dcAdd')) return;
+      const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
+      deckPicker(sel, () => {
+        const w = { hanzi: r.h, pinyin: r.p, en: shortMeaning(r.e) }, nb = sel.has('bank') && !has();
+        if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: S.H ? S.H.byHz.get(r.h)?.lv || 0 : undefined });
+        const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
+        if (!nb && !into.length) return;
+        save(); LOG.add('dict-add', { hz: r.h, bank: nb ? 1 : 0, decks: into.length || undefined }); bankBuzz();
+        const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
+        toast(`Added ${hz} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`); paint();
+      }, inDecks(), false, inBank ? 'has' : 'pick', 'Add');
     };
     sh.querySelector('#dcSay').onclick = () => {
       sayZh(r.h, r.p);
@@ -19355,7 +19375,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.70';
+const APP_VERSION = '0.4.71';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
