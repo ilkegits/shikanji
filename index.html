@@ -14831,7 +14831,7 @@ function coinIntro() {   // once, the first time the Map opens with coins: what 
   const bal = coinBal(), own = trailOpened(trailStates()), P = bal ? { n: bal, bal } : null;
   LOG.add('moment', { what: 'coins-intro', coins: bal, own });
   layer(`<div class="ob-top"></div><div class="mo-hero"><div class="cp-big">${bagShi('cheer')}</div></div>
-    <p class="mo-kicker">New on the Map</p><h2 class="mo-title">铜钱 Coins</h2>
+    <p class="mo-kicker">New on the Map</p><h2 class="mo-title">Coins</h2>
     <p class="mo-text">Monuments are now bought with coins, in any order you like. Every word you prove puts ${PAY.word} coins in Shi Shi's bag, and every lesson and story ${PAY.les}.${own ? ` The ${own === 1 ? 'monument' : `${own} monuments`} you unlocked ${own === 1 ? 'is' : 'are'} still yours.` : ''}</p>
     ${P ? payLine(P) : ''}
     ${moDock('Open the shop', 'coin-intro-shop', '<button class="ob-link" data-act="mo-close">Later</button>')}`, 'mo');
@@ -19375,7 +19375,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.71';
+const APP_VERSION = '0.4.72';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21508,7 +21508,7 @@ function momentMile(n, o = {}) {
 }
 function momentBack(away, lost) {
   layer(`<div class="ob-top"></div><div class="ob-art">${shiFace('cheer')}</div>
-    <h2 class="mo-title">欢迎回来！ Welcome back!</h2>
+    <h2 class="mo-title">Welcome back!</h2>
     <p class="mo-text">Life happens. Let’s ease back in with a short warm-up of five cards.</p>
     ${lost ? `<div class="mo-card"><div style="flex:1"><b>Win back your ${lost}-day streak</b><small>Practise 3 days in a row this week and it comes back, free.</small>
       <div class="mo-pips"><i></i><i></i><i></i></div></div></div>` : ''}
