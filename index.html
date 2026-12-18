@@ -1761,33 +1761,33 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .mo-kicker + .mo-title{margin-top:4px}
 /* v3.75 words milestone (25, 50, 75, 100, 150 proven words and on): lucky-red paper, your own latest words fanned out
    behind Shi Shi like a hand of cards, and the count climbing to the new number in gold */
-#ob.wm{background:radial-gradient(130% 75% at 50% 26%,#E4392E 0%,#B9221B 52%,#8C1611 100%);overflow-x:hidden}
+#ob.wm{background:radial-gradient(130% 75% at 50% 26%,#3A5BB5 0%,#1F3272 52%,#0E1634 100%);overflow-x:hidden}
 #ob.wm .ob-dock{background:none}
 .wm-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.wm-bg b{position:absolute;font:600 var(--s) var(--hanzi);color:#FFD15C;opacity:.09;line-height:1;white-space:nowrap;animation:wmDrift 16s ease-in-out infinite alternate}
+.wm-bg b{position:absolute;font:600 var(--s) var(--hanzi);color:#C4D3FF;opacity:.1;line-height:1;white-space:nowrap;animation:wmDrift 16s ease-in-out infinite alternate}
 @keyframes wmDrift{to{transform:translate(var(--dx),18px) rotate(var(--dr))}}
 .wm-stage{position:relative;width:280px;height:250px;margin:4px auto 0;flex:none}
-.wm-glow{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,209,92,.42),rgba(255,209,92,0));animation:wmGlow 3.4s ease-in-out infinite alternate}
+.wm-glow{position:absolute;left:50%;top:44%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(196,211,255,.34),rgba(196,211,255,0));animation:wmGlow 3.4s ease-in-out infinite alternate}
 @keyframes wmGlow{to{transform:scale(1.08);opacity:.75}}
 .wm-fan{position:absolute;left:50%;top:22px;width:0;height:0;animation:wmSway 4s ease-in-out 1.4s infinite alternate}
 @keyframes wmSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 .wm-card{position:absolute;left:-31px;top:0;width:62px;height:84px;border-radius:10px;background:var(--card);display:flex;align-items:flex-start;justify-content:flex-start;padding:8px 0 0 9px;
-  box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px rgba(39,64,139,.55),0 8px 14px -6px rgba(60,8,4,.55);
+  box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4.5px rgba(39,64,139,.55),0 8px 14px -6px rgba(14,22,52,.55);
   transform-origin:50% 165%;transform:rotate(var(--a));animation:wmDeal .55s cubic-bezier(.3,1.45,.5,1) calc(.3s + var(--i) * 70ms) both}
-.wm-card b{writing-mode:vertical-rl;font:600 var(--f,30px)/1 var(--hanzi);color:#2A0E0C;letter-spacing:.02em}   /* down the left edge, the part of each card the next one leaves in view */
+.wm-card b{writing-mode:vertical-rl;font:600 var(--f,30px)/1 var(--hanzi);color:var(--ink);letter-spacing:.02em}   /* down the left edge, the part of each card the next one leaves in view */
 @keyframes wmDeal{from{transform:rotate(0) translateY(60px) scale(.5);opacity:0}to{transform:rotate(var(--a));opacity:1}}
 .wm-shi{position:absolute;left:50%;bottom:0;width:150px;height:150px;margin-left:-75px;animation:donePop .6s cubic-bezier(.2,.9,.3,1.3) both}
-.wm-shi .shi-face{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(60,8,4,.45));animation:wmBob 2.8s ease-in-out .8s infinite}
+.wm-shi .shi-face{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(14,22,52,.45));animation:wmBob 2.8s ease-in-out .8s infinite}
 @keyframes wmBob{50%{transform:translateY(-7px) rotate(-2deg)}}
-.wm-spark{position:absolute;width:var(--z);height:var(--z);fill:#FFE38A;animation:wmTw 2.2s ease-in-out var(--d) infinite both}
+.wm-spark{position:absolute;width:var(--z);height:var(--z);fill:#C4D3FF;animation:wmTw 2.2s ease-in-out var(--d) infinite both}
 @keyframes wmTw{0%,100%{transform:scale(.35) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
-.wm-num{position:relative;margin:14px 0 0;text-align:center;font:600 124px/.9 var(--display);color:#FFD15C;font-variant-numeric:lining-nums tabular-nums;
-  text-shadow:0 5px 0 #7E1D19,0 14px 26px rgba(60,8,4,.45)}
+.wm-num{position:relative;margin:14px 0 0;text-align:center;font:600 124px/.9 var(--display);color:#C4D3FF;font-variant-numeric:lining-nums tabular-nums;
+  text-shadow:0 5px 0 #1F3272,0 14px 26px rgba(14,22,52,.45)}
 .wm-num.land{animation:wmLand .5s cubic-bezier(.3,1.7,.5,1)}
 @keyframes wmLand{40%{transform:scale(1.14)}}
-.wm-title{position:relative;margin:12px 0 0;text-align:center;font-size:25px;font-weight:800;letter-spacing:-.02em;color:#FFF4E0}
-.wm-sub{position:relative;margin:8px auto 0;max-width:22em;text-align:center;font-size:15.5px;line-height:1.45;color:rgba(255,236,214,.8)}
-#ob.wm .btn-seal{background:linear-gradient(#FFE79A,#FFD15C 55%);color:#7E1D19;text-shadow:none;--edge:rgba(150,90,10,.55);--drop:rgba(60,8,4,.7)}
+.wm-title{position:relative;margin:12px 0 0;text-align:center;font-size:25px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.wm-sub{position:relative;margin:8px auto 0;max-width:22em;text-align:center;font-size:15.5px;line-height:1.45;color:rgba(255,255,255,.8)}
+#ob.wm .btn-seal{background:#fff;color:#1F3272;text-shadow:none;--edge:rgba(14,22,52,.22);--drop:rgba(14,22,52,.6)}
 @media (prefers-reduced-motion:reduce){.wm-bg b,.wm-glow,.wm-fan,.wm-card,.wm-shi,.wm-shi .shi-face,.wm-spark,.wm-num.land{animation:none!important}.wm-spark{transform:none;opacity:.8}}
 .mo-sub{margin:12px auto 0;text-align:center;font-size:13.5px;color:var(--muted);max-width:24em}
 /* ---------- Map: a temple in five cities (Trail draws the map and the temples) ---------- */
@@ -3166,7 +3166,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
    The pages lie on top of each other and the one you are on is .on; its parts rise in one after the other.
    3.45.171 (ilkem: "Make it not switch colors left and right"): every page, the last one too, is on one red ground, the
    red of the welcome page and the streak card, with gold and paper on it. Only what is on the page changes. */
-#ob.wr{padding:0;background:var(--wrg),radial-gradient(130% 75% at 50% 26%,#E4392E 0%,#B9221B 52%,#8C1611 100%);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+#ob.wr{padding:0;background:var(--wrg),radial-gradient(130% 75% at 50% 26%,#3A5BB5 0%,#1F3272 52%,#0E1634 100%);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
   --wrg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23fff'%3E%3Crect x='7.5' y='7.5' width='75' height='75' stroke-opacity='.09' stroke-width='1.5'/%3E%3Cpath d='M45 7.5V82.5M7.5 45H82.5' stroke-opacity='.08' stroke-dasharray='5 6'/%3E%3C/svg%3E")}
 #ob.wr .ob-in{position:relative;padding:0;height:100%;min-height:0;max-width:none}
 .wr-bars{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;gap:4px;max-width:452px;margin:0 auto}
@@ -3193,9 +3193,9 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .wr-n{font:600 clamp(92px,31vw,148px)/.92 var(--display);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 6px 0 rgba(0,0,0,.14)}
 .wr-n.l5{font-size:clamp(72px,24vw,116px)}
 .wr-h{margin:10px auto 0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
-.wr-zh{margin:8px auto 0;font:900 22px/1.3 var(--hanzi);color:#FFD15C}
+.wr-zh{margin:8px auto 0;font:900 22px/1.3 var(--hanzi);color:#C4D3FF}
 .wr-t{margin:14px auto 0;max-width:19em;font-size:17px;line-height:1.45;color:rgba(255,255,255,.9);text-wrap:pretty}
-.wr-t b{color:#FFD15C;font-weight:700}
+.wr-t b{color:#C4D3FF;font-weight:700}
 .wr-hint{margin-top:26px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
 .wr-shi{width:132px;height:132px;margin-bottom:6px}
 .wr-shi svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 0 rgba(0,0,0,.14))}
@@ -3203,7 +3203,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .wr-mo{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:112px;margin-top:22px}
 .wr-mo span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72)}
 .wr-mo i{width:100%;height:calc(var(--f) * 86px);min-height:3px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.36);transform-origin:bottom}
-.wr-mo .top{color:#FFD15C}.wr-mo .top i{background:#FFD15C}
+.wr-mo .top{color:#C4D3FF}.wr-mo .top i{background:#C4D3FF}
 .wr-s.on .wr-mo i{animation:wrGrow .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--k) * 40ms + 520ms)}
 @keyframes wrGrow{from{transform:scaleY(0)}}
 /* some of the year's new words, on paper tiles */
@@ -3215,7 +3215,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .wr-rank{display:flex;flex-direction:column;gap:10px;margin-top:20px;padding:0;list-style:none;text-align:left}
 .wr-rank li{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.15)}
 .wr-rank li:first-child{background:var(--card);color:#171B24;box-shadow:0 6px 0 rgba(0,0,0,.16)}
-.wr-rank b{flex:none;width:24px;text-align:center;font:600 30px/1 var(--display);color:#FFD15C}
+.wr-rank b{flex:none;width:24px;text-align:center;font:600 30px/1 var(--display);color:#C4D3FF}
 .wr-rank li:first-child b{color:var(--seal)}
 .wr-rank span{flex:1;min-width:0;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wr-rank span em{font:600 19px/1.2 var(--hanzi);font-style:normal;margin-right:8px}
@@ -3223,37 +3223,37 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .wr-s.on .wr-rank li{animation:wrUp .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--k) * 130ms + 420ms)}
 /* the longest streak: the flame beside the number */
 .wr-fl{display:flex;align-items:center;justify-content:center;gap:2px}
-.wr-fl .flame{flex:none;width:clamp(84px,26vw,118px);height:clamp(84px,26vw,118px);filter:drop-shadow(0 0 20px rgba(255,214,90,.8))}
-.wr-fl .flame .f-out{stroke:#7E1D19}
+.wr-fl .flame{flex:none;width:clamp(84px,26vw,118px);height:clamp(84px,26vw,118px);filter:drop-shadow(0 0 20px rgba(196,211,255,.7))}
+.wr-fl .flame .f-out{stroke:#0E1634}
 /* the word you missed most, on a paper card */
 .wr-word{position:relative;max-width:290px;margin-top:22px;padding:20px 18px 20px;border-radius:24px;background:var(--card);color:#171B24;box-shadow:0 10px 0 rgba(0,0,0,.16);transform:rotate(-2deg)}
 .wr-word b{display:block;font:900 clamp(60px,21vw,92px)/1.12 var(--hanzi)}
 .wr-word b.l3{font-size:clamp(46px,15vw,66px)}
 .wr-word em{display:block;margin-top:4px;font-style:normal;font-weight:700;font-size:20px;color:var(--seal)}
 .wr-word small{display:block;margin-top:2px;font-size:16px;color:#4A433A}
-.wr-word i{position:absolute;top:-16px;right:-12px;display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:29px;background:#FFD15C;color:#7E1D19;font:600 24px/1 var(--display);font-style:normal;box-shadow:0 4px 0 rgba(0,0,0,.18);transform:rotate(10deg)}
+.wr-word i{position:absolute;top:-16px;right:-12px;display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:29px;background:#C4D3FF;color:#1F3272;font:600 24px/1 var(--display);font-style:normal;box-shadow:0 4px 0 rgba(0,0,0,.18);transform:rotate(10deg)}
 .wr-s.on .wr-word{animation-name:wrCard}
 @keyframes wrCard{from{opacity:0;transform:translateY(30px) rotate(6deg)}}
 /* your learner type, stamped like a seal */
-.wr-seal{width:auto;max-width:none;align-self:center;margin-top:8px;padding:16px 22px 20px;border-radius:24px;background:var(--card);color:#C8241E;font:900 clamp(54px,17vw,74px)/1.12 var(--hanzi);
-  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 8px #C8241E,0 10px 0 rgba(0,0,0,.16);transform:rotate(-4deg)}
+.wr-seal{width:auto;max-width:none;align-self:center;margin-top:8px;padding:16px 22px 20px;border-radius:24px;background:var(--card);color:#27408B;font:900 clamp(54px,17vw,74px)/1.12 var(--hanzi);
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 8px #27408B,0 10px 0 rgba(0,0,0,.16);transform:rotate(-4deg)}
 .wr-seal.l4{width:2.9em;line-height:1.18;word-break:break-all}
 .wr-s.on .wr-seal{animation:wrStamp .5s cubic-bezier(.2,1.4,.4,1) .45s both}
 @keyframes wrStamp{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
-.wr-py{margin:18px auto 0;font-size:17px;font-weight:700;color:#FFD15C}
+.wr-py{margin:18px auto 0;font-size:17px;font-weight:700;color:#C4D3FF}
 /* the last page: the card to share. The share buttons of the streak card, in white and gold for the red ground */
 .wr-s.wr-end{justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 72px) 20px calc(env(safe-area-inset-bottom) + 14px);overflow-y:auto}
 .wr-end .mo-title{color:#fff}.wr-end .mo-text{color:rgba(255,255,255,.9)}
-.wr-end .scs-slide.on{box-shadow:0 14px 30px -12px rgba(40,4,2,.8)}
-.wr-end .scs-seg{background:rgba(60,8,4,.3)}
+.wr-end .scs-slide.on{box-shadow:0 14px 30px -12px rgba(14,22,52,.8)}
+.wr-end .scs-seg{background:rgba(14,22,52,.3)}
 .wr-end .scs-seg button{color:rgba(255,255,255,.9)}
 .wr-end .scs-seg button[aria-pressed="true"]{background:var(--card);color:#171B24}
 .wr-end .scs-sw button{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
-.wr-end .scs-sw button[aria-pressed="true"]{box-shadow:0 0 0 3px #A51A15,0 0 0 5.5px #fff}
+.wr-end .scs-sw button[aria-pressed="true"]{box-shadow:0 0 0 3px #1F3272,0 0 0 5.5px #fff}
 .wr-end .scs-to{border-top-color:rgba(255,255,255,.22)}
 .wr-end .scs-to button{color:#fff}
 .wr-end .scs-ic:not(.ig):not(.wa){background:rgba(255,255,255,.18);color:#fff}
-.wr-end .btn-seal{background:linear-gradient(#FFE79A,#FFD15C 55%);color:#7E1D19;text-shadow:none;--edge:rgba(150,90,10,.55);--drop:rgba(60,8,4,.7)}
+.wr-end .btn-seal{background:#fff;color:#1F3272;text-shadow:none;--edge:rgba(14,22,52,.22);--drop:rgba(14,22,52,.6)}
 .wr-end .ob-link{color:rgba(255,255,255,.9)}
 .wr-end .mo-title{margin-top:0}
 .wr-end .scs{--h:clamp(200px,37vh,360px);margin:8px -20px 0;width:auto;max-width:none}
@@ -3261,11 +3261,11 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .wr-end-b .btn{width:100%;height:54px;font-size:17px}
 @media (prefers-reduced-motion:reduce){.wr-s,.wr-s.on{transition:none}.wr-s.on>*,.wr-s.on .wr-mo i,.wr-s.on .wr-tiles span,.wr-s.on .wr-rank li,.wr-s.on .wr-seal{animation:none!important}}
 /* where it opens from: a card at the top of Decks until you have watched it, and on Profile all through December and January */
-.wr-ban{position:relative;margin:2px 0 16px;border-radius:20px;color:#fff;background:var(--wrb),linear-gradient(135deg,#E8432F,#B9221B 60%,#8C1611);box-shadow:0 12px 22px -14px rgba(140,22,17,.9);overflow:hidden;
+.wr-ban{position:relative;margin:2px 0 16px;border-radius:20px;color:#fff;background:var(--wrb),linear-gradient(135deg,#3A5BB5,#1F3272 60%,#0E1634);box-shadow:0 12px 22px -14px rgba(14,22,52,.9);overflow:hidden;
   --wrb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23fff'%3E%3Crect x='5' y='5' width='50' height='50' stroke-opacity='.1'/%3E%3Cpath d='M30 5V55M5 30H55' stroke-opacity='.09' stroke-dasharray='4 5'/%3E%3C/svg%3E")}
 .wr-ban-go{display:flex;align-items:center;gap:14px;width:100%;padding:15px 46px 15px 16px;text-align:left;color:inherit}
 .wr-ban-go:active{opacity:.85}
-.wr-ban-y{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 34px/1 var(--display);letter-spacing:-.02em;color:#FFD15C;font-variant-numeric:lining-nums}
+.wr-ban-y{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 34px/1 var(--display);letter-spacing:-.02em;color:#C4D3FF;font-variant-numeric:lining-nums}
 .wr-ban-y small{font:900 12.5px/1 var(--hanzi);letter-spacing:.08em}
 .wr-ban-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .wr-ban-t b{font-size:17px;font-weight:800;line-height:1.2}
@@ -4288,7 +4288,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-pile .py{margin-top:18px;font:500 20px var(--ui);color:var(--ink-2)} .ob2-pile .en{color:var(--muted);font-size:15px;text-align:center;padding:0 20px}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#E6ECF7;--jade:#27408B} #ob.obs-habit{--obbg:#E3EDF2}
-#ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
+#ob.obs-pay{background:linear-gradient(170deg,#3A5BB5,#1F3272 55%,#0E1634);color:#fff}
 /* 3.45.254: the ShiKanji Plus pages, look A "Soft paper" (see pfOffer) */
 #ob.obs-plus{--pf:var(--seal-btn);--obbg:var(--paper)}   /* 3.45.348 (ilkem): the red of the big button for the ticks, the tag, the picked plan and ShiHanzi Plus, not the darker seal red */
 .pf-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
@@ -4580,10 +4580,10 @@ button.scene-tile:active svg{opacity:.92}
 @keyframes ob2Poke{50%{transform:translateY(-8px)}}
 /* paywall preview at the end */
 .obs-pay .icon-btn{color:#fff}
-.obs-pay .ob2-shi{width:84px;height:84px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(90,0,10,.35))}
+.obs-pay .ob2-shi{width:84px;height:84px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(14,22,52,.35))}
 .ob2-ph{margin:10px 0 6px;text-align:center;font:700 29px/1.1 var(--display);letter-spacing:-.02em}
 .ob2-ps{margin:0;text-align:center;opacity:.92;font-size:15.5px}
-.btn-white{background:#fff;color:#C8202F;--edge:rgba(120,20,20,.18);--drop:rgba(80,0,0,.5);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:1px}
+.btn-white{background:#fff;color:#1F3272;--edge:rgba(14,22,52,.22);--drop:rgba(14,22,52,.6);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:1px}
 .obs-pay .ob2-fine{margin:2px 0 0;text-align:center;font-size:13px;opacity:.9}
 .obs-pay .ob-link{color:#fff;opacity:.85}
 @media (prefers-reduced-motion:reduce){
@@ -6777,12 +6777,12 @@ const C1_PARTS = [
 const C1_ART = {
   tones: `<svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><path class="tone-staff" d="M4 6H96M4 18H96M4 30H96M4 42H96M4 54H96"/>${[1, 2, 3, 4].map(t => `<path class="tone-line" d="${TONE_D[t]}" style="stroke:${TONE_C[t]}"/>`).join('')}</svg>`,
   pinyin: `<svg viewBox="0 0 100 60" aria-hidden="true" focusable="false">${['bā', 'má', 'nǐ', 'hǎo', 'shì', 'lǜ'].map((s, i) => `<rect x="${6 + (i % 3) * 31}" y="${6 + Math.floor(i / 3) * 26}" width="27" height="22" rx="5" class="c1-art-box"/><text x="${19.5 + (i % 3) * 31}" y="${17.5 + Math.floor(i / 3) * 26}" class="c1-art-py" style="fill:${TONE_C[[1, 2, 3, 3, 4, 4][i]]}">${s}</text>`).join('')}</svg>`,
-  radicals: `<svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><text x="17" y="30" class="c1-art-hz" style="fill:${C1};font-size:38px">氵</text><path d="M37 12V48" stroke="var(--line-2)" stroke-width="1.5"/>${['海', '河', '洗'].map((h, i) => `<text x="${52 + i * 19}" y="30" class="c1-art-hz" style="font-size:19px">${h}</text>`).join('')}</svg>`,
+  radicals: `<svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><text x="17" y="30" class="c1-art-hz" style="fill:$#3A5BB5;font-size:38px">氵</text><path d="M37 12V48" stroke="var(--line-2)" stroke-width="1.5"/>${['海', '河', '洗'].map((h, i) => `<text x="${52 + i * 19}" y="30" class="c1-art-hz" style="font-size:19px">${h}</text>`).join('')}</svg>`,
   strokes: `<svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><text x="50" y="32" class="c1-art-hz c1-art-ghost">永</text><path d="M44 10C48 12 51 14 53 18" class="c1-art-stroke"/><circle cx="36" cy="10" r="6" fill="var(--seal)"/><text x="36" y="10.5" class="c1-art-n">1</text></svg>`,
 };
 
 const c1Head = title => `<header class="bar"><button class="icon-btn" data-act="c1-back" aria-label="Back">${I.back}</button><div class="bar-title">${title}</div><div style="width:42px"></div></header>`;
-const c1Hero = (en, zh, sub) => `<section class="c1-hero"><div class="eyebrow" style="--accent:${C1}">Basics</div>
+const c1Hero = (en, zh, sub) => `<section class="c1-hero"><div class="eyebrow" style="--accent:$#3A5BB5">Basics</div>
   <h1 class="deck-title">${en} <span class="c1-zh">${zh}</span></h1><p class="muted">${sub}</p></section>`;
 function CourseView() {
   const P = S.cPart;
@@ -10580,7 +10580,7 @@ function StreakCal() {
    whole) painted on a canvas in the app, so it works offline. Red like the app's buttons, with the flame, your day count
    big with Shi Shi beside it, 连续N天, this week's days (practised days lit, freeze days blue), your proven words and level, and where
    to get ShiHanzi. It opens in a sheet first so you see what you send; one red button shares it. */
-const SC_TH = { red: ['Red', '#E8432F', '#C8241E', '#A51A15'], night: ['Night', '#3A3360', '#221E3D', '#110E22'],
+const SC_TH = { red: ['Indigo', '#3A5BB5', '#1F3272', '#0E1634'], night: ['Night', '#3A3360', '#221E3D', '#110E22'],
   jade: ['Jade', '#30A47B', '#1E8461', '#10583A'], blue: ['Blue', '#3A78C2', '#1F5394', '#123466'] };
 function scGround(c, W, H, th) {   // v3.81 the card's ground in one of four colours, with the 田字格 squares
   const [, a, b, d] = SC_TH[th] || SC_TH.red, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, a); g.addColorStop(.6, b); g.addColorStop(1, d); c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -10593,7 +10593,7 @@ function scGround(c, W, H, th) {   // v3.81 the card's ground in one of four col
 function storyCard(post, th) {
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   scGround(c, W, H, th); c.fillStyle = 'rgba(8,4,12,.3)'; c.fillRect(0, 0, W, H);
-  const glow = c.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 760); glow.addColorStop(0, 'rgba(255,214,90,.22)'); glow.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
+  const glow = c.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 760); glow.addColorStop(0, 'rgba(196,211,255,.22)'); glow.addColorStop(1, 'rgba(196,211,255,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, H);
   const cw = 840, ch = cw * post.height / post.width, x = (W - cw) / 2, y = (H - ch) / 2 - 20;
   c.save(); c.shadowColor = 'rgba(0,0,0,.45)'; c.shadowOffsetY = 26; c.shadowBlur = 70; c.beginPath(); c.roundRect(x, y, cw, ch, 46); c.fillStyle = '#000'; c.fill(); c.restore();
   c.save(); c.beginPath(); c.roundRect(x, y, cw, ch, 46); c.clip(); c.drawImage(post, x, y, cw, ch); c.restore();
@@ -10612,18 +10612,18 @@ async function streakCard(o = {}) {   // o.n / o.on: a Developer preview's day c
   const [flame, shi, logo] = await Promise.all([svgImg(FL), svgImg(shiFace(n >= 30 ? 'star' : 'cheer')), svgImg(shiFace('happy'))]);
   const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   scGround(c, W, H, o.th);   // the coloured ground with faint 田字格 squares, like the paper you learn characters on
-  const glow = c.createRadialGradient(W / 2, 380, 40, W / 2, 380, 470); glow.addColorStop(0, 'rgba(255,214,90,.55)'); glow.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, 900);
+  const glow = c.createRadialGradient(W / 2, 380, 40, W / 2, 380, 470); glow.addColorStop(0, 'rgba(196,211,255,.55)'); glow.addColorStop(1, 'rgba(196,211,255,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, 900);
   // ShiHanzi, top left
   c.drawImage(logo, 64, 58, 92, 92); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.font = '700 46px Satoshi, sans-serif'; c.fillText('ShiKanji', 170, 106);
   if (name) { c.textAlign = 'right'; c.font = '500 38px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(name.slice(0, 18), W - 64, 106); c.textAlign = 'left'; }
   // the flame and the count
   c.drawImage(flame, W / 2 - 170, 175, 340, 340);
-  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(90,10,5,.35)'; c.shadowOffsetY = 10; c.shadowBlur = 0;
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(14,22,52,.35)'; c.shadowOffsetY = 10; c.shadowBlur = 0;
   c.font = `600 ${n > 999 ? 220 : 290}px Chillax, Satoshi, sans-serif`; c.fillText(String(n), W / 2, 760); c.shadowColor = 'transparent';
   c.font = '700 64px Satoshi, sans-serif'; c.fillText('day streak!', W / 2, 848);
-  c.font = '900 52px "Shippori Mincho", serif'; c.fillStyle = '#FFD15C'; c.fillText(`${n}日連続`, W / 2, 920);
+  c.font = '900 52px "Shippori Mincho", serif'; c.fillStyle = '#C4D3FF'; c.fillText(`${n}日連続`, W / 2, 920);
   // this week, on a paper card
-  const px = 64, py = 975, pw = W - 128, ph = 290; c.shadowColor = 'rgba(80,10,5,.3)'; c.shadowOffsetY = 12; c.shadowBlur = 30; rr(px, py, pw, ph, 44); c.fillStyle = '#FCF9F3'; c.fill(); c.shadowColor = 'transparent';
+  const px = 64, py = 975, pw = W - 128, ph = 290; c.shadowColor = 'rgba(14,22,52,.3)'; c.shadowOffsetY = 12; c.shadowBlur = 30; rr(px, py, pw, ph, 44); c.fillStyle = '#FCF9F3'; c.fill(); c.shadowColor = 'transparent';
   const step = (pw - 80) / 7;
   [...'月火水木金土日'].forEach((zh, i) => { const d = new Date(now); d.setDate(now.getDate() - lead + i); const k = dayKey(d), on = act.has(k), fr = !on && ice.has(k), cx = px + 40 + step * (i + .5), cy = py + 142, r = 42;
     c.beginPath(); c.arc(cx, cy, r, 0, 7);
@@ -10632,7 +10632,7 @@ async function streakCard(o = {}) {   // o.n / o.on: a Developer preview's day c
     else if (fr) { c.fillStyle = '#9ED8FA'; c.fill(); c.save(); c.translate(cx, cy); c.scale(2.6, 2.6); c.translate(-12, -12); c.strokeStyle = '#fff'; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round'; c.stroke(new Path2D(FLAKE_D)); c.restore(); }
     else { c.fillStyle = i > lead ? 'transparent' : 'rgba(120,95,60,.11)'; c.fill(); if (i > lead) { c.setLineDash([8, 9]); c.strokeStyle = '#D2C4AD'; c.lineWidth = 4; c.stroke(); c.setLineDash([]); } }
     if (i === lead) { c.beginPath(); c.arc(cx, cy, r + 9, 0, 7); c.strokeStyle = today ? '#F2442B' : '#D2C4AD'; c.lineWidth = 5; c.stroke(); }
-    c.font = '600 34px "Shippori Mincho", serif'; c.fillStyle = i === lead ? '#B23A2C' : '#978C7C'; c.fillText(zh, cx, cy + 90); });
+    c.font = '600 34px "Shippori Mincho", serif'; c.fillStyle = i === lead ? '#27408B' : '#978C7C'; c.fillText(zh, cx, cy + 90); });
   c.font = '700 38px Satoshi, sans-serif'; c.fillStyle = '#1E1A15'; c.textAlign = 'left'; c.fillText('This week', px + 48, py + 62);
   c.textAlign = 'right'; c.font = '600 34px Satoshi, sans-serif'; c.fillStyle = '#4A433A'; c.fillText(`${coinFmt(pv)} ${pv === 1 ? 'word' : 'words'} proven · ${HSK_NAME(lv)}`, px + pw - 48, py + 62);
   // Shi Shi cheering beside the count
@@ -10855,38 +10855,38 @@ async function wrCard(o = {}) {
   const [logo, shi] = await Promise.all([svgImg(shiFace('happy')), svgImg(shiFace('star'))]);
   const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   scGround(c, W, H, o.th);
-  const glow = c.createRadialGradient(W / 2, 330, 40, W / 2, 330, 480); glow.addColorStop(0, 'rgba(255,214,90,.5)'); glow.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, 860);
+  const glow = c.createRadialGradient(W / 2, 330, 40, W / 2, 330, 480); glow.addColorStop(0, 'rgba(196,211,255,.32)'); glow.addColorStop(1, 'rgba(196,211,255,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, 860);
   // ShiHanzi, top left; your name, top right
   c.drawImage(logo, 64, 58, 92, 92); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.font = '700 46px Satoshi, sans-serif'; c.fillText('ShiKanji', 170, 106);
   if (st.name) { c.textAlign = 'right'; c.font = '500 38px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(st.name.slice(0, 18), W - 64, 106); }
   // the year, with Shi Shi beside it
-  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(60,8,4,.3)'; c.shadowOffsetY = 10; c.shadowBlur = 0;
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(14,22,52,.3)'; c.shadowOffsetY = 10; c.shadowBlur = 0;
   c.font = '600 250px Chillax, Satoshi, sans-serif'; c.fillText(String(st.y), W / 2 - 70, 400); c.shadowColor = 'transparent';
   c.drawImage(shi, W / 2 + 250, 196, 220, 220);
   c.font = '700 62px Satoshi, sans-serif'; c.fillText('Wrapped', W / 2, 482);
-  c.font = '900 48px "Shippori Mincho", serif'; c.fillStyle = '#FFD15C'; c.fillText(zh, W / 2, 552);
+  c.font = '900 48px "Shippori Mincho", serif'; c.fillStyle = '#C4D3FF'; c.fillText(zh, W / 2, 552);
   // the numbers, on a paper card
-  const px = 64, py = 600, pw = W - 128, ph = 644; c.shadowColor = 'rgba(40,6,4,.3)'; c.shadowOffsetY = 12; c.shadowBlur = 30; rr(px, py, pw, ph, 44); c.fillStyle = '#FCF9F3'; c.fill(); c.shadowColor = 'transparent';
+  const px = 64, py = 600, pw = W - 128, ph = 644; c.shadowColor = 'rgba(14,22,52,.3)'; c.shadowOffsetY = 12; c.shadowBlur = 30; rr(px, py, pw, ph, 44); c.fillStyle = '#FCF9F3'; c.fill(); c.shadowColor = 'transparent';
   const rowH = 214, cw = pw / 2;
   cells.forEach(([n, en, z], k) => { const cx = px + cw * (k % 2 + .5), top = py + 10 + rowH * Math.floor(k / 2), s = n.toLocaleString('en');
     c.font = `600 ${s.length > 5 ? 84 : 104}px Chillax, Satoshi, sans-serif`; c.fillStyle = '#1E1A15'; c.fillText(s, cx, top + 116);
     c.font = '600 31px Satoshi, sans-serif'; c.fillStyle = '#4A433A'; c.fillText(en, cx, top + 160);
-    c.font = '600 27px "Shippori Mincho", serif'; c.fillStyle = '#B23A2C'; c.fillText(zhT(z), cx, top + 197); });
+    c.font = '600 27px "Shippori Mincho", serif'; c.fillStyle = '#27408B'; c.fillText(zhT(z), cx, top + 197); });
   c.strokeStyle = '#E3D8C6'; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, py + 34); c.lineTo(W / 2, py + 10 + rowH * 2 - 24); c.moveTo(px + 40, py + 10 + rowH); c.lineTo(px + pw - 40, py + 10 + rowH);
   const by = py + 10 + rowH * 2; c.moveTo(px + 40, by); c.lineTo(px + pw - 40, by); c.stroke();
   // your learner type: the seal, its name, and your level on the right
   const sl = [...seal], ss = 156, sx = px + 44, sy = by + 28;
-  c.save(); c.translate(sx + ss / 2, sy + ss / 2); c.rotate(-4 * Math.PI / 180); rr(-ss / 2, -ss / 2, ss, ss, 28); c.fillStyle = '#D63A2B'; c.fill();
-  rr(-ss / 2 + 9, -ss / 2 + 9, ss - 18, ss - 18, 20); c.strokeStyle = 'rgba(255,243,220,.85)'; c.lineWidth = 4; c.stroke();
-  c.fillStyle = '#FFF3DC'; c.textBaseline = 'middle';
+  c.save(); c.translate(sx + ss / 2, sy + ss / 2); c.rotate(-4 * Math.PI / 180); rr(-ss / 2, -ss / 2, ss, ss, 28); c.fillStyle = '#27408B'; c.fill();
+  rr(-ss / 2 + 9, -ss / 2 + 9, ss - 18, ss - 18, 20); c.strokeStyle = 'rgba(255,255,255,.85)'; c.lineWidth = 4; c.stroke();
+  c.fillStyle = '#FFFFFF'; c.textBaseline = 'middle';
   if (sl.length === 4) { c.font = '900 56px "Shippori Mincho", serif'; sl.forEach((ch, k) => c.fillText(ch, (k % 2 ? 31 : -31), (k < 2 ? -30 : 34))); }
   else { c.font = `900 ${sl.length === 2 ? 62 : 42}px "Shippori Mincho", serif`; c.fillText(seal, 0, 3); }
   c.restore(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   const tx = sx + ss + 34; c.font = '700 25px Satoshi, sans-serif'; c.fillStyle = '#978C7C'; c.fillText('L E A R N E R   T Y P E', tx, by + 72);
   c.font = '700 50px Satoshi, sans-serif'; c.fillStyle = '#1E1A15'; c.fillText(T[2], tx, by + 130);
-  c.font = '600 31px Satoshi, sans-serif'; c.fillStyle = '#B23A2C'; c.fillText(T[1], tx, by + 176);
+  c.font = '600 31px Satoshi, sans-serif'; c.fillStyle = '#27408B'; c.fillText(T[1], tx, by + 176);
   const lvT = HSK_NAME(st.lv); c.font = '700 32px Satoshi, sans-serif'; const lw = c.measureText(lvT).width + 48; rr(px + pw - 44 - lw, by + 28, lw, 58, 29); c.fillStyle = 'rgba(70,90,140,.1)'; c.fill();
-  c.fillStyle = '#B23A2C'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lvT, px + pw - 44 - lw / 2, by + 58); c.textBaseline = 'alphabetic';
+  c.fillStyle = '#27408B'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lvT, px + pw - 44 - lw / 2, by + 58); c.textBaseline = 'alphabetic';
   c.font = '500 34px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText('Learn Japanese with Shi Shi · ilkegits.github.io/shikanji', W / 2, H - 38);
   return cv;
 }
@@ -19375,7 +19375,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.73';
+const APP_VERSION = '0.4.74';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
