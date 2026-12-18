@@ -10722,14 +10722,14 @@ async function shareStreak() {
 // 3.45.264 (ilkem: "Wrapped should not exist unless it's New Year"): only from 26 December to 10 January, was all of December and January
 const wrSeason = (now = new Date()) => now.getMonth() === 11 && now.getDate() >= 26 ? now.getFullYear() : now.getMonth() === 0 && now.getDate() <= 10 ? now.getFullYear() - 1 : null;
 const WR_TYPES = {   // learner types: [the seal, pinyin, name, what it says about your year]
-  marathon: ['马拉松', 'mǎ lā sōng', 'Marathon Runner', st => `${st.streak.n} days in a row. You don’t stop.`],
-  owl: ['夜猫子', 'yè māo zi', 'Night Owl', () => 'Most of your Japanese happened after dark.'],
-  bird: ['早鸟', 'zǎo niǎo', 'Early Bird', () => 'Japanese before breakfast. Most days you studied in the morning.'],
-  bookworm: ['书虫', 'shū chóng', 'Bookworm', st => `${plural(st.stories, 'story')} this year. You learn by reading.`],
-  writer: ['书法家', 'shū fǎ jiā', 'Calligrapher', () => 'Stroke by stroke. You learn with your hand.'],
-  collector: ['收藏家', 'shōu cáng jiā', 'Collector', st => `${st.words.toLocaleString('en')} new words. Your word bank keeps growing.`],
-  starter: ['新手', 'xīn shǒu', 'Fresh Start', () => 'Every learner starts here. Next year’s numbers begin today.'],
-  steady: ['细水长流', 'xì shuǐ cháng liú', 'Slow and Steady', () => 'A thin stream flows far. Little and often, all year.'],
+  marathon: ['マラソン', '', 'Marathon Runner', st => `${st.streak.n} days in a row. You don’t stop.`],
+  owl: ['夜型', 'よるがた', 'Night Owl', () => 'Most of your Japanese happened after dark.'],
+  bird: ['朝型', 'あさがた', 'Early Bird', () => 'Japanese before breakfast. Most days you studied in the morning.'],
+  bookworm: ['本の虫', 'ほんのむし', 'Bookworm', st => `${plural(st.stories, 'story')} this year. You learn by reading.`],
+  writer: ['書道家', 'しょどうか', 'Calligrapher', () => 'Stroke by stroke. You learn with your hand.'],
+  collector: ['収集家', 'しゅうしゅうか', 'Collector', st => `${st.words.toLocaleString('en')} new words. Your word bank keeps growing.`],
+  starter: ['初心者', 'しょしんしゃ', 'Fresh Start', () => 'Every learner starts here. Next year’s numbers begin today.'],
+  steady: ['一歩一歩', 'いっぽいっぽ', 'Slow and Steady', () => 'Step by step. Little and often, all year.'],
 };
 function wrStats(y) {
   const inY = t => !!t && new Date(t).getFullYear() === y, pre = `${y}-`, kd = k => { const [a, m, d] = k.split('-').map(Number); return new Date(a, m, d); };
@@ -10772,9 +10772,9 @@ function wrStats(y) {
 /* a made-up year (Developer), to see every page whatever is on this phone */
 const wrDemo = y => ({ y, days: 214, months: [9, 12, 17, 15, 20, 18, 14, 19, 22, 26, 23, 19], bestMonth: 9, bestWd: 0, first: new Date(y, 0, 4), min: 3180, xp: 18640, cards: 6420,
   decks: [{ name: 'Word bank', n: 2980 }, { name: 'Food and drink', n: 1240 }, { name: 'Travel', n: 860 }], streak: { n: 47, from: new Date(y, 8, 14), to: new Date(y, 9, 30) },
-  words: 642, chars: 511, proven: 388, sample: ['朋友', '咖啡', '火车', '漂亮', '已经', '便宜', '认识', '旅游'], stories: 31,
-  storyList: [{ zh: '狮狮去市场', en: 'Shi Shi goes to the market' }, { zh: '下雨天', en: 'A rainy day' }, { zh: '新朋友', en: 'A new friend' }],
-  tough: { hanzi: '尴尬', pinyin: 'gān gà', en: 'awkward', n: 14 }, lv: 3, name: (db.prefs.name || '').trim(), type: 'marathon' });
+  words: 642, chars: 511, proven: 388, sample: ['友達', 'コーヒー', '電車', 'きれい', 'もう', '安い', '知る', '旅行'], stories: 31,
+  storyList: [{ zh: 'シシ、市場へ行く', en: 'Shi Shi goes to the market' }, { zh: '雨の日', en: 'A rainy day' }, { zh: '新しい友達', en: 'A new friend' }],
+  tough: { hanzi: '気まずい', pinyin: 'きまずい', en: 'awkward', n: 14 }, lv: 3, name: (db.prefs.name || '').trim(), type: 'marathon' });
 const WR_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WR_WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const wrNum = n => `<div class="wr-n${n >= 10000 ? ' l5' : ''}" data-to="${n}">${n.toLocaleString('en')}</div>`;
@@ -10782,25 +10782,25 @@ function wrSlides(st) {
   const T = WR_TYPES[st.type], dm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }), mx = Math.max(1, ...st.months), L = [];
   const add = (key, html, dur = 6500) => L.push({ key, html, dur });
   add('intro', `<div class="wr-shi" aria-hidden="true">${shiFace('star')}</div><p class="wr-k">ShiKanji Wrapped</p><div class="wr-n">${st.y}</div>
-    <h2 class="wr-h">${st.name ? `${esc(st.name)}, here’s your year in Japanese` : 'Your year in Japanese'}</h2><p class="wr-zh">你的${st.y}年度回顾</p><p class="wr-hint">Tap to go on</p>`, 5000);
-  add('days', `<p class="wr-k">You showed up</p>${wrNum(st.days)}<h2 class="wr-h">${st.days === 1 ? 'day' : 'days'} of Japanese</h2><p class="wr-zh">学习了${st.days}天</p>
+    <h2 class="wr-h">${st.name ? `${esc(st.name)}, here’s your year in Japanese` : 'Your year in Japanese'}</h2><p class="wr-zh">あなたの${st.y}年</p><p class="wr-hint">Tap to go on</p>`, 5000);
+  add('days', `<p class="wr-k">You showed up</p>${wrNum(st.days)}<h2 class="wr-h">${st.days === 1 ? 'day' : 'days'} of Japanese</h2><p class="wr-zh">${st.days}日勉強しました</p>
     <div class="wr-mo" aria-hidden="true">${st.months.map((n, i) => `<span class="${n && i === st.bestMonth ? 'top' : ''}"><i style="--f:${(n / mx).toFixed(3)};--k:${i}"></i>${i + 1}</span>`).join('')}</div>
     <p class="wr-t">${st.days >= 3 ? `<b>${WR_MONTH[st.bestMonth]}</b> was your biggest month, with ${plural(st.months[st.bestMonth], 'day')}. Your favourite day: <b>${WR_WD[st.bestWd]}</b>.` : st.first ? `It started on <b>${dm(st.first)}</b>.` : ''}</p>`, 7500);
   if (st.min >= 10) { const h = st.min / 60, per = Math.max(1, Math.round(st.min / Math.max(1, st.days)));
-    add('min', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">练习了${st.min}分钟</p>
+    add('min', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">${st.min}分練習しました</p>
       <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Japanese. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
-  if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">${st.words}个生词</p>
+  if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">新しい単語${st.words}語</p>
     ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
-    <p class="wr-t">${st.chars ? `<b>${plural(st.chars, 'different character')}</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
+    <p class="wr-t">${st.chars ? `<b>${st.chars} different kanji</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
   if (st.decks.length && st.cards >= 10) add('decks', `<p class="wr-k">Your top ${st.decks.length === 1 ? 'deck' : 'decks'}</p>
     <ol class="wr-rank">${st.decks.map((d, i) => `<li style="--k:${i}"><b>${i + 1}</b><span>${esc(d.name)}</span><small>${plural(d.n, 'card')}</small></li>`).join('')}</ol>
-    <p class="wr-t">You went through <b>${st.cards.toLocaleString('en')} cards</b> this year.</p><p class="wr-zh">一共${st.cards}张卡片</p>`, 7000);
+    <p class="wr-t">You went through <b>${st.cards.toLocaleString('en')} cards</b> this year.</p><p class="wr-zh">カード${st.cards}枚</p>`, 7000);
   if (st.streak.n >= 3) add('streak', `<p class="wr-k">Your longest streak</p><div class="wr-fl on">${FLAME}${wrNum(st.streak.n)}</div><h2 class="wr-h">days in a row</h2><p class="wr-zh">${st.streak.n}日連続</p>
     <p class="wr-t">From <b>${dm(st.streak.from)}</b> to <b>${dm(st.streak.to)}</b>.${dayKey(st.streak.to) === dayKey(Date.now()) ? ' And it’s still going.' : ''}</p>`);
   if (st.tough) { const len = [...st.tough.hanzi].length;
     add('tough', `<p class="wr-k">One word fought back</p><div class="wr-word"><i aria-hidden="true">×${st.tough.n}</i><b class="${len >= 3 ? 'l3' : ''}">${esc(st.tough.hanzi)}</b><em>${esc(PY(st.tough.hanzi, st.tough.pinyin))}</em><small>${esc(st.tough.en)}</small></div>
-      <p class="wr-t">You missed it <b>${st.tough.n} times</b>, and you kept coming back for it.</p><p class="wr-zh">失败是成功之母</p>`, 7000); }
-  if (st.stories) add('stories', `<p class="wr-k">You read</p>${wrNum(st.stories)}<h2 class="wr-h">${st.stories === 1 ? 'story' : 'stories'} in Japanese</h2><p class="wr-zh">读了${st.stories}个故事</p>
+      <p class="wr-t">You missed it <b>${st.tough.n} times</b>, and you kept coming back for it.</p><p class="wr-zh">失敗は成功のもと</p>`, 7000); }
+  if (st.stories) add('stories', `<p class="wr-k">You read</p>${wrNum(st.stories)}<h2 class="wr-h">${st.stories === 1 ? 'story' : 'stories'} in Japanese</h2><p class="wr-zh">物語を${st.stories}話読みました</p>
     <ol class="wr-rank">${st.storyList.map((s, i) => `<li style="--k:${i}"><span><em>${esc(s.zh)}</em>${esc(s.en)}</span></li>`).join('')}</ol>`, 7000);
   add('type', `<p class="wr-k">Your learner type</p><div class="wr-seal${[...T[0]].length === 4 ? ' l4' : ''}">${T[0]}</div><p class="wr-py">${esc(PY(T[0], T[1]))}</p>
     <h2 class="wr-h">The ${T[2]}</h2><p class="wr-t">${esc(T[3](st))}</p>`, 7500);
@@ -10848,9 +10848,9 @@ function wrOpen(o = {}) {   // o.demo: a made-up year (Developer); o.y: another 
 /* the one card of the year, painted like the streak card (1080×1350, the same four grounds; storyCard() floats it for a Story) */
 async function wrCard(o = {}) {
   const st = o.st, W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
-  const T = WR_TYPES[st.type], seal = zhT(T[0]), zh = zhT(`我的${st.y}年度回顾`);
-  const cells = [[st.days, st.days === 1 ? 'day of Japanese' : 'days of Japanese', '学习天数'], [st.words, st.words === 1 ? 'new word' : 'new words', '生词'], [st.streak.n, st.streak.n === 1 ? 'day in a row' : 'days in a row', '最长连续'],
-    st.min >= 30 ? [st.min, 'minutes practised', '练习分钟'] : st.stories ? [st.stories, st.stories === 1 ? 'story read' : 'stories read', '读过的故事'] : [st.xp, 'XP earned', '经验']];
+  const T = WR_TYPES[st.type], seal = zhT(T[0]), zh = zhT(`私の${st.y}年`);
+  const cells = [[st.days, st.days === 1 ? 'day of Japanese' : 'days of Japanese', '学習日数'], [st.words, st.words === 1 ? 'new word' : 'new words', '新しい単語'], [st.streak.n, st.streak.n === 1 ? 'day in a row' : 'days in a row', '最長連続'],
+    st.min >= 30 ? [st.min, 'minutes practised', '練習（分）'] : st.stories ? [st.stories, st.stories === 1 ? 'story read' : 'stories read', '読んだ物語'] : [st.xp, 'XP earned', '経験値']];
   try { await Promise.all(['600 300px Chillax', '700 40px Satoshi', '500 40px Satoshi', '600 40px Satoshi', '900 60px "Shippori Mincho"', '600 30px "Shippori Mincho"'].map(f => document.fonts.load(f, zh + seal + cells.map(x => zhT(x[2])).join('') + '0123456789'))); } catch (_) {}
   const [logo, shi] = await Promise.all([svgImg(shiFace('happy')), svgImg(shiFace('star'))]);
   const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
@@ -10896,7 +10896,7 @@ function WrBanner(pf) {
   const y = wrSeason(); if (!y || ![...studyDays()].some(k => k.startsWith(`${y}-`))) return '';
   if (!pf && (db.wr?.[y]?.seen || db.wr?.[y]?.hide)) return '';
   return `<div class="wr-ban${pf ? ' pf' : ''}"><button class="wr-ban-go" data-act="wr-open" aria-label="Open your ShiKanji Wrapped ${y}">
-      <span class="wr-ban-y" aria-hidden="true">${y}<small>年度回顾</small></span><span class="wr-ban-t"><b>ShiKanji Wrapped</b><small>${pf ? 'Your year in Japanese' : 'Your year in Japanese is here'}</small></span>${pf ? `<span class="chev">${I.chev}</span>` : ''}</button>
+      <span class="wr-ban-y" aria-hidden="true">${y}<small>今年</small></span><span class="wr-ban-t"><b>ShiKanji Wrapped</b><small>${pf ? 'Your year in Japanese' : 'Your year in Japanese is here'}</small></span>${pf ? `<span class="chev">${I.chev}</span>` : ''}</button>
     ${pf ? '' : `<button class="wr-ban-x" data-act="wr-hide" aria-label="Hide. It stays on Profile">${I.close}</button>`}</div>`;
 }
 
@@ -13466,7 +13466,7 @@ function wordMileMoment(then, demo) {   // shows the newest milestone not yet ce
   if (!demo) { db.wordMile = m; save(); LOG.add('moment', { what: 'words', n: m, proven: pv }); }
   const i = WORD_MILES.indexOf(m), from = i > 0 ? WORD_MILES[i - 1] : 0, next = WORD_MILES[i + 1];
   const mine = db.bank.filter(w => w.pf?.at).sort((a, b) => b.pf.at - a.pf.at).map(w => w.hanzi);
-  const hz = [...new Set([...mine, '你好', '谢谢', '中国', '学', '爱'])].slice(0, 5);
+  const hz = [...new Set([...mine, '日本', '友達', '学校', '好き', '愛'])].slice(0, 5);
   const fit = h => [...h].length > 2 ? 17 : [...h].length > 1 ? 23 : 30;
   const cards = [hz[3], hz[1], hz[0], hz[2], hz[4]].map((h, k) => `<span class="wm-card" style="--a:${(k - 2) * 21}deg;--i:${k};--f:${fit(h)}px"><b lang="ja">${esc(h)}</b></span>`).join('');
   const star = 'M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z';
@@ -14882,7 +14882,7 @@ function DeckView(d) {
     ${n ? `<ul class="cards${ed ? ' editing' : ''}${edIn ? ' in' : ''}">${d.cards.map(c => `<li>${ed ? `<div class="crow">` : `<button class="crow" data-act="edit-card" data-id="${c.id}">`}
         ${ed ? `<button class="crow-del" data-act="deck-card-del" data-id="${c.id}" aria-label="Delete ${esc(c.hanzi)}"></button>` : ''}<span class="crow-hz">${esc(c.hanzi)}</span>
         <span class="crow-txt"><span class="crow-py">${esc(PYR(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${ed ? '</div>' : '</button>'}</li>`).join('')}</ul><div class="bk-fabgap"></div>`
-      : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
+      : `<div class="empty"><div class="big">カ</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
     <div class="dock dk-dock">${ed ? '' : n
       ? `<button class="dk-add" data-act="add-card" aria-label="Add a card">${I.plus}</button>
         <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, write or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
@@ -14917,7 +14917,7 @@ function GroupView(g) {
       <button class="icon-btn" data-act="group-menu" aria-label="Group options">${I.more}</button></header>
     <section class="deck-hero"><div class="eyebrow">Group</div><h1 class="deck-title">${esc(g.name)}</h1><div class="muted">${plural(ds.length, 'deck')}</div></section>
     ${ds.length ? `<div class="decks">${ds.map(DeckTile).join('')}</div>`
-      : `<div class="empty"><div class="big">组</div><p>This group is empty.<br>Tap + to make a deck here or move decks in.</p></div>`}
+      : `<div class="empty"><div class="big">組</div><p>This group is empty.<br>Tap + to make a deck here or move decks in.</p></div>`}
   </div>`;
 }
 /* the corner button: + with two choices on Decks and in a group, Add inside a deck */
@@ -15045,8 +15045,8 @@ function deckGroupSheet(d) {   // pick the group this deck is in; tapping one mo
   const row = (id, t, sub, ic) => `<button class="row ${(d.group || '') === id ? 'on' : ''}" data-g="${id}" style="--sep:52px"><span class="icon-sq">${ic}</span>
     <span class="row-main"><span class="row-t">${t}</span>${sub ? `<span class="row-s">${sub}</span>` : ''}</span><span class="tick">${I.check}</span></button>`;
   openSheet(`<h3>Add to group</h3><div class="group" id="dgList" style="margin-bottom:8px">
-    ${gs.map(g => row(g.id, esc(g.name), plural(groupDecks(g).length, 'deck'), '组')).join('')}
-    ${d.group ? row('', 'No group', 'Back to Your decks', '卡') : ''}
+    ${gs.map(g => row(g.id, esc(g.name), plural(groupDecks(g).length, 'deck'), '組')).join('')}
+    ${d.group ? row('', 'No group', 'Back to Your decks', 'カ') : ''}
     <button class="row" data-new style="--sep:52px"><span class="icon-sq">${I.plus}</span><span class="row-main"><span class="row-t">New group</span></span></button></div>`, sh => {
     sh.querySelector('#dgList').onclick = e => {
       if (e.target.closest('[data-new]')) { S.onSheetClose = null; closeSheet(); setTimeout(() => nameDialog('group', null, d), 220); return; }
@@ -18234,7 +18234,7 @@ function quickAddSheet() {
   const Q = { mode: db.prefs.qaMode || 'write', word: '', pick: null, reading: 0, enDirty: false, D: null, seq: 0 };
   const sel = new Set();   // decks to also add to; kept while the pop-up stays open
   openSheet(`<h3>Quick add</h3>
-    <div class="seg qa-seg" id="qaSeg">${[['write', 'Write'], ['pinyin', 'Pinyin'], ['english', 'English']].map(([k, l]) => `<button data-m="${k}" class="${Q.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="seg qa-seg" id="qaSeg">${[['write', 'Write'], ['pinyin', 'Romaji'], ['english', 'English']].map(([k, l]) => `<button data-m="${k}" class="${Q.mode === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <div class="compose qa-compose"><div class="qa-word"><div class="compose-hz" id="qaHz"></div><div class="compose-py" id="qaPy"></div></div>
       <button class="icon-btn" id="qaBk" aria-label="Delete last character">${I.bksp}</button></div>
     <div id="qaMode"></div>
@@ -18336,7 +18336,7 @@ function quickAddSheet() {
               if (seq !== Q.seq) return;
               cands.innerHTML = list.length ? list.map(c => `<button class="cand">${esc(c)}</button>`).join('') : '<span class="msg">No match yet — keep writing.</span>';
               cands.scrollLeft = 0;
-            } catch (_) { if (seq === Q.seq) cands.innerHTML = '<span class="msg">Offline — handwriting needs internet. Try Pinyin.</span>'; }
+            } catch (_) { if (seq === Q.seq) cands.innerHTML = '<span class="msg">Offline — handwriting needs internet. Try Romaji.</span>'; }
           }, 160);
         };
         const clearPad = () => { box._strokes = []; redraw(box); read(); };
@@ -19375,7 +19375,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.72';
+const APP_VERSION = '0.4.73';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
