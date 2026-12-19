@@ -4699,6 +4699,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
 .tl-wbox{display:grid;place-items:center}
+.tl-low>.tl-prompt{margin-top:auto}.tl-low>.tl-hint{margin-bottom:auto}   /* ShiHanzi 3.45.396 (tryFit): the writing box and its word sit in the middle of the room under the bubble, a little lower than right under it */
 .tl-tools{display:flex;justify-content:center;gap:10px;margin-top:12px;transition:opacity .3s}   /* 3.45.258: Undo and Clear under the free pad */
 .tl-tools.gone{visibility:hidden}
 .tl-slot{display:grid}
@@ -6673,6 +6674,25 @@ function fanfare() {
     [[523.25, 0], [659.25, .11], [783.99, .22]].forEach(([f, d]) => note(f, d, .34, .2));
     [1046.5, 1318.5, 1568].forEach(f => note(f, .36, 1.4, .11));
     [2093, 2637, 3136, 4186].forEach((f, i) => note(f, .52 + i * .07, .45, .03, 'sine'));
+  } catch (_) {}
+}
+/* ShiHanzi 3.45.396 (ilkem: "congratulations sound like a win when u complete the onboarding"): a game's "you win" jingle, bigger than
+   the lesson's fanfare. A quick pickup up to G5 (G4 C5 E5 G5), a short E5, then a long bright C major chord (C5 E5 G5 C6 E6) with
+   a little vibrato, a run of sparkles going up and a last high bell. About two seconds */
+function winSfx() {
+  try { const c = sfx(), t = c.currentTime + .03, out = c.createGain(); out.gain.value = .75; out.connect(c.destination);
+    const note = (f, d, len, g, type = 'triangle', vib = 0) => { for (const [m, k] of [[1, 1], [2, .3], [3, .12], [4, .05]]) {
+      const o = c.createOscillator(), v = c.createGain(); o.type = m === 1 ? type : 'sine'; o.frequency.value = f * m;
+      if (vib) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 5.5; lg.gain.setValueAtTime(0, t + d); lg.gain.linearRampToValueAtTime(f * m * vib, t + d + .5);
+        l.connect(lg).connect(o.frequency); l.start(t + d); l.stop(t + d + len + .05); }
+      v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g * k, t + d + .012); v.gain.setValueAtTime(g * k, t + d + Math.min(.06, len * .4)); v.gain.exponentialRampToValueAtTime(.0001, t + d + len);
+      o.connect(v).connect(out); o.start(t + d); o.stop(t + d + len + .05); } };
+    [[392, 0], [523.25, .1], [659.25, .2], [783.99, .3]].forEach(([f, d]) => note(f, d, .14, .17, 'square'));   // ta-da-da-da
+    note(659.25, .45, .12, .17, 'square');   // da
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, .58, 1.6, i < 3 ? .1 : .08, 'triangle', .006));   // DAAA
+    note(261.63, .58, 1.2, .14);   // a low C under it
+    [2093, 2349, 2637, 3136, 3520, 4186, 4699].forEach((f, i) => note(f, .7 + i * .06, .35, .025, 'sine'));   // sparkles
+    bell(c, t + 1.25, 2093, 1.1, .09); bell(c, t + 1.33, 3136, 1, .06);   // the last ding
   } catch (_) {}
 }
 /* the wrong-answer buzz: two low, dull notes going down (B♭3 then F♯3), each sagging a little in pitch, softened by a filter */
@@ -19133,14 +19153,14 @@ function LibTopics() {   // 3.45.143: the topic list under the level tabs, on it
   return [...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
     const k = topicKnown(x), n = x.w.length;
     return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
-      <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
+      <span class="row-main"><span class="row-t">${x.en}</span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
   }).join('')}</div>`; }).join('');
 }
 function LibBar(t) {   // the top bar: the topic's name, or "3 selected" while picking several words
   const sel = S.libSel;
   return sel ? `<button class="icon-btn" data-act="lib-sel-x" aria-label="Stop picking">${I.close}</button><div class="bar-title lib-bt">${sel.size} selected</div>
     <button class="link-btn lib-all" data-act="lib-sel-all">${sel.size === t.w.length ? 'Deselect all' : 'Select all'}</button>`
-    : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div>`;
+    : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en}</div>`;
 }
 function LibDock(t) {
   if (S.libSel) return `<button class="btn btn-seal wide" data-act="lib-add-sel">Add to</button>`;
@@ -19540,7 +19560,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.75';
+const APP_VERSION = '0.4.76';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19871,7 +19891,25 @@ const CLOUD = (() => {
     LOG.add('cloud-swap', { online: !!c, back: !!mine, put_aside: Object.keys(aside).length }); location.reload();
     return true;
   }
+  /* ShiHanzi 3.45.402: "I already use ShiKanji" lets existing accounts in only. Google and Apple make an account the moment they are
+     tapped, so a sign-in that came from there is checked: an account with no online save was never set up (no level, goal,
+     notifications or paywall), so it is signed out again and the person goes through Get started. The flag lives in
+     sessionStorage so it survives Google's page. */
+  const JO = 'shikanji.joinonly';
+  const joinOnly = on => { try { on ? sessionStorage.setItem(JO, '1') : sessionStorage.removeItem(JO); } catch (_) {} };
   async function signedIn(user, first) {
+    let only = false; try { only = first && !!sessionStorage.getItem(JO); } catch (_) {}
+    if (only) {
+      joinOnly(false);
+      let has = true;
+      try { const r = await sb.from('saves_kanji').select('rev').eq('user_id', user.id).maybeSingle(); if (!r.error) has = !!r.data; } catch (_) {}   // can't tell (offline): let them in
+      if (!has) {
+        await sb.auth.signOut({ scope: 'local' }).catch(() => {}); st.user = null; keep();
+        LOG.add('join-no-account', { via: user.app_metadata?.provider });
+        setTimeout(() => toast('No ShiKanji account here yet. Tap Get started to make one'), 400);
+        return false;
+      }
+    }
     if (first) {
       if (busy) await busy;   // a sync of the account before finishes first
       try { if (await swap(user)) return; }
@@ -19908,18 +19946,19 @@ const CLOUD = (() => {
         if (back) history.replaceState(history.state, '', location.pathname + (location.hash || '#/'));
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
-        await signedIn(session.user, first);
-        if (back && !cloudLock) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
+        const ok = await signedIn(session.user, first);
+        if (back && !cloudLock && ok !== false) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
-    async google() {
+    async google(only) {
+      joinOnly(only);
       const nonce = rndHex(), state = 'k-' + rndHex();
       sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
       location.assign(await googleAsk(nonce, state));
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
-    async native(how) {
-      await lib();
+    async native(how, only) {
+      joinOnly(only); await lib();
       let r, name = '';
       if (how === 'apple') {
         const a = await NAT.apple(); if (!a) return false;
@@ -19935,13 +19974,13 @@ const CLOUD = (() => {
       if (r.error) throw r.error;
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
-      await signedIn(user, true);
+      if ((await signedIn(user, true)) === false) return true;   // not an account yet: signed out again, the note is shown
       return true;
     },
     /* 0.3.3 (ilkem, from ShiHanzi 3.45.303): a new email account is only made once its 6-digit code, sent from the ShiHanzi Gmail, is typed back
        ('code'). Signing in to an account whose code was never typed sends a fresh code the same way. */
     async email(email, password, create) {
-      await lib();
+      joinOnly(false); await lib();
       const r = create ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: MAIL_APP } }) : await sb.auth.signInWithPassword({ email, password });
       if (r.error) {
         if (!create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: MAIL_APP } }).catch(() => {}); LOG.add('cloud-code-sent', { why: 'sign-in' }); return 'code'; }
@@ -20007,8 +20046,8 @@ const CLOUD = (() => {
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
 const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
-async function natSignIn(how) {
-  try { return await CLOUD.native(how); }
+async function natSignIn(how, only) {
+  try { return await CLOUD.native(how, only); }
   catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
 }
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
@@ -20045,11 +20084,11 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     let create = false;
     if (NAT) for (const [id, how] of [['#acA', 'apple'], ['#acG', 'google']].filter(([id]) => sh.querySelector(id))) sh.querySelector(id).onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      if (await natSignIn(how)) { closeSheet(); paintAcct(); if (!cloudLock) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
+      if (await natSignIn(how, welcome)) { closeSheet(); paintAcct(); if (!cloudLock && CLOUD.user) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
     };
     else sh.querySelector('#acG').onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      try { await CLOUD.google(); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
+      try { await CLOUD.google(welcome); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
     };
     sh.querySelector('#acMail').onclick = e => { e.currentTarget.hidden = true; f.hidden = false; setTimeout(() => sh.querySelector('#acEm').focus(), 50); };
     sh.querySelector('#acNew').onclick = e => {
@@ -20066,6 +20105,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       catch (x) { err.textContent = /rate|seconds|security/i.test(String(x?.message)) ? 'An email was just sent. Wait a minute, then try again' : navigator.onLine ? 'Couldn’t send the email. Try again' : 'You’re offline. Connect and try again'; }
       finally { btn.disabled = false; }
     };
+    if (welcome && !viaEmail) sh.querySelector('#acNew').hidden = true;   // ShiHanzi 3.45.402: "I already use ShiKanji" is for sign-in only; new people start with Get started
     if (viaEmail) { sh.querySelector('#acMail').click(); sh.querySelector('#acNew').click(); }
     f.onsubmit = async e => {
       e.preventDefault();
@@ -20075,11 +20115,12 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       err.textContent = ''; go.disabled = true; go.innerHTML = '<span class="spin"></span>';
       try {
         const r = await CLOUD.email(em, p, create);
+        if (r === 'code' && welcome && !create) { err.textContent = 'No finished account with this email. New here? Close this and tap Get started'; return; }   // ShiHanzi 3.45.402: sign-in only
         if (r === 'code') { codeSheet(em); return; }
         closeSheet(); paintAcct(); toast(create ? 'Account made. Your progress now syncs' : 'Signed in. Your progress now syncs');
       } catch (x) {
         const m = String(x?.message || '');
-        err.textContent = /invalid login/i.test(m) ? 'That email and password don’t match' : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
+        err.textContent = /invalid login/i.test(m) ? (welcome && !create ? 'Wrong email or password, or no account yet. New here? Close this and tap Get started' : 'That email and password don’t match') : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
           : /rate limit|seconds|security/i.test(m) ? 'An email was just sent. Wait a minute, then try again'
           : /password/i.test(m) ? m : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again';
       } finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
@@ -20205,6 +20246,7 @@ function resetSheet(email) {
 function deleteSheet() {
   openSheet(`<h3>Delete your account?</h3>
     <p class="muted" style="margin:-6px 0 12px">This deletes your account and your words, decks, streak and XP, online and on this device. It can’t be undone.</p>
+    ${NAT?.restore ? '<p class="muted" style="margin:0 0 12px">Deleting your account doesn’t cancel ShiKanji Plus. To stop paying, cancel it in Settings › your name › Subscriptions.</p>' : ''}
     <p class="muted" style="margin:0 0 22px">ShiHanzi uses the same account, so your Chinese progress online is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
     <p class="acct-err" id="delErr" role="alert"></p>
     <div class="row-btns"><button class="btn btn-ghost" data-act="close-sheet">Cancel</button><button class="btn btn-seal" id="delYes">Delete account</button></div>`, sh => {
@@ -20698,7 +20740,7 @@ function obShow() {
       ${obTile()}
       <div class="ob2-wm ob2-in" style="--i:9">ShiKanji</div><h1 class="ob2-h1 ob2-in" style="--i:10">Read Japanese in a few minutes a day</h1>
       <p class="ob2-lead ob2-in" style="--i:11">Shi Shi brings each kanji back just before you forget it.</p></div>
-    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay || !ACCOUNTS ? '' : '<button class="ob-link" data-ob="skip">I’ve used ShiKanji before</button>'}</div>`;
+    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay || !ACCOUNTS ? '' : '<button class="ob-link" data-ob="skip">I already use ShiKanji</button>'}</div>`;
   else if (step === 'hello') html = `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button></div>
     <div class="ob2-stage"><div class="ob2-bub" id="ob2Bub"></div><div class="ob2-shi ob2-hello ob2-pop">${shiFace('happy')}</div></div>
     <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
@@ -20906,10 +20948,19 @@ function tryCard(w, flipped) {   // the real flashcard: the character and its so
     <div class="face back"><div class="face-in"><div class="fc-q" style="font-size:${enSize(w.en)}px">${esc(w.en)}</div><span class="tl-small">${esc(hz)} · ${esc(PYR(w.h, w.p))}</span></div></div>
   </div></div></div>`;
 }
+/* ShiHanzi 3.45.396 (ilkem: "put the tianzige of the onboarding where ppl gotta write slightly more bottom, and make it bigger"): the writing
+   box grows into the empty room under it (up to 340px, 20px from each side of the page), keeping 48px of that room, which
+   .tl-low then splits above the word and below the hint, so the box sits a little lower. A short phone keeps the old size */
+function tryFit(el, body, s) {
+  const box = body.querySelector('#tlBox'), last = body.lastElementChild, wide = Math.min(340, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 40));
+  const end = last.offsetTop + last.offsetHeight - (last.offsetParent === body ? 0 : body.offsetTop);   // offsetTop: the layout, not the slide-in animation
+  const s2 = Math.max(s, Math.min(wide, Math.round(s + body.clientHeight - end - 48)));
+  box.style.setProperty('--s', s2 + 'px'); body.classList.add('tl-low'); return s2;
+}
 function tryPage(el) {
   const O = S.ob, T = O.les, W = tryWords(), step = TRY_STEPS[T.k], body = el.querySelector('#tlBody'), dock = el.querySelector('#tlDock');
   if (!body) return;
-  T.writer = null; T.ready = false;
+  T.writer = null; T.ready = false; body.classList.remove('tl-low');
   const say = (mood, txt) => `<div class="tl-say ob2-in">${obSay(mood, txt)}</div>`;
   const next = (t = 'Continue', on = false) => `<button class="btn btn-seal tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
   const meet = i => { const w = W[i];
@@ -20925,7 +20976,7 @@ function tryPage(el) {
         <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button><button class="tl-show" data-tl="show">${I.bulb}Show me</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
-      tryFree(el, hz, s); return;
+      tryFree(el, hz, tryFit(el, body, s)); return;
     }
     // ShiHanzi 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
     // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
@@ -20935,7 +20986,7 @@ function tryPage(el) {
       <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
       <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
     dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
-    tryFree(el, hz, s, true); };
+    tryFree(el, hz, tryFit(el, body, s), true); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -21449,11 +21500,16 @@ function acctGate(end) {
 addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
 const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re already signed in as ' + (CLOUD.user.email || CLOUD.user.name)); return true; };
+/* ShiHanzi 3.45.396 (ilkem): the win jingle (winSfx) plays the moment the onboarding is over and the app comes up. When the onboarding hands
+   over to the sign-in page or the paywall (keep), obWin waits for that page to close; a paywall that opens on its own later has no jingle */
+let obWin = false;
+const obWinNow = () => { obWin = false; setTimeout(() => { winSfx(); try { navigator.vibrate?.(24); } catch (_) {} }, 250); };
 function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
-  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
+  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) { if (obWin) obWinNow(); closeLayer(() => { S.instant = true; render(); }); } return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
     LOG.add('onboarding-done', { how, demo: true, for: S.ob.for, exam_days: obExamDays() || null, goal: S.ob.goal });
+    obWin = true; if (!keep) obWinNow();
     S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return;
   }
   const O = S.ob, sig = O.chk ? obSignals() : {}, lv = O.chk ? obLevel() : how === 'skipped' ? null : O.level || null;
@@ -21483,6 +21539,7 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (another
     if (db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }
     save(); }
   LOG.add('onboarding-done', { how, why: O.why, level: O.level, est: O.chk?.est, sig, goal: O.goal, replay: O.replay, set_level: lv || null });
+  obWin = how !== 'skipped'; if (obWin && !keep) obWinNow();   // skipped: you brought back the progress of an account you already had
   S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); });
 }
 async function obClick(e) {
@@ -21556,7 +21613,7 @@ async function obClick(e) {
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
     // 3.45.23: the page stays put (no home page in between) until Google's own page takes over
     b.disabled = true; b.classList.add('busy'); b.querySelector('span').textContent = 'Opening Google…';
-    try { await CLOUD.google(); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
+    try { await CLOUD.google(false); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
   if (a === 'email') { LOG.add('onboarding-save', { pick: 'email' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(false, true)); return; }   // 3.45.152: the page stays behind the pop-up, so closing it leads back here
   if (a === 'signin') { LOG.add('onboarding-save', { pick: 'sign-in' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(true)); return; }
   if (a === 'nodate') { O.exam = null; obGo(obNext()); return; }
