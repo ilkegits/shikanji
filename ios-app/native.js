@@ -16,6 +16,9 @@ const SCHEME = 'com.shikanji.app';
    with Apple is switched on for app.shikanji.ios in Supabase. While off, the app has no Plus pages, Restore row or Apple button,
    as on Android, and everything in it is open */
 const PLUS = false, APPLE = false;
+// Is Plus sold in this copy? iPhone: PLUS. Android: whenever Google Play installed it (a test copy put on a phone by hand
+// can't buy, so it stays open). The answer comes from SystemPlugin.java before the page loads
+const SELLS = ANDROID ? !!window.ShiPlay?.sells() : PLUS;
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
 /* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view
@@ -219,14 +222,14 @@ window.SHI_NATIVE = {
   pending: async () => (await LocalNotifications.getPending()).notifications.length,
   // iPhone only (null on Android, and the app then leaves out their buttons). restore: what this Apple Account bought;
   // null when the person closes Apple's sign-in. Google Play has nothing to restore until something is sold there
-  restore: ANDROID || !PLUS ? null : () => System.restore().then(r => r.ids, cancelled),
+  restore: !SELLS ? null : () => System.restore().then(r => r.ids, cancelled),
   // ShiKanji Plus (iPhone only, null on Android). products: [{ id, price, value, currency, period, trial }] as Apple sells
   // them here (trial: free days this account can still get). buy: Apple's pay sheet; what the account owns after it, null
   // when closed, 'pending' when it waits for a parent's OK. owned: what it owns now. onOwned: told whenever that changes
-  products: ANDROID || !PLUS ? null : ids => System.products({ ids }).then(r => r.list),
-  buy: ANDROID || !PLUS ? null : id => System.buy({ id }).then(r => r.ids, e => e?.code === 'PENDING' ? 'pending' : cancelled(e)),
-  owned: ANDROID || !PLUS ? null : () => System.owned().then(r => r.ids),
-  set onOwned(f) { if (!ANDROID && PLUS) System.addListener('owned', r => f(r.ids)); },
+  products: !SELLS ? null : ids => System.products({ ids }).then(r => r.list),
+  buy: !SELLS ? null : id => System.buy({ id }).then(r => r.ids, e => e?.code === 'PENDING' ? 'pending' : cancelled(e)),
+  owned: !SELLS ? null : () => System.owned().then(r => r.ids),
+  set onOwned(f) { if (SELLS) System.addListener('owned', r => f(r.ids)); },
   apple: ANDROID || !APPLE ? null : () => SignIn.apple().catch(cancelled),
   // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,

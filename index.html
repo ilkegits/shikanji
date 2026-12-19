@@ -11084,7 +11084,7 @@ function notifPlan(now = Date.now()) {
   const te = db.prefs.trialEnd;   // 3.45.249: the free week's end, 2 days before, as the paywall promised
   if (te && db.prefs.trialNote !== false) { const d = new Date(te - 2 * 864e5); d.setHours(10, 0, 0, 0);
     if (d.getTime() > now) out.push({ id: 9001, at: d.getTime(), kind: 'trial', go: 'profile', title: 'Your free week ends in 2 days',
-      body: `Then ShiKanji Plus is ${db.prefs.trialPrice || 'charged'} a year. To cancel: Settings › your name › Subscriptions.` }); }
+      body: `Then ShiKanji Plus is ${db.prefs.trialPrice || 'charged'} a year. To cancel: ${CANCEL_AT}.` }); }
   return out;
 }
 function trialRemindOn() {   // 3.45.249: the trial reminder needs notifications; asking now is asking for what you just chose
@@ -20246,7 +20246,7 @@ function resetSheet(email) {
 function deleteSheet() {
   openSheet(`<h3>Delete your account?</h3>
     <p class="muted" style="margin:-6px 0 12px">This deletes your account and your words, decks, streak and XP, online and on this device. It can’t be undone.</p>
-    ${NAT?.restore ? '<p class="muted" style="margin:0 0 12px">Deleting your account doesn’t cancel ShiKanji Plus. To stop paying, cancel it in Settings › your name › Subscriptions.</p>' : ''}
+    ${NAT?.restore ? '<p class="muted" style="margin:0 0 12px">Deleting your account doesn’t cancel ShiKanji Plus. To stop paying, cancel it in ' + CANCEL_AT + '.</p>' : ''}
     <p class="muted" style="margin:0 0 22px">ShiHanzi uses the same account, so your Chinese progress online is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
     <p class="acct-err" id="delErr" role="alert"></p>
     <div class="row-btns"><button class="btn btn-ghost" data-act="close-sheet">Cancel</button><button class="btn btn-seal" id="delYes">Delete account</button></div>`, sh => {
@@ -20304,11 +20304,11 @@ function reportSheet(about = '') {
 }
 /* Apple's own restore. Nothing is sold yet, so it finds nothing; when ShiKanji Plus exists, these ids unlock it here */
 async function restorePurchases(btn) {
-  if (btn.disabled) return; btn.disabled = true; toast('Checking with the App Store…');
+  if (btn.disabled) return; btn.disabled = true; toast(`Checking with ${SHOP}…`);
   try {
     const ids = await NAT.restore();
-    if (ids) toast(ids.length ? `Found ${plural(ids.length, 'purchase')}` : 'No purchases found for this Apple Account');
-  } catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast('Couldn’t reach the App Store. Try again'); }
+    if (ids) toast(ids.length ? `Found ${plural(ids.length, 'purchase')}` : `No purchases found for this ${SHOP_ACCT}`);
+  } catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast(`Couldn’t reach ${SHOP}. Try again`); }
   btn.disabled = false;
 }
 function paintAcct() { const e = $('#acctSub'); if (e) e.textContent = CLOUD.line(); const r = $('#sAcct .acct-t'); if (r) r.textContent = CLOUD.user ? 'Your account' : 'Sign in'; paintSide(); acctGate(); }
@@ -20339,7 +20339,7 @@ function settingsRows(dr) {
     row('sSfx', I.sound, 'Sound effects', '<small class="opt">Chimes and buzzes. The voice stays on</small>', `<span class="switch${db.prefs.noSfx ? '' : ' on'}"></span>`),
     row('sBuzz', I.buzz, 'Vibration', '<small class="opt">The little buzz when you tap and answer</small>', `<span class="switch${db.prefs.noBuzz ? '' : ' on'}"></span>`),
     store() ? row('sPlus', '<span class="dr-plus">獅</span>', 'ShiKanji Plus', isPlus() ? '<small>On · Manage your subscription</small>' : '<small class="opt">Free version · see what Plus opens</small>') : '',   // 3.45.249
-    store() || NAT?.restore ? row('sRest', I.refresh, 'Restore purchases', '<small class="opt">Get back what you bought with this Apple Account</small>') : '',
+    store() || NAT?.restore ? row('sRest', I.refresh, 'Restore purchases', `<small class="opt">Get back what you bought with this ${SHOP_ACCT}</small>`) : '',
     row('sHelp', I.help, 'Help & support', '<small class="opt">Answers, and how to reach us</small>'),
     row('sRep', I.flag, 'Report a problem', '<small class="opt">A mistake, or something that shouldn’t be here</small>'),
     row('sPriv', I.eye, 'Privacy', `<small class="opt">What ShiKanji stores${NAT ? ` · version ${APP_VERSION}` : ' and how to delete it'}</small>`),
@@ -20367,7 +20367,7 @@ function bindSettings(sh, dr) {
   if (store()) sh.querySelector('#sRest').onclick = e => plusRestore(e.currentTarget);
   else if (NAT?.restore) sh.querySelector('#sRest').onclick = e => restorePurchases(e.currentTarget);
   const plusRow = sh.querySelector('#sPlus');   // 3.45.249: Plus on: Apple's own subscriptions page (cancel or change plan there); off: the paywall
-  if (plusRow) plusRow.onclick = isPlus() ? () => open('https://apps.apple.com/account/subscriptions', '_blank', 'noopener') : leave(() => paywall());
+  if (plusRow) plusRow.onclick = isPlus() ? () => open(MANAGE_URL, '_blank', 'noopener') : leave(() => paywall());
   const del = sh.querySelector('#sDel'); if (del) del.onclick = leave(deleteSheet);
   for (const [id, k] of [['#sSfx', 'noSfx'], ['#sBuzz', 'noBuzz']]) { const b = sh.querySelector(id); b.setAttribute('role', 'switch');
     const paint = () => { b.querySelector('.switch').classList.toggle('on', !db.prefs[k]); b.setAttribute('aria-checked', String(!db.prefs[k])); }; paint();
@@ -21868,13 +21868,18 @@ function localPrices() {
    sells; one before it just looks like a locked door). Hard paywalls turn about 5x more downloads into buyers than loose
    freemium (RevenueCat, State of Subscription Apps 2026: 10.7% vs 2.1%).
    The limits only apply where Plus can be bought: the iPhone app (Apple's own payment, ios-app SystemPlugin.swift), or on
-   the web with the Developer menu's "Free version" test, which buys from a pretend shop. The website and Android stay open.
+   the web with the Developer menu's "Free version" test, which buys from a pretend shop. The website and a hand-installed Android copy stay open.
    Never limited: the onboarding and its demo lesson, typing a dictionary search, the word bank itself, the account and
    Export backup. Flipping cards is limited too (ilkem: "flipping cards, maybe 5"). */
 const PLUS_IDS = ['app.shikanji.ios.plus.yearly', 'app.shikanji.ios.plus.monthly'];
 const PLUS_ID = { year: PLUS_IDS[0], month: PLUS_IDS[1] };
 const FREE = { write: 3, cards: 5, draw: 3, decks: 1, deckCards: 15, stories: 1 };   // write, cards, draw: a day; the rest: in all
-const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';   // Apple's standard licence (App Store Connect uses it)
+// the store's words: Google Play in the Android app, Apple's everywhere else (the iPhone app, and the website's pretend shop)
+const PLAY = NAT?.os === 'android';
+const SHOP = PLAY ? 'Google Play' : 'the App Store', SHOP_ACCT = PLAY ? 'Google account' : 'Apple Account';
+const CANCEL_AT = PLAY ? 'Google Play › Subscriptions' : 'Settings › your name › Subscriptions';
+const MANAGE_URL = PLAY ? 'https://play.google.com/store/account/subscriptions' : 'https://apps.apple.com/account/subscriptions';
+const TERMS_URL = PLAY ? 'https://play.google.com/about/play-terms/' : 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';   // the store's standard terms
 const PLUS_KEY = 'shikanji.plus', FAKE_KEY = 'shikanji.plusFake';
 const fakeOwned = () => { try { return JSON.parse(localStorage.getItem(FAKE_KEY)) || []; } catch (_) { return []; } };
 const FAKE_STORE = {   // the Developer test: works like the App Store, with the prices of the buyer's country and no money
@@ -21914,7 +21919,7 @@ const plusNeed = why => { if (isPlus()) return true; paywall(why); return false;
    (the iPhone app, or the website's "Test: free version"), the app opens only with Plus: the welcome pages end on the Plus
    pages with no way past them but the free week, a plan or Restore, and anyone without Plus later (a free week cancelled, a
    plan run out, a new phone) meets the same pages over the app, at every start. The free limits below stay in the code but
-   are never reached. The website and Android sell nothing, so they stay open. */
+   are never reached. The website sells nothing, so it stays open. */
 const plusHard = () => !!store() && !isPlus();
 function plusGate() {   // true: the paywall is up (or the welcome pages are on their way to it)
   const O = S.ob;
@@ -21977,7 +21982,7 @@ function pfOffer(PP, rest, left) {   // page 1: the offer. left: the Developer's
 function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notification notifPlan really sends
   return pfTop(pfBack, rest) + `<h2 class="pf-h pf-low ${pfIn(0)}">We’ll remind you before<br>your free week ends.</h2>
     <div class="pf-nwrap"><div class="pf-note"><img src="icons/icon-192.png" alt=""><div><span><span>ShiKanji</span><span>now</span></span><b>Your free week ends in 2 days</b>
-      <p>Then ShiKanji Plus is ${esc(PP.year)} a year. To cancel: Settings › your name › Subscriptions.</p></div></div>
+      <p>Then ShiKanji Plus is ${esc(PP.year)} a year. To cancel: ${CANCEL_AT}.</p></div></div>
       <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
@@ -22006,11 +22011,11 @@ function pfAnim(el, page) {   // page: 0 the offer, 1 the reminder, 2 the plans
   if (page === 2) obBuzz(el, 280, 14);
 }
 const plusFine = (plan, PP) => `${plan === 'year' ? PP.trial ? `Free for ${PP.trial} days, then ${PP.year} a year.` : `${PP.year} a year.` : `${PP.month} a month.`}
-  Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.
+  Renews by itself until you cancel. ${PLAY ? 'Cancel any time in Google Play, under Subscriptions.' : 'Cancel any time in your Apple Account settings, at least a day before it renews.'}
   <span class="pw-links"><button data-pw="terms">Terms of Use</button> · <button data-pw="privacy">Privacy Policy</button></span>`;
 async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on afterwards
   const s = store(); if (!s || btn?.disabled) return false;
-  const label = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Opening the App Store…'; }
+  const label = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = `Opening ${SHOP}…`; }
   const trial = plusPrices().trial;
   LOG.add('plus-buy', { plan, trial }); plusBuying = true;
   try {
@@ -22022,15 +22027,15 @@ async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on
     return false;
   } catch (e) {
     LOG.add('plus-error', String(e?.message || e).slice(0, 120));
-    toast(e?.code === 'MISSING' ? 'Plus isn’t in the App Store yet. Try again later' : 'The App Store didn’t answer. Try again');
+    toast(e?.code === 'MISSING' ? `Plus isn’t in ${SHOP} yet. Try again later` : `${PLAY ? 'Google Play' : 'The App Store'} didn’t answer. Try again`);
     return false;
   } finally { plusBuying = false; if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
 }
 async function plusRestore(btn) {
   const s = store(); if (!s || btn?.disabled) return;
-  if (btn) btn.disabled = true; toast('Checking with the App Store…');
-  try { const ids = await s.restore(); if (ids) { plusSet(ids); toast(isPlus() ? 'Plus is back on' : 'No Plus found for this Apple Account'); if (isPlus() && $('#ob.pw')) closeLayer(() => render()); } }
-  catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast('Couldn’t reach the App Store. Try again'); }
+  if (btn) btn.disabled = true; toast(`Checking with ${SHOP}…`);
+  try { const ids = await s.restore(); if (ids) { plusSet(ids); toast(isPlus() ? 'Plus is back on' : `No Plus found for this ${SHOP_ACCT}`); if (isPlus() && $('#ob.pw')) closeLayer(() => render()); } }
+  catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast(`Couldn’t reach ${SHOP}. Try again`); }
   if (btn) btn.disabled = false;
 }
 function plusWelcome(then) {   // after buying: one calm page, then back to what you were doing
@@ -22046,7 +22051,7 @@ function plusWelcome(then) {   // after buying: one calm page, then back to what
 }
 function paywall(why) {   // why: a key of PW_WHY (the limit you just hit), or nothing (opened from Settings or the Developer menu)
   const s = store(), W = PW_WHY[why], head = [].concat(db.prefs.ob?.why || [])[0];
-  if (!s) { toast('ShiKanji Plus is in the iPhone app'); return; }
+  if (!s) { toast('ShiKanji Plus is in the phone app'); return; }
   if ($('#ob.pw')) return;   // already up
   closeSheet?.(true); $('#sysPop')?.remove();
   let plan = 'year', el = null, had = null;

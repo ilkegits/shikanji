@@ -5,6 +5,7 @@
    for one that is not Word of the day) for the home-screen widgets. */
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
+  // android.sh installs as Google Play would, so the Android copy sells Plus
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
   const check = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = 'FAILED ' + (e?.message || e); } console.log('SELFTEST ' + JSON.stringify({ [k]: res[k] })); };
   const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(AND ? 6000 : 25000); };   // a screenshot can take 15 seconds on GitHub's Macs
@@ -17,7 +18,12 @@
   await check('native', () => must(NAT && isInstalled(), 'no native part'));
   await check('signInPlugin', () => must(Capacitor.isPluginAvailable('SignIn'), 'not registered'));
   await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
+  if (AND) await check('sells', () => must(!!NAT.buy, 'Plus is not sold in this copy'));
   if (NAT.products) await check('store', async () => {   // StoreKit answers; only once Plus is sold on iPhone (native.js, PLUS)
+    if (AND) {   // the emulator has no Google Play: it must say so, not hang and not answer "owns nothing"
+      const r = await within(NAT.owned().then(() => 'answered', e => 'refused ' + e.code), 40000, 'no answer');
+      return must(r.startsWith('refused'), r) && r;
+    }
     const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
@@ -58,6 +64,11 @@
   await shot('3-home', async () => {
     Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
     acctGate(); await wait(800);
+    if (AND) {   // signed up without Plus: the paywall covers the app; with Plus (pretended here) it goes
+      plusGate(); await wait(800);
+      await check('plusWall', () => must(S.ob?.wall && OB_STEPS[S.ob.i] === 'pay' && !document.querySelector('#ob .ob-link[data-ob="done"]'), 'no paywall over the app without Plus'));
+      plusSet([PLUS_ID.year]); await wait(800);
+    }
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
