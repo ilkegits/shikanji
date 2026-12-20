@@ -74,7 +74,13 @@ jobs:
           sudo dmesg | grep -iE 'qemu|emulator|out of memory|oom|segfault|killed process|kvm|I/O error|no space' | tail -30 || true
       - name: Version people will get builds (app file and Google Play bundle)
         if: success() || failure()
+        env:
+          KEY_B64: ${{ secrets.PLAY_KEYSTORE_B64 }}
+          SHI_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
+          SHI_VERSION_CODE: ${{ github.run_number }}
         run: |
+          # the upload key, when there is one: without it the build is signed with a test key, which Google Play refuses
+          if [ -n "$KEY_B64" ]; then echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/upload.p12"; export SHI_KEYSTORE="$RUNNER_TEMP/upload.p12"; fi
           npm run sync:android
           ! grep -q selftest www/index.html
           ! grep -q loggingBehavior android/app/src/main/assets/capacitor.config.json
@@ -89,6 +95,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/locked"
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:APK_KEY -in android/app/build/outputs/apk/release/app-release.apk -out "$RUNNER_TEMP/locked/shikanji.apk.enc"
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:APK_KEY -in android/app/build/outputs/bundle/release/app-release.aab -out "$RUNNER_TEMP/locked/shikanji.aab.enc"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
