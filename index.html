@@ -19231,7 +19231,7 @@ function libAddDeck() {
    and meaning, squeezed (deflate) and written in link-safe letters. Nothing is stored online, and the part after # never
    reaches a server. deck.html shows the deck to anyone; its Add button opens this app with #get=<code>. In the app,
    + > Add a shared deck takes a pasted link (the phone apps can't be opened by a link yet) */
-const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = 'https://shihanzi.vercel.app/deck/kanji/#';   // 0.4.25: on the website (was SC_URL + 'deck.html#', which now forwards there)
+const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = 'https://shihanzi.app/deck/kanji/#';   // 0.4.25: on the website (was SC_URL + 'deck.html#', which now forwards there)
 /* ShiHanzi 3.45.359 (ilkem: a ShiHanzi deck could be added in ShiKanji, "that should not be the case"): a deck link
    only works in the app it came from. Which app: the link's address (/moka2/, /shikanji/, /shihangul/), else the app
    name packed in with the deck (since 3.45.359), else the cards themselves (Hangul = ShiHangul, kana = ShiKanji) */
@@ -19560,7 +19560,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.78';
+const APP_VERSION = '0.4.79';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19715,11 +19715,11 @@ const MAIL_APP = 'https://ilkegits.github.io/shikanji/';
    answer goes back to, and with Supabase's own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google
    itself (Google Cloud project shicards, web client, the same one as ShiHanzi) and Supabase is handed Google's signed token
    (signInWithIdToken). The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it.
-   ilkem: Google should show shihanzi.vercel.app, never the GitHub address. So Google's answer comes back to the website's hand-over
+   ilkem: Google should show shihanzi.app, never the GitHub address. So Google's answer comes back to the website's hand-over
    page (moka2 site/auth/), which passes it on, unread, to the app that asked. The state's first letter says which: k is ShiKanji's
    web app, a a phone app */
 const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shikanji.google';
-const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.vercel.app/auth/';   // (a phone app's own pages are on localhost too)
+const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.app/auth/';   // (a phone app's own pages are on localhost too)
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
@@ -20279,7 +20279,7 @@ function deleteSheet() {
    Also reachable from the sign-in page: someone who can't get in needs them most. In the iPhone and iPad app a web page
    opens in Safari's own page over the app (ios-app/native.js). */
 // 0.3.6 (ilkem: "it's the same privacy"): one privacy page and one support page for all the apps, on the website; ?app=kanji tells it which app sent you
-const SITE = 'https://shihanzi.vercel.app/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
+const SITE = 'https://shihanzi.app/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
 const webPage = page => open(SITE + page + '?app=kanji', '_blank', 'noopener');
 const LEGAL = `<div class="ob-legal"><button data-act="support">Support</button><button data-act="privacy">Privacy</button><button data-act="report">Report a problem</button></div>`;
 const REPORT_KINDS = ['Wrong word or meaning', 'Offensive or harmful', 'Copyright', 'Something is broken', 'Something else'];

@@ -38,10 +38,10 @@ Change this folder only when ilkem says ShiKanji, kanji or the Japanese app. ilk
   are on the same website address, so they share the browser's storage.
 - A change ilkem asks for in ShiHanzi does not automatically go here, and the other way round. Ask if unsure.
 - Continue with Google (0.3.6, as ShiHanzi 3.45.307): the app asks Google itself and Google's answer comes back through
-  the website's hand-over page `https://shihanzi.vercel.app/auth/` (moka2 `site/auth/`), so Google's page names
-  shihanzi.vercel.app. ShiKanji's sign-ins carry a state that starts with `k-`; the hand-over page sends those here.
+  the website's hand-over page `https://shihanzi.app/auth/` (moka2 `site/auth/`), so Google's page names
+  shihanzi.app. ShiKanji's sign-ins carry a state that starts with `k-`; the hand-over page sends those here.
   The Google client and Supabase's Google settings are ShiHanzi's; ShiKanji keeps its own `shikanji.google` note.
-- Privacy and Support (0.3.6): one page each for all the apps, on the website (`shihanzi.vercel.app/privacy.html?app=kanji`,
+- Privacy and Support (0.3.6): one page each for all the apps, on the website (`shihanzi.app/privacy.html?app=kanji`,
   `support.html?app=kanji`, in moka2 `site/`). `privacy.html` and `support.html` here only forward there. The credits the
   data and font licences ask for stay on this site in `credits.html`.
 - Accounts are on since 0.2.0 (`const ACCOUNTS = true` in `index.html`): the same Supabase project and logins as
