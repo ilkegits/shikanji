@@ -22,6 +22,9 @@ android {
         // versionCode: a whole number that must go up with every upload to Google Play. versionName: what people see
         versionCode((System.getenv('SHI_VERSION_CODE') ?: '1') as Integer)
         versionName "1.0"
+        // the automatic check's phone has no Play Store, so it can't look as if Google Play installed the app: that test
+        // build alone sells Plus anyway
+        resValue "bool", "sells_anyway", (System.getenv('SHI_SELFTEST') == '1').toString()
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

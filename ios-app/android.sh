@@ -61,7 +61,7 @@ for _ in $(seq 1 30); do   # let the phone finish starting up: wait until it has
 ')" -lt 4 ] && break; sleep 4
 done
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
-adb install -i com.android.vending -r "$APK" > /dev/null || { echo "The app didn't install"; exit 1; }
+adb install -r "$APK" > /dev/null || { echo "The app didn't install"; exit 1; }
 adb logcat -c
 adb logcat -v time > "$ALL" &
 adb shell am start -W -n "$ID/.MainActivity" > /dev/null

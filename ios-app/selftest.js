@@ -5,7 +5,7 @@
    for one that is not Word of the day) for the home-screen widgets. */
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
-  // android.sh installs as Google Play would, so the Android copy sells Plus
+  // the test build sells anyway (build.gradle), so it sells Plus
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
   const check = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = 'FAILED ' + (e?.message || e); } console.log('SELFTEST ' + JSON.stringify({ [k]: res[k] })); };
   const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(AND ? 6000 : 25000); };   // a screenshot can take 15 seconds on GitHub's Macs

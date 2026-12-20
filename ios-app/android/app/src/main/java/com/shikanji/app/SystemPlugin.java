@@ -47,7 +47,7 @@ public class SystemPlugin extends Plugin {
 
     @Override
     public void load() {
-        boolean sells = fromPlay();
+        boolean sells = fromPlay() || getContext().getResources().getBoolean(R.bool.sells_anyway);
         // asked by native.js before the app draws, so it can't be a plugin method (those answer later)
         getBridge().getWebView().addJavascriptInterface(new Object() {
             @JavascriptInterface public boolean sells() { return sells; }
