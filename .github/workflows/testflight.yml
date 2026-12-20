@@ -1,0 +1,112 @@
+# Builds the iPhone app (ios-app/) on a Mac, signs it for the App Store and sends it to App Store Connect, where it
+# shows up in TestFlight after Apple has processed it (usually 5 to 30 minutes). Run by hand only:
+#   gh workflow run testflight.yml -R ilkegits/shikanji
+# Needs the secrets ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID (made by ~/.shicards/apple-setup.sh).
+# Signing: every run makes its own Apple Distribution certificate and App Store profiles (the app, its widgets) through the App Store Connect
+# API (ios-app/asc.mjs) and removes both at the end, so no signing key is stored anywhere. The built app is never kept
+# as a download: Fontshare's licence allows its fonts inside the app, not handed out as files.
+name: TestFlight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: macos-15-intel   # same Mac as ios.yml: the Apple-chip ones were full on 2026-12-01
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: ios-app
+    env:
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUILD_NO: ${{ github.run_number }}.${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Apple account ready (app ID, Sign in with Apple, app in App Store Connect; registers the widgets' ID once)
+        run: node asc.mjs check
+      - name: Newest Xcode (Apple takes uploads only from Xcode 26 or later)
+        run: |
+          X=$(ls -d /Applications/Xcode_[0-9]*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          [ "$(xcodebuild -version | awk 'NR==1 {print int($2)}')" -ge 26 ]
+      - run: npm ci
+      - name: App files (no self-test inside)
+        run: |
+          npm run sync
+          ! grep -q selftest www/index.html
+      - name: Signing certificate and profile for this run
+        run: |
+          S="$RUNNER_TEMP/sign"; mkdir -p "$S"
+          PW=$(openssl rand -hex 16); echo "::add-mask::$PW"
+          KC="$S/ci.keychain-db"
+          security create-keychain -p "$PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$PW" "$KC"
+          # LibreSSL from macOS itself: its .p12 files are the kind Apple's security tool can read
+          /usr/bin/openssl genrsa -out "$S/key.pem" 2048 2>/dev/null
+          /usr/bin/openssl req -new -key "$S/key.pem" -out "$S/csr.pem" -subj "/CN=ShiKanji CI/O=ShiKanji/C=DE"
+          CERT_ID=$(node asc.mjs cert "$S/csr.pem" "$S/cert.cer")
+          echo "CERT_ID=$CERT_ID" >> "$GITHUB_ENV"
+          /usr/bin/openssl x509 -inform DER -in "$S/cert.cer" -out "$S/cert.pem"
+          /usr/bin/openssl pkcs12 -export -inkey "$S/key.pem" -in "$S/cert.pem" -out "$S/id.p12" -passout "pass:$PW"
+          security import "$S/id.p12" -k "$KC" -P "$PW" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$PW" "$KC" > /dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KC"
+          rm -f "$S/key.pem" "$S/id.p12"
+          NAME="ShiKanji CI $BUILD_NO"
+          PROFILE_ID=$(node asc.mjs profile "$CERT_ID" "$NAME" "$S/app.mobileprovision")
+          echo "PROFILE_ID=$PROFILE_ID" >> "$GITHUB_ENV"
+          echo "PROFILE_NAME=$NAME" >> "$GITHUB_ENV"
+          # the home-screen widgets (ios/App/ShiWidgets) are signed with a profile of their own
+          WNAME="ShiKanji Widgets CI $BUILD_NO"
+          WPROFILE_ID=$(node asc.mjs profile "$CERT_ID" "$WNAME" "$S/widgets.mobileprovision" widgets)
+          echo "WPROFILE_ID=$WPROFILE_ID" >> "$GITHUB_ENV"
+          echo "WPROFILE_NAME=$WNAME" >> "$GITHUB_ENV"
+          for F in app widgets; do
+            UUID=$(security cms -D -i "$S/$F.mobileprovision" | plutil -extract UUID raw -)
+            for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+              mkdir -p "$D"; cp "$S/$F.mobileprovision" "$D/$UUID.mobileprovision"
+            done
+          done
+      - name: Sign the app and its widgets by hand with this run's profiles
+        run: node sign-project.mjs
+      - name: Archive (version from MARKETING_VERSION in the project, build ${{ github.run_number }}.${{ github.run_attempt }})
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ShiKanji.xcarchive" \
+            CURRENT_PROJECT_VERSION="$BUILD_NO" archive -quiet
+          A="$RUNNER_TEMP/ShiKanji.xcarchive/Products/Applications/App.app"
+          codesign -d --entitlements :- "$A" | grep -q applesignin
+          codesign -d --entitlements :- "$A/PlugIns/ShiWidgets.appex" | grep -q "$TEAM_ID.app.shikanji.shared"   # the keychain group it shares with the app
+      - name: Send to App Store Connect
+        run: |
+          mkdir -p "$HOME/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          E="$RUNNER_TEMP/export.plist"
+          cp ios/App/ExportOptions.plist "$E"
+          plutil -replace signingStyle -string manual "$E"
+          plutil -insert teamID -string "$TEAM_ID" "$E"
+          plutil -insert signingCertificate -string "Apple Distribution" "$E"
+          plutil -insert provisioningProfiles -json "{\"app.shikanji.ios\":\"$PROFILE_NAME\",\"app.shikanji.ios.widgets\":\"$WPROFILE_NAME\"}" "$E"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ShiKanji.xcarchive" -exportOptionsPlist "$E" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -authenticationKeyPath "$HOME/private_keys/AuthKey_$ASC_KEY_ID.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/upload.log"
+          grep -q -i 'upload succeeded\|EXPORT SUCCEEDED' "$RUNNER_TEMP/upload.log"
+          echo "Build $BUILD_NO sent. It shows in TestFlight once Apple has processed it." >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove this run's certificate and profile
+        if: always()
+        run: |
+          [ -z "${CERT_ID:-}" ] || node asc.mjs cleanup "$CERT_ID" "${PROFILE_ID:-}" "${WPROFILE_ID:-}"
+          rm -rf "$HOME/private_keys" "$RUNNER_TEMP/sign"

@@ -19560,7 +19560,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.77';
+const APP_VERSION = '0.4.78';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19768,6 +19768,17 @@ const CLOUD = (() => {
     sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'shikanji-auth' } });
     return sb;
   }
+  /* 0.4.78 (from ShiHanzi 3.45.363) Sign in with Apple's refresh token, for Delete account to revoke (App Review 5.1.1(v); see remove()). The server
+     function apple-token (moka2 tools/cloud/supabase/functions/apple-token/) does the talking to Apple. appleKeep runs after the
+     sign-in is done and never holds it up; appleRevoke waits at most 8 s and never stops a deletion */
+  const appleCall = async (body, ms) => {
+    try {
+      return await Promise.race([sb.functions.invoke('apple-token', { body }).then(r => r.error ? { error: String(r.error.message || r.error) } : r.data),
+        new Promise(ok => setTimeout(() => ok({ error: 'timed out' }), ms))]);
+    } catch (e) { return { error: String(e?.message || e) }; }
+  };
+  const appleKeep = code => appleCall({ code, app: 'app.shikanji.ios' }, 15000).then(r => LOG.add('apple-keep', r?.kept ? { ok: 1 } : { err: r?.error || '?' }));
+  const appleRevoke = () => appleCall({ revoke: true }, 8000).then(r => { if (r?.revoked || r?.error) LOG.add('apple-revoke', r.revoked ? { ok: 1 } : { err: r.error }); });
   // did anything real happen on this device? (a fresh install only has the sample deck)
   const used = d => Object.keys(d.days || {}).length + (d.bank || []).length + Object.keys(d.lessons || {}).length
     + (d.decks || []).reduce((n, k) => n + (k.cards || []).filter(c => c.hist?.length).length, 0);   // how much happened here (0: a fresh install with the sample deck)
@@ -19959,12 +19970,12 @@ const CLOUD = (() => {
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
     async native(how, only) {
       joinOnly(only); await lib();
-      let r, name = '';
+      let r, name = '', a = null;
       if (how === 'apple') {
-        const a = await NAT.apple(); if (!a) return false;
+        a = await NAT.apple(); if (!a) return false;
         name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
       } else {   // Google's page over the app; its answer comes back through the website's hand-over page to the app's own address
-        const nonce = rndHex(), state = 'a-' + rndHex();
+        const nonce = rndHex(), state = 'j-' + rndHex();   // j: the hand-over page sends it to com.shikanji.app://auth (a is ShiHanzi's phone app)
         const url = await NAT.web(await googleAsk(nonce, state)); if (!url) return false;
         const h = new URLSearchParams(url.split('#')[1] || '');
         if (h.get('error') === 'access_denied') return false;
@@ -19975,6 +19986,7 @@ const CLOUD = (() => {
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
       if ((await signedIn(user, true)) === false) return true;   // not an account yet: signed out again, the note is shown
+      if (how === 'apple' && a?.code) appleKeep(a.code);
       return true;
     },
     /* 0.3.3 (ilkem, from ShiHanzi 3.45.303): a new email account is only made once its 6-digit code, sent from the ShiHanzi Gmail, is typed back
@@ -20027,6 +20039,7 @@ const CLOUD = (() => {
       clearTimeout(timer); if (busy) await busy;
       if (cloudLock) throw new Error('restarting');   // that sync brought a newer save and is restarting the app
       cloudLock = true;   // from here on nothing is saved or synced
+      await appleRevoke();   // an Apple sign-in also ends at Apple (App Review 5.1.1(v)); never stops the deletion
       try { const { error } = await sb.rpc('delete_me'); if (error) throw error; }
       catch (e) { cloudLock = false; save(); throw e; }
       // reminders must not go on for a deleted account

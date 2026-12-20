@@ -15,7 +15,7 @@ const SCHEME = 'com.shikanji.app';
 /* iPhone, until they are set up: PLUS: ShiKanji Plus is sold (its two subscriptions exist in App Store Connect); APPLE: Sign in
    with Apple is switched on for app.shikanji.ios in Supabase. While off, the app has no Plus pages, Restore row or Apple button,
    as on Android, and everything in it is open */
-const PLUS = false, APPLE = false;
+const PLUS = true, APPLE = true;   // on since 0.4.78: ShiKanji Plus is set up in App Store Connect (app 6849715044)
 // Is Plus sold in this copy? iPhone: PLUS. Android: whenever Google Play installed it (a test copy put on a phone by hand
 // can't buy, so it stays open). The answer comes from SystemPlugin.java before the page loads
 const SELLS = ANDROID ? !!window.ShiPlay?.sells() : PLUS;
