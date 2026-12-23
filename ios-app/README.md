@@ -2,7 +2,8 @@
 
 The website (`../index.html`) inside a real Android app, made from ShiHanzi's phone project (moka2 `ios-app`,
 2026-12-12) so the three apps work the same way. App ID `com.shikanji.app` on Android (version 1.0, Android 8 and later; not on Google Play) and `app.shikanji.ios` on iPhone
-(iOS 16 and later, widgets from iOS 17; built and checked in the simulator only, nothing is registered with Apple yet).
+(iOS 16 and later, widgets from iOS 17; App Store Connect app "ShiKanji: Write Japanese", id 6849715044, registered 2026-12-20; builds go to TestFlight with
+`gh workflow run testflight.yml -R ilkegits/shikanji`).
 
 ## What it adds to the website
 - Home-screen widgets: **Kanji of the day** (gold foil with a shine; tap it and scratch it right on the home screen, or uncover
@@ -36,9 +37,8 @@ with `APK_KEY` from `~/.shicards/apk-key.txt`.
 - Continue with Google inside the app: Google's answer comes back through the website's hand-over page
   (moka2 `site/auth/`), which only knows ShiHanzi's app address. It needs a ShiKanji state there and
   `com.shikanji.app://auth` in Supabase's redirect list (ask ilkem first). Email sign-in works.
-- iPhone: `PLUS` and `APPLE` in `native.js` are off, so the iPhone app has no Plus pages, no Restore row and no Apple button,
-  and everything in it is open, as on Android. To sell it: register `app.shikanji.ios` (and `.widgets`) with Apple, make the app
-  and its two subscriptions in App Store Connect (`PLUS_IDS` in `../index.html`), bring over ShiHanzi's TestFlight parts
-  (moka2 `asc.mjs`, `sign-project.mjs`, `testflight.yml`), then switch `PLUS` on. `APPLE` needs Sign in with Apple switched on
-  for that app ID in Supabase (ask ilkem first); Apple wants it wherever Continue with Google is offered.
+- iPhone: `PLUS` and `APPLE` are on (0.4.78): ShiKanji Plus (`PLUS_IDS` in `../index.html`, group "ShiKanji Plus" in App Store
+  Connect, ShiHanzi's price in every country, 7-day free trial on yearly) with the hard paywall, and Sign in with Apple
+  (`app.shikanji.ios` must be in Supabase's Apple client IDs). Continue with Google comes back through ShiHanzi's hand-over
+  page (moka2 `site/auth/`, state `j-`).
 - A Google Play account, the upload key.

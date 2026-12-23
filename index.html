@@ -4162,7 +4162,7 @@ button.scene-tile:active svg{opacity:.92}
 .note-input:focus{box-shadow:0 0 0 2px var(--seal)}
 
 /* ---------- full-screen moments: onboarding, streak saved, milestones, welcome back, paywall ---------- */
-#ob{position:fixed;inset:0;z-index:60;background:var(--obbg,var(--paper));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+#ob{position:fixed;inset:0;z-index:60;background:var(--obbg,var(--paper));display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
   padding:env(safe-area-inset-top) 0 0;animation:obIn .32s cubic-bezier(.2,.8,.3,1) both}
 #ob.out{animation:obOut .2s ease both;pointer-events:none}
 #ob.swap{animation:obSwap .3s ease both} #ob.swap.out{animation:obOut .2s ease both}
@@ -4204,7 +4204,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob-opt .ob-txt{flex:1;min-width:0}
 .ob-opt .ob-num{flex:none;font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
 .ob-dock{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--obbg,var(--paper)) 26%);display:flex;flex-direction:column;gap:6px}
-.ob-dock .btn{width:100%;height:54px;font-size:17px}
+.ob-dock .btn{width:100%;height:auto;min-height:54px;padding:9px 18px 13px;font-size:17px;line-height:1.15;text-wrap:balance}   /* a long line (German, a big phone font) makes the button taller, it never touches the edges */
 .ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted);text-shadow:none}   /* 3.45.352 (ilkem picked A): every main onboarding button is the red one (btn-seal), not black; a waiting one stays grey */
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
@@ -4347,11 +4347,13 @@ button.scene-tile:active svg{opacity:.92}
 .pf-top .icon-btn{margin-left:-10px}
 .pf-top .icon-btn svg.i{width:24px;height:24px}
 .pf-sp{width:32px}
-.pf-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
-.pf-rest{min-width:44px;height:44px;padding:0 2px;font-size:15px;font-weight:500;color:var(--ink-2)}
-.pf-h{margin:10px 0 0;font:700 30px/1.14 var(--ui);letter-spacing:-.025em;text-align:center;text-wrap:balance}
+.pf-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.pf-rest{flex:none;min-width:44px;height:44px;padding:0 2px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.pf-h{margin:10px 0 0;font:700 clamp(24px,7.7vw,30px)/1.14 var(--ui);letter-spacing:-.025em;text-align:center;text-wrap:balance}
 .pf-h em{font-style:normal;color:var(--pf)}
-.pf-h.pf-low{margin-top:max(10px,6dvh)}
+.pf-h.pf-low{margin-top:max(10px,4dvh)}
+html:not([lang^="en"]) .pf-h{font-size:clamp(22px,6.9vw,27px)}   /* the other languages need more letters for the same line */
+#ob.obs-plus{padding-top:0;border-top:env(safe-area-inset-top) solid var(--obbg)}   /* scrolled text stays out from under the phone's clock */
 .pf-h.pf-he{margin-top:6px}
 .pf-eye{margin:8px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--pf)}
 #ob .pf-hero{flex:1;position:relative;display:grid;place-items:center;min-height:300px}   /* #ob: Profile has its own .pf-hero card */
@@ -4373,7 +4375,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-chip.c2{bottom:1%;right:22px;--dx:26px;--dy:30px;--fx:-4px;--fy:-6px}
 @keyframes pfChip{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}to{opacity:1;transform:none}}
 @keyframes pfFloat{0%,100%{transform:none}50%{transform:translate(var(--fx),var(--fy))}}
-.pf-nwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.pf-nwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 10px}
 .pf-note{display:flex;gap:12px;padding:14px 16px 15px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.07),0 22px 34px -22px rgba(20,35,70,.5);
   opacity:0;transform:translateY(-54px) scale(.94);animation:pfDrop .8s cubic-bezier(.2,1.2,.32,1) .5s forwards}
 @keyframes pfDrop{55%{opacity:1}to{opacity:1;transform:none}}
@@ -4382,7 +4384,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-note span{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--muted)}
 .pf-note b{display:block;margin-top:2px;font-size:15.5px;letter-spacing:-.005em}
 .pf-note p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--ink-2)}
-.pf-nsub{margin:30px 12px 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.pf-nsub{margin:24px 12px 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .pf-bens{margin-top:14px}
 .pf-ben{display:flex;gap:16px;align-items:flex-start;margin-top:20px}
 .pf-ck{flex:none;width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--pf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -4392,15 +4394,19 @@ button.scene-tile:active svg{opacity:.92}
 .pf-ben small{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
 #ob .pf-dock{gap:0;padding-top:22px}
 .pf-tiles{display:flex;gap:10px;margin-bottom:16px;padding-top:11px}
-.pf-tile{flex:1;position:relative;text-align:left;border-radius:18px;padding:14px 44px 13px 16px;background:var(--card);color:var(--ink);
+.pf-tile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;position:relative;text-align:left;border-radius:18px;padding:14px 14px 13px 15px;background:var(--card);color:var(--ink);
   box-shadow:0 0 0 1px rgba(60,78,115,.1),0 10px 18px -16px rgba(20,35,70,.45);transition:box-shadow .25s,background .25s,transform .15s}
 .pf-tile:active{transform:scale(.98)}
 .pf-tile[aria-pressed="true"]{background:#EEF2FA;box-shadow:inset 0 0 0 2px var(--pf),0 12px 20px -16px rgba(39,64,139,.5)}
-.pf-tile .t{display:block;font-size:14.5px;font-weight:500;color:var(--ink-2)}
-.pf-tile b{display:block;margin:7px 0 6px;font:700 21px/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
+.pf-tile .t{display:block;padding-right:26px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.pf-tile b{display:block;margin:8px 0 6px;font:700 clamp(18px,5.4vw,21px)/1.1 var(--ui);letter-spacing:-.02em;overflow-wrap:anywhere}   /* no nowrap here: it once pushed the page wider than the phone */
+.pf-tile b em{white-space:nowrap}
 .pf-tile b em{font-style:normal;font-size:14.5px;font-weight:600;letter-spacing:0}
-.pf-tile small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.pf-tile .r{position:absolute;right:14px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #B9C2CF;transition:background .2s,box-shadow .2s}
+.pf-tile small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.pf-tile small span{white-space:nowrap}
+.pf-tile small:has(.pf-off){display:flex;flex-wrap:wrap;column-gap:12px;overflow:hidden}
+.pf-off+span{position:relative}.pf-off+span::before{content:"\b7";position:absolute;left:-8px}   /* the dot between them is cut off when the price wraps to its own line */
+.pf-tile .r{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #B9C2CF;transition:background .2s,box-shadow .2s}
 .pf-tile .r .pf-ck{width:14px;height:14px;margin:0;stroke:#fff;stroke-width:3;opacity:0}
 .pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
 .pf-tile[aria-pressed="true"] .r .pf-ck{opacity:1}
@@ -4423,9 +4429,9 @@ button.scene-tile:active svg{opacity:.92}
 .pf-fine>span{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column}
 .pf-fine .pw-links{margin-top:auto;padding-top:2px}
 .pf-fine>span.on{visibility:visible}
-#ob .pf-dock.pf-pl{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
-@media (max-height:700px){.pf-top{height:48px}.pf-h{font-size:25px;margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
-  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 44px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
+#ob .pf-dock.pf-pl,#ob .pf-dock.pf-rm{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
+@media (max-height:700px){.pf-top{height:48px}.pf-h,html:not([lang^="en"]) .pf-h{font-size:clamp(21px,6.6vw,25px);margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
+  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 12px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
   #ob .pf-hero{min-height:240px}.pf-chip{padding:7px 13px 8px}.pf-chip b{font-size:25px}.pf-chip small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pf-box,.pf-chip,.pf-note,.pf-t7{animation:none;opacity:1;transform:none}.pf-t7{transform:translateX(-50%)}.pf-ck path{animation:none;stroke-dashoffset:0}.pf-cta.sheen::after{display:none}}
 #ob.obs-pay .ob-dock{background:none}
@@ -4809,8 +4815,9 @@ button.scene-tile:active svg{opacity:.92}
    the Android widget's own picture), a thumb scratches it and today's word shows */
 #ob.obs-widget{--obbg:var(--paper)}
 .obs-widget .ob2-q{text-align:center;text-wrap:balance}
+html:not([lang^="en"]) .obs-widget .ob2-q{font-size:clamp(20px,6.1vw,24px)}
 .obs-widget .ob2-sub{margin-bottom:6px;text-wrap:balance}
-.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -24px 0;
+.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -20px 0;
   -webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
 .wg-phone{position:absolute;top:8px;left:50%;width:322px;margin-left:-161px;padding:9px 9px 0;border-radius:54px 54px 0 0;background:#1C1917;
   box-shadow:inset 0 0 0 1.5px #3A3531,0 34px 50px -30px rgba(50,30,15,.55);transform-origin:50% 0;transform:scale(var(--wgk,1))}
@@ -4833,7 +4840,7 @@ button.scene-tile:active svg{opacity:.92}
 .wg-face b.l2{font-size:40px}
 .wg-face b.l3{font-size:31px;white-space:nowrap}.wg-face b.l4{font-size:24px;white-space:nowrap}   /* longer words stay on one line (図書館, 얼마나) */
 .wg-face i{margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:#4A4540}
-.wg-face small{margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-face small{flex:none;margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wg-gold{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wg-gold g{transition:opacity .5s ease}
 .wg-sheen{opacity:0}
@@ -4856,7 +4863,7 @@ button.scene-tile:active svg{opacity:.92}
 .wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
 .wg-plus .pf-ck{width:18px;height:18px;margin:0;stroke:#B23A2C;stroke-width:2.4}
 @media (max-height:760px){.wg-phone{--wgk:.86}}
-@media (max-height:680px){.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
+@media (max-height:680px){.wg-hero{min-height:170px}.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.wg-w,.wg-w .wg-thumb,.wg-sheen,.wg-st.in{animation:none!important}.wg-st.in{opacity:1;transform:none}.wg-gold g{transition:none}}
 @media (prefers-reduced-motion:reduce){.tl-card,.tl-mini,.tl-xpl{transition:none;animation:none}}
 #ob.mo .ob-top{height:9vh}
@@ -4960,6 +4967,48 @@ button.scene-tile:active svg{opacity:.92}
   #ob[class*="obs-"] .ob-in{flex:none;max-width:520px;min-height:min(100%,760px);margin:auto}
 }
 @media (min-width:900px) and (any-pointer:coarse){.hint .kb{display:none}.hint .touch{display:inline}}   /* a touch screen: no keyboard tips */
+/* 0.4.80 (ShiHanzi 3.45.412) the feature tour and first-visit tips: a dark veil with the thing cut out in a soft ring, a paper card beside it */
+#tour{position:fixed;inset:0;z-index:66;opacity:0;transition:opacity .22s ease}
+.touring .sys-tip{display:none}
+#tour.on{opacity:1}#tour.out{opacity:0;transition-duration:.18s}
+.tour-veil{position:absolute;inset:0;width:100%;height:100%;fill:rgba(10,14,30,.7)}
+.tour-hole{position:fixed;padding:0;border:0;background:transparent;cursor:pointer}
+.tour-hole::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid rgba(255,248,240,.92);animation:tourRing 1.8s ease-in-out infinite}
+@keyframes tourRing{0%,100%{transform:scale(1);opacity:.95}50%{transform:scale(1.035);opacity:.55}}
+.tour-tip{position:fixed;left:16px;right:16px;max-width:380px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 18px 14px;
+  box-shadow:0 24px 48px -20px rgba(0,0,0,.55);transform:translateY(6px);transition:transform .3s cubic-bezier(.2,.85,.25,1)}
+#tour.on .tour-tip{transform:none}
+.tour-tip.mid{top:50%;transform:translateY(-46%)}#tour.on .tour-tip.mid{transform:translateY(-50%)}
+.tour-step{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.tour-tip h3{margin:0 0 6px;font:700 20px/1.25 var(--ui);letter-spacing:-.01em}
+.tour-tip p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.tour-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;min-height:44px}
+.tour-skip{background:none;border:0;padding:12px 4px;font:600 15px var(--ui);color:var(--muted);cursor:pointer}
+.tour-next{min-width:132px}
+.tour-do{font-weight:700;font-size:15px;color:var(--seal)}
+@media (prefers-reduced-motion:reduce){.tour-hole::after{animation:none}#tour,.tour-tip,.tour-hole{transition:none}}
+/* the widget card's little iPhone home screen, in real proportions: 4 icons a row, the small widget = 2 x 2 icons and the gap
+   between them, a dock below. An empty spot is held, Edit shows, the widget sheet comes up, the gold drops into the spot (6s loop) */
+.tw-phone{width:136px;margin:14px auto 2px;padding:6px;border-radius:28px;background:#161A24}
+.tw-scr{position:relative;height:262px;border-radius:22px;overflow:hidden;background:linear-gradient(165deg,#D9E0EE,#A9B6CF)}
+.tw-grid{position:absolute;left:14px;right:14px;top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:13px 10px}
+.tw-grid i,.tw-dock i{display:block;aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.6);animation:twWig 6s infinite;animation-delay:calc(var(--i) * -.07s)}
+.tw-w{grid-column:1/3;grid-row:1/3;position:relative}
+.tw-drop{position:absolute;left:0;top:50%;width:100%;height:auto;aspect-ratio:1;margin-top:-50%;border-radius:9px;opacity:0;transform-origin:0 0;animation:twDrop 6s infinite}
+.tw-dock{position:absolute;left:7px;right:7px;bottom:7px;height:31px;border-radius:11px;background:rgba(255,255,255,.28);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 7px;align-items:center}
+.tw-edit{position:absolute;left:9px;top:11px;font:700 8px var(--ui);color:#161A24;background:rgba(255,255,255,.7);padding:2px 6px;border-radius:6px;opacity:0;animation:twEdit 6s infinite}
+.tw-sheet{position:absolute;left:0;right:0;bottom:0;height:112px;background:#F7F9FC;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:12px;
+  transform:translateY(105%);animation:twSheet 6s infinite}
+.tw-sheet span{font:700 8px var(--ui);color:#161A24}.tw-sheet img{width:56px;height:56px;border-radius:11px}
+.tw-finger{position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 0 0 4px rgba(255,255,255,.3);left:26px;top:48px;opacity:0;animation:twFinger 6s infinite}
+@keyframes twFinger{0%{opacity:0;transform:scale(1.3)}6%{opacity:1;transform:scale(1)}20%{opacity:1;transform:scale(.85)}24%{opacity:0;left:26px;top:48px}
+  30%{opacity:0;left:11px;top:7px}34%{opacity:1;left:11px;top:7px;transform:scale(1)}38%{transform:scale(.85)}42%{opacity:0}
+  52%{opacity:0;left:52px;top:181px}56%{opacity:1;left:52px;top:181px;transform:scale(.85)}63%{opacity:1;left:26px;top:48px}66%,100%{opacity:0;left:26px;top:48px}}
+@keyframes twWig{0%,22%{transform:none}25%,35%,45%,55%,65%,75%,85%{transform:rotate(-3deg)}30%,40%,50%,60%,70%,80%{transform:rotate(3deg)}90%,100%{transform:none}}
+@keyframes twEdit{0%,22%{opacity:0}26%,90%{opacity:1}94%,100%{opacity:0}}
+@keyframes twSheet{0%,38%{transform:translateY(105%)}46%,58%{transform:none}64%,100%{transform:translateY(105%)}}
+@keyframes twDrop{0%,57%{opacity:0;transform:translate(20px,134px) scale(1.25)}60%{opacity:1;transform:translate(20px,134px) scale(1.25)}66%{transform:translate(0,0) scale(1.06)}70%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@media (prefers-reduced-motion:reduce){.tw-grid i,.tw-dock i,.tw-edit,.tw-sheet,.tw-finger{animation:none}.tw-drop{animation:none;opacity:1}}
 
 /* ---------- ShiKanji: a kanji's page ---------- */
 ruby{ruby-position:over;ruby-align:center}
@@ -6060,7 +6109,7 @@ function render() {
   else if (S.view === 'course') { app.innerHTML = CourseView(); mountCourse(); }
   else if (S.view === 'lesson') { app.innerHTML = LessonView(); mountLesson(); }
   if (S.instant) { app.firstElementChild?.classList.remove('fade-in'); S.instant = false; }  // tab switches are instant, like Uber
-  renderTabs(); renderFab();
+  renderTabs(); renderFab(); tourSoon();
   const main = () => ['home', 'learn', 'profile'].includes(S.view) || S.view === 'read' && !S.readId;
   if (main()) setTimeout(() => { if (main()) moments(); }, 380);
   iconBadge(); S.lastView = S.view;
@@ -12589,7 +12638,7 @@ const hotdMean = H => {
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
-const widgetSync = H => NAT?.widget && NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d) })) : []);
+const widgetSync = H => NAT?.widget && Promise.resolve(NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d) })) : [])).then(n => { if (n != null) S.wgN = n; return n; });   // 0.4.80: how many widgets are on the home screen, for the widget tip
 function widgetTap() {
   if (!CLOUD.user || S.ob || cloudLock) return;   // the sign-in or welcome pages are up: the app just opens on them
   const today = dayKey(Date.now()), up = $('.hdx');
@@ -17183,6 +17232,7 @@ const autoPinyin = hz => {
 
 /* ---------- sheets ---------- */
 function openSheet(html, mount) {
+  tourDrop();   // a sheet opened by code while the tour shows: the tour card covered it (ShiHanzi 3.45.413)
   const root = $('#sheet-root'); S.onSheetClose = null;
   root.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog"><div class="handle"></div>${html}</div>`;
   root.offsetHeight; root.classList.add('open');
@@ -19231,7 +19281,7 @@ function libAddDeck() {
    and meaning, squeezed (deflate) and written in link-safe letters. Nothing is stored online, and the part after # never
    reaches a server. deck.html shows the deck to anyone; its Add button opens this app with #get=<code>. In the app,
    + > Add a shared deck takes a pasted link (the phone apps can't be opened by a link yet) */
-const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = 'https://shihanzi.vercel.app/deck/kanji/#';   // 0.4.25: on the website (was SC_URL + 'deck.html#', which now forwards there)
+const DK_MAX = 200, DK_KEY = 'shikanji.inDeck', DK_URL = 'https://shihanzi.app/deck/kanji/#';   // 0.4.25: on the website (was SC_URL + 'deck.html#', which now forwards there)
 /* ShiHanzi 3.45.359 (ilkem: a ShiHanzi deck could be added in ShiKanji, "that should not be the case"): a deck link
    only works in the app it came from. Which app: the link's address (/moka2/, /shikanji/, /shihangul/), else the app
    name packed in with the deck (since 3.45.359), else the cards themselves (Hangul = ShiHangul, kana = ShiKanji) */
@@ -19560,7 +19610,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.77';
+const APP_VERSION = '0.4.81';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -19633,6 +19683,8 @@ function devSheet() {
     <div class="day-h" style="margin-top:20px">Proven patterns</div>
     <div class="list-group">
       ${p('devOb', 'Play: onboarding', 'All the first-run pages, with the three ShiKanji Plus pages before the sign-in, even if you have Plus. Buying here is pretend. Your words and goal stay as they are; the level it finds becomes yours')}
+      ${p('devTour', 'Play: feature tour', 'The three stops on Decks a new person sees after the welcome pages (with a fresh word under the gold), then the Read and Dictionary tips the first time you open them')}
+      ${p('devTourW', 'Show: widget tip', 'The card a new person sees on day 2 or later, on how to add the home-screen widget')}
       ${p('devObNight', 'Play: onboarding (black)', 'The same pages in the darker look: app screens on a warm night behind the first and last page, dark accents between. Only here')}
       ${p('devSaved', 'Play: streak saved', 'What you see after a freeze covers a missed day')}
       ${p('devKept', 'Play: streak kept today', 'After your first practice of the day: the count goes up by one, today’s dot fills in')}
@@ -19657,6 +19709,7 @@ function devSheet() {
       'Reset', () => { LOG.add('dev', 'reset progress'); save = () => {}; try { localStorage.removeItem(KEY); } catch (_) {} location.replace(location.pathname); });
     const play = f => () => { LOG.add('dev', f.name); closeSheet(); setTimeout(f, 320); };
     sh.querySelector('#devOb').onclick = play(function onboarding() { obStart(true); S.ob.dev = true; });   // 3.45.257: dev: the Plus pages always show, buying is pretend
+
     sh.querySelector('#devObNight').onclick = play(function onboardingBlack() { obStart(true, false, true); S.ob.dev = true; });
     sh.querySelector('#devPlus').onclick = play(function plusPages() {   // 3.45.257: straight to the Plus pages; they close at the end
       obStart(true); Object.assign(S.ob, { dev: true, only: 'plus', pp: 0 }); S.ob.i = OB_STEPS.indexOf('pay'); obShow(); });
@@ -19715,11 +19768,11 @@ const MAIL_APP = 'https://ilkegits.github.io/shikanji/';
    answer goes back to, and with Supabase's own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google
    itself (Google Cloud project shicards, web client, the same one as ShiHanzi) and Supabase is handed Google's signed token
    (signInWithIdToken). The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it.
-   ilkem: Google should show shihanzi.vercel.app, never the GitHub address. So Google's answer comes back to the website's hand-over
+   ilkem: Google should show shihanzi.app, never the GitHub address. So Google's answer comes back to the website's hand-over
    page (moka2 site/auth/), which passes it on, unread, to the app that asked. The state's first letter says which: k is ShiKanji's
    web app, a a phone app */
 const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shikanji.google';
-const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.vercel.app/auth/';   // (a phone app's own pages are on localhost too)
+const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.app/auth/';   // (a phone app's own pages are on localhost too)
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
@@ -19768,6 +19821,17 @@ const CLOUD = (() => {
     sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'shikanji-auth' } });
     return sb;
   }
+  /* 0.4.78 (from ShiHanzi 3.45.363) Sign in with Apple's refresh token, for Delete account to revoke (App Review 5.1.1(v); see remove()). The server
+     function apple-token (moka2 tools/cloud/supabase/functions/apple-token/) does the talking to Apple. appleKeep runs after the
+     sign-in is done and never holds it up; appleRevoke waits at most 8 s and never stops a deletion */
+  const appleCall = async (body, ms) => {
+    try {
+      return await Promise.race([sb.functions.invoke('apple-token', { body }).then(r => r.error ? { error: String(r.error.message || r.error) } : r.data),
+        new Promise(ok => setTimeout(() => ok({ error: 'timed out' }), ms))]);
+    } catch (e) { return { error: String(e?.message || e) }; }
+  };
+  const appleKeep = code => appleCall({ code, app: 'app.shikanji.ios' }, 15000).then(r => LOG.add('apple-keep', r?.kept ? { ok: 1 } : { err: r?.error || '?' }));
+  const appleRevoke = () => appleCall({ revoke: true }, 8000).then(r => { if (r?.revoked || r?.error) LOG.add('apple-revoke', r.revoked ? { ok: 1 } : { err: r.error }); });
   // did anything real happen on this device? (a fresh install only has the sample deck)
   const used = d => Object.keys(d.days || {}).length + (d.bank || []).length + Object.keys(d.lessons || {}).length
     + (d.decks || []).reduce((n, k) => n + (k.cards || []).filter(c => c.hist?.length).length, 0);   // how much happened here (0: a fresh install with the sample deck)
@@ -19959,12 +20023,12 @@ const CLOUD = (() => {
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
     async native(how, only) {
       joinOnly(only); await lib();
-      let r, name = '';
+      let r, name = '', a = null;
       if (how === 'apple') {
-        const a = await NAT.apple(); if (!a) return false;
+        a = await NAT.apple(); if (!a) return false;
         name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
       } else {   // Google's page over the app; its answer comes back through the website's hand-over page to the app's own address
-        const nonce = rndHex(), state = 'a-' + rndHex();
+        const nonce = rndHex(), state = 'j-' + rndHex();   // j: the hand-over page sends it to com.shikanji.app://auth (a is ShiHanzi's phone app)
         const url = await NAT.web(await googleAsk(nonce, state)); if (!url) return false;
         const h = new URLSearchParams(url.split('#')[1] || '');
         if (h.get('error') === 'access_denied') return false;
@@ -19975,6 +20039,7 @@ const CLOUD = (() => {
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
       if ((await signedIn(user, true)) === false) return true;   // not an account yet: signed out again, the note is shown
+      if (how === 'apple' && a?.code) appleKeep(a.code);
       return true;
     },
     /* 0.3.3 (ilkem, from ShiHanzi 3.45.303): a new email account is only made once its 6-digit code, sent from the ShiHanzi Gmail, is typed back
@@ -20027,6 +20092,7 @@ const CLOUD = (() => {
       clearTimeout(timer); if (busy) await busy;
       if (cloudLock) throw new Error('restarting');   // that sync brought a newer save and is restarting the app
       cloudLock = true;   // from here on nothing is saved or synced
+      await appleRevoke();   // an Apple sign-in also ends at Apple (App Review 5.1.1(v)); never stops the deletion
       try { const { error } = await sb.rpc('delete_me'); if (error) throw error; }
       catch (e) { cloudLock = false; save(); throw e; }
       // reminders must not go on for a deleted account
@@ -20266,7 +20332,7 @@ function deleteSheet() {
    Also reachable from the sign-in page: someone who can't get in needs them most. In the iPhone and iPad app a web page
    opens in Safari's own page over the app (ios-app/native.js). */
 // 0.3.6 (ilkem: "it's the same privacy"): one privacy page and one support page for all the apps, on the website; ?app=kanji tells it which app sent you
-const SITE = 'https://shihanzi.vercel.app/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
+const SITE = 'https://shihanzi.app/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
 const webPage = page => open(SITE + page + '?app=kanji', '_blank', 'noopener');
 const LEGAL = `<div class="ob-legal"><button data-act="support">Support</button><button data-act="privacy">Privacy</button><button data-act="report">Report a problem</button></div>`;
 const REPORT_KINDS = ['Wrong word or meaning', 'Offensive or harmful', 'Copyright', 'Something is broken', 'Something else'];
@@ -21764,6 +21830,86 @@ function moments() {
     }
   }
 }
+/* ---------- 0.4.80 (ShiHanzi 3.45.412): the feature tour and first-visit tips (ilkem: "show the app feature by feature" once someone has paid
+   and made an account). Kept short for retention: three stops on Decks right after the welcome pages (today's word, which you
+   uncover yourself; the + button; done), then one tip the first time you open Read and the Dictionary, and on day 2 or later a
+   card on how to add the home-screen widget (only in the phone apps, and only while no widget is on the home screen). The
+   streak needs no tip: the "Day N" moment already celebrates it every day. Only for people who finish the welcome pages from
+   this version on (TOUR_FROM); db.prefs.tour = { home, read, dict, widget }: when each was seen. Developer menu replays them. */
+const TOUR_FROM = Date.UTC(2026, 11, 21);
+let tourT = 0;
+const tourNew = () => S.tourDev || (db.prefs.ob?.done || 0) >= TOUR_FROM;
+const tourSeen = k => !!db.prefs.tour?.[k];
+function tourMark(k) { db.prefs.tour = { ...(db.prefs.tour || {}), [k]: Date.now() }; save(); LOG.add('tour', { seen: k }); }
+const tourBusy = () => !!($('#ob') || S.ob || $('#sheet-root.open') || $('.hdx') || $('#tour') || $('#cheer') || $('#fab-root.open') || $('.dlg') || deckInTry?.());
+function tourSoon() { clearTimeout(tourT); tourT = setTimeout(tourCheck, 700); }   // after moments() (380ms), so the streak moment comes first
+function tourCheck() {
+  if (tourBusy() || !tourNew() || !db.prefs.ob && !S.tourDev) return;
+  if (S.view === 'home' && !tourSeen('home')) return tourHome();
+  if (S.view === 'read' && !S.readId && db.gram?.side !== 'g' && !tourSeen('read') && $('.rd-hero')) return tourOne('read', '.rd-hero', 'Stories made from your words',
+    'Each story is filled with words from your word bank, plus a new one or two. The more words you add, the better your stories fit you.');
+  if (S.view === 'dict' && !tourSeen('dict') && $('#dcPad')) return tourOne('dict', null, 'Draw what you can’t type',
+    'Write a character you don’t know with your finger, and the dictionary finds it. You can also type romaji or kana up top.');
+  if (S.view === 'home' && !tourSeen('widget') && (S.tourDev || NAT?.widget && !S.wgN && dayKey(db.prefs.ob.done) !== dayKey(Date.now()))) return tourWidget();
+}
+/* the spotlight: a dark veil with the thing cut out in a soft ring, and a small card under or over it */
+function tourShow(o) {   // o: { sel, step, of, title, text, next ('Next' | 'Got it' | null: tap the thing itself), tap, done, skip }
+  $('#tour')?.remove();
+  const t = o.sel && $(o.sel), r = t?.getBoundingClientRect();
+  if (o.sel && (!r || !r.width)) { o.done?.(); return; }
+  const el = document.createElement('div'); el.id = 'tour'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.title);
+  el.innerHTML = `<svg class="tour-veil" aria-hidden="true"><path fill-rule="evenodd"/></svg>${r ? '<button class="tour-hole" aria-label="' + esc(o.title) + '"></button>' : ''}
+    <div class="tour-tip${r ? '' : ' mid'}">${o.of > 1 ? `<div class="tour-step">${o.step} of ${o.of}</div>` : ''}
+      <h3>${o.title}</h3><p>${o.text}</p>${o.extra || ''}
+      <div class="tour-row">${o.skip !== false ? `<button class="tour-skip">${o.skipLabel || 'Skip'}</button>` : '<span></span>'}${o.next ? `<button class="btn btn-seal tour-next">${o.next}</button>` : `<span class="tour-do">${o.doLabel || 'Tap it to try'}</span>`}</div></div>`;
+  $('#frame').appendChild(el); document.documentElement.classList.add('touring');   // the flag's own first-run hint waits until the tour is over
+  const hole = $('.tour-hole', el), tip = $('.tour-tip', el), veil = $('.tour-veil path', el);
+  const place = () => {
+    const W = innerWidth, H = innerHeight; let d = `M0 0H${W}V${H}H0Z`;
+    if (!hole) { veil.setAttribute('d', d); return; }
+    const b = t.getBoundingClientRect(), pad = o.pad ?? 8, x = b.left - pad, y = b.top - pad, w = b.width + pad * 2, h0 = b.height + pad * 2, rad = Math.min(o.rad ?? 22, w / 2, h0 / 2);
+    Object.assign(hole.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h0 + 'px', borderRadius: rad + 'px' });
+    d += `M${x + rad} ${y}H${x + w - rad}A${rad} ${rad} 0 0 1 ${x + w} ${y + rad}V${y + h0 - rad}A${rad} ${rad} 0 0 1 ${x + w - rad} ${y + h0}H${x + rad}A${rad} ${rad} 0 0 1 ${x} ${y + h0 - rad}V${y + rad}A${rad} ${rad} 0 0 1 ${x + rad} ${y}Z`;
+    veil.setAttribute('d', d);
+    const below = b.top + b.height / 2 < innerHeight / 2, h = tip.offsetHeight;
+    tip.style.top = below ? Math.min(b.bottom + pad + 16, innerHeight - h - 16) + 'px' : Math.max(16, b.top - pad - 16 - h) + 'px';
+  };
+  place(); addEventListener('resize', place); el._unplace = () => removeEventListener('resize', place);
+  const close = then => { el._unplace(); el.classList.add('out'); setTimeout(() => { el.remove(); document.documentElement.classList.remove('touring'); then?.(); }, stillMotion() ? 0 : 180); };
+  if (hole) hole.onclick = () => { if (o.next) return; haptic?.(); close(() => o.tap?.(t)); };
+  $('.tour-next', el)?.addEventListener('click', () => { haptic?.(); close(o.done); });
+  $('.tour-skip', el)?.addEventListener('click', () => { close(o.skip || o.done); });
+  requestAnimationFrame(() => el.classList.add('on'));
+  return el;
+}
+function tourDrop() { const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
+function tourOne(k, sel, title, text) { tourMark(k); tourShow({ sel, title, text, next: 'Got it', skip: false }); }
+function tourHome() {
+  tourMark('home');
+  const card = $('#hotd'), gold = card && card.classList.contains('front') && !card.classList.contains('rev') && $('#hotd .tk-stub.foil');
+  const steps = [gold && 'word', $('#fab-root .fab') && 'fab', 'done'].filter(Boolean), of = steps.length;
+  const go = i => { const s = steps[i], n = i + 1, next = () => go(i + 1), skip = () => {};
+    if (s === 'word') return tourShow({ sel: '#hotd .tk-stub', step: n, of, rad: 14, title: 'Your word of the day',
+      text: 'Every day a new word waits under the gold, picked for your level. Tap the gold, then rub it off with your finger.', doLabel: 'Tap the gold', skip,
+      tap: () => { hotdOpen(); const w = setInterval(() => { if (!$('.hdx') && S.view === 'home') { clearInterval(w); setTimeout(next, 450); } else if (S.view !== 'home') clearInterval(w); }, 300); } });
+    if (s === 'fab') return tourShow({ sel: '#fab-root .fab', step: n, of, rad: 999, pad: 6, title: 'Make your own decks',
+      text: 'Tap + to create a deck with the words you want to learn, or to add a deck a friend sent you.', next: 'Next', done: next, skip });
+    return tourShow({ step: n, of, title: 'You’re all set', skip: false, next: 'Start learning',
+      text: 'Come back tomorrow for a new word. A few minutes a day keeps your streak going, and the words stick.' });
+  };
+  go(0);
+}
+/* day 2 or later: how to put today's word on the home screen; a small home screen shows it, the gold widget dropping in */
+function tourWidget() {
+  tourMark('widget');
+  const add = !!NAT?.pinWidget, ics = (n, k = 0) => Array.from({ length: n }, (_, i) => `<i style="--i:${i + k}"></i>`).join('');
+  const extra = `<div class="tw-phone" aria-hidden="true"><div class="tw-scr"><div class="tw-edit">Edit</div>
+      <div class="tw-grid"><span class="tw-w"><img class="tw-drop" src="icons/widget-gold.png" alt=""></span>${ics(16)}</div><div class="tw-dock">${ics(4, 16)}</div>
+      <div class="tw-sheet"><span>ShiKanji</span><img src="icons/widget-gold.png" alt=""></div><span class="tw-finger"></span></div></div>`;
+  tourShow({ title: 'Put your word on your home screen', extra, skipLabel: 'Not now',
+    text: add ? 'See today’s word every time you unlock your phone, and uncover it right there.' : 'Hold an empty spot on your home screen, tap Edit, then Add Widget, and choose ShiKanji.',
+    next: add ? 'Add the widget' : 'Got it', done: () => { if (add) NAT.pinWidget('word'); } });
+}
 /* win a lost streak back: practise 3 days in a row before the week is out; the gap is then covered like freeze days */
 function earnBack(n, runStart) {
   const E = db.earn; if (!E) return false;
@@ -21984,13 +22130,13 @@ function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notificati
     <div class="pf-nwrap"><div class="pf-note"><img src="icons/icon-192.png" alt=""><div><span><span>ShiKanji</span><span>now</span></span><b>Your free week ends in 2 days</b>
       <p>Then ShiKanji Plus is ${esc(PP.year)} a year. To cancel: ${CANCEL_AT}.</p></div></div>
       <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
-    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
+    <div class="ob-dock pf-dock pf-rm"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
 // from ShiHanzi 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
 // 3.45.356: yearly is 30% under twelve months (ilkem: "not only 7 days free, but also a 30% discount"): the tag keeps the free week, the line under the price says Save 30% in red
 const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''],
-  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> · ${esc(PP.perMonth)}/mo` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
-  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
+  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> <span>${esc(PP.perMonth)}<span>/mo</span></span>` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<wbr><em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
 const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
 const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
 const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch

@@ -24,7 +24,8 @@
       const r = await within(NAT.owned().then(() => 'answered', e => 'refused ' + e.code), 40000, 'no answer');
       return must(r.startsWith('refused'), r) && r;
     }
-    const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
+    const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer').catch(() => within(NAT.products(PLUS_IDS), 40000, 'no answer twice')),   // the simulator's store is slow to wake on GitHub's Macs
+      ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
@@ -57,6 +58,14 @@
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
     return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
       'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
+  // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
+  if (NAT.buy && !AND) await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => must(OB_STEPS[S.ob.i] === 'pay' && document.querySelector('#ob [data-ob="restore"]') && (document.querySelectorAll('.pf-chip').length === 3 && document.querySelector('#ob [data-ob="pf-next"]') || document.querySelectorAll('.pf-tiles [data-plan]').length === 2), 'the offer (word cards, Try, Restore) or the plans are missing')); });
+  if (NAT.buy && !AND && document.querySelector('.pf-chip')) {
+    await shot('2a-plus-reminder', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); await check('plusReminder', () => { const im = document.querySelector('.pf-note img'); return must(im && im.complete && im.naturalWidth > 0 && /2 days/.test(document.querySelector('.pf-note').textContent), 'the notification or its app icon is missing'); }); });
+    await shot('2a-plus-plans', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); });
+  }
+  if (NAT.buy && !AND) await check('plusPlans', () => must(document.querySelectorAll('.pf-tiles [data-plan]').length === 2 && document.querySelector('#ob .pf-cta[data-ob="buy"]') && document.querySelector('#ob [data-ob="restore"]') && document.querySelector('#ob .pf-fine .on [data-pw="terms"]') && document.querySelector('#ob .pf-fine .on [data-pw="privacy"]'), 'plans, the buy button, Restore, Terms or Privacy missing'));
+  if (NAT.buy && !AND) for (const pp of [0, 2]) { S.ob.pp = pp; obShow(); await wait(500); await check('hardPaywall' + pp, () => must(!document.querySelector('#ob .ob-link[data-ob="done"],#ob [data-ob="quit"],#ob [data-act="mo-close"]'), 'there is a way past the Plus page')); }
   await shot('2-sign-in-page', async () => { obGo('save'); await wait(900); await check('signInPage', () => must(OB_STEPS[S.ob.i] === 'save', 'the welcome pages do not end on the sign-in page')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
@@ -64,7 +73,7 @@
   await shot('3-home', async () => {
     Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
     acctGate(); await wait(800);
-    if (AND) {   // signed up without Plus: the paywall covers the app; with Plus (pretended here) it goes
+    if (NAT.buy) {   // signed up without Plus: the paywall covers the app; with Plus (pretended here) it goes
       plusGate(); await wait(800);
       await check('plusWall', () => must(S.ob?.wall && OB_STEPS[S.ob.i] === 'pay' && !document.querySelector('#ob .ob-link[data-ob="done"]'), 'no paywall over the app without Plus'));
       plusSet([PLUS_ID.year]); await wait(800);
