@@ -19610,7 +19610,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.81';
+const APP_VERSION = '0.4.82';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20613,7 +20613,7 @@ function obStart(replay, demo, night) {
 }
 function obGo(step) {
   if (step === 'pay' && !S.ob.dev && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
-  if (step === 'pay' && plusHard() && !S.ob.replay && !S.ob.kept) { const O = S.ob; obFinish('paywall', true); S.ob = O; O.kept = true; }   // 3.45.333: your level, goal and words are kept, so closing the app on the paywall brings you back to it (plusGate), not to the first page
+  if (step === 'pay' && plusHard() && !S.ob.replay) { const O = S.ob; obFinish('paywall', true); S.ob = O; O.kept = true; }   // 3.45.333: your level, goal and words are kept, so closing the app on the paywall brings you back to it (plusGate), not to the first page; saved again each time, as you can go back and change them
   S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
@@ -20862,7 +20862,7 @@ function obShow() {
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
   else if (step === 'pay') {   // 3.45.254: the offer, the reminder, the plans (O.pp); with no free week to give, the plans alone
-    const PP = plusPrices(), rest = 'data-ob="restore"', x = O.only ? `<button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button>` : ''; if (!PP.trial) O.pp = 2;
+    const PP = plusPrices(), rest = 'data-ob="restore"', x = O.only ? `<button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button>` : O.wall ? '' : pfBack.replace('pf-back', 'back'); if (!PP.trial) O.pp = 2;   // back to the page before (ilkem); not when the app itself opened on the paywall: there is no page before it
     O.pp = Math.min(2, Math.max(0, O.pp || 0));
     html = O.pp === 0 ? pfOffer(PP, rest, x) : O.pp === 1 ? pfRemind(PP, rest)
       : pfPlans(O.plan, PP, { left: PP.trial ? pfBack : x, rest, buy: 'data-ob="buy"', head: PP.trial ? 'Start your free week<br>of <em>ShiKanji Plus</em>.' : 'Learn without limits<br>with <em>ShiKanji Plus</em>.',
