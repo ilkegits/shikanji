@@ -18,6 +18,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // the pages are drawn at one text size, as on the iPhone: Android would otherwise blow the words up by the phone's
+        // font-size setting while the boxes around them stay as they are
+        if (bridge != null && bridge.getWebView() != null) bridge.getWebView().getSettings().setTextZoom(100);
         // phones stay upright, tablets turn every way (res/values*/bools.xml)
         if (getResources().getBoolean(R.bool.upright_only)) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
 

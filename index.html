@@ -4162,7 +4162,7 @@ button.scene-tile:active svg{opacity:.92}
 .note-input:focus{box-shadow:0 0 0 2px var(--seal)}
 
 /* ---------- full-screen moments: onboarding, streak saved, milestones, welcome back, paywall ---------- */
-#ob{position:fixed;inset:0;z-index:60;background:var(--obbg,var(--paper));display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;
+#ob{position:fixed;inset:0;z-index:60;background:var(--obbg,var(--paper));display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
   padding:env(safe-area-inset-top) 0 0;animation:obIn .32s cubic-bezier(.2,.8,.3,1) both}
 #ob.out{animation:obOut .2s ease both;pointer-events:none}
 #ob.swap{animation:obSwap .3s ease both} #ob.swap.out{animation:obOut .2s ease both}
@@ -4204,7 +4204,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob-opt .ob-txt{flex:1;min-width:0}
 .ob-opt .ob-num{flex:none;font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
 .ob-dock{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--obbg,var(--paper)) 26%);display:flex;flex-direction:column;gap:6px}
-.ob-dock .btn{width:100%;height:54px;font-size:17px}
+.ob-dock .btn{width:100%;height:auto;min-height:54px;padding:9px 18px 13px;font-size:17px;line-height:1.15;text-wrap:balance}   /* a long line (German, a big phone font) makes the button taller, it never touches the edges */
 .ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted);text-shadow:none}   /* 3.45.352 (ilkem picked A): every main onboarding button is the red one (btn-seal), not black; a waiting one stays grey */
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
@@ -4347,11 +4347,13 @@ button.scene-tile:active svg{opacity:.92}
 .pf-top .icon-btn{margin-left:-10px}
 .pf-top .icon-btn svg.i{width:24px;height:24px}
 .pf-sp{width:32px}
-.pf-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
-.pf-rest{min-width:44px;height:44px;padding:0 2px;font-size:15px;font-weight:500;color:var(--ink-2)}
-.pf-h{margin:10px 0 0;font:700 30px/1.14 var(--ui);letter-spacing:-.025em;text-align:center;text-wrap:balance}
+.pf-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.pf-rest{flex:none;min-width:44px;height:44px;padding:0 2px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.pf-h{margin:10px 0 0;font:700 clamp(24px,7.7vw,30px)/1.14 var(--ui);letter-spacing:-.025em;text-align:center;text-wrap:balance}
 .pf-h em{font-style:normal;color:var(--pf)}
-.pf-h.pf-low{margin-top:max(10px,6dvh)}
+.pf-h.pf-low{margin-top:max(10px,4dvh)}
+html:not([lang^="en"]) .pf-h{font-size:clamp(22px,6.9vw,27px)}   /* the other languages need more letters for the same line */
+#ob.obs-plus{padding-top:0;border-top:env(safe-area-inset-top) solid var(--obbg)}   /* scrolled text stays out from under the phone's clock */
 .pf-h.pf-he{margin-top:6px}
 .pf-eye{margin:8px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--pf)}
 #ob .pf-hero{flex:1;position:relative;display:grid;place-items:center;min-height:300px}   /* #ob: Profile has its own .pf-hero card */
@@ -4373,7 +4375,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-chip.c2{bottom:1%;right:22px;--dx:26px;--dy:30px;--fx:-4px;--fy:-6px}
 @keyframes pfChip{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}to{opacity:1;transform:none}}
 @keyframes pfFloat{0%,100%{transform:none}50%{transform:translate(var(--fx),var(--fy))}}
-.pf-nwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.pf-nwrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 10px}
 .pf-note{display:flex;gap:12px;padding:14px 16px 15px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(60,78,115,.07),0 22px 34px -22px rgba(20,35,70,.5);
   opacity:0;transform:translateY(-54px) scale(.94);animation:pfDrop .8s cubic-bezier(.2,1.2,.32,1) .5s forwards}
 @keyframes pfDrop{55%{opacity:1}to{opacity:1;transform:none}}
@@ -4382,7 +4384,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-note span{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--muted)}
 .pf-note b{display:block;margin-top:2px;font-size:15.5px;letter-spacing:-.005em}
 .pf-note p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--ink-2)}
-.pf-nsub{margin:30px 12px 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.pf-nsub{margin:24px 12px 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-2)}
 .pf-bens{margin-top:14px}
 .pf-ben{display:flex;gap:16px;align-items:flex-start;margin-top:20px}
 .pf-ck{flex:none;width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--pf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -4392,15 +4394,19 @@ button.scene-tile:active svg{opacity:.92}
 .pf-ben small{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
 #ob .pf-dock{gap:0;padding-top:22px}
 .pf-tiles{display:flex;gap:10px;margin-bottom:16px;padding-top:11px}
-.pf-tile{flex:1;position:relative;text-align:left;border-radius:18px;padding:14px 44px 13px 16px;background:var(--card);color:var(--ink);
+.pf-tile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-start;position:relative;text-align:left;border-radius:18px;padding:14px 14px 13px 15px;background:var(--card);color:var(--ink);
   box-shadow:0 0 0 1px rgba(60,78,115,.1),0 10px 18px -16px rgba(20,35,70,.45);transition:box-shadow .25s,background .25s,transform .15s}
 .pf-tile:active{transform:scale(.98)}
 .pf-tile[aria-pressed="true"]{background:#EEF2FA;box-shadow:inset 0 0 0 2px var(--pf),0 12px 20px -16px rgba(39,64,139,.5)}
-.pf-tile .t{display:block;font-size:14.5px;font-weight:500;color:var(--ink-2)}
-.pf-tile b{display:block;margin:7px 0 6px;font:700 21px/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
+.pf-tile .t{display:block;padding-right:26px;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.pf-tile b{display:block;margin:8px 0 6px;font:700 clamp(18px,5.4vw,21px)/1.1 var(--ui);letter-spacing:-.02em;overflow-wrap:anywhere}   /* no nowrap here: it once pushed the page wider than the phone */
+.pf-tile b em{white-space:nowrap}
 .pf-tile b em{font-style:normal;font-size:14.5px;font-weight:600;letter-spacing:0}
-.pf-tile small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.pf-tile .r{position:absolute;right:14px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #B9C2CF;transition:background .2s,box-shadow .2s}
+.pf-tile small{display:block;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.pf-tile small span{white-space:nowrap}
+.pf-tile small:has(.pf-off){display:flex;flex-wrap:wrap;column-gap:12px;overflow:hidden}
+.pf-off+span{position:relative}.pf-off+span::before{content:"\b7";position:absolute;left:-8px}   /* the dot between them is cut off when the price wraps to its own line */
+.pf-tile .r{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #B9C2CF;transition:background .2s,box-shadow .2s}
 .pf-tile .r .pf-ck{width:14px;height:14px;margin:0;stroke:#fff;stroke-width:3;opacity:0}
 .pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
 .pf-tile[aria-pressed="true"] .r .pf-ck{opacity:1}
@@ -4423,9 +4429,9 @@ button.scene-tile:active svg{opacity:.92}
 .pf-fine>span{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column}
 .pf-fine .pw-links{margin-top:auto;padding-top:2px}
 .pf-fine>span.on{visibility:visible}
-#ob .pf-dock.pf-pl{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
-@media (max-height:700px){.pf-top{height:48px}.pf-h{font-size:25px;margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
-  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 44px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
+#ob .pf-dock.pf-pl,#ob .pf-dock.pf-rm{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
+@media (max-height:700px){.pf-top{height:48px}.pf-h,html:not([lang^="en"]) .pf-h{font-size:clamp(21px,6.6vw,25px);margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
+  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 12px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
   #ob .pf-hero{min-height:240px}.pf-chip{padding:7px 13px 8px}.pf-chip b{font-size:25px}.pf-chip small{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.pf-box,.pf-chip,.pf-note,.pf-t7{animation:none;opacity:1;transform:none}.pf-t7{transform:translateX(-50%)}.pf-ck path{animation:none;stroke-dashoffset:0}.pf-cta.sheen::after{display:none}}
 #ob.obs-pay .ob-dock{background:none}
@@ -4809,8 +4815,9 @@ button.scene-tile:active svg{opacity:.92}
    the Android widget's own picture), a thumb scratches it and today's word shows */
 #ob.obs-widget{--obbg:var(--paper)}
 .obs-widget .ob2-q{text-align:center;text-wrap:balance}
+html:not([lang^="en"]) .obs-widget .ob2-q{font-size:clamp(20px,6.1vw,24px)}
 .obs-widget .ob2-sub{margin-bottom:6px;text-wrap:balance}
-.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -24px 0;
+.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -20px 0;
   -webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
 .wg-phone{position:absolute;top:8px;left:50%;width:322px;margin-left:-161px;padding:9px 9px 0;border-radius:54px 54px 0 0;background:#1C1917;
   box-shadow:inset 0 0 0 1.5px #3A3531,0 34px 50px -30px rgba(50,30,15,.55);transform-origin:50% 0;transform:scale(var(--wgk,1))}
@@ -4833,7 +4840,7 @@ button.scene-tile:active svg{opacity:.92}
 .wg-face b.l2{font-size:40px}
 .wg-face b.l3{font-size:31px;white-space:nowrap}.wg-face b.l4{font-size:24px;white-space:nowrap}   /* longer words stay on one line (図書館, 얼마나) */
 .wg-face i{margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:#4A4540}
-.wg-face small{margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-face small{flex:none;margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wg-gold{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wg-gold g{transition:opacity .5s ease}
 .wg-sheen{opacity:0}
@@ -4856,7 +4863,7 @@ button.scene-tile:active svg{opacity:.92}
 .wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
 .wg-plus .pf-ck{width:18px;height:18px;margin:0;stroke:#B23A2C;stroke-width:2.4}
 @media (max-height:760px){.wg-phone{--wgk:.86}}
-@media (max-height:680px){.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
+@media (max-height:680px){.wg-hero{min-height:170px}.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.wg-w,.wg-w .wg-thumb,.wg-sheen,.wg-st.in{animation:none!important}.wg-st.in{opacity:1;transform:none}.wg-gold g{transition:none}}
 @media (prefers-reduced-motion:reduce){.tl-card,.tl-mini,.tl-xpl{transition:none;animation:none}}
 #ob.mo .ob-top{height:9vh}
@@ -19603,7 +19610,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.80';
+const APP_VERSION = '0.4.81';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -22123,13 +22130,13 @@ function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notificati
     <div class="pf-nwrap"><div class="pf-note"><img src="icons/icon-192.png" alt=""><div><span><span>ShiKanji</span><span>now</span></span><b>Your free week ends in 2 days</b>
       <p>Then ShiKanji Plus is ${esc(PP.year)} a year. To cancel: ${CANCEL_AT}.</p></div></div>
       <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
-    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
+    <div class="ob-dock pf-dock pf-rm"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
 // from ShiHanzi 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
 // 3.45.356: yearly is 30% under twelve months (ilkem: "not only 7 days free, but also a 30% discount"): the tag keeps the free week, the line under the price says Save 30% in red
 const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''],
-  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> · ${esc(PP.perMonth)}/mo` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
-  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
+  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> <span>${esc(PP.perMonth)}<span>/mo</span></span>` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<wbr><em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
 const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
 const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
 const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch
