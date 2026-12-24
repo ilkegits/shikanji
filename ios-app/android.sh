@@ -67,7 +67,8 @@ adb logcat -v time > "$ALL" &
 adb shell am start -W -n "$ID/.MainActivity" > /dev/null
 adb shell getprop ro.build.version.release | sed 's/^/Android /'
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName | sed 's/^ */web view /'
-seen=0; size=0; still=0
+seen=0; size=0; still=0; BUZZ=""
+declare -A BUZZES
 for _ in $(seq 1 540); do   # at most 9 minutes
   grep -a 'Capacitor/Console' "$ALL" | sed 's/.*Msg: //' > "$LOG" || true
   while IFS= read -r line; do
@@ -80,6 +81,13 @@ for _ in $(seq 1 540); do   # at most 9 minutes
         read -r L T < <(adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -o 'class="android.webkit.WebView"[^>]*bounds="\[[0-9]*,[0-9]*\]' | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]/\1 \2/')
         X=$(awk -v l="${L:-0}" -v x="$3" -v s="$5" 'BEGIN { printf "%d", l + x * s }'); Y=$(awk -v t="${T:-0}" -v y="$4" -v s="$5" 'BEGIN { printf "%d", t + y * s }')
         adb shell input tap "$X" "$Y"; echo "tap $X $Y (page starts at ${L:-?},${T:-?})" ;;
+      "ADB silent") adb shell cmd audio set-ringer-mode SILENT; sleep 1
+        RINGER=$(adb shell dumpsys audio | grep -m1 -i 'mode (external)' | tr -d '\r'); echo "ringer: $RINGER" ;;
+      "ADB loud") adb shell cmd audio set-ringer-mode NORMAL ;;
+      "ADB buzz-count")   # how many buzzes of this app the phone has really played so far
+        adb shell dumpsys vibrator_manager > "$OUT/vibrator-$3.txt"
+        BUZZES[$3]=$(grep -i "$ID" "$OUT/vibrator-$3.txt" | grep -ci 'finished'); echo "buzzes played ($3): ${BUZZES[$3]}"
+        grep -i "$ID" "$OUT/vibrator-$3.txt" | tail -3 ;;
       "ADB widget-add") tap_node "the home screen's Add button" 'text="(add automatically|add to home screen)"[^/]*class="android.widget.Button"' || true ;;
       "ADB home") adb shell input keyevent 3; sleep 4; adb exec-out screencap -p > "$OUT/$3.png"; echo "home screen $3"
         adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
@@ -150,6 +158,15 @@ if grep -aq '"done":true' "$LOG"; then
   elif [ "$before" = "$after" ]; then ONE="the old page is the one still alive"; fi
   [ -z "$ONE" ] && ONE=true || ONE="\"FAILED $ONE\""
   echo "SELFTEST {\"onePage\":$ONE}" >> "$LOG"
+fi
+# the phone on silent: a tap buzzes, none with the app's Vibration switch off, and the web view's own buzz stays mute
+if grep -aq '"silentBuzz"' "$LOG"; then
+  b=${BUZZES[before]:-x}; t=${BUZZES[tapped]:-x}; o=${BUZZES[switched-off]:-x}; w=${BUZZES[web-view]:-x}
+  if ! echo "${RINGER:-}" | grep -qi silent; then BUZZ="\"FAILED the emulator was not put on silent: ${RINGER:-}\""
+  elif ! [ "$t" -gt "$b" ] 2>/dev/null; then BUZZ="\"FAILED no buzz for a tap on silent ($b then $t)\""
+  elif [ "$o" != "$t" ]; then BUZZ="\"FAILED it buzzed with Vibration off ($t then $o)\""
+  else BUZZ="{\"tap\":$((t - b)),\"webViewAlone\":$((w - o))}"; fi
+  echo "SELFTEST {\"buzzOnSilent\":$BUZZ}" >> "$LOG"
 fi
 adb exec-out screencap -p > "$OUT/last.png" || true
 grep -a 'SELFTEST {' "$LOG" || true

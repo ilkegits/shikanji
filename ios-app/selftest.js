@@ -89,6 +89,27 @@
   nav('#/'); await wait(1000);
   await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(!!document.querySelector('#acA') === !!NAT.apple && document.querySelector('#acG'), 'the Apple button is wrong (native.js, APPLE), or no Google button')); });
   if (AND) {
+    // 2026-12-24: a button's buzz must come with the phone on silent, and not with the app's Vibration switch off
+    await check('silentBuzz', async () => {
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = 'buzz test';
+      b.style.cssText = 'position:fixed;left:20%;top:40%;width:60%;height:20%;z-index:99999';
+      document.body.append(b);
+      const tap = () => new Promise((ok, no) => {
+        b.addEventListener('click', () => setTimeout(ok, 1500), { once: true });
+        const r = b.getBoundingClientRect(); console.log(`ADB tap ${Math.round(r.x + r.width / 2)} ${Math.round(r.y + r.height / 2)} ${devicePixelRatio}`);
+        setTimeout(() => no(new Error('the tap never came')), 20000);
+      });
+      try {
+        console.log('ADB silent'); await wait(5000);
+        console.log('ADB buzz-count before'); await wait(4000);
+        await tap(); console.log('ADB buzz-count tapped'); await wait(4000);
+        db.prefs.noBuzz = true; await tap(); console.log('ADB buzz-count switched-off'); await wait(4000);
+        db.prefs.noBuzz = false;
+        Navigator.prototype.vibrate.call(navigator, 300); await wait(1500);   // the web view's own buzz, for comparison
+        console.log('ADB buzz-count web-view'); await wait(4000);
+      } finally { db.prefs.noBuzz = false; b.remove(); console.log('ADB loud'); }
+      return true;   // android.sh judges the counts (buzzOnSilent)
+    });
     // typing: the keyboard must push the page up, not cover the field
     await shot('5b-keyboard', async () => {
       const tall = visualViewport.height, em = document.querySelector('#acEm');
