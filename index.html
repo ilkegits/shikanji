@@ -10070,18 +10070,26 @@ async function kcFreeCheck() {
   if (j?.ok === false) {
     haptic([45, 40, 45]); buzz();
     if (F.q.page) { F.box._strokes = []; redraw(F.box); F.box.classList.add('judged-no'); F.tools(); cap.textContent = `Not quite: ${tryWhy(j.shape)}. Try again over the light letter.`; return; }
-    /* 0.4.50 (ilkem: "it should briefly go red ... but it should not show what the correct one is ... have it opaque so they can
-       trace it again"): the box and your ink go red for a moment, then the ink clears and the letter lies light under the pad.
-       Trace it, Check, and the right letter turns jade with the chime. It no longer counts as right first time, and it comes
-       back once later to write from memory */
-    const q = F.q; F.shown = true;
-    if (!F.again && (q.again || 0) < 2) { F.again = true; G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 }); }
+    /* 0.4.89 (ilkem, as in ShiHangul 0.1.79: "it doesn't really show the correct one. So in the space where you wrote the wrong
+       one, just have a moment to show the correct one ... and then manually click continue"; this replaces 0.4.50's light letter to
+       trace): the box and your ink go red for a moment, then the right letter writes itself there in dark ink, and Continue waits
+       for you. It doesn't count, and it comes back to write from memory a few questions later (twice at most) */
+    const q = F.q, again = (q.again || 0) < 2;
+    if (again) G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 });
     inkPaint(F.box, F.box._ctx, F.box._strokes, boxPenW(F.box), css('--bad'), F.box._s); F.box._bk = null;
     F.box.classList.add('judged-no'); F.busy = true; F.tools(); $('.kp-free .tl-show')?.style.setProperty('visibility', 'hidden');
     cap.textContent = `Not quite: ${tryWhy(j.shape)}.`;
     setTimeout(() => { if (G.free !== F || !F.box.isConnected) return;
-      F.busy = false; F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); traceFaint(F.box, q.h, F.s); F.tools(); kcSay(q.h);
-      cap.textContent = 'Trace over the light letter, then tap Check.'; }, 750);
+      F.box._strokes = []; redraw(F.box); F.cv.classList.add('gone'); $('.kc-pg .tl-tools')?.classList.add('gone');
+      const txt = () => { F.host.innerHTML = `<span class="ans-fallback">${esc(q.h)}</span>`; };
+      F.host.innerHTML = '';
+      if (window.HanziWriter) { const w = HanziWriter.create(F.host, q.h, writerOpts(F.s, { showCharacter: false, showOutline: true, outlineColor: '#E2E6EC',
+        strokeColor: css('--ink'), strokeAnimationSpeed: 1.2, delayBetweenStrokes: 150, onLoadCharDataError: txt }));
+        if (stillMotion()) w.showCharacter(); else w.animateCharacter(); }
+      else txt();
+      G.ans = 'free'; kcSay(q.h);
+      cap.innerHTML = `The right one is <b lang="ja">${esc(q.h)}</b>.${again ? ' You’ll write it again soon.' : ''}`;
+      $('#kfDock').innerHTML = kcGo(G, true); }, 750);
     return;
   }
   F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
@@ -10102,7 +10110,7 @@ async function kcFreeCheck() {
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`; } }));
   else F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`;
   F.cv.classList.add('gone'); F.box.classList.add('judged-ok'); chime(); haptic([22, 45, 34]); sayZh(F.q.h);
-  cap.innerHTML = j?.ok == null ? `Couldn’t check it offline. It’s <b lang="ja">${esc(F.q.h)}</b>.` : F.tries === 1 && !F.shown ? 'Right, from memory!' : F.again ? 'Right! You’ll write it from memory again soon.' : 'Right!';
+  cap.innerHTML = j?.ok == null ? `Couldn’t check it offline. It’s <b lang="ja">${esc(F.q.h)}</b>.` : F.tries === 1 && !F.shown ? 'Right, from memory!' : 'Right!';
   $('#kfDock').innerHTML = kcGo(G, true);
 }
 function kcFreeShow() {   // the letter writes itself in grey, then stays as a guide to draw over
@@ -19757,7 +19765,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.88';
+const APP_VERSION = '0.4.89';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
