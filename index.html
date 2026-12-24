@@ -88,6 +88,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .peek>.screen{min-height:100%}
 #app.swiping{user-select:none;-webkit-user-select:none}
 .screen{min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+@media (hover:hover) and (pointer:fine){#app{overflow-y:clip}}   /* laptop: a screen fading up 8px made the scrollbar flash, and the page wobbled sideways */
 
 
 /* no pull to refresh: pulling down at the top of a page never reloads the app (Chrome's own one is off too) */
@@ -19752,7 +19753,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.86';
+const APP_VERSION = '0.4.87';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
