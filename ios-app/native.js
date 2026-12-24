@@ -22,9 +22,14 @@ const SELLS = ANDROID ? !!window.ShiPlay?.sells() : PLUS;
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
 /* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view
-   vibrates by itself, exactly as in Chrome ---------- */
+   has one, but like Chrome it says nothing while the phone is on silent, so there the app asks the phone itself
+   (SystemPlugin.java). The app's own Vibration switch is what turns buzzes off ---------- */
 let buzz = [];
-if (!ANDROID) navigator.vibrate = pat => {
+if (ANDROID) navigator.vibrate = pat => {   // the app only ever asks for one pulse, or 0 to stop
+  System.buzz({ ms: Math.max(0, ...[].concat(pat).filter((_, i) => !(i % 2))) }).catch(() => {});
+  return true;
+};
+else navigator.vibrate = pat => {
   buzz.forEach(clearTimeout); buzz = [];
   let at = 0;
   [].concat(pat).forEach((ms, i) => {

@@ -1,7 +1,12 @@
 package com.shikanji.app;
 
+import android.content.Context;
+import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
+import android.os.VibrationAttributes;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.webkit.JavascriptInterface;
 import com.android.billingclient.api.AcknowledgePurchaseParams;
 import com.android.billingclient.api.BillingClient;
@@ -204,6 +209,21 @@ public class SystemPlugin extends Plugin {
                 if (r.getResponseCode() != BillingClient.BillingResponseCode.OK) bought(r, null);
             });
         });
+    }
+
+    // A button's buzz, also with the phone on silent: the web view (Chrome's engine) drops navigator.vibrate then. Marked as
+    // media, as the web view marks it, so a phone with "touch feedback" switched off still buzzes
+    @PluginMethod
+    public void buzz(PluginCall call) {
+        Vibrator v = (Vibrator) getContext().getSystemService(Context.VIBRATOR_SERVICE);
+        int ms = call.getInt("ms", 0);
+        if (ms <= 0) v.cancel();
+        else {
+            VibrationEffect pulse = VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE);
+            if (Build.VERSION.SDK_INT >= 33) v.vibrate(pulse, new VibrationAttributes.Builder().setUsage(VibrationAttributes.USAGE_MEDIA).build());
+            else v.vibrate(pulse, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build());
+        }
+        call.resolve();
     }
 
     @PluginMethod
