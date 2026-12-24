@@ -4711,6 +4711,7 @@ html:not([lang^="en"]) .pf-h{font-size:clamp(22px,6.9vw,27px)}   /* the other la
 .tl-hint{margin:12px 0 0;min-height:22px;text-align:center;font-size:14.5px;color:var(--muted)}
 .tl-ok{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font-weight:700;font-size:15.5px}
 .tl-ok svg.i{width:18px;height:18px;stroke-width:2.6}
+.tl-miss{color:var(--bad);font-weight:700}
 .tl-prompt{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px}
 .tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
@@ -19765,7 +19766,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.89';
+const APP_VERSION = '0.4.90';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21175,7 +21176,7 @@ function tryCard(w, flipped) {   // the real flashcard: the character and its so
 function tryFit(el, body, s) {
   const box = body.querySelector('#tlBox'), last = body.lastElementChild, wide = Math.min(340, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 40));
   const end = last.offsetTop + last.offsetHeight - (last.offsetParent === body ? 0 : body.offsetTop);   // offsetTop: the layout, not the slide-in animation
-  const s2 = Math.max(s, Math.min(wide, Math.round(s + body.clientHeight - end - 48)));
+  const s2 = Math.max(Math.min(s, 180), Math.min(wide, Math.round(s + body.clientHeight - end - 48)));   // a short phone: a smaller box, so the line under it (what was wrong) shows
   box.style.setProperty('--s', s2 + 'px'); body.classList.add('tl-low'); return s2;
 }
 function tryPage(el) {
@@ -21352,7 +21353,7 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
     if (c) c.disabled = !has || F.busy; };
   let cur = null, pid = null;
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); if (cur || T.ready || F.busy) return;
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); F.wipe?.(); if (cur || T.ready || F.busy) return;
     pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (_) {}
     box.classList.remove('judged-no'); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
   cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== pid) return;
@@ -21362,6 +21363,25 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
 }
 const tryWhy = sh => !sh ? 'it doesn’t read clearly yet' : sh.badPart || sh.leftOut || sh.thin || sh.missing || sh.misplaced ? 'a stroke is missing or in the wrong place'
   : sh.tooMany || sh.unneeded || sh.stray || sh.extra ? 'there’s one stroke too many' : 'it doesn’t read clearly yet';
+const TRY_MISS = 1300;   // ms a wrong answer stays in red before the pad clears
+/* ilkem 2026-12-24: a wrong answer stayed on the pad and nothing seemed to happen. It turns red with the reason, then the ink goes
+   and the character is there in light grey to trace (on the from-memory page too). A tap on the pad clears it at once */
+function tryMiss(el, why) {
+  const T = S.ob.les, F = T.free, h = el.querySelector('#tlHint'), show = el.querySelector('[data-tl="show"]');
+  F.box.classList.add('judged-no'); haptic(55); buzz(); F.busy = true; F.tools();
+  inkPaint(F.box, F.box._ctx, F.box._strokes, boxPenW(F.box), css('--bad'), F.box._s);
+  if (h) h.innerHTML = `<span class="tl-miss">Not quite: ${why}.</span>`;
+  if (show) show.style.visibility = 'hidden';
+  let fade = 0, gone = 0;
+  const wipe = F.wipe = () => {
+    if (F.wipe !== wipe) return; F.wipe = null; clearTimeout(fade); clearTimeout(gone);
+    if (T.free !== F || !el.isConnected) return;
+    F.box._strokes = []; redraw(F.box); F.cv.style.transition = F.cv.style.opacity = '';
+    F.box.classList.remove('judged-no'); F.busy = false; F.tools();
+    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); }
+  };
+  fade = setTimeout(() => { F.cv.style.transition = 'opacity .3s'; F.cv.style.opacity = 0; gone = setTimeout(wipe, 300); }, TRY_MISS);
+}
 async function tryCheck(el) {   // Write's own judge (strokes and Google's reader), at most READ.wait
   const T = S.ob.les, F = T.free; if (!F || F.busy || T.ready || !F.box._strokes.length) return;
   const btn = el.querySelector('[data-tl="check"]'); F.busy = true; F.tools(); if (btn) btn.textContent = 'Checking…';
@@ -21369,11 +21389,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   if (!el.isConnected || S.ob?.les !== T) return;
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
   LOG.add('onboarding-try-free', { hz: F.hz, trace: F.trace || undefined, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
-  if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
-    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
-    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
-    return;
-  }
+  if (j?.ok === false) { tryMiss(el, tryWhy(j.shape)); return; }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
   btn?.remove(); el.querySelector('.tl-tools')?.classList.add('gone');
   F.box.querySelector(':scope > .tr-faint')?.remove();   // the trace page's light character gives way to the jade one
