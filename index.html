@@ -10104,7 +10104,7 @@ async function kcFreeCheck() {
     cap.textContent = `${w}: ${en}`; $('#kfDock').innerHTML = kcNextBtn(G); LOG.add('kana-fill', { ch: F.q.h, w, tries: F.tries });
     return;
   }
-  F.ok = true; G.ans = 'free'; if (F.tries === 1 && !F.shown) G.right++;   // right first time, from memory
+  F.ok = true; G.ans = 'free'; if (F.tries === 1 && !F.shown && !F.q.again) G.right++;   // right first time, from memory
   F.host.innerHTML = '';
   if (window.HanziWriter) HanziWriter.create(F.host, F.q.h, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'),
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`; } }));
