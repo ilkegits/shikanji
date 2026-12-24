@@ -84,7 +84,8 @@
   await check('askedAfterTour', async () => {
     for (let i = 0; i < 20 && !document.querySelector('#tour'); i++) await wait(500);
     must(document.querySelector('#tour'), 'no tour'); await wait(2500); must(!NAT.rem.asked, 'asked during the tour');
-    document.querySelector('#tour .tour-skip').click(); await wait(3000); return must(NAT.rem.asked, 'never asked after the tour');
+    for (let i = 0; i < 6 && document.querySelector('#tour'); i++) { document.querySelector('#tour .tour-skip, #tour .tour-next').click(); await wait(1200); }   // Skip, or the last card's Start learning
+    await wait(2000); return must(NAT.rem.asked, 'never asked after the tour');
   });
   await shot('3b-after-tour');   // Apple's or Android's own pop-up, over the home page with the tour gone
   if (AND) { console.log('ADB back'); await wait(3000); }
