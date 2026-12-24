@@ -13,7 +13,7 @@ import android.widget.RemoteViews;
 import java.io.File;
 import java.util.Calendar;
 
-/** The two streak widgets for the home screen: Small (two squares by one: the flame, the day count and Shi Shi) and Wide
+/** The two streak widgets for the home screen: Small (two squares by two, like Word of the day: the flame, the day count and Shi Shi) and Wide
     (four by two: also this week, Monday to Sunday). Each shows one picture, which the app drew with its own fonts
     (../widget-art.js, streakArt). They must be right on days the app is not opened: paper again after midnight, and the
     streak gone after a missed day. So the app hands over a picture for today and for each of the next six days

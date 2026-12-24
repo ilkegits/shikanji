@@ -4856,8 +4856,7 @@ html:not([lang^="en"]) .obs-widget .ob2-q{font-size:clamp(20px,6.1vw,24px)}
 .wg-w.done{animation:wgPop .55s cubic-bezier(.3,1.6,.5,1) .05s}
 @keyframes wgPop{40%{transform:scale(1.06)}}
 .wg-st{grid-column:span 2;align-self:center;opacity:0;transform:scale(.55)}
-.wg-st img{display:block;width:100%;height:auto;border-radius:7.6%/12%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
-.wg-st.sq img{border-radius:13%}   /* 0.4.45: iPhone: the streak widget is a square there, rounded as the word's square is */
+.wg-st img{display:block;width:100%;height:auto;border-radius:13%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
 .wg-st.in{animation:wgAdd .6s cubic-bezier(.3,1.5,.5,1) forwards}
 @keyframes wgAdd{to{opacity:1;transform:none}}
 .wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
@@ -19610,7 +19609,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.83';
+const APP_VERSION = '0.4.84';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21546,10 +21545,8 @@ function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three st
 async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), shown a week in
   try {
     const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
-    const sq = !NAT?.pinWidget;   // the pictured phone is an iPhone, which has no two-by-one widget: the square, except in the Android app
-    const sm = await art(streakLook({ n: 7, mode: 'done' }), sq ? 'square' : false, 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
+    const sm = await art(streakLook({ n: 7, mode: 'done' }), 'square', 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
     if (!el.isConnected) return false;
-    el.querySelector('#wgSs').classList.toggle('sq', sq);
     el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
     return true;
   } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
