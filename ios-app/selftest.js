@@ -80,6 +80,8 @@
     }
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
+  // once the welcome pages are behind, the phone's own question about notifications comes by itself; Back closes it
+  if (AND) await check('askedAfterWelcome', async () => { await wait(1500); must(NAT.rem.asked, 'never asked'); console.log('ADB back'); await wait(3000); return true; });
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
