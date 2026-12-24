@@ -110,32 +110,27 @@ export async function widgetAfter(w, px = 480, round = true) {
 
 /* ---------- the streak widgets (from ShiHanzi, where ilkem asked for Duolingo's two "in ShiHanzi format", 2026-12-05).
    ShiKanji: the done ground is the app's indigo, with the same gold tick and glow ----------
-   Small (two squares by one): the flame, the day count and Shi Shi in the corner. Wide (four by two) adds the streak in the app's
+   Small (two squares by two, like Word of the day): the flame, the day count and Shi Shi in the corner. Wide (four by two) adds the streak in the app's
    language and this week, Monday to Sunday. Until you practise today it is white with a faded flame and Shi Shi looking at
    today's empty circle; once you have, it is the app's colour, with today ticked in gold and Shi Shi cheering.
    st: { n: days, mode: 'done' (practised today) | 'wait' (not yet, the streak is alive) | 'none' (no streak),
          wk: Monday to Sunday, each 'on' practised | 'ice' saved by a freeze | 'off' missed | 'now' today, not yet |
              'done' today, practised | 'up' still to come,
          face, flame: Shi Shi and the flame as SVG text, from the app (index.html, streakLook) }
-   Measured in the mock-up's own units: wide 264 by 158, small 126 by 75.
-   shape: false 'small' and true 'wide' (Android), 'square' and 'medium' (iPhone: its small and medium widgets, 158 by 158
-   and 338 by 158 points on a 6.1-inch iPhone, with square corners, as the iPhone rounds widgets itself). The medium one is
-   the wide one with more room; the square one has the small one's parts, larger, with the streak in the app's language on
-   a line of its own. */
+   Measured in the mock-up's own units: wide 264 by 158, square 158 by 158.
+   shape: false and true are Android's small (the square, with round corners) and wide; 'square' and 'medium' are the iPhone's
+   small and medium widgets, 158 by 158 and 338 by 158 points on a 6.1-inch iPhone, with square corners, as the iPhone rounds
+   widgets itself. The medium one is the wide one with more room. */
 const svgPic = svg => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('a widget picture did not load'));
   im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/^<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"')); });
 const DAYS = '月火水木金土日';   // Monday to Sunday
 
 export async function streakArt(st, shape, scale = 4) {
-  const k = shape === true ? 'wide' : shape === false ? 'small' : shape, wide = k === 'wide' || k === 'medium', square = k === 'square';
-  // Measured on ilkem's home screen (2026-12-08), where the small one sits beside the Word of the day square, three columns
-  // wide to its two, in a space as tall as its own: both shrink to fit their width and are centred up and down, so the small
-  // one is 118 wide (was 126) to come out exactly as tall as the square, top and bottom in line (3.45.216). r, the corners
-  // ("like the hanzi of the day widget"): the square's corner there is about 41 pixels, which is 9 of these units (3.45.216)
-  const W = { wide: 264, medium: 338, square: 158, small: 118 }[k], H = k === 'small' ? 75 : 158, done = st.mode === 'done', n = String(st.n);
+  const k = shape === true ? 'wide' : shape === false ? 'square' : shape, wide = k === 'wide' || k === 'medium', square = k === 'square';
+  // r: the Android square's corners, the same as the Word of the day's (26 of its 200 units)
+  const W = { wide: 264, medium: 338, square: 158 }[k], H = 158, done = st.mode === 'done', n = String(st.n);
   const m = wide ? { r: k === 'medium' ? 0 : 14, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: k === 'medium' ? .86 : .8, numMax: 104 }
-    : square ? { r: 0, px: 16, py: 16, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 104, sr: 22, sb: 28, gx: .8, numMax: 96 }
-    : { r: 9, px: 11, py: 11, fl: 20, gap: 3, num: 27, lbl: 10, lblGap: 3, shi: 68, sr: 13, sb: 22, gx: .84, numMax: 46 };
+    : { r: shape === false ? 26 * 158 / 200 : 0, px: 16, py: 16, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 104, sr: 22, sb: 28, gx: .8, numMax: 96 };
   await Promise.all([document.fonts.load(`600 ${m.num}px Chillax`, n), document.fonts.load('700 12px Satoshi', 'day streak'),
     document.fonts.load('900 12px "Noto Sans JP"', '日' + n + '連続'), document.fonts.load('600 10px "Noto Sans JP"', DAYS)]);
   const [face, flame] = await Promise.all([svgPic(st.face), svgPic(st.flame)]);

@@ -198,7 +198,7 @@ Widget?.addListener('open', e => { const what = e?.what || 'word'; seenFirst.the
 /* The streak widgets (Android; StreakWidget.java), small and wide. They have to be right on days the app is not opened, so
    the app hands over a week of pictures at once: today's, and each of the next six days as it will look if nothing more is
    practised (index.html, streakAhead). The phone shows the one for the day it is. Lossy WebP keeps the fourteen pictures small */
-const S_KEY = 'shikanji.streakWidget', S_LOOK = 4;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
+const S_KEY = 'shikanji.streakWidget', S_LOOK = 5;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
 let sShown = null;
 try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
 async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame }], today first; none: back to the empty picture
@@ -207,7 +207,7 @@ async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame 
   sShown = key;
   try {
     // iPhone: its own square and medium shapes, as JPEG (its web view can't make WebP; with square corners nothing has to be see-through)
-    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide)).toDataURL('image/webp', .92)
+    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide, wide ? 4 : 3)).toDataURL('image/webp', .92)
       : (await streakArt(d, wide ? 'medium' : 'square', 3)).toDataURL('image/jpeg', .9)).split(',')[1], out = [];
     for (const d of days) out.push({ day: d.day, small: await pic(d, false), wide: await pic(d, true) });
     if (key !== sShown) return;   // newer news came while these were drawn

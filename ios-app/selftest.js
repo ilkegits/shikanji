@@ -52,11 +52,11 @@
 
   await shot('1-first-run');
   // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
-  // button says how to add one, and its streak widget is drawn as the square it is there
+  // button says how to add one. The streak widget is drawn as a square on both
   await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
     for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
-    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
+    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && im.naturalWidth === im.naturalHeight,
       'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
   // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
   if (NAT.buy && !AND) await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => must(OB_STEPS[S.ob.i] === 'pay' && document.querySelector('#ob [data-ob="restore"]') && (document.querySelectorAll('.pf-chip').length === 3 && document.querySelector('#ob [data-ob="pf-next"]') || document.querySelectorAll('.pf-tiles [data-plan]').length === 2), 'the offer (word cards, Try, Restore) or the plans are missing')); });

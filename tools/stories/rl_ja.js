@@ -22,68 +22,213 @@ const RL = (() => {
     taste: `美味しい/おいしい delicious|最高/さいこう the best; wonderful|特別/とくべつ special|珍しい/めずらしい unusual; rare|素晴らしい/すばらしい wonderful|上等/じょうとう first-rate; high quality`,
     look: `可愛い/かわいい cute|綺麗/きれい pretty; beautiful; clean|美しい/うつくしい beautiful|元気/げんき well; full of energy|静か/しずか quiet|賢い/かしこい clever|優しい/やさしい gentle; kind|面白い/おもしろい funny; interesting|強い/つよい strong|立派/りっぱ splendid; fine|有名/ゆうめい famous`,
     cond: `高い/たかい expensive|安い/やすい cheap|新しい/あたらしい new|古い/ふるい old|綺麗/きれい pretty; beautiful; clean|可愛い/かわいい cute|素敵/すてき lovely|立派/りっぱ splendid; fine|珍しい/めずらしい unusual; rare|大きい/おおきい big|小さい/ちいさい small|上等/じょうとう first-rate; high quality|特別/とくべつ special`,
+    // the whole stories' own kinds
+    dish: `おにぎり rice balls|カレー curry|ラーメン ramen|寿司/すし sushi|うどん udon noodles|そば soba noodles|天ぷら/てんぷら tempura|お好み焼き/おこのみやき okonomiyaki (savoury pancake)|焼きそば/やきそば fried noodles|卵焼き/たまごやき rolled omelette|サンドイッチ sandwiches|牛丼/ぎゅうどん a beef bowl|焼き鳥/やきとり grilled chicken skewers`,
+    fruit: `りんご apples|みかん mandarin oranges|バナナ bananas|いちご strawberries|ぶどう grapes|すいか watermelon|桃/もも peaches`,
+    gift: `本/ほん book|帽子/ぼうし hat|靴/くつ shoes|傘/かさ umbrella|花/はな flowers|腕時計/うでどけい wristwatch|コップ glass; cup|シャツ shirt|セーター sweater|ノート notebook|手袋/てぶくろ gloves|ハンカチ handkerchief|タオル towel|靴下/くつした socks`,
+    carry: `帽子/ぼうし hat|傘/かさ umbrella|手帳/てちょう pocket diary|時計/とけい watch|眼鏡/めがね glasses|地図/ちず map|辞書/じしょ dictionary|カメラ camera|ハンカチ handkerchief`,
+    town: `本屋/ほんや bookshop|公園/こうえん park|スーパー supermarket|図書館/としょかん library|喫茶店/きっさてん café|映画館/えいがかん cinema|博物館/はくぶつかん museum|市場/いちば market|コンビニ convenience store|デパート department store`,
+    pet: `子猫/こねこ kitten|子犬/こいぬ puppy|うさぎ rabbit|ハムスター hamster`,
+    hobby: `泳ぐ/およぐ to swim|歌う/うたう to sing|踊る/おどる to dance|料理する/りょうりする to cook|走る/はしる to run|演奏する/えんそうする to play music|撮影する/さつえいする to take photos`,
   };
   const cat = {}, gloss = {}, home = {}, kana = {};
   const entry = x => { const i = x.indexOf(' '), [w, r] = x.slice(0, i).split('/'); return [w, r || w, x.slice(i + 1)]; };
   for (const [k, v] of Object.entries(L)) cat[k] = v.split('|').map(x => { const [w, r, g] = entry(x); gloss[w] ||= g; kana[w] ||= r; return w; });
+  cat.drink = cat.drink.filter(w => !['ビール', 'お酒', '日本酒', 'ワイン', '味噌汁', 'スープ', '甘酒'].includes(w));   // the stories pour it into cups
+  cat.happy = cat.happy.filter(w => !['楽しい', '満足', '上機嫌', '幸福'].includes(w));   // said of a cake or a present
   // the fixed words in the frames, with what they mean there
-  const G = `シシ Shi Shi (the lion)|は (topic marker)|が (subject marker)|を (object marker)|に to; at; in; on (a place, a time, a person, a change)|へ to; towards|で at; in (where something happens)|と and; with; (marks what is said or thought)|も also; too|の 's; of; (turns a verb into a noun)|から from; because|まで as far as; to|や and (among others)|か (question marker)|ね isn't it? (asking for agreement)|な (joins a な-adjective to a noun)|です is; am; are (polite)|でした was; were (polite)|でしょう probably; I expect
-|この this|その that|あの that (over there)|これ this (one)|そこ there|これから from now on; after this|それで so; because of that|そして and then|それから after that; and then|でも but|また again|もう already; now; (not) any more|まだ still|とても very|たくさん a lot|すぐ right away|ずっと the whole time|きっと surely|やっと at last|なかなか for a long time (with "not")|もっと more|よく well|いろいろ all sorts of|みんな everyone|はい yes|いいえ no|ああ ah; oh|いい good; nice|よかった was good; thank goodness!|まだまだ still a long way to go|こと (turns a verb into a noun) …ing; to …|つもり plan; intention (to do)|ように (ends a wish) may …; I hope that …|という called|かばん bag|どう how; how about
-|今日/きょう today|明日/あした tomorrow|昨日/きのう yesterday|今/いま now|毎日/まいにち every day|毎朝/まいあさ every morning|毎晩/まいばん every evening|今年/ことし this year|最近/さいきん lately; recently|週末/しゅうまつ weekend|先週/せんしゅう last week|今朝/けさ this morning|今晩/こんばん this evening|朝/あさ morning|午前中/ごぜんちゅう in the morning|午後/ごご afternoon|夕方/ゆうがた early evening|夜/よる night; evening|土曜日/どようび Saturday|日曜日/にちようび Sunday|三時/さんじ three o'clock|七時/しちじ seven o'clock|八時/はちじ eight o'clock|十時/じゅうじ ten o'clock|一日/いちにち all day|時間/じかん time|時/とき time; when|前に/まえに before|前/まえ front; in front|後/あと after|その後/そのあと after that|途中/とちゅう on the way|帰り/かえり the way back|初め/はじめ the beginning; at first|初めて/はじめて for the first time|もう一度/もういちど once more|一緒に/いっしょに together|本当に/ほんとうに really; truly|少し/すこし a little|急に/きゅうに suddenly|急いで/いそいで in a hurry|丁寧に/ていねいに kindly and carefully|上手に/じょうずに well; skilfully|静かに/しずかに quietly|嬉しそうに/うれしそうに happily; looking pleased|一人で/ひとりで alone; by himself|二人/ふたり the two of them|二人とも/ふたりとも both of them|人/ひと person|例えば/たとえば for example|全部/ぜんぶ all (of them)|両方/りょうほう both|一つ/ひとつ one (thing)|一杯/いっぱい a cup; a glass|二冊/にさつ two (books)|二回/にかい twice|何/なん what
-|家/いえ home; house|隣/となり next door|近く/ちかく near; the area near|外/そと outside|店/みせ shop|店員/てんいん waiter; shop assistant|駅/えき station|電車/でんしゃ train|切符/きっぷ ticket|窓/まど window|道/みち the way; road|川/かわ river|空/そら sky|天気/てんき weather|雨/あめ rain|傘/かさ umbrella|お湯/おゆ hot water|気持ち/きもち feeling (気持ちがいい: it feels good)|お腹/おなか stomach|顔/かお face|手/て hand|頭/あたま head|熱/ねつ fever|風邪/かぜ a cold|薬/くすり medicine|気/き mind; care (気をつけます: will be careful)|お金/おかね money|物/もの things|本/ほん book|新聞/しんぶん newspaper|手紙/てがみ letter|返事/へんじ reply|電話/でんわ phone call|言葉/ことば word; words|日本/にほん Japan|日本語/にほんご Japanese (the language)|歴史/れきし history|趣味/しゅみ hobby|予定/よてい plan|準備/じゅんび getting ready|練習/れんしゅう practice|約束/やくそく promise; arrangement|買い物/かいもの shopping|料理/りょうり food; dish|朝ご飯/あさごはん breakfast|ご注文/ごちゅうもん (your) order|誕生日/たんじょうび birthday|プレゼント present|お祭り/おまつり festival|屋台/やたい food stall|花火/はなび fireworks
-|好き/すき to like; fond of|大好き/だいすき to love; to like very much|上手/じょうず good (at it)|大丈夫/だいじょうぶ all right; fine|親切/しんせつ kind|楽しみ/たのしみ something to look forward to|甘くて/あまくて sweet, and|苦かった/にがかった was bitter|熱かった/あつかった was hot|難しかった/むずかしかった was difficult|痛くて/いたくて hurting, and
-|行きました/いきました went|行きます/いきます goes; will go|行って/いって going; went and|行きません/いきません not go (行きませんか: shall we go?)|行きましょう/いきましょう let's go|来ました/きました came|来ませんでした/きませんでした did not come|来て/きて coming|帰りました/かえりました went home|戻りました/もどりました went back|出かけましょう/でかけましょう let's go out|出かける/でかける to go out|出て/でて leaving; leaves and|入りました/はいりました went in|着いた/ついた arrived|乗って/のって getting on; riding|歩きました/あるきました walked|歩きましょう/あるきましょう let's walk|歩いて/あるいて walking|散歩します/さんぽします goes for a walk|散歩しました/さんぽしました went for a walk|休みました/やすみました rested|遊びに/あそびに to visit; to spend time together
-|食べたい/たべたい want to eat|食べました/たべました ate|食べます/たべます eats|食べる/たべる to eat|食べながら/たべながら while eating|飲みたい/のみたい want to drink|飲みました/のみました drank|飲んで/のんで drinking; drank and|飲みながら/のみながら while drinking|空きました/すきました got empty (お腹が空きました: got hungry)|注文しました/ちゅうもんしました ordered|用意しました/よういしました prepared; got ready|買いました/かいました bought|買いに/かいに (going) to buy|買う/かう to buy|買って/かって buying; bought and|選びました/えらびました chose|入れました/いれました put in|入れて/いれて putting in; put in and|取って/とって taking; picking up|持って/もって holding; carrying; taking|貸して/かして lending|借りました/かりました borrowed|送りました/おくりました sent|忘れました/わすれました forgot; left behind
-|思いました/おもいました thought|言いました/いいました said|言って/いって saying; said and|答えました/こたえました answered|聞きました/ききました asked|話しました/はなしました talked|お願いします/おねがいします please|お願いしました/おねがいしました wished; asked for|ありがとうございます thank you|書きました/かきました wrote|書いて/かいて writing; written|読みました/よみました read|読みます/よみます reads|読む/よむ to read|開きます/ひらきます opens|知っています/しっています knows|覚えた/おぼえた learned; memorised|覚えました/おぼえました learned; memorised|分かりませんでした/わかりませんでした did not know; did not understand|勉強しています/べんきょうしています is studying|教えて/おしえて teaching|始めました/はじめました started|見ました/みました saw|見て/みて looking at; looked at and|待ちました/まちました waited for|会います/あいます will meet|会う/あう to meet|笑って/わらって smiling|喜ぶ/よろこぶ to be pleased|住んでいます/すんでいます lives|起きます/おきます gets up|洗って/あらって washing; washes and|寝る/ねる to sleep; to go to bed|寝て/ねて sleeping|引きました/ひきました caught (a cold)|降って/ふって falling (rain)|混んで/こんで crowded|並んで/ならんで lined up|着て/きて wearing|上がりました/あがりました went up|変えて/かえて changing; changed and
-|しました did|して doing; did and|なりました became|なります becomes; will become|できます can; is able to|あります there is; has|ありました there was; had|ありませんでした there was not; there was none left|なかった there was not|いました was (…ing)|いませんでした was not (…ing)|きました (after a verb) started to|くれました did (it) for him; gave (to him)|もらって getting; got and|つけます (気をつけます: will be careful)|たたきました clapped`.split('|');
+  const G = `シシ Shi Shi (the lion)|は (topic marker)|が (subject marker)|を (object marker)|に to; at; in; on (a place, a time, a person, a change)|へ to; towards|で at; in (where something happens)|と and; with; (marks what is said or thought)|も also; too|の 's; of; (turns a verb into a noun)|から from; because|まで as far as; to|や and (among others)|か (question marker)|ね isn't it? (asking for agreement)|な (joins a な-adjective to a noun; at the end, a soft musing tone)|です is; am; are (polite)|でした was; were (polite)|でしょう probably; I expect|この this|その that|あの that (over there)|これ this (one)|そこ there|これから from now on; after this|それで so; because of that|そして and then|それから after that; and then|でも but|また again|もう already; now; (not) any more|まだ still|とても very|たくさん a lot|すぐ right away|ずっと the whole time|きっと surely|やっと at last|なかなか for a long time (with "not")|もっと more|いろいろ all sorts of|みんな everyone|いいえ no|いい good; nice|こと (turns a verb into a noun) …ing; to …|ように so that; like (ようになる: to start to)|という called|かばん bag|どう how; how about|今日/きょう today|明日/あした tomorrow|昨日/きのう yesterday|今/いま now|毎日/まいにち every day|毎朝/まいあさ every morning|今年/ことし this year|今晩/こんばん this evening|朝/あさ morning|午後/ごご afternoon|夕方/ゆうがた early evening|夜/よる night; evening|土曜日/どようび Saturday|日曜日/にちようび Sunday|十時/じゅうじ ten o'clock|一日/いちにち all day|時間/じかん time|時/とき time; when|前/まえ front; in front|後/あと after|その後/そのあと after that|途中/とちゅう on the way|帰り/かえり the way back|初めて/はじめて for the first time|もう一度/もういちど once more|一緒に/いっしょに together|本当に/ほんとうに really; truly|少し/すこし a little|急に/きゅうに suddenly|急いで/いそいで in a hurry|上手に/じょうずに well; skilfully|一人で/ひとりで alone; by himself|二人/ふたり the two of them|人/ひと person|全部/ぜんぶ all (of them)|一つ/ひとつ one (thing)|二回/にかい twice|何/なん what|家/いえ home; house|隣/となり next door|近く/ちかく near; the area near|外/そと outside|店/みせ shop|駅/えき station|電車/でんしゃ train|窓/まど window|道/みち the way; road|川/かわ river|空/そら sky|天気/てんき weather|雨/あめ rain|傘/かさ umbrella|お湯/おゆ hot water|気持ち/きもち feeling (気持ちがいい: it feels good)|お腹/おなか stomach|顔/かお face|手/て hand|頭/あたま head|熱/ねつ fever|風邪/かぜ a cold|薬/くすり medicine|気/き mind; care (気をつけます: will be careful)|お金/おかね money|物/もの things|本/ほん book|新聞/しんぶん newspaper|手紙/てがみ letter|電話/でんわ phone call|言葉/ことば word; words|練習/れんしゅう practice|約束/やくそく promise; arrangement|料理/りょうり food; dish|朝ご飯/あさごはん breakfast|誕生日/たんじょうび birthday|プレゼント present|好き/すき to like; fond of|大好き/だいすき to love; to like very much|上手/じょうず good (at it)|大丈夫/だいじょうぶ all right; fine|甘くて/あまくて sweet, and|痛くて/いたくて hurting, and|行きました/いきました went|行きます/いきます goes; will go|行って/いって going; went and|来ました/きました came|来て/きて coming|出かける/でかける to go out|出て/でて leaving; leaves and|入りました/はいりました went in|着いた/ついた arrived|歩きました/あるきました walked|食べました/たべました ate|食べる/たべる to eat|食べながら/たべながら while eating|飲みました/のみました drank|飲んで/のんで drinking; drank and|買いました/かいました bought|買って/かって buying; bought and|選びました/えらびました chose|取って/とって taking; picking up|持って/もって holding; carrying; taking|送りました/おくりました sent|忘れました/わすれました forgot; left behind|思いました/おもいました thought|言いました/いいました said|言って/いって saying; said and|聞きました/ききました asked|話しました/はなしました talked|お願いします/おねがいします please|書きました/かきました wrote|書いて/かいて writing; written|読みました/よみました read|読む/よむ to read|教えて/おしえて teaching|始めました/はじめました started|見ました/みました saw|見て/みて looking at; looked at and|笑って/わらって smiling|洗って/あらって washing; washes and|寝て/ねて sleeping|引きました/ひきました caught (a cold)|降って/ふって falling (rain)|並んで/ならんで lined up|しました did|して doing; did and|なりました became|なります becomes; will become|できます can; is able to|あります there is; has|ありました there was; had|ありませんでした there was not; there was none left|いました was (…ing)|いませんでした was not (…ing)|きました (after a verb) started to|くれました did (it) for him; gave (to him)|トラ Tora (the tiger)|晩ご飯/ばんごはん dinner|作ります/つくります will make|メモ note; list|歩きながら/あるきながら while walking|空いた/すいた got empty (お腹が空いた: I'm hungry)|早く/はやく quickly; early|行こう/いこう let's go|忙しくて/いそがしくて busy, so|昼ご飯/ひるごはん lunch|食べませんでした/たべませんでした did not eat|早くて/はやくて fast, and|かご basket|入れます/いれます puts in|あれ that (over there)|ほしい want|しか only (with "not")|ない not; there is not|よ (tells you something: you know)|だけ only; just|しよう let's make it|どうぞ here you are; please do|食べて/たべて eat; eating|みて try (…ing)|ください please|じっと steadily; without moving|いる is (…ing); is there|ので so; because|恥ずかしそうに/はずかしそうに looking embarrassed|二つ/ふたつ two|見つかりました/みつかりました were found|棚/たな shelf|問題/もんだい problem|起きました/おきました happened; got up|最後/さいご the last|半額/はんがく half price|シール sticker|付いて/ついて stuck on|います is (…ing)|考えて/かんがえて thinking|渡しました/わたしました handed over|がっかり let down|じゃあ well then|する to do|別/べつ another; different|作ろう/つくろう let's make|作れば/つくれば if we make|おいしい tasty|喜びました/よろこびました was delighted|孫/まご grandchild|帰って/かえって going home|来る/くる to come|子/こ child|ありがとう thank you|飴/あめ a sweet; candy|出して/だして taking out|払って/はらって paying|出る/でる to go out|いません is not (…ing)|走ろう/はしろう let's run|走りました/はしりました ran|ほう the side that is (more)|強かった/つよかった was stronger|服/ふく clothes|びしょびしょ soaking wet|おいしかった was tasty|食べた/たべた ate|ソファー sofa|座って/すわって sitting|うち our; my home|おばあちゃん grandma|似て/にて looking like|いた was (…ing)|声/こえ voice|会いたい/あいたい want to see|聞く/きく to ask; to hear|うなずいて nodding|かけました made (a call)|遠くて/とおくて far, and|一年/いちねん one year|会って/あって meeting|ちゃんと properly|うん yeah|すごく really; very|来週/らいしゅう next week|したい want to do|中/なか inside|百円/ひゃくえん a hundred yen|みました tried (…ing)|高すぎました/たかすぎました was too expensive|次/つぎ next|ありません there is not|誰/だれ who|あげる to give|一番/いちばん the most; number one|大事/だいじ important; precious|君/きみ you (to a friend)|できない cannot|あげなさい give (them)|高くなくて/たかくなくて not being expensive|長い/ながい long|間/あいだ while; time|考えました/かんがえました thought|自分/じぶん oneself; myself|作る/つくる to make|砂糖/さとう sugar|一つ目/ひとつめ the first|変/へん strange|形/かたち shape|二つ目/ふたつめ the second|甘すぎました/あますぎました was too sweet|三つ目/みつめ the third|できました came out; could|台所/だいどころ kitchen|どこ where (どこも: everywhere)|だらけ covered in|来た/きた came|大笑い/おおわらい a big laugh|手伝おう/てつだおう shall I help|ううん no; uh-uh|作りたい/つくりたい want to make|上/うえ on; top|おめでとう congratulations|かきました drew|あまり not very (with "not")|じゃ (じゃない: is not)|なくて is not, and|みたい looks like|遅く/おそく late|起きて/おきて being up; getting up|日/ひ day|見た/みた saw|かわいい cute|だ is (casual)|笑いました/わらいました laughed|分けて/わけて sharing out|出しました/だしました took out|クリーム cream|パーティー party|くれる to give (me)|けど but|作って/つくって making|とって (にとって: for …)|起きる/おきる to wake up|それ that|もらった got (from someone)|大切/たいせつ precious|机/つくえ desk|ベッド bed|下/した under|探しました/さがしました looked for|ドア door|後ろ/うしろ behind|見つけた/みつけた found|なくした lost|思い出しました/おもいだしました remembered|昼/ひる noon|ハナ Hana (a friend)|まず first|すみません excuse me|ここ here|店員さん/てんいんさん shop assistant; waiter|鍵/かぎ key|見せて/みせて showing|お巡りさん/おまわりさん police officer|何か/なにか something|くわえて holding in its mouth|走って/はしって running|いきました went (…ing)|町/まち town|探して/さがして looking for|見つけました/みつけました found|疲れて/つかれて tired, and|悲しく/かなしく sad|聞いたら/きいたら if (she) hears|悲しむ/かなしむ to be sad|私/わたし I; me|ある is there|忘れて/わすれて leaving behind|帰った/かえった went home|話して/はなして talking|いて was (…ing), and|そのまま just like that|帰っちゃった/かえっちゃった went and left|恥ずかしく/はずかしく embarrassed|お礼/おれい thanks; a thank-you|ごちそう a treat (ごちそうする: to treat)|食事/しょくじ a meal|どうして why|そんなに so (much)|住んで/すんで living|ん (softens an explanation)|帰る/かえる to go home|くれた gave (me)|見たら/みたら when you see|思い出して/おもいだして remember|って (marks what was said)|しばらく for a while|黙って/だまって keeping quiet|置いて/おいて putting; placing|寝ました/ねました went to sleep|店長/てんちょう shop owner; manager|読んで/よんで reading|ゆっくり slowly; take your time|止まない/やまない will not stop|天井/てんじょう ceiling|白い/しろい white|うっかり by accident|何冊/なんさつ several (books)|落として/おとして dropping|しまいました ended up (doing)|嫌そうな/いやそうな annoyed-looking|見ます/みます looks at|そういう that kind of|伸ばした/のばした stretched out|もう一つ/もうひとつ one more; another|同じ/おなじ the same|触りました/さわりました touched|女の子/おんなのこ girl|先/さき first; ahead|いや no|僕/ぼく I (boys)|一冊/いっさつ one (book)|椅子/いす chair|読んだら/よんだら how about reading|習いたい/ならいたい want to learn|話/はなし story; talk|分からない/わからない do not understand|村/むら village|できる can; to be able to|無理/むり impossible|うなずきました nodded|見つけて/みつけて finding|あ oh|知って/しって knowing|わし I (old man)|若い/わかい young|妻/つま wife|出会った/であった met|だった was (casual)|止みました/やみました stopped|終わって/おわって finishing|来ない/こない not come (来ない？: won't you come?)|ため sake (のために: for)|おく (ておく: in advance; keep)|帰り道/かえりみち the way home|太陽/たいよう the sun|歌/うた song|歌いながら/うたいながら while singing|仕事/しごと work|くれます does (for me)|番/ばん turn|作った/つくった made|インターネット the internet|簡単/かんたん easy|二十分/にじゅっぷん twenty minutes|やった hooray|六時/ろくじ six o'clock|会いました/あいました met|もちろん of course|三つ/みっつ three|塩/しお salt|言いませんでした/いいませんでした did not say|思った/おもった thought|より than|大変/たいへん hard; terrible|一時間/いちじかん one hour|不思議/ふしぎ strange|色/いろ colour|一口/ひとくち a mouthful|みる try (…ing)|しょっぱい salty|入れる/いれる to put in|今度/こんど this time; next time|しょっぱく salty|床/ゆか floor|におい smell|かいで sniffing|逃げて/にげて running away|ごめんなさい I'm sorry|できなかった could not|しょっぱくて salty, and|甘い/あまい sweet|切って/きって cutting|ずつ at a time|二回目/にかいめ the second time|食べたそう/たべたそう looking keen to eat|作りながら/つくりながら while making|子供/こども child|した did|思って/おもって thinking|入れた/いれた put in|そう so they say; like that|本当/ほんとう true; really|笑う/わらう to laugh|会った/あった met|開ける/あける to open|小さくて/ちいさくて small, and|ぬれて getting wet|そっと gently|抱きました/だきました held in his arms|食べ物/たべもの food|すごい great; amazing|早さ/はやさ speed|空いて/すいて empty (お腹が空いて: hungry)|一人/ひとり one person; alone|なりたくない do not want to become|よう seeming; like|行く/いく to go|所/ところ place|ついて following|来ます/きます comes|お風呂/おふろ bath|待ちます/まちます waits|座ります/すわります sits|怒りません/おこりません does not get angry|撮りました/とりました took (photos)|暮らしたい/くらしたい want to live (together)|家族/かぞく family|しずく Shizuku (a name: raindrop)|名前/なまえ name|付けました/つけました gave (a name)|付けたら/つけたら once you give|お別れ/おわかれ saying goodbye|難しく/むずかしく hard; difficult|なる to become|分かって/わかって knowing|のに even though|ポスター poster|はりました put up (stuck)|預かって/あずかって looking after|電話番号/でんわばんごう phone number|たって passing (time)|二日/ふつか two days|来ません/きません does not come|うれしくて glad, and|思う/おもう to think; to feel|嫌/いや unpleasant; not liking|三日目/みっかめ the third day|鳴りました/なりました rang|見る/みる to see|泣きながら/なきながら while crying|言えませんでした/いえませんでした could not say|いつでも any time|会い/あい to meet (会いに: to see)|聞いて/きいて hearing|ほっと relieved|閉まる/しまる to close|帰れた/かえれた could go home|おかげ thanks to|開く/あく to open|飛び出して/とびだして jumping out|足/あし foot; leg|何度/なんど again and again|はねました hopped|入って/はいって being inside; joining|三時間/さんじかん three hours|かかります takes (time)|乗る/のる to get on|紙/かみ paper|書こう/かこう (to try to) write|書けた/かけた managed to write|会いたかった/あいたかった wanted to see (you)|起きた/おきた woke up|ほとんど almost (no)|寝過ごした/ねすごした slept past our stop|降りました/おりました got off|怖そうに/こわそうに looking scared|本当は/ほんとうは actually|怖かった/こわかった was scared|電気/でんき light|座りました/すわりました sat down|びっくり surprise|こんな like this|車/くるま car|行き先/いきさき where (you are) going|送って/おくって taking (someone there); sending|寝過ごして/ねすごして sleeping past the stop|歩いた/あるいた walked|玄関/げんかん front door|待って/まって waiting|テーブル table|温かかった/あたたかかった was warm|三回/さんかい three times|温めた/あたためた warmed up|クラス class|生徒/せいと pupil|話さないで/はなさないで without talking|よろしく nice to meet you; be kind (to them)|立って/たって standing up|誰か/だれか someone|聞こえない/きこえない can't hear|赤く/あかく red|休み時間/やすみじかん break time|遊び/あそび playing (遊びに: to play)|席/せき seat|します does; will do|相手/あいて partner|行きたかった/いきたかった wanted to go|笑われる/わらわれる to be laughed at|怖くて/こわくて scared, so|立てませんでした/たてませんでした could not stand up|昼休み/ひるやすみ lunch break|交換/こうかん swap|分かりました/わかりました found out; understood|下手/へた bad (at it)|笑顔/えがお a smile|放課後/ほうかご after school|仲間/なかま the group; company|どんどん more and more|話す/はなす to talk|仲/なか getting along (仲のいい: close)|別れる/わかれる to part|泣いた/ないた cried|できた made (a friend); was done|かな I wonder|できて making (friends)|どういう what kind of|意味/いみ meaning|教える/おしえる to teach; to tell|登りました/のぼりました climbed|絶対/ぜったい for sure|頂上/ちょうじょう the summit|着く/つく to arrive|二本/にほん two (bottles)|重い/おもい heavy|持ったら/もったら if you carry|見えなく/みえなく out of sight|咲いて/さいて blooming|鳴いて/ないて singing; calling (a bird)|立ち止まって/たちどまって stopping|夢中/むちゅう absorbed|なって becoming|取りました/とりました took|あっ ah!|返して/かえして give it back|かぶって wearing (a hat)|木/き tree|出す/だす to take out; to hold out|真ん中/まんなか the middle|石/いし stone; rock|のど throat|渇いて/かわいて dry (のどが渇いて: thirsty)|一歩/いっぽ one step|歩けません/あるけません cannot walk|言わないで/いわないで without saying|ごめん sorry|言う/いう to say|通り/とおり just as (言う通り: you were right)|着きたい/つきたい want to get there|行ったら/いったら why don't you go|首/くび neck|横/よこ side (首を横に振る: shake your head)|振りました/ふりました shook|なりたい want to be|弱い/よわい weak|思われる/おもわれる to be thought (to be)|怖い/こわい scared; scary|四時/よじ four o'clock|着きました/つきました arrived|夕日/ゆうひ the setting sun|赤くて/あかくて red, and|きれい beautiful|いたら if I had been|いなかった there was no one|さそいました invited|いつも always|助けて/たすけて helping|したかった wanted to do|着替えました/きがえました changed clothes|注文/ちゅうもん order|続いて/つづいて going on|違う/ちがう different|言えば/いえば if I say|分からなくて/わからなくて not knowing|三千円/さんぜんえん three thousand yen|熱く/あつく hot|電池/でんち battery|切れて/きれて run out|だろう I wonder|ちょっと a moment; a little|て (casual "please": 待ってて, wait here)|洗わせて/あらわせて let me wash|積んで/つんで piled up|エプロン apron|つけて putting on|洗い/あらい washing (洗い始める: start washing)|十分/じゅっぷん ten minutes|たたない (time) has not passed|一枚/いちまい one (plate)|落ちて/おちて falling|割れました/われました broke|二時間/にじかん two hours|笑い/わらい laughter|止まりませんでした/とまりませんでした would not stop|おごって treat (me); pay|謝りました/あやまりました said sorry|楽しかった/たのしかった was fun|割れた/われた broke|音/おと sound|聞こえた/きこえた could be heard|続けました/つづけました went on|なら if it is|決めました/きめました decided|来月/らいげつ next month|大会/たいかい contest|できません cannot|聞いた/きいた heard|悔しかった/くやしかった was stung; was upset|けれど but|頼みました/たのみました asked (a favour)|始める/はじめる to start|出たい/でたい want to enter|笑われた/わらわれた was laughed at|最初/さいしょ at first|知りたい/しりたい want to know|始めよう/はじめよう let's start|一日目/いちにちめ the first day|全然/ぜんぜん not at all|できませんでした could not|二日目/ふつかめ the second day|だめ no good|七日目/なのかめ the seventh day|やめたく wanting to stop|動画/どうが video|見せました/みせました showed|こんなに this much|習う/ならう to learn|難しい/むずかしい difficult|疲れた/つかれた tired|やめたい want to stop|緊張/きんちょう nervousness (緊張する: to be nervous)|眠れませんでした/ねむれませんでした could not sleep|メッセージ message|見/み see (見に行く: go to watch)|頑張れ/がんばれ do your best!|胸/むね chest; heart|どきどき (heart) pounding|なれませんでした could not become|三番/さんばん third|うれしい happy|上げる/あげる to raise|呼んで/よんで calling|一か月/いっかげつ one month|あった there was|くれない won't you (do it for me)?|映画/えいが film|あって having; and there was|食べたくない/たべたくない do not want to eat|行けない/いけない can't go|楽しんで/たのしんで enjoy yourselves|布団/ふとん futon; bedding|楽しく/たのしく happily|遊んで/あそんで playing|寂しく/さびしく lonely|ごろ around (a time)|チャイム doorbell|見られる/みられる can be watched|病気/びょうき ill; illness|待てない/まてない cannot wait|看病/かんびょう nursing (someone ill)|任せて/まかせて leave it to me|言った/いった said|半分/はんぶん half|部屋/へや room|開けて/あけて opening|片付けました/かたづけました tidied up|汚い/きたない messy; dirty|おかゆ rice porridge|三十分/さんじゅっぷん thirty minutes|ねぎ spring onion|なぜか for some reason|目/め eye|閉じて/とじて closing|意外に/いがいに surprisingly|食べ終わる/たべおわる to finish eating|よね didn't you? (checking)|覚えて/おぼえて remembering|すっかり completely|いない there is not|肩/かた shoulder|毛布/もうふ blanket|かけて putting over|たまに once in a while|悪くない/わるくない not bad|金曜日/きんようび Friday|おばさん the lady (middle-aged)|おじさん the man (middle-aged)|おばあさん old lady|おじいさん old man`.split('|');
   for (const x of G) { const [w, r, g] = entry(x.trim()); home[w] = g; if (r !== w || /^[゠-ヿ]+$/.test(w)) kana[w] = r; }
   for (const p of ['、', '。', '！', '？', '「', '」']) home[p] = '';
-  // {gap}: filled with a word of that kind; a trailing digit makes a second, different word of the same kind.
-  // Tokens are separated by single spaces; the app joins them with nothing in between.
+  /* Whole stories (from ShiHanzi 3.45.417): [title, English, level of its Japanese (1-3), paragraphs]. A paragraph starts
+     with the shortest length it belongs to: 2 is in every length, 5 in the 5 and 10 minute ones, 10 only in the longest, so
+     every length reads as a whole story. {gaps} take your words; tokens are separated by spaces */
   const T = [
-    ['シシの一日', "Shi Shi's day", ['{time} 、 シシ は {food} が 食べたい と 思いました 。', '{drink} も 飲みたい と 思いました 。', 'それで 、 店 へ 行って 、 {food} と {drink} を 買いました 。', 'シシ は 「 この {food} は 本当に {taste} です ね 」 と 言いました 。']],
-    ['一緒に出かける', 'Going out together', ['{time} 、 シシ は {person} と 一緒に {place} へ 行きました 。', '帰り に 、 二人 は {drink} を 飲みながら 、 たくさん 話しました 。', '{person} は 「 また 一緒に 出かけましょう 」 と 言いました 。', 'シシ は 「 はい 。 今日 は とても {happy} です 」 と 答えました 。']],
-    ['買い物', 'Shopping', ['シシ は {thing} を 買いに 行きました 。', '店 に は {thing} も {thing2} も ありました 。', 'シシ は 「 この {thing} は とても {cond} です ね 」 と 言いました 。', 'そして 、 {thing} を 買いました 。']],
-    ['隣に住む友達', 'The friend next door', ['今 、 シシ の 家 の 隣 に {animal} が 住んでいます 。', '{animal} は とても {look} です 。', 'シシ は 毎日 {animal} と 一緒に 散歩します 。', '{animal} は {food} が 大好き です 。']],
-    ['天気と予定', 'Weather and plans', ['今日 は {weather} です 。', 'シシ は {act} つもり でした 。', 'でも 、 予定 を 変えて 、 {act2} こと に しました 。', 'その 前に 、 {drink} を 一杯 飲みました 。']],
-    ['週末', 'The weekend', ['週末 、 シシ は 時間 が たくさん ありました 。', '土曜日 は {act} こと に して 、 日曜日 は {act2} こと に しました 。', '日曜日 の 夜 、 {person} と レストラン で {food} を 食べました 。', 'シシ は 「 いい 週末 でした 」 と 言いました 。']],
-    ['誕生日のプレゼント', 'A birthday present', ['明日 は {person} の 誕生日 です 。', 'シシ は デパート へ プレゼント を 買いに 行きました 。', '{thing} と {thing2} を 見て 、 {thing} を 選びました 。', 'シシ は 「 {person} は きっと 喜ぶ でしょう 」 と 思いました 。']],
-    ['待ち合わせ', 'Waiting for someone', ['シシ は {place} で {person} を 待ちました 。', 'でも 、 {person} は なかなか 来ませんでした 。', 'シシ は 「 少し {low} です 」 と 言って 、 {drink} を 飲みました 。', 'やっと {person} が 来ました 。', 'シシ は 笑って 、 「 もう 大丈夫 です 」 と 言いました 。']],
-    ['日本語の勉強', 'Learning Japanese', ['毎日 、 シシ は 日本語 を 勉強しています 。', 'もう 言葉 を たくさん 知っています 。', '例えば 、 「 {any} 」 や 「 {any2} 」 です 。', '{person} は 「 シシ の 日本語 は 上手 です ね 」 と 言いました 。', 'シシ は 「 いいえ 、 まだまだ です 」 と 答えました 。']],
-    ['公園で', 'At the park', ['{time} 、 天気 が とても よかった です 。', 'シシ は {person} と 公園 へ 行きました 。', '二人 は {food} と {drink} を 持って 行きました 。', '{person} は 「 外 で 食べる {food} は 最高 です ね 」 と 言いました 。']],
-    ['レストランで', 'At the restaurant', ['シシ は お腹 が 空きました 。', 'それで 、 レストラン に 入りました 。', '店員 は 「 ご注文 は ？ 」 と 聞きました 。', 'シシ は 「 {food} と {drink} を お願いします 」 と 言いました 。', '料理 は すぐ 来ました 。']],
-    ['スーパーで', 'At the supermarket', ['シシ は スーパー へ 買い物 に 行きました 。', '家 に {food} も {drink} も なかった から です 。', 'スーパー で {food} と {drink} を 買いました 。', 'それから 、 {food2} も 買いました 。']],
-    ['朝', 'Morning', ['毎朝 、 シシ は 七時 に 起きます 。', '顔 を 洗って 、 {food} を 食べます 。', '朝ご飯 の 後 で 、 新聞 を 読みます 。', '今日 は 八時 に 家 を 出て 、 {place} へ 行きます 。']],
-    ['お客さん', 'A visitor', ['{person} が シシ の 家 に 遊びに 来ました 。', 'シシ は {food} と {drink} を 用意しました 。', '二人 は 食べながら 、 いろいろ 話しました 。', '{person} は 「 この {food} は 本当に {taste} です ね 」 と 言いました 。']],
-    ['新しいこと', 'Learning something new', ['シシ は {skill} 練習 を 始めました 。', '{person} が 丁寧に 教えて くれました 。', '初め は とても 難しかった です 。', 'でも 、 今 は 上手に {skill} こと が できます 。']],
-    ['雨', 'Rain', ['午後 、 急に 雨 が 降って きました 。', 'シシ は 傘 を 持って いませんでした 。', 'その 時 、 {person} が 傘 を 貸して くれました 。', 'シシ は 「 ありがとうございます 」 と 言いました 。', '二人 は 一緒に 駅 まで 歩きました 。']],
-    ['シシのノート', "Shi Shi's notebook", ['毎晩 、 シシ は ノート を 開きます 。', 'ノート に は 「 {any} 」 、 「 {any2} 」 、 「 {any3} 」 と 書いて あります 。', '全部 、 シシ が 覚えた 言葉 です 。', '寝る 前に 、 もう一度 読みます 。']],
-    ['動物園', 'At the zoo', ['土曜日 、 シシ は 動物園 へ 行きました 。', '{animal2} と {animal3} を 見ました 。', '{animal2} は ずっと 寝て いました 。', 'シシ は 「 あの {animal3} は とても {look} です ね 」 と 言いました 。']],
-    ['初めて', 'The first time', ['今年 、 シシ は 初めて 一人で {place} へ 行きました 。', '道 が よく 分かりませんでした 。', 'それで 、 親切 な 人 に 道 を 聞きました 。', '{place} に 着いた 時 、 シシ は 「 よかった ！ 」 と 言いました 。']],
-    ['出かける準備', 'Getting ready', ['シシ は 出かける 準備 を しました 。', 'かばん に {thing} と {thing2} を 入れました 。', 'これから {place} で {person} に 会います 。', '{person} も シシ も {act} の が 大好き です 。']],
-    ['電車', 'The train', ['{time} 、 シシ は 駅 で 切符 を 買いました 。', '電車 に 乗って 、 {place} へ 行きました 。', '電車 は とても 混んで いました 。', 'シシ は ずっと 窓 の 外 を 見て いました 。']],
-    ['コンビニ', 'At the convenience store', ['夜 、 シシ は コンビニ へ 行きました 。', '{food} と {drink} を 買う つもり でした 。', 'でも 、 {food} は もう ありませんでした 。', 'それで 、 {food2} と {drink} を 買って 帰りました 。']],
-    ['手紙', 'A letter', ['シシ は {person} に 手紙 を 書きました 。', '「 最近 、 {act} の が 好き に なりました 」 と 書きました 。', 'それから 、 郵便局 で 切手 を 買って 、 手紙 を 送りました 。', '返事 が 楽しみ です 。']],
-    ['温泉', 'The hot spring', ['先週 、 シシ は {person} と 温泉 へ 行きました 。', 'お湯 は とても 熱かった です 。', '{person} は 「 気持ち が いい です ね 」 と 言いました 。', '温泉 の 後 で 、 二人 は {drink} を 飲みました 。']],
-    ['お祭り', 'The festival', ['夕方 、 シシ は {person} と お祭り へ 行きました 。', '二人とも 浴衣 を 着て いました 。', '屋台 で {food} と {food2} を 買いました 。', '空 に 大きい 花火 が 上がりました 。', 'シシ は 「 綺麗 です ね 」 と 言いました 。']],
-    ['神社', 'At the shrine', ['今朝 、 シシ は 神社 へ 行きました 。', 'お金 を 入れて 、 手 を 二回 たたきました 。', '「 もっと {skill} の が 上手に なります ように 」 と お願いしました 。', '帰り に 、 お守り を 一つ 買いました 。']],
-    ['図書館', 'At the library', ['午前中 、 シシ は 図書館 で 本 を 二冊 借りました 。', '{animal} の 本 と 、 日本 の 歴史 の 本 です 。', '家 で 静かに 読みました 。', 'シシ は 「 本 を 読む の は 面白い です ね 」 と 言いました 。']],
-    ['趣味', 'Hobbies', ['{person} は シシ に 「 趣味 は 何 です か 」 と 聞きました 。', 'シシ は 「 {act} こと です 」 と 答えました 。', '「 でも 、 {act2} の も 好き です 」 と 言いました 。', '{person} は 「 いい 趣味 です ね 」 と 言いました 。']],
-    ['風邪', 'A cold', ['昨日 、 シシ は 風邪 を 引きました 。', '頭 が 痛くて 、 熱 も ありました 。', '病院 で 薬 を もらって 、 一日 寝て いました 。', '{person} が {food} を 持って 来て くれました 。', '今日 は もう 元気 です 。']],
-    ['忘れ物', 'Something left behind', ['シシ は {place} に {thing} を 忘れました 。', '急いで {place} に 戻りました 。', '{thing} は まだ そこ に ありました 。', 'シシ は 「 ああ 、 よかった ！ これから は 気 を つけます 」 と 言いました 。']],
-    ['電話', 'A phone call', ['今晩 、 {person} から 電話 が ありました 。', '{person} は 「 明日 、 {place} へ 行きます 。 一緒に 行きません か 」 と 言いました 。', 'シシ は 「 はい 、 行きましょう 」 と 答えました 。', '二人 は 十時 に 駅 の 前 で 会う 約束 を しました 。']],
-    ['散歩', 'A walk', ['朝 、 シシ は {animal} と 川 の 近く を 散歩しました 。', '{animal} は 嬉しそうに 歩いて いました 。', '途中 で 、 少し 休みました 。', 'シシ は {animal} に 「 明日 も 一緒に 歩きましょう 」 と 言いました 。']],
-    ['シシの誕生日', "Shi Shi's birthday", ['今日 は シシ の 誕生日 です 。', '{person} が {thing} を くれました 。', 'みんな で ケーキ を 食べました 。', 'シシ は 「 ありがとうございます 。 今日 は とても {happy} です 」 と 言いました 。']],
-    ['元気がない日', 'A low day', ['{person} は シシ に 「 どう しました か 」 と 聞きました 。', 'シシ は 「 今日 は 少し {low} です 」 と 答えました 。', '{person} は {drink} を 持って 来て くれました 。', 'シシ は {drink} を 飲んで 、 少し 元気 に なりました 。']],
-    ['市場', 'The market', ['日曜日 、 シシ は 市場 へ 行きました 。', 'いろいろ な 物 が 並んで いました 。', 'シシ は {thing} を 手 に 取って 、 「 これ は {cond} です ね 」 と 言いました 。', '店 の 人 は 「 {thing2} も どう です か 」 と 聞きました 。', 'シシ は 両方 買いました 。']],
-    ['お茶の時間', 'Tea time', ['三時 に 、 シシ は {person} と 喫茶店 に 入りました 。', '二人 は お菓子 と 抹茶 を 注文しました 。', 'お菓子 は 甘くて 、 抹茶 は 少し 苦かった です 。', '{person} は 「 日本 の お菓子 は 綺麗 です ね 」 と 言いました 。']],
+    ['夜の買い物', 'An evening at the supermarket', 1, [
+      [2, '金曜日 の 夜 、 シシ は トラ と スーパー へ 行きました 。', '今日 は 二人 で 晩ご飯 を 作ります 。', 'シシ の メモ に は 「 {dish} と {fruit} と {drink} 」 と 書いて あります 。'],
+      [5, 'スーパー は 駅 の 近く に あります 。', '歩きながら 、 トラ は 「 お腹 が 空いた 。 早く 行こう ！ 」 と 言いました 。', 'トラ は 今日 、 忙しくて 昼ご飯 を 食べませんでした 。'],
+      [10, '夜 の スーパー は 人 が たくさん いました 。', 'トラ は 歩く の が 早くて 、 何 でも かご に 入れます 。', '「 これ も いい ね ！ あれ も ほしい ！ 」', 'シシ は 笑って 、 「 お金 は 少し しか ない よ 。 メモ の 物 だけ に しよう 」 と 言いました 。'],
+      [10, '{fruit} の 前 で は 、 店 の おばさん が 「 どうぞ 、 食べて みて ください 」 と 言いました 。', 'トラ は 一つ 食べて 、 もう 一つ 食べて 、 また 一つ 食べました 。', 'おばさん が じっと 見て いる ので 、 トラ は 恥ずかしそうに {fruit} を 二つ 買いました 。'],
+      [5, '{fruit} も {drink} も すぐ 見つかりました 。', 'でも 、 {dish} の 棚 の 前 で 、 問題 が 起きました 。'],
+      [2, '{dish} は 最後 の 一つ だけ でした 。', '半額 の シール が 付いて います 。', 'その 時 、 隣 で おばあさん も {dish} を 見て いました 。', 'シシ は 少し 考えて 、 「 どうぞ 」 と おばあさん に 渡しました 。'],
+      [10, 'トラ は がっかり しました 。', '「 じゃあ 、 晩ご飯 は どう する の ？ 」', '「 別 の 物 を 作ろう 。 二人 で 作れば 、 何 でも おいしい よ 」 と シシ は 言いました 。'],
+      [5, 'おばあさん は とても 喜びました 。', '「 今日 は 孫 が 帰って 来る の 。 あの 子 は {dish} が 大好き な の よ 。 ありがとう ね 」', 'そして 、 かばん から 飴 を 出して 、 シシ に くれました 。'],
+      [10, 'お金 を 払って 外 に 出る と 、 雨 が 降って いました 。', '二人 は 傘 を 持って いません 。', '「 走ろう ！ 」 と トラ が 言いました 。', 'たくさん 走りました が 、 雨 の ほう が 強かった です 。', '家 に 着いた 時 、 二人 の 服 は びしょびしょ でした 。'],
+      [2, '家 に 帰って から 、 二人 で 料理 を しました 。', '{dish} は ありませんでした が 、 晩ご飯 は とても おいしかった です 。'],
+      [10, '食べた 後 で 、 二人 は ソファー に 座って {drink} を 飲みました 。', '「 あの おばあさん 、 うち の おばあちゃん に 似て いた な 」 と トラ が 小さい 声 で 言いました 。', '「 会いたい の ？ 」 と シシ が 聞く と 、 トラ は うなずいて 、 電話 を かけました 。'],
+      [10, 'おばあちゃん の 家 は とても 遠くて 、 トラ は 一年 も 会って いません 。', '電話 で おばあちゃん は 「 ちゃんと ご飯 を 食べて いる ？ 」 と 聞きました 。', '「 うん 。 今日 は 友達 と 一緒に 食べた よ 。 すごく おいしかった 」', 'トラ は シシ を 見て 、 ずっと 笑って いました 。'],
+      [2, 'トラ は 「 来週 の 金曜日 も 、 また スーパー へ 行こう ね 」 と 言いました 。'],
+    ]],
+    ['誕生日', "Tora's birthday cake", 1, [
+      [2, '明日 は トラ の 誕生日 です 。', 'シシ は {gift} を プレゼント したい と 思いました 。', 'でも 、 財布 の 中 に は 百円 しか ありませんでした 。'],
+      [5, 'シシ は デパート へ 行って みました 。', 'デパート の {gift} は とても 素敵 でした が 、 高すぎました 。', '「 どう しよう 」'],
+      [10, '次 に 、 百円 の 店 へ 行きました 。', 'でも 、 いい 物 は なかなか ありません 。', '店 の おじさん が 「 誰 に あげる の ？ 」 と 聞きました 。', '「 一番 大事 な 友達 です 」', 'おじさん は 笑って 、 「 じゃあ 、 君 に しか できない プレゼント を あげなさい 」 と 言いました 。'],
+      [10, 'シシ は お母さん に 電話 しました 。', '「 プレゼント は 高くなくて も いい の よ 。 大事 な の は 気持ち 」 と お母さん は 言いました 。', 'シシ は 長い 間 考えました 。'],
+      [2, 'それで 、 自分 で ケーキ を 作る こと に しました 。'],
+      [5, '卵 と 牛乳 と 砂糖 を 買いました 。', '一つ目 の ケーキ は 変 な 形 でした 。', '二つ目 は 甘すぎました 。', '三つ目 で 、 やっと 上手に できました 。'],
+      [10, '台所 は どこ も 卵 と 牛乳 だらけ です 。', '帰って 来た お母さん は 、 シシ の 顔 を 見て 大笑い しました 。', '「 手伝おう か ？ 」', '「 ううん 、 この ケーキ は 一人で 作りたい の 」'],
+      [10, 'ケーキ の 上 に は 「 おめでとう 」 と 書きました 。', '小さい 虎 の 絵 も かきました 。', 'でも 、 あまり 上手 じゃ なくて 、 虎 は 猫 みたい でした 。', 'その 夜 、 シシ は 遅く まで 起きて いました 。'],
+      [2, '次 の 日 、 ケーキ を 見た トラ は 「 {happy} です 」 と 大きい 声 で 言いました 。'],
+      [10, '「 この 猫 、 かわいい ね 」', '「 猫 じゃ なくて 、 君 だ よ ！ 」', 'みんな が 笑いました 。', 'トラ は ケーキ を みんな に 分けて 、 一番 大きい の を シシ に くれました 。'],
+      [10, 'それから 、 トラ は 古い 写真 を 出しました 。', '写真 の 中 で 、 小さい トラ と 小さい シシ が 並んで います 。', '二人 の 顔 は クリーム だらけ でした 。', '「 これ が 二人 の 初めて の 誕生日 パーティー だ よ 」', '「 あの 時 も 、 君 が 一番 たくさん 食べた ね 」'],
+      [5, 'トラ は 「 プレゼント を くれる 人 は いる けど 、 ケーキ を 作って くれる の は 君 だけ だ よ 」 と 言いました 。'],
+      [2, 'トラ に とって 、 今年 の 誕生日 は 一番 の 誕生日 に なりました 。'],
+    ]],
+    ['落とし物', 'Something lost', 1, [
+      [2, '朝 、 起きる と 、 シシ の {carry} が ありませんでした 。', 'それ は おばあちゃん に もらった 大切 な {carry} です 。', '机 の 上 も ベッド の 下 も 探しました が 、 ありません 。'],
+      [5, 'ドア の 後ろ で 見つけた の は 、 ずっと 前 に なくした 靴下 だけ でした 。'],
+      [10, 'シシ は 座って 、 昨日 の こと を 思い出しました 。', '朝 は {town} へ 行って 、 昼 は 食堂 で ご飯 を 食べて 、 午後 は ハナ と {drink} を 飲みました 。', '{carry} は どこ でしょう 。'],
+      [5, 'まず 、 {town} へ 行って 聞きました 。', '「 すみません 、 ここ に {carry} は ありませんでした か 」', '「 いいえ 、 ありませんでした よ 」', '次 に 食堂 へ 行きました 。', '店員さん は 鍵 や 財布 を 見せて くれました が 、 {carry} は ありませんでした 。'],
+      [10, 'それから 、 交番 へ 行きました 。', 'お巡りさん は 「 昨日 、 子犬 が 何か を くわえて 走って いきました よ 」 と 言いました 。', 'シシ は 町 を ずっと 探して 、 やっと 子犬 を 見つけました 。', '子犬 が くわえて いた の は 、 古い 靴 でした 。'],
+      [10, 'もう 夕方 です 。', 'シシ は 疲れて 、 悲しく なりました 。', '「 おばあちゃん が 聞いたら 、 きっと 悲しむ な 」'],
+      [2, 'その 時 、 ハナ から 電話 が ありました 。', '「 {carry} は 私 の 家 に ある よ ！ 昨日 、 忘れて 帰った でしょう 」', 'シシ は すぐ 走って いきました 。'],
+      [5, '「 昨日 は ずっと 話して いて 、 そのまま 帰っちゃった ね 」 と ハナ は 笑いました 。', 'シシ は 恥ずかしく なりました 。'],
+      [10, 'お礼 に 、 シシ は ハナ に {dish} を ごちそう しました 。', '食べながら 、 二人 は たくさん 笑いました 。', '「 じゃあ 、 明日 も 何か 忘れて ね 」'],
+      [10, '食事 の 時 、 ハナ が 聞きました 。', '「 この {carry} は 、 どうして そんなに 大切 な の ？ 」', 'シシ は 少し 考えました 。', '「 小さい 時 、 おばあちゃん の 家 に 住んで いた ん だ 」', '「 帰る 日 に 、 これ を くれた 。 これ を 見たら 私 を 思い出して ね 、 って 」', 'ハナ は しばらく 黙って から 、 「 今晩 、 おばあちゃん に 電話 しよう よ 」 と 言いました 。'],
+      [2, '夜 、 シシ は {carry} を 机 の 上 に 置いて 、 もう一度 見て から 寝ました 。'],
+    ]],
+    ['雨の本屋', 'The bookshop in the rain', 2, [
+      [2, '午後 、 急に 強い 雨 が 降って きました 。', '傘 の ない シシ は 、 小さい 本屋 に 入りました 。', '店 の 中 は とても 静か でした 。'],
+      [5, '店長 の おじいさん は 新聞 を 読んで いました 。', '「 ゆっくり どうぞ 。 この 雨 は なかなか 止まない よ 」'],
+      [10, '小さい 店 です が 、 本 は 天井 まで 並んで います 。', '本 の 上 で は 白い 猫 が 寝て いました 。', '歩きながら 本 を 見て いた シシ は 、 うっかり 何冊 も 落として しまいました 。', '猫 が 起きて 、 嫌そうな 顔 で シシ を 見ます 。', '「 大丈夫 。 その 子 は 毎日 そういう 顔 だ から 」 と おじいさん は 言いました 。'],
+      [2, 'シシ は とても 古い 本 を 見つけました 。', '手 を 伸ばした 時 、 もう一つ の 手 が 同じ 本 に 触りました 。', 'それ は ハナ という 女の子 でした 。'],
+      [10, '「 私 が 先 に 見つけた の 」 と ハナ は 言いました 。', '「 いや 、 僕 が 先 だ よ 」', 'おじいさん は 笑って 、 「 本 は 一冊 、 椅子 は 二つ 。 一緒に 読んだら どう 」 と 言いました 。'],
+      [2, '二人 は 座って 、 一緒に その 本 を 読みました 。'],
+      [5, 'それ は 、 {skill} こと を 習いたい 子犬 の 話 でした 。', 'ハナ は 読む の が 早くて 、 シシ は ゆっくり です 。', '分からない 言葉 は 、 ハナ が 教えて くれました 。'],
+      [10, '話 の 子犬 が 住んで いる の は 、 小さい 村 でした 。', '村 に は 、 {skill} こと が できる 人 が いません 。', 'みんな は 「 無理 だ よ 」 と 言いました が 、 子犬 は 毎朝 練習 しました 。', 'そこ まで 読んで 、 シシ は 「 僕 に 似て いる な 」 と 言いました 。', '「 シシ も 習いたい の ？ 」', 'シシ は 少し 考えて 、 うなずきました 。'],
+      [10, '「 {any} 」 という 言葉 を 見つけて 、 シシ は 「 あ 、 これ は 知って いる ！ 」 と 言いました 。', 'ハナ は シシ を 見て 笑いました 。', 'おじいさん が {drink} を 二つ 持って 来ました 。', '「 わし も 若い 時 、 ここ で 妻 に 出会った ん だ 。 あの 日 も 雨 だった な 」'],
+      [2, '雨 は 止みました が 、 本 は まだ 終わって いません 。', 'ハナ は 「 明日 も この 時間 に 来ない ？ 」 と 言いました 。', 'シシ は うなずきました 。'],
+      [5, 'おじいさん は 本 を 机 の 上 に 置いて 、 「 二人 の ため に 取って おく よ 」 と 言いました 。'],
+      [10, '帰り道 、 空 に は また 太陽 が 出て いました 。', 'シシ は 歌 を 歌いながら 歩きました 。'],
+      [2, 'その 夜 、 シシ は 雨 の 日 も いい な と 思いました 。'],
+    ]],
+    ['晩ご飯', 'Cooking for the first time', 1, [
+      [2, '今日 、 お母さん は 仕事 で 帰り が 遅く なります 。', 'シシ は お母さん の ため に 晩ご飯 を 作りたい と 思いました 。', 'お母さん が 一番 好き な {dish} を 作ります 。'],
+      [5, 'お母さん は 毎朝 早く 起きて 、 シシ の 朝ご飯 を 作って くれます 。', '今日 は 自分 の 番 だ 、 と シシ は 思いました 。'],
+      [5, 'でも 、 {dish} を 作った こと が ありません 。', 'インターネット に は 「 簡単 ！ 二十分 で できます 」 と 書いて ありました 。', '「 やった ！ 」'],
+      [10, '家 に は 野菜 が ない ので 、 スーパー へ 行きました 。', 'いろいろ 買って 、 お母さん の 好き な {fruit} も 買いました 。', '帰った 時 は 、 もう 六時 でした 。'],
+      [10, 'スーパー で は ハナ に 会いました 。', '「 料理 できる の ？ 」 と ハナ が 聞きました 。', '「 もちろん ！ 」 と シシ は 大きい 声 で 言いました 。', 'ハナ は かご の 中 を 見ました 。', '砂糖 が 三つ 、 塩 が 二つ 。', 'ハナ は 笑って 、 何 も 言いませんでした 。'],
+      [2, '料理 は 思った より ずっと 大変 でした 。', '一時間 後 、 台所 は 水 と 塩 だらけ に なりました 。'],
+      [5, '{dish} は 不思議 な 色 でした 。', '一口 食べて みる と 、 しょっぱい ！', '砂糖 を たくさん 入れる と 、 今度 は 甘くて しょっぱく なりました 。'],
+      [10, 'シシ は 床 に 座って 、 悲しく なりました 。', '子猫 が 来て 、 におい を かいで 、 すぐ 逃げて いきました 。'],
+      [2, 'その 時 、 お母さん が 帰って 来ました 。', 'シシ は 小さい 声 で 「 ごめんなさい 。 上手に できなかった 」 と 言いました 。', 'お母さん は 一口 食べて 、 ゆっくり 笑いました 。'],
+      [5, '「 少し しょっぱくて 、 少し 甘い ね 。 でも 、 今日 食べた 物 の 中 で 一番 おいしい 」'],
+      [10, 'それから 、 お母さん は 教えて くれました 。', '野菜 を 洗って 、 切って 、 塩 は 少し ずつ 入れます 。', '二回目 の {dish} は 、 子猫 も 食べたそう でした 。'],
+      [10, '作りながら 、 お母さん は 子供 の 時 の 話 を しました 。', '初めて 料理 を した 日 、 砂糖 だ と 思って 塩 を たくさん 入れた そう です 。', '「 本当 ？ 」', '「 本当 よ 。 おばあちゃん は 今 でも 笑う の 」', '二人 は 長い 間 笑いました 。', 'シシ は 、 子供 の お母さん に 初めて 会った 気 が しました 。'],
+      [2, 'その 夜 、 晩ご飯 は とても 遅く なりました が 、 二人 は とても 幸せ でした 。'],
+    ]],
+    ['迷子', 'A little lost one', 2, [
+      [2, '夜 、 ドア の 外 で 小さい 声 が しました 。', 'ドア を 開ける と 、 {pet} が いました 。', '{pet} は とても 小さくて 、 雨 に ぬれて 、 じっと シシ を 見て いました 。'],
+      [5, 'シシ は タオル で そっと 抱きました 。', '水 と 食べ物 を あげる と 、 すごい 早さ で 食べました 。', 'きっと お腹 が 空いて いた の でしょう 。'],
+      [10, '食べた 後 、 {pet} は 一人 に なりたくない よう でした 。', 'シシ が 行く 所 へ 、 どこ でも ついて 来ます 。', 'お風呂 の 時 は ドア の 前 で 待ちます 。', '本 を 読む 時 は 本 の 上 に 座ります 。', 'でも 、 シシ は 怒りません 。', '写真 を たくさん 撮りました 。'],
+      [2, 'シシ は 一緒に 暮らしたい と 思いました が 、 「 きっと 家族 が 探して いる 」 と 考えました 。'],
+      [10, 'その 夜 、 {pet} は シシ の ベッド の 隣 で 寝ました 。', 'シシ は 「 しずく 」 という 名前 を 付けました 。', '名前 を 付けたら 、 お別れ が もっと 難しく なる と 分かって いた のに 。'],
+      [5, '次 の 日 、 トラ と 一緒に ポスター を たくさん 作って 、 公園 や スーパー の 前 に はりました 。'],
+      [10, 'ポスター に は 「 {pet} を 預かって います 」 と 書いて 、 電話番号 も 書きました 。', '一日 たって も 、 二日 たって も 、 電話 は 来ません 。', 'シシ は 少し うれしくて 、 そう 思う 自分 が 嫌 でした 。'],
+      [2, '三日目 に 、 電話 が 鳴りました 。', '小さい 女の子 と お父さん が 来ました 。', '{pet} は 女の子 を 見る と 、 すぐ 走って いきました 。'],
+      [5, '女の子 は 泣きながら 笑いました 。', 'そして 、 「 この 子 の こと 、 好き ？ 」 と 聞きました 。', 'シシ は うなずきました が 、 何 も 言えませんでした 。'],
+      [10, 'お父さん は 「 土曜日 は いつでも 会い に 来て ください 」 と 言いました 。', 'それ を 聞いて 、 シシ は ほっと しました 。'],
+      [2, 'ドア が 閉まる と 、 家 は 静か に なりました 。', 'でも 、 あの 子 が 家 に 帰れた の は 自分 の おかげ だ と 、 シシ は 知って います 。'],
+      [10, '土曜日 、 シシ は 早く 起きて 、 絵 を 持って 女の子 の 家 へ 行きました 。', 'ドア が 開く と 、 {pet} が 飛び出して 来て 、 足 の 近く で 何度 も はねました 。', 'あの 子 は 、 シシ を 忘れて いませんでした 。'],
+    ]],
+    ['寝過ごし', 'The wrong station', 2, [
+      [2, '土曜日 は おばあちゃん の 誕生日 です 。', 'シシ は トラ と 電車 で おばあちゃん の 家 へ 行きます 。', 'かばん に は プレゼント の {gift} が 入って います 。'],
+      [10, '電車 は 三時間 かかります 。', 'トラ は 乗る と すぐ {fruit} を 食べて 、 {drink} を 飲んで 、 寝て しまいました 。'],
+      [10, 'シシ は 紙 を 出して 、 おばあちゃん に 手紙 を 書こう と しました 。', '長い 間 考えて 、 書けた の は 「 会いたかった です 」 だけ でした 。'],
+      [5, '窓 の 外 の 山 や 川 を 見て いる うち に 、 シシ も 寝て しまいました 。'],
+      [2, '起きた 時 、 電車 に は ほとんど 人 が いませんでした 。', '「 大変 ！ 寝過ごした ！ 」'],
+      [5, '二人 は 急いで 降りました 。', '小さい 駅 で 、 もう 夜 です 。', '次 の 電車 は 明日 の 朝 まで ありません 。'],
+      [10, '「 どう しよう 。 また お腹 が 空いた 」 と トラ は 怖そうに 言いました 。', '「 大丈夫 。 僕 が いる よ 」 と シシ は 言いました 。', '本当は 、 シシ も 少し 怖かった の です 。'],
+      [10, '駅 に は 小さい 電気 が 一つ だけ あります 。', '電気 の 下 に 座りました が 、 お菓子 は 一つ しか ありません 。', 'トラ は お菓子 を 見て 、 シシ を 見て 、 大きい ほう を シシ に くれました 。', 'シシ は びっくり しました 。', 'こんな トラ は 初めて です 。'],
+      [2, 'その 時 、 車 の おじさん が 二人 を 見つけました 。', '行き先 を 聞く と 、 車 で 送って くれました 。'],
+      [5, '車 の 中 で 、 おじさん は 「 わし も 子供 の 時 に 寝過ごして ね 。 あの 日 は ずっと ずっと 歩いた よ 」 と 話しました 。'],
+      [10, '「 あの 日 は 怖かった けど 、 今 思う と 、 一番 面白い 日 だった な 」', '「 じゃあ 、 今日 も 面白い 日 に なる ？ 」 と トラ が 聞きました 。', 'みんな が 笑いました 。'],
+      [2, 'おばあちゃん の 家 に 着いた の は 十時 でした 。', 'おばあちゃん は ずっと 玄関 で 待って いました 。'],
+      [10, 'テーブル の {dish} は まだ 温かかった です 。', 'おばあちゃん は 「 三回 も 温めた の よ 」 と 言いました 。'],
+      [2, '{gift} を もらった おばあちゃん は 「 {happy} です 」 と 笑いました 。'],
+      [5, 'そして 、 「 二人 が 来て くれた こと が 、 一番 の プレゼント よ 」 と 言いました 。'],
+      [2, 'トラ は という と 、 もう 食べて いました 。'],
+    ]],
+    ['転校生', 'The new student', 1, [
+      [2, '今日 、 クラス に 新しい 生徒 が 来ました 。', 'ハナ という 女の子 で 、 大阪 から 来ました 。', 'ハナ は 何 も 話さないで 、 一番 後ろ に 一人で 座って いました 。'],
+      [10, '先生 が 「 みんな 、 よろしく ね 」 と 言いました 。', 'ハナ は 立って 、 小さい 声 で 「 よろしく お願いします 」 と 言いました 。', '誰か が 「 聞こえない 」 と 笑いました 。', 'ハナ の 顔 は 赤く なりました 。'],
+      [5, '休み時間 、 みんな は 外 へ 遊び に 行きました 。', 'ハナ は まだ 席 に 座って 、 窓 の 外 を 見て いました 。', 'シシ は 、 自分 の 初めて の 学校 の 日 を 思い出しました 。'],
+      [10, '次 の 時間 は 、 二人 で 練習 を します 。', 'みんな は すぐ 相手 が 見つかりました が 、 ハナ は 一人 でした 。', 'シシ は 隣 の トラ を 見て 、 それから ハナ を 見ました 。', '行きたかった の です が 、 笑われる の が 怖くて 、 立てませんでした 。'],
+      [2, '昼休み 、 シシ は お弁当 を 持って ハナ の 所 へ 行きました 。', '「 {dish} が ある ん だ けど 、 食べる ？ 」'],
+      [5, 'ハナ は シシ を 見て 、 それから {dish} を 見ました 。', '「 私 の お弁当 に は {fruit} が ある よ 。 交換 しよう 」'],
+      [2, '二人 は 食べながら 話しました 。', 'ハナ も {hobby} の が 好き だ と 分かりました 。'],
+      [10, '「 でも 、 僕 は {hobby} の が 下手 な ん だ 」 と シシ は 言いました 。', 'ハナ は 笑って 、 「 大丈夫 。 私 が 教えて あげる 」 と 言いました 。', 'それ は 、 その 日 の 初めて の 笑顔 でした 。'],
+      [5, '放課後 、 二人 は 一緒に {hobby} 練習 を しました 。', 'それ を 見た トラ も 、 走って 来て 仲間 に 入りました 。'],
+      [10, '夕方 まで 一緒に いる と 、 ハナ は どんどん 話す ように なりました 。', '大阪 に は 仲 の いい 友達 が いて 、 別れる 日 は 二人 で 泣いた そう です 。', '「 その 子 に は 、 もう 新しい 友達 が できた かな 」 と トラ が 聞きました 。', 'ハナ は 少し 考えて 、 「 できて いる と いい な 。 私 も できた から 」 と 言いました 。'],
+      [10, '帰る 時 、 ハナ は シシ の ノート に 「 {any} 」 と 書きました 。', '「 これ 、 どういう 意味 ？ 」', '「 明日 教える ！ 」 と 言って 、 ハナ は 走って いきました 。', 'その 夜 、 シシ は その 言葉 を 何度 も 見ました 。'],
+      [2, '次 の 日 の 朝 、 ハナ は 後ろ の 席 に いませんでした 。', 'シシ の 隣 に 座って いました 。'],
+    ]],
+    ['山登り', 'Up the mountain', 2, [
+      [2, '日曜日 は いい 天気 で 、 シシ と トラ は 山 に 登りました 。', '「 絶対 僕 が 一番 に 頂上 に 着く よ ！ 」 と トラ は 言いました 。'],
+      [10, 'シシ の かばん に は {fruit} と {dish} と 水 が 二本 入って います 。', 'トラ の かばん は とても 小さい です 。', '「 水 は ある の ？ 」', '「 重い 物 を 持ったら 、 遅く なる よ 」'],
+      [2, 'トラ は どんどん 走って 、 すぐ 見えなく なりました 。', 'シシ は ゆっくり 歩きました 。'],
+      [5, '道 に は 花 が 咲いて 、 鳥 が 鳴いて 、 小さい 猿 も いました 。', 'シシ は 立ち止まって 、 写真 を たくさん 撮りました 。'],
+      [10, '写真 に 夢中 に なって いる と 、 猿 が シシ の 帽子 を 取りました 。', '「 あっ 、 返して ！ 」', '猿 は 帽子 を かぶって 、 木 の 上 から 見て います 。', 'シシ が {fruit} を 一つ 出す と 、 猿 は 少し 考えて 、 帽子 を 返して くれました 。'],
+      [2, '山 の 真ん中 で 、 トラ が 大きい 石 に 座って いました 。', '疲れて 、 のど も 渇いて 、 もう 一歩 も 歩けません 。'],
+      [5, 'シシ は 何 も 言わないで 、 水 を 渡しました 。', 'トラ は 水 を たくさん 飲んで 、 {dish} も 食べました 。'],
+      [10, '「 ごめん 。 君 の 言う 通り だった 」 と トラ は 小さい 声 で 言いました 。', '「 一番 に 着きたい ん でしょう 。 早く 行ったら ？ 」 と シシ は 笑いました 。', 'トラ は 少し 考えて 、 首 を 横 に 振りました 。'],
+      [10, '何 でも 一番 に なりたい の は 、 弱い と 思われる の が 怖い から だ と 、 トラ は 話しました 。', 'シシ は しばらく 何 も 言いませんでした 。', 'それから 、 「 僕 の 前 で は 、 一番 じゃ なくて いい よ 」 と 言いました 。'],
+      [2, '「 一緒に 行こう 」 と トラ が 言いました 。', '四時 に 、 二人 は 一緒に 頂上 に 着きました 。', '夕日 で 空 が 赤くて 、 とても きれい でした 。'],
+      [10, 'トラ は 長い 間 空 を 見て いました 。', '「 一人で 走って いたら 、 一緒に 見る 人 が いなかった ね 」'],
+      [5, 'シシ は スマホ で 二人 の 写真 を 撮りました 。'],
+      [2, 'その 写真 は 、 今 も シシ の 机 の 上 に あります 。'],
+    ]],
+    ['お会計', 'Dinner without money', 2, [
+      [2, '今晩 、 シシ は ハナ を 食事 に さそいました 。', 'ハナ は いつも 助けて くれる ので 、 お礼 が したかった の です 。'],
+      [5, 'シシ は いい 店 を 選びました 。', '出かける 前 に 鏡 を 長い 間 見て 、 服 を 二回 も 着替えました 。'],
+      [5, '「 今日 は 好き な 物 を 何 でも 食べて ね ！ 」'],
+      [2, '二人 は {dish} と {dish2} と {drink} を 注文 しました 。'],
+      [10, '{dish} は いい におい で 、 {dish2} も おいしかった です 。', 'ハナ は 子供 の 時 の 話 を して 、 シシ は じっと 聞きました 。', 'この 時間 が ずっと 続いて ほしい 、 と シシ は 思いました 。'],
+      [10, '「 今日 の シシ は いつも と 違う ね 」', '「 どこ が ？ 」', '「 ずっと 笑って いる 」', 'シシ は どう 言えば いい か 分からなくて 、 また 笑いました 。'],
+      [2, '食事 の 後 で 、 店員さん が 「 三千円 です 」 と 言いました 。', 'シシ は 財布 を 探しました が 、 ありません ！', '財布 は 家 の 机 の 上 です 。'],
+      [5, '顔 が 急に 熱く なりました 。', 'スマホ は ？ スマホ の 電池 も 切れて いました 。', '「 どう しよう 。 ハナ は どう 思う だろう 」'],
+      [10, 'シシ は ハナ に 「 ちょっと 待って て 」 と 言って 、 店長 の 所 へ 行きました 。', '「 すみません 、 財布 を 忘れました 。 お皿 を 洗わせて ください 」', '店長 は シシ を じっと 見て 、 「 お皿 は たくさん ある よ 」 と 言いました 。'],
+      [10, '台所 に は 、 お皿 が 山 の ように 積んで ありました 。', 'シシ は 大きい エプロン を つけて 、 洗い 始めました 。', '十分 も たたない うち に 、 お皿 が 一枚 落ちて 割れました 。', '店長 は 床 を 見て 、 シシ を 見て 、 「 これ で 二時間 だ ね 」 と 言いました 。'],
+      [2, 'シシ を 見た ハナ は 、 笑い が 止まりませんでした 。', 'ハナ は お金 を 払って 、 「 次 は 本当に シシ が おごって ね 」 と 言いました 。'],
+      [5, '帰り道 、 シシ は ずっと 謝りました 。', '「 大丈夫 。 今日 は 本当に 楽しかった 」 と ハナ は 言いました 。'],
+      [10, '「 お皿 が 割れた 音 、 聞こえた よ 」 と ハナ は 続けました 。', '「 あの 時 思った の 。 この 人 は 、 私 に ごちそう する ため なら 何 でも する ん だ な って 」', 'シシ の 顔 は また 熱く なりました 。'],
+      [2, 'これから は 、 出かける 前 に まず 財布 を 見る 。', 'シシ は そう 決めました 。'],
+    ]],
+    ['大会', 'The big contest', 3, [
+      [2, '来月 、 学校 で 大会 が あります 。', 'シシ は 出る こと に しました が 、 まだ {hobby} こと が できません 。', 'それ を 聞いた トラ は 「 君 が ？ 無理 でしょう ！ 」 と 笑いました 。'],
+      [5, 'シシ は 悔しかった けれど 、 何 も 言いませんでした 。', 'そして 、 ハナ に 「 教えて ください 」 と 頼みました 。', '「 いい よ 。 でも 、 毎日 練習 する こと 」'],
+      [10, '始める 前 に 、 ハナ が 聞きました 。', '「 どうして 出たい の ？ トラ に 笑われた から ？ 」', '「 最初 は そう だった 。 でも 今 は 、 自分 に できる か 知りたい ん だ 」', 'ハナ は うなずきました 。', '「 じゃあ 、 始めよう 」'],
+      [2, '一日目 は 全然 できませんでした 。', '二日目 も だめ でした 。'],
+      [10, '七日目 、 シシ は もう やめたく なりました 。', '「 トラ の 言う 通り だ 。 僕 に は 無理 だ よ 」', 'ハナ は 何 も 言わないで 、 スマホ で 一日目 の 動画 を 見せました 。', '見て いる うち に 、 シシ は 笑いました 。', 'こんなに 上手に なって いた の です 。'],
+      [10, 'ハナ は もう一つ 話して くれました 。', 'ハナ も 何か を 習う 時 、 何度 も 泣いた そう です 。', '「 難しい の は 、 だめ だ から じゃ ない よ 。 上手に なって いる 途中 だ から 」'],
+      [2, 'シシ は 朝 も 夜 も 練習 しました 。'],
+      [5, '疲れた 日 も 、 やめたい 日 も ありました が 、 次 の 日 は また 練習 を しました 。'],
+      [10, '大会 の 前 の 夜 、 シシ は 緊張 して 眠れませんでした 。', 'その 時 、 トラ から メッセージ が 来ました 。', '「 明日 、 見 に 行く よ 。 頑張れ 」'],
+      [2, '大会 の 日 、 シシ は とても 緊張 して 、 胸 が どきどき しました 。', '一番 に は なれませんでした が 、 三番 に 入りました 。'],
+      [5, 'でも 、 今 まで で 一番 うれしい 日 でした 。'],
+      [10, '顔 を 上げる と 、 お母さん と お父さん と ハナ が 、 大きい 声 で シシ の 名前 を 呼んで いました 。', 'この 一か月 の 朝 と 夜 に は 、 全部 意味 が あった の です 。'],
+      [2, 'トラ が 来て 、 恥ずかしそうに 「 僕 に も 教えて くれない ？ 」 と 聞きました 。', 'シシ は 少し 考えて 、 「 いい よ 。 でも 、 毎日 練習 する こと 」 と 言いました 。'],
+    ]],
+    ['風邪の日', 'Shi Shi has a cold', 3, [
+      [2, '土曜日 は 友達 と 映画 を 見る 約束 でした が 、 シシ は 風邪 を 引きました 。', '頭 が 痛くて 、 熱 が あって 、 何 も 食べたくない の です 。'],
+      [10, 'シシ は トラ に 「 ごめん 、 今日 は 行けない 。 楽しんで ね 」 と メッセージ を 送りました 。', 'それから 、 一人で 布団 に 入りました 。', '外 は いい 天気 で 、 みんな は きっと 楽しく 遊んで います 。', 'シシ は 少し 寂しく なりました 。'],
+      [2, '昼 ごろ 、 チャイム が 鳴りました 。', 'ドア の 前 に トラ と ハナ が 立って いました 。'],
+      [5, '「 映画 は ？ 」 と シシ が 聞きました 。', '「 映画 は いつでも 見られる けど 、 病気 の 友達 は 待てない でしょう 」 と ハナ は 言いました 。'],
+      [10, 'ハナ は 薬 を 、 トラ は {fruit} を 持って 来ました 。', '「 看病 は 任せて 」 と 言った トラ は 、 自分 で {fruit} を 半分 食べました 。'],
+      [10, 'ハナ は 部屋 を 見て 、 窓 を 開けて 、 床 の 服 を 片付けました 。', '「 いつも こんな 部屋 な の ？ 」', '「 いつも は もっと 汚い よ 」 と トラ が 言いました 。', '「 君 は 黙って て ！ 」'],
+      [2, '「 僕 が おかゆ を 作る よ ！ 」 と トラ は 言いました 。'],
+      [5, 'すぐ に 台所 から 大きい 音 が しました 。', '「 大丈夫 、 大丈夫 ！ 」', '三十分 後 、 トラ は 不思議 な おかゆ を 持って 来ました 。'],
+      [10, 'おかゆ に は 卵 と ねぎ と 、 なぜか {fruit} も 入って いました 。', 'シシ は 目 を 閉じて 一口 食べました 。', '意外に おいしい です 。'],
+      [10, '食べ終わる と 、 トラ が 言いました 。', '「 前 に 僕 が 病気 の 時 、 君 も 来て くれた よね 。 覚えて いる ？ 」', 'シシ は すっかり 忘れて いました 。', '「 僕 は 忘れて いない よ 。 あの 日 、 君 は ずっと 一緒に いて くれた 」'],
+      [2, '午後 は みんな で 映画 を 見ました 。', '途中 で シシ は 寝て しまいました 。', '起きる と 、 肩 に 毛布 が かけて あって 、 机 に は お湯 が 置いて ありました 。'],
+      [5, '隣 に メモ も ありました 。', '「 早く 元気 に なって ね 。 来週 は 一緒に {town} へ 行こう 」'],
+      [2, 'たまに は 風邪 も 悪くない な 、 と シシ は 思いました 。'],
+    ]],
   ];
-  // a fixed word that is also a gap word (公園, ケーキ, 元気 ...) means the same in both places
-  for (const t of T) for (const line of t[2]) for (const w of line.split(' ')) if (!(w in home) && w in gloss) home[w] = gloss[w];
-  const later = ['その後', '、'];   // leads into a later scene that does not start with a time of its own
-  const learn = w => ['シシ', 'は', '「', w, '」', 'という', '言葉', 'も', '覚えました', '。'];   // Shi Shi also learned the word 「w」.
+  // a fixed word that is also a gap word (公園, 元気 ...) means the same in both places
+  for (const t of T) for (const p of t[3]) for (const line of p.slice(1)) for (const w of line.split(' ')) if (!(w in home) && w in gloss) home[w] = gloss[w];
+  // Shi Shi wrote the new words 「w」 in his notebook
+  const learn = ws => ['その後', '、', 'シシ', 'は', 'ノート', 'に', ...ws.flatMap(w => ['「', w, '」']), 'と', '書きました', '。'];
   const name = 'シシ';
-  // a first sentence that starts with one of these already says when it happens (no lead-in is added)
-  const when = [...new Set(['今日', '明日', '昨日', '今', '毎日', '毎朝', '毎晩', '週末', '先週', '土曜日', '日曜日', '今年', '夜', '夕方', '今朝', '午前中', '午後', '今晩', '朝', '三時', ...cat.time])];
-  return { cat, gloss, home, T, kana, later, learn, name, when };
+  return { cat, gloss, home, T, kana, learn, name };
 })();

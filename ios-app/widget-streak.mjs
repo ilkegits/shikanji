@@ -50,7 +50,7 @@ try {
   if (missing) throw new Error('fonts did not load: ' + missing);
   const res = path.join(HERE, 'android/app/src/main/res/drawable-nodpi');
   for (const [name, st] of [['', LIST], ['_empty', { ...EMPTY, began: false }]]) for (const wide of [false, true]) {
-    const out = path.join(res, `widget_streak_${wide ? 'wide' : 'small'}${name}.webp`), b = await pic(st, wide, 'image/webp');
+    const out = path.join(res, `widget_streak_${wide ? 'wide' : 'small'}${name}.webp`), b = await pic(st, wide, 'image/webp', wide ? 4 : 3);
     if (b.subarray(8, 12).toString() !== 'WEBP') throw new Error('this browser did not make a WebP picture');
     await writeFile(out, b); console.log('wrote', out, b.length);
   }
