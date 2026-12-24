@@ -1,1 +1,1 @@
-{"version": "0.4.91", "notes": "Android: the app no longer keeps opening the phone's Alarms and reminders settings, and the phone's own notification question comes right after the welcome pages"}
+{"version": "0.4.92", "notes": "The phone's notification question waits until the short tour after the welcome pages is finished or skipped"}

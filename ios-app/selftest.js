@@ -80,8 +80,14 @@
     }
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
-  // once the welcome pages are behind, the phone's own question about notifications comes by itself; Back closes it
-  if (AND) await check('askedAfterWelcome', async () => { await wait(1500); must(NAT.rem.asked, 'never asked'); console.log('ADB back'); await wait(3000); return true; });
+  // the phone's own question about notifications waits for the short tour, then comes by itself; Back closes it
+  await check('askedAfterTour', async () => {
+    for (let i = 0; i < 20 && !document.querySelector('#tour'); i++) await wait(500);
+    must(document.querySelector('#tour'), 'no tour'); await wait(2500); must(!NAT.rem.asked, 'asked during the tour');
+    document.querySelector('#tour .tour-skip').click(); await wait(3000); return must(NAT.rem.asked, 'never asked after the tour');
+  });
+  await shot('3b-after-tour');   // Apple's or Android's own pop-up, over the home page with the tour gone
+  if (AND) { console.log('ADB back'); await wait(3000); }
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });

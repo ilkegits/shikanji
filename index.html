@@ -11166,7 +11166,7 @@ const natPlan = () => {
 };
 if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: the plan is made again with today's numbers
 /* ilkem, 2026-12-24: the phone's own question about notifications comes right after the welcome pages, on the first home
-   page; once. (A finished round asks too.) Yes: the nudge comes at the hour closest to now, the time you study anyway.
+   page, once the short tour there is finished or skipped; once. (A finished round asks too.) Yes: the nudge comes at the hour closest to now, the time you study anyway.
    Never asked again; since 3.45.247 the menu has no reminder row (the phone's settings turn notifications off) */
 var notifWait = 0;
 function notifAsk() {
@@ -11175,6 +11175,7 @@ function notifAsk() {
     notifWait = 0;
     // never over the welcome, sign-in or Plus pages: the home page under them asks again once they are gone
     if (NAT.rem.asked || 'on' in NAT.rem || !db.prefs.ob || S.ob || $('#ob') || !CLOUD.user || plusHard()) return;
+    if (tourLive || $('#tour') || tourNew() && !tourSeen('home')) return;   // the tour asks when it ends
     const h = new Date().getHours(), hour = NOTE_HOURS.reduce((a, x) => Math.abs(x - h) < Math.abs(a - h) ? x : a, 19);
     NAT.setRem(false, hour, { asked: Date.now() });
     const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, hour });
@@ -19771,7 +19772,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.91';
+const APP_VERSION = '0.4.92';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -22012,6 +22013,7 @@ function moments() {
    this version on (TOUR_FROM); db.prefs.tour = { home, read, dict, widget }: when each was seen. Developer menu replays them. */
 const TOUR_FROM = Date.UTC(2026, 11, 21);
 let tourT = 0;
+var tourLive = false;   // the three stops on Decks are running, also while the word pop-up is open between them
 const tourNew = () => S.tourDev || (db.prefs.ob?.done || 0) >= TOUR_FROM;
 const tourSeen = k => !!db.prefs.tour?.[k];
 function tourMark(k) { db.prefs.tour = { ...(db.prefs.tour || {}), [k]: Date.now() }; save(); LOG.add('tour', { seen: k }); }
@@ -22056,19 +22058,20 @@ function tourShow(o) {   // o: { sel, step, of, title, text, next ('Next' | 'Got
   requestAnimationFrame(() => el.classList.add('on'));
   return el;
 }
-function tourDrop() { const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
+function tourDrop() { tourLive = false; const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
 function tourOne(k, sel, title, text) { tourMark(k); tourShow({ sel, title, text, next: 'Got it', skip: false }); }
 function tourHome() {
-  tourMark('home');
+  tourMark('home'); tourLive = true;
+  const over = () => { tourLive = false; notifAsk(); };
   const card = $('#hotd'), gold = card && card.classList.contains('front') && !card.classList.contains('rev') && $('#hotd .tk-stub.foil');
   const steps = [gold && 'word', $('#fab-root .fab') && 'fab', 'done'].filter(Boolean), of = steps.length;
-  const go = i => { const s = steps[i], n = i + 1, next = () => go(i + 1), skip = () => {};
+  const go = i => { const s = steps[i], n = i + 1, next = () => go(i + 1), skip = over;
     if (s === 'word') return tourShow({ sel: '#hotd .tk-stub', step: n, of, rad: 14, title: 'Your word of the day',
       text: 'Every day a new word waits under the gold, picked for your level. Tap the gold, then rub it off with your finger.', doLabel: 'Tap the gold', skip,
-      tap: () => { hotdOpen(); const w = setInterval(() => { if (!$('.hdx') && S.view === 'home') { clearInterval(w); setTimeout(next, 450); } else if (S.view !== 'home') clearInterval(w); }, 300); } });
+      tap: () => { hotdOpen(); const w = setInterval(() => { if (!$('.hdx') && S.view === 'home') { clearInterval(w); setTimeout(next, 450); } else if (S.view !== 'home') { clearInterval(w); over(); } }, 300); } });
     if (s === 'fab') return tourShow({ sel: '#fab-root .fab', step: n, of, rad: 999, pad: 6, title: 'Make your own decks',
       text: 'Tap + to create a deck with the words you want to learn, or to add a deck a friend sent you.', next: 'Next', done: next, skip });
-    return tourShow({ step: n, of, title: 'You’re all set', skip: false, next: 'Start learning',
+    return tourShow({ step: n, of, title: 'You’re all set', skip: false, next: 'Start learning', done: over,
       text: 'Come back tomorrow for a new word. A few minutes a day keeps your streak going, and the words stick.' });
   };
   go(0);
