@@ -1310,6 +1310,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .card3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;border-radius:22px;background:var(--card);box-shadow:0 0 0 2px rgba(60,78,115,.12),0 5px 0 rgba(60,78,115,.13);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .face.back{transform:rotateY(180deg)}
+.stage>.wrap{perspective:1300px}   /* the card turns with depth: the stage's own perspective never reached it through .wrap, so it only squeezed sideways */
+.wrap-gone{pointer-events:none}   /* the card you just left, on its way out (stepCard) */
+#app:has(.wrap-gone){overflow-x:visible}   /* it slides past the middle column on a laptop instead of being cut off at its edge */
 .face-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 18px 34px;text-align:center}
 .fc-ch{font-family:var(--hanzi);font-weight:600;line-height:1.05;word-break:break-all;color:var(--ink)}
 .fc-py{font-size:calc(24px * var(--fcs,1));font-weight:700;color:var(--seal);display:flex;align-items:center;gap:6px;letter-spacing:.01em}
@@ -1354,7 +1357,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .controls[hidden],.grades[hidden]{display:none}
 .hint.ask{font-size:14px;font-weight:600;color:var(--ink-2)}
 /* "Did you know it?" answers after a card is turned */
-.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 calc(20px + env(safe-area-inset-bottom));animation:gradesIn .28s cubic-bezier(.2,.85,.25,1) both}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 calc(18px + env(safe-area-inset-bottom))}   /* 10 + 62 + 18 is the 90px of .controls, so the card stays where it was */
+/* the buttons rise inside their box. The whole box rising from below made the page 10px taller, and on a laptop the
+   scrollbar that came with it pushed the card sideways on every flip */
+.grades .gbtn{animation:gradesIn .28s cubic-bezier(.2,.85,.25,1) backwards}
 .gbtn{height:62px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:opacity .2s}
 .gbtn:active{opacity:.6;transition:none}
 .gbtn b{font-size:15.5px;font-weight:700}
@@ -6076,10 +6082,10 @@ addEventListener('keydown', e => {
   if ($('#sheet-root').classList.contains('open') || e.target.closest?.('input,textarea,[contenteditable]')) return;
   const st = S.study, g = $('#grades');
   if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest?.('button,a')) {
-    e.preventDefault(); stepLand(); const base = Math.round(st.angle / 180) * 180; st.angle = base + 180;
+    e.preventDefault(); const base = Math.round(st.angle / 180) * 180; st.angle = base + 180;
     noteDeck(curDeck(), st.order[st.i]); LOG.add('card-flip', { shows: Math.abs(Math.round(st.angle / 180)) % 2 ? 'English' : 'Japanese', key: true });
     setAngle(true); dismissHint(); flipSay(st, base); if (!st.flipped) showGrades(true);
-  } else if (/^[123]$/.test(e.key) && g && !g.hidden && !stepFly) { e.preventDefault(); gradeFlip(+e.key - 1); }
+  } else if (/^[123]$/.test(e.key) && g && !g.hidden) { e.preventDefault(); gradeFlip(+e.key - 1); }
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !st.flipped) { e.preventDefault(); stepCard(e.key === 'ArrowRight' ? 1 : -1); }
 });
 
@@ -15913,7 +15919,7 @@ function flipSay(st, base) {
 }
 function setAngle(anim, tilt = 0) {
   const st = S.study, el = $('#card3d'); if (!el) return;
-  el.style.transition = anim ? 'transform .7s cubic-bezier(.18,.89,.26,1.05)' : 'none';
+  el.style.transition = anim ? 'transform .55s cubic-bezier(.3,.55,.2,1)' : 'none';
   el.style.transform = `rotateX(${tilt}deg) rotateY(${st.angle}deg)`;
   const sh = $('#sshadow');
   if (sh) { sh.style.transition = el.style.transition; sh.style.transform = `scaleX(${0.45 + 0.55 * Math.abs(Math.cos(st.angle * Math.PI / 180))})`; }
@@ -15928,7 +15934,6 @@ function mountStudy() {
   scr.addEventListener('pointerdown', e => {
     const wrap = $('#wrap');
     if (!wrap || e.target.closest('button, .bar, .grades') || !e.target.closest('#wrap') && e.clientY < wrap.getBoundingClientRect().top) return;
-    stepLand();   // 3.45.104: the card was still sliding: turn the new one, not the old one
     down = { x: e.clientX, y: e.clientY, a: st.angle, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
   });
   scr.addEventListener('pointermove', e => {
@@ -15962,35 +15967,33 @@ function mountStudy() {
   scr.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
 }
 function dismissHint() { if (!S.study.hinted) { S.study.hinted = true; const h = $('#hint'); if (h) h.style.opacity = 0; } }
-/* 3.45.104 (ilkem: "the laptop web app bugs each time ur switching cards and clicking next"): the card flying out is
-   still the old one for a moment, so a click on it then turned the old card, and the new card came in with the
-   answer buttons already up; a second Next in that moment played the slide twice. Now any click or key during
-   the slide first lands the new card, then does its job on it */
-let stepFly = null;
-function stepLand() { const f = stepFly; stepFly = null; f?.(); }
+/* 0.4.86 (ilkem, on the laptop: "it keeps like going left to right and then bugs before it jumps to the next one"): the
+   card you leave is a copy laid over the real one, and the real one holds the new card at once. Going on, the old card
+   slides away and the new one rises from the pile under it; going back, the card before slides back in on top. No empty
+   pile in between, and a click or key in that moment already lands on the new card (3.45.104) */
 function stepCard(dir) {
-  stepLand();
-  const st = S.study, d = curDeck(), n = st.order.length, wrap = $('#wrap');
-  if (!wrap) return;
+  const st = S.study, d = curDeck(), n = st.order.length, wrap = $('#wrap'), card = $('#card3d');
+  if (!wrap || !card) return;
   const ni = (st.i + dir + n) % n;
   if (dir > 0) noteDeck(d, st.order[st.i]);   // the card you are leaving
   if (dir > 0 && ni === 0 && Object.keys(st.graded).length) return finishFlip();   // end of a round you answered: the cheer page
   LOG.add(dir > 0 ? 'card-next' : 'card-prev', { card: `${ni + 1}/${n}`, hz: cardById(d, st.order[ni])?.hanzi });
   if (dir > 0 && ni === 0 && n > 1) toast('Round complete, back to the first card');
   showGrades(false);
-  wrap.getAnimations().forEach(a => a.cancel());   // the last card still sliding in: it is in place now
-  const out = wrap.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 55}%) rotate(${-dir * 7}deg)`, opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
-  const land = () => {
-    if (stepFly === land) stepFly = null;
-    if (!$("#card3d") || S.study !== st) return out.cancel();   // the round was closed while the card was flying out
-    st.i = ni; showGrades(false);
-    $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d);
-    st.angle = startAngle(); setAngle(false);
-    { const b = $('#sbar i'); if (b) b.style.width = gBar((st.i + 1) / n) + '%'; } $('#pcount').textContent = `${st.i + 1} / ${n}`;
-    out.cancel();
-    wrap.animate([{ transform: `translateX(${dir * 55}%) rotate(${dir * 7}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.85,.25,1)' });
-  };
-  stepFly = land; out.onfinish = () => { if (stepFly === land) stepLand(); };
+  document.querySelectorAll('.wrap-gone').forEach(e => e.remove());   // the card before, if it is still on its way out
+  wrap.getAnimations().forEach(a => a.cancel());
+  const old = wrap.cloneNode(true), oc = old.firstElementChild;
+  old.removeAttribute('id'); oc.removeAttribute('id'); old.classList.add('wrap-gone'); old.setAttribute('aria-hidden', 'true');
+  oc.style.transition = 'none'; oc.style.transform = getComputedStyle(card).transform;   // as you see it, turned or not
+  st.i = ni; card.innerHTML = Faces(cardById(d, st.order[st.i]), d);
+  st.angle = startAngle(); setAngle(false);
+  { const b = $('#sbar i'); if (b) b.style.width = gBar((st.i + 1) / n) + '%'; } $('#pcount').textContent = `${st.i + 1} / ${n}`;
+  const here = { transform: 'none', opacity: 1 }, under = { transform: 'translateY(13px) scale(.95)', opacity: 1 };   // under: where the top of the pile lies
+  const side = { transform: 'translateX(-60%) rotate(-6deg)', opacity: 1 }, away = { transform: 'translateX(-105%) rotate(-9deg)', opacity: 0 };
+  const how = { duration: 380, easing: 'cubic-bezier(.3,.6,.2,1)' };
+  wrap[dir > 0 ? 'after' : 'before'](old);
+  old.animate(dir > 0 ? [here, { ...side, offset: .6 }, away] : [here, under], { ...how, fill: 'forwards' }).onfinish = () => old.remove();
+  wrap.animate(dir > 0 ? [under, here] : [away, { ...side, offset: .4 }, here], how);
 }
 
 /* ---------- write (tianzige) ---------- */
@@ -19749,7 +19752,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.85';
+const APP_VERSION = '0.4.86';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
