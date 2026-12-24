@@ -16084,6 +16084,7 @@ function traceFaint(box, ch, s) {   // Trace: the character in light grey, place
   const svg = box.querySelector(':scope > .tr-faint'), p = Math.round(s * .09), k = (s - 2 * p) / 1024;
   const glyph = () => { svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${esc(ch)}</text>`; };   // offline: the font's own character
   if (!window.HanziWriter) return glyph();
+  setTimeout(() => { if (svg.isConnected && !svg.innerHTML) glyph(); }, 600);   // slow: trace the font's character until the strokes are here
   loadRef(ch).then(r => { if (svg.isConnected) svg.innerHTML = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">${r.strokes.map(d => `<path d="${d}"/>`).join('')}</g>`; }, glyph);
 }
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
@@ -17008,7 +17009,10 @@ function joinSplitStrokes(d) {
     if (M2.length && same(M2[M2.length - 1], m)) S2[S2.length - 1] += ' ' + st; else { S2.push(st); M2.push(m); } });
   return S2.length === d.strokes.length ? d : { ...d, strokes: S2, medians: M2 };
 }
-const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).then(joinSplitStrokes).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
+/* A download that stalls never says it failed, so Trace and Guided stayed empty boxes for good. After 8 seconds it counts
+   as failed: the cache forgets it and the next box asks again */
+const inTime = p => new Promise((ok, no) => { setTimeout(() => no(new Error('strokes too slow')), 8000); p.then(ok, no); });
+const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, inTime(fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).then(joinSplitStrokes)).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
 async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // read: the box's reading (readBox), until: Check's deadline
   if (!strokes.length) return { ok: false, empty: true, shape: null, rank: -1, cands: [] };
   const [ref0, cands0] = await Promise.all([
@@ -19753,7 +19757,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.87';
+const APP_VERSION = '0.4.88';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
