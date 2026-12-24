@@ -61,7 +61,7 @@ One page: `index.html` (styles, then the app). Names from ShiHanzi are kept so t
 | `S.H` | the JLPT word lists (`dict/jlpt.tsv`) |
 | `DCV.D` | the dictionary (`dict/ja-en.tsv`) |
 | `S.K` | kanji: readings, meanings, example words (`dict/kanji.tsv`) |
-| `RL` | the Read tab's story frames (source: `tools/stories/rl_ja.js`) |
+| `RL` | the Read tab's whole stories, paragraphs tagged 2/5/10 minutes (source: `tools/stories/rl_ja.js`, checked by `check_rl.mjs`; change both copies together) |
 | `TOPICS` | the ready-made topic decks (source: `tools/topics/topics_ja.py`) |
 
 The file still holds ShiHanzi code that ShiKanji never shows (lessons, map, comics, Wrapped). Leave it unless
