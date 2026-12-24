@@ -140,9 +140,11 @@ async function plan(list) {   // list: [{ id, at (ms), title, body, go, kind }];
   if (old.length) await LocalNotifications.cancel({ notifications: old.map(n => ({ id: n.id })) });
   if (!rem.on || !await allowed()) return 0;
   const soon = Date.now() + 5000;
+  // isExactNotification off (Android 12+): the plugin's default is to-the-minute, and as the app may not have that (see
+  // AndroidManifest.xml) it opened the phone's "Alarms and reminders" settings at every plan, again on each way back
   // allowWhileIdle (Android): a phone that has been lying still for hours shows it too. 60 at most: an iPhone keeps 64
   const notifications = (list || []).filter(n => n.at > soon).slice(0, 60).map(n => ({ id: n.id, title: n.title, body: n.body,
-    extra: { go: n.go, kind: n.kind }, schedule: { at: new Date(n.at), allowWhileIdle: true } }));
+    extra: { go: n.go, kind: n.kind }, isExactNotification: false, schedule: { at: new Date(n.at), allowWhileIdle: true } }));
   if (notifications.length) await LocalNotifications.schedule({ notifications });
   return notifications.length;
 }

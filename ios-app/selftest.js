@@ -122,6 +122,18 @@
     await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
     console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
+    // notifications allowed: planning a note must stay in the app, never open the phone's "Alarms and reminders" settings
+    if (AND) await check('noAlarmSettings', async () => {
+      console.log('ADB allow-notes'); await wait(5000);
+      let left = false; const away = () => { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', away);
+      try {
+        NAT.setRem(true, 19);
+        const n = await within(NAT.planReminders([{ id: 77, at: Date.now() + 36e5, title: 'Test', body: 'Test', go: 'home', kind: 'nudge' }]), 20000, 'no answer');
+        await wait(3000);
+        return must(n === 1 && !left, `planned ${n}, left the app: ${left}`);
+      } finally { document.removeEventListener('visibilitychange', away); await NAT.planReminders(); NAT.setRem(false, 19); }
+    });
     await check('backButton', async () => { nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
     const page = 'https://ilkegits.github.io/shikanji/credits.html';   // stands in for Google's sign-in page
     await check('signInReturn', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB link'); const u = await within(p, 20000, 'no answer'); return must(/^com\.shikanji\.app:\/\/auth\?code=selftest/.test(u || ''), String(u)); });

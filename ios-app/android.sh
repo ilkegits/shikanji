@@ -94,6 +94,7 @@ for _ in $(seq 1 540); do   # at most 9 minutes
       "ADB home-record") adb shell input keyevent 3; sleep 3; adb shell screenrecord --time-limit "$4" "/sdcard/$3.mp4"; sleep 1
         adb pull "/sdcard/$3.mp4" "$OUT/$3.mp4" > /dev/null 2>&1; echo "recorded $3"; adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
       "ADB widget-scratch") scratch || true ;;
+      "ADB allow-notes") adb shell pm grant "$ID" android.permission.POST_NOTIFICATIONS ;;
       "ADB widget-tap") W="${*:3}"   # the widget's name, when it is not Word of the day
         adb shell input keyevent 3; sleep 3; tap_node "the widget" "content-desc=\"${W:-Kanji of the day}\"" || true ;;
     esac
