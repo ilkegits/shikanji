@@ -88,6 +88,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .peek>.screen{min-height:100%}
 #app.swiping{user-select:none;-webkit-user-select:none}
 .screen{min-height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+@media (hover:hover) and (pointer:fine){#app{overflow-y:clip}}   /* laptop: a screen fading up 8px made the scrollbar flash, and the page wobbled sideways */
 
 
 /* no pull to refresh: pulling down at the top of a page never reloads the app (Chrome's own one is off too) */
@@ -1310,6 +1311,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .card3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .face{position:absolute;inset:0;border-radius:22px;background:var(--card);box-shadow:0 0 0 2px rgba(60,78,115,.12),0 5px 0 rgba(60,78,115,.13);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .face.back{transform:rotateY(180deg)}
+.stage>.wrap{perspective:1300px}   /* the card turns with depth: the stage's own perspective never reached it through .wrap, so it only squeezed sideways */
+.wrap-gone{pointer-events:none}   /* the card you just left, on its way out (stepCard) */
+#app:has(.wrap-gone){overflow-x:visible}   /* it slides past the middle column on a laptop instead of being cut off at its edge */
 .face-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 18px 34px;text-align:center}
 .fc-ch{font-family:var(--hanzi);font-weight:600;line-height:1.05;word-break:break-all;color:var(--ink)}
 .fc-py{font-size:calc(24px * var(--fcs,1));font-weight:700;color:var(--seal);display:flex;align-items:center;gap:6px;letter-spacing:.01em}
@@ -1354,7 +1358,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .controls[hidden],.grades[hidden]{display:none}
 .hint.ask{font-size:14px;font-weight:600;color:var(--ink-2)}
 /* "Did you know it?" answers after a card is turned */
-.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 0 calc(20px + env(safe-area-inset-bottom));animation:gradesIn .28s cubic-bezier(.2,.85,.25,1) both}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 0 calc(18px + env(safe-area-inset-bottom))}   /* 10 + 62 + 18 is the 90px of .controls, so the card stays where it was */
+/* the buttons rise inside their box. The whole box rising from below made the page 10px taller, and on a laptop the
+   scrollbar that came with it pushed the card sideways on every flip */
+.grades .gbtn{animation:gradesIn .28s cubic-bezier(.2,.85,.25,1) backwards}
 .gbtn{height:62px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:opacity .2s}
 .gbtn:active{opacity:.6;transition:none}
 .gbtn b{font-size:15.5px;font-weight:700}
@@ -4704,6 +4711,7 @@ html:not([lang^="en"]) .pf-h{font-size:clamp(22px,6.9vw,27px)}   /* the other la
 .tl-hint{margin:12px 0 0;min-height:22px;text-align:center;font-size:14.5px;color:var(--muted)}
 .tl-ok{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font-weight:700;font-size:15.5px}
 .tl-ok svg.i{width:18px;height:18px;stroke-width:2.6}
+.tl-miss{color:var(--bad);font-weight:700}
 .tl-prompt{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px}
 .tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
@@ -6076,10 +6084,10 @@ addEventListener('keydown', e => {
   if ($('#sheet-root').classList.contains('open') || e.target.closest?.('input,textarea,[contenteditable]')) return;
   const st = S.study, g = $('#grades');
   if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest?.('button,a')) {
-    e.preventDefault(); stepLand(); const base = Math.round(st.angle / 180) * 180; st.angle = base + 180;
+    e.preventDefault(); const base = Math.round(st.angle / 180) * 180; st.angle = base + 180;
     noteDeck(curDeck(), st.order[st.i]); LOG.add('card-flip', { shows: Math.abs(Math.round(st.angle / 180)) % 2 ? 'English' : 'Japanese', key: true });
     setAngle(true); dismissHint(); flipSay(st, base); if (!st.flipped) showGrades(true);
-  } else if (/^[123]$/.test(e.key) && g && !g.hidden && !stepFly) { e.preventDefault(); gradeFlip(+e.key - 1); }
+  } else if (/^[123]$/.test(e.key) && g && !g.hidden) { e.preventDefault(); gradeFlip(+e.key - 1); }
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !st.flipped) { e.preventDefault(); stepCard(e.key === 'ArrowRight' ? 1 : -1); }
 });
 
@@ -6087,7 +6095,7 @@ addEventListener('keydown', e => {
 function render() {
   fontApply();   // 3.45.168: and another font
   const app = $('#app'); const d = curDeck();
-  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd();
+  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd(); notifAsk();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
       const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); }
       const tm = $('#hotd.rev .tk-mean'); if (tm && db.hotd?.h) { tm.textContent = hotdMean(db.hotd).split(/\s*;\s*/)[0]; widgetSync(db.hotd); } }, () => {}); }
@@ -10063,18 +10071,26 @@ async function kcFreeCheck() {
   if (j?.ok === false) {
     haptic([45, 40, 45]); buzz();
     if (F.q.page) { F.box._strokes = []; redraw(F.box); F.box.classList.add('judged-no'); F.tools(); cap.textContent = `Not quite: ${tryWhy(j.shape)}. Try again over the light letter.`; return; }
-    /* 0.4.50 (ilkem: "it should briefly go red ... but it should not show what the correct one is ... have it opaque so they can
-       trace it again"): the box and your ink go red for a moment, then the ink clears and the letter lies light under the pad.
-       Trace it, Check, and the right letter turns jade with the chime. It no longer counts as right first time, and it comes
-       back once later to write from memory */
-    const q = F.q; F.shown = true;
-    if (!F.again && (q.again || 0) < 2) { F.again = true; G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 }); }
+    /* 0.4.89 (ilkem, as in ShiHangul 0.1.79: "it doesn't really show the correct one. So in the space where you wrote the wrong
+       one, just have a moment to show the correct one ... and then manually click continue"; this replaces 0.4.50's light letter to
+       trace): the box and your ink go red for a moment, then the right letter writes itself there in dark ink, and Continue waits
+       for you. It doesn't count, and it comes back to write from memory a few questions later (twice at most) */
+    const q = F.q, again = (q.again || 0) < 2;
+    if (again) G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 });
     inkPaint(F.box, F.box._ctx, F.box._strokes, boxPenW(F.box), css('--bad'), F.box._s); F.box._bk = null;
     F.box.classList.add('judged-no'); F.busy = true; F.tools(); $('.kp-free .tl-show')?.style.setProperty('visibility', 'hidden');
     cap.textContent = `Not quite: ${tryWhy(j.shape)}.`;
     setTimeout(() => { if (G.free !== F || !F.box.isConnected) return;
-      F.busy = false; F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); traceFaint(F.box, q.h, F.s); F.tools(); kcSay(q.h);
-      cap.textContent = 'Trace over the light letter, then tap Check.'; }, 750);
+      F.box._strokes = []; redraw(F.box); F.cv.classList.add('gone'); $('.kc-pg .tl-tools')?.classList.add('gone');
+      const txt = () => { F.host.innerHTML = `<span class="ans-fallback">${esc(q.h)}</span>`; };
+      F.host.innerHTML = '';
+      if (window.HanziWriter) { const w = HanziWriter.create(F.host, q.h, writerOpts(F.s, { showCharacter: false, showOutline: true, outlineColor: '#E2E6EC',
+        strokeColor: css('--ink'), strokeAnimationSpeed: 1.2, delayBetweenStrokes: 150, onLoadCharDataError: txt }));
+        if (stillMotion()) w.showCharacter(); else w.animateCharacter(); }
+      else txt();
+      G.ans = 'free'; kcSay(q.h);
+      cap.innerHTML = `The right one is <b lang="ja">${esc(q.h)}</b>.${again ? ' You’ll write it again soon.' : ''}`;
+      $('#kfDock').innerHTML = kcGo(G, true); }, 750);
     return;
   }
   F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
@@ -10089,13 +10105,13 @@ async function kcFreeCheck() {
     cap.textContent = `${w}: ${en}`; $('#kfDock').innerHTML = kcNextBtn(G); LOG.add('kana-fill', { ch: F.q.h, w, tries: F.tries });
     return;
   }
-  F.ok = true; G.ans = 'free'; if (F.tries === 1 && !F.shown) G.right++;   // right first time, from memory
+  F.ok = true; G.ans = 'free'; if (F.tries === 1 && !F.shown && !F.q.again) G.right++;   // right first time, from memory
   F.host.innerHTML = '';
   if (window.HanziWriter) HanziWriter.create(F.host, F.q.h, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'),
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`; } }));
   else F.host.innerHTML = `<span class="ans-fallback">${esc(F.q.h)}</span>`;
   F.cv.classList.add('gone'); F.box.classList.add('judged-ok'); chime(); haptic([22, 45, 34]); sayZh(F.q.h);
-  cap.innerHTML = j?.ok == null ? `Couldn’t check it offline. It’s <b lang="ja">${esc(F.q.h)}</b>.` : F.tries === 1 && !F.shown ? 'Right, from memory!' : F.again ? 'Right! You’ll write it from memory again soon.' : 'Right!';
+  cap.innerHTML = j?.ok == null ? `Couldn’t check it offline. It’s <b lang="ja">${esc(F.q.h)}</b>.` : F.tries === 1 && !F.shown ? 'Right, from memory!' : 'Right!';
   $('#kfDock').innerHTML = kcGo(G, true);
 }
 function kcFreeShow() {   // the letter writes itself in grey, then stays as a guide to draw over
@@ -11141,7 +11157,7 @@ function notifPlan(now = Date.now()) {
 function trialRemindOn() {   // 3.45.249: the trial reminder needs notifications; asking now is asking for what you just chose
   if (!NAT) return;
   setTimeout(async () => { const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, trial: true });
-    if (ok && !NAT.rem.on) NAT.setRem(true, NAT.rem.hour || 19, { asked: Date.now() }); natPlan(); }, 900);
+    if (!NAT.rem.on) NAT.setRem(ok, NAT.rem.hour || 19, { asked: Date.now() }); natPlan(); }, 900);
 }
 const natPlan = () => {
   if (!NAT) return;
@@ -11149,13 +11165,18 @@ const natPlan = () => {
   return S.H || !CLOUD.user ? go() : loadHsk().then(go, go);   // Word of the day needs the word lists
 };
 if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: the plan is made again with today's numbers
-/* the first round you finish in the app: the phone's own question about notifications, once. Yes: the nudge comes at the
-   hour closest to now, the time you study anyway. Never asked again; since 3.45.247 the menu has no reminder row (the phone's settings turn notifications off) */
+/* ilkem, 2026-12-24: the phone's own question about notifications comes right after the welcome pages, on the first home
+   page; once. (A finished round asks too.) Yes: the nudge comes at the hour closest to now, the time you study anyway.
+   Never asked again; since 3.45.247 the menu has no reminder row (the phone's settings turn notifications off) */
+var notifWait = 0;
 function notifAsk() {
-  if (!NAT || NAT.rem.asked || 'on' in NAT.rem) return;
-  const h = new Date().getHours(), hour = NOTE_HOURS.reduce((a, x) => Math.abs(x - h) < Math.abs(a - h) ? x : a, 19);
-  NAT.setRem(false, hour, { asked: Date.now() });
-  setTimeout(async () => {
+  if (!NAT || NAT.rem.asked || 'on' in NAT.rem || notifWait) return;
+  notifWait = setTimeout(async () => {
+    notifWait = 0;
+    // never over the welcome, sign-in or Plus pages: the home page under them asks again once they are gone
+    if (NAT.rem.asked || 'on' in NAT.rem || !db.prefs.ob || S.ob || $('#ob') || !CLOUD.user || plusHard()) return;
+    const h = new Date().getHours(), hour = NOTE_HOURS.reduce((a, x) => Math.abs(x - h) < Math.abs(a - h) ? x : a, 19);
+    NAT.setRem(false, hour, { asked: Date.now() });
     const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, hour });
     if (!ok) return;
     NAT.setRem(true, hour); natPlan();
@@ -15913,7 +15934,7 @@ function flipSay(st, base) {
 }
 function setAngle(anim, tilt = 0) {
   const st = S.study, el = $('#card3d'); if (!el) return;
-  el.style.transition = anim ? 'transform .7s cubic-bezier(.18,.89,.26,1.05)' : 'none';
+  el.style.transition = anim ? 'transform .55s cubic-bezier(.3,.55,.2,1)' : 'none';
   el.style.transform = `rotateX(${tilt}deg) rotateY(${st.angle}deg)`;
   const sh = $('#sshadow');
   if (sh) { sh.style.transition = el.style.transition; sh.style.transform = `scaleX(${0.45 + 0.55 * Math.abs(Math.cos(st.angle * Math.PI / 180))})`; }
@@ -15928,7 +15949,6 @@ function mountStudy() {
   scr.addEventListener('pointerdown', e => {
     const wrap = $('#wrap');
     if (!wrap || e.target.closest('button, .bar, .grades') || !e.target.closest('#wrap') && e.clientY < wrap.getBoundingClientRect().top) return;
-    stepLand();   // 3.45.104: the card was still sliding: turn the new one, not the old one
     down = { x: e.clientX, y: e.clientY, a: st.angle, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
   });
   scr.addEventListener('pointermove', e => {
@@ -15962,35 +15982,33 @@ function mountStudy() {
   scr.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
 }
 function dismissHint() { if (!S.study.hinted) { S.study.hinted = true; const h = $('#hint'); if (h) h.style.opacity = 0; } }
-/* 3.45.104 (ilkem: "the laptop web app bugs each time ur switching cards and clicking next"): the card flying out is
-   still the old one for a moment, so a click on it then turned the old card, and the new card came in with the
-   answer buttons already up; a second Next in that moment played the slide twice. Now any click or key during
-   the slide first lands the new card, then does its job on it */
-let stepFly = null;
-function stepLand() { const f = stepFly; stepFly = null; f?.(); }
+/* 0.4.86 (ilkem, on the laptop: "it keeps like going left to right and then bugs before it jumps to the next one"): the
+   card you leave is a copy laid over the real one, and the real one holds the new card at once. Going on, the old card
+   slides away and the new one rises from the pile under it; going back, the card before slides back in on top. No empty
+   pile in between, and a click or key in that moment already lands on the new card (3.45.104) */
 function stepCard(dir) {
-  stepLand();
-  const st = S.study, d = curDeck(), n = st.order.length, wrap = $('#wrap');
-  if (!wrap) return;
+  const st = S.study, d = curDeck(), n = st.order.length, wrap = $('#wrap'), card = $('#card3d');
+  if (!wrap || !card) return;
   const ni = (st.i + dir + n) % n;
   if (dir > 0) noteDeck(d, st.order[st.i]);   // the card you are leaving
   if (dir > 0 && ni === 0 && Object.keys(st.graded).length) return finishFlip();   // end of a round you answered: the cheer page
   LOG.add(dir > 0 ? 'card-next' : 'card-prev', { card: `${ni + 1}/${n}`, hz: cardById(d, st.order[ni])?.hanzi });
   if (dir > 0 && ni === 0 && n > 1) toast('Round complete, back to the first card');
   showGrades(false);
-  wrap.getAnimations().forEach(a => a.cancel());   // the last card still sliding in: it is in place now
-  const out = wrap.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 55}%) rotate(${-dir * 7}deg)`, opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
-  const land = () => {
-    if (stepFly === land) stepFly = null;
-    if (!$("#card3d") || S.study !== st) return out.cancel();   // the round was closed while the card was flying out
-    st.i = ni; showGrades(false);
-    $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d);
-    st.angle = startAngle(); setAngle(false);
-    { const b = $('#sbar i'); if (b) b.style.width = gBar((st.i + 1) / n) + '%'; } $('#pcount').textContent = `${st.i + 1} / ${n}`;
-    out.cancel();
-    wrap.animate([{ transform: `translateX(${dir * 55}%) rotate(${dir * 7}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.85,.25,1)' });
-  };
-  stepFly = land; out.onfinish = () => { if (stepFly === land) stepLand(); };
+  document.querySelectorAll('.wrap-gone').forEach(e => e.remove());   // the card before, if it is still on its way out
+  wrap.getAnimations().forEach(a => a.cancel());
+  const old = wrap.cloneNode(true), oc = old.firstElementChild;
+  old.removeAttribute('id'); oc.removeAttribute('id'); old.classList.add('wrap-gone'); old.setAttribute('aria-hidden', 'true');
+  oc.style.transition = 'none'; oc.style.transform = getComputedStyle(card).transform;   // as you see it, turned or not
+  st.i = ni; card.innerHTML = Faces(cardById(d, st.order[st.i]), d);
+  st.angle = startAngle(); setAngle(false);
+  { const b = $('#sbar i'); if (b) b.style.width = gBar((st.i + 1) / n) + '%'; } $('#pcount').textContent = `${st.i + 1} / ${n}`;
+  const here = { transform: 'none', opacity: 1 }, under = { transform: 'translateY(13px) scale(.95)', opacity: 1 };   // under: where the top of the pile lies
+  const side = { transform: 'translateX(-60%) rotate(-6deg)', opacity: 1 }, away = { transform: 'translateX(-105%) rotate(-9deg)', opacity: 0 };
+  const how = { duration: 380, easing: 'cubic-bezier(.3,.6,.2,1)' };
+  wrap[dir > 0 ? 'after' : 'before'](old);
+  old.animate(dir > 0 ? [here, { ...side, offset: .6 }, away] : [here, under], { ...how, fill: 'forwards' }).onfinish = () => old.remove();
+  wrap.animate(dir > 0 ? [under, here] : [away, { ...side, offset: .4 }, here], how);
 }
 
 /* ---------- write (tianzige) ---------- */
@@ -16080,6 +16098,7 @@ function traceFaint(box, ch, s) {   // Trace: the character in light grey, place
   const svg = box.querySelector(':scope > .tr-faint'), p = Math.round(s * .09), k = (s - 2 * p) / 1024;
   const glyph = () => { svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${esc(ch)}</text>`; };   // offline: the font's own character
   if (!window.HanziWriter) return glyph();
+  setTimeout(() => { if (svg.isConnected && !svg.innerHTML) glyph(); }, 600);   // slow: trace the font's character until the strokes are here
   loadRef(ch).then(r => { if (svg.isConnected) svg.innerHTML = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">${r.strokes.map(d => `<path d="${d}"/>`).join('')}</g>`; }, glyph);
 }
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
@@ -17004,7 +17023,10 @@ function joinSplitStrokes(d) {
     if (M2.length && same(M2[M2.length - 1], m)) S2[S2.length - 1] += ' ' + st; else { S2.push(st); M2.push(m); } });
   return S2.length === d.strokes.length ? d : { ...d, strokes: S2, medians: M2 };
 }
-const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).then(joinSplitStrokes).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
+/* A download that stalls never says it failed, so Trace and Guided stayed empty boxes for good. After 8 seconds it counts
+   as failed: the cache forgets it and the next box asks again */
+const inTime = p => new Promise((ok, no) => { setTimeout(() => no(new Error('strokes too slow')), 8000); p.then(ok, no); });
+const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, inTime(fetch(strokeUrl(ch)).then(r => { if (!r.ok) throw new Error('no strokes for ' + ch); return r.json(); }).then(joinSplitStrokes)).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
 async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // read: the box's reading (readBox), until: Check's deadline
   if (!strokes.length) return { ok: false, empty: true, shape: null, rank: -1, cands: [] };
   const [ref0, cands0] = await Promise.all([
@@ -19749,7 +19771,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.85';
+const APP_VERSION = '0.4.91';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21159,7 +21181,7 @@ function tryCard(w, flipped) {   // the real flashcard: the character and its so
 function tryFit(el, body, s) {
   const box = body.querySelector('#tlBox'), last = body.lastElementChild, wide = Math.min(340, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 40));
   const end = last.offsetTop + last.offsetHeight - (last.offsetParent === body ? 0 : body.offsetTop);   // offsetTop: the layout, not the slide-in animation
-  const s2 = Math.max(s, Math.min(wide, Math.round(s + body.clientHeight - end - 48)));
+  const s2 = Math.max(Math.min(s, 180), Math.min(wide, Math.round(s + body.clientHeight - end - 48)));   // a short phone: a smaller box, so the line under it (what was wrong) shows
   box.style.setProperty('--s', s2 + 'px'); body.classList.add('tl-low'); return s2;
 }
 function tryPage(el) {
@@ -21336,7 +21358,7 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
     if (c) c.disabled = !has || F.busy; };
   let cur = null, pid = null;
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
-  cv.addEventListener('pointerdown', e => { e.preventDefault(); if (cur || T.ready || F.busy) return;
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); F.wipe?.(); if (cur || T.ready || F.busy) return;
     pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (_) {}
     box.classList.remove('judged-no'); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
   cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== pid) return;
@@ -21346,6 +21368,25 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
 }
 const tryWhy = sh => !sh ? 'it doesn’t read clearly yet' : sh.badPart || sh.leftOut || sh.thin || sh.missing || sh.misplaced ? 'a stroke is missing or in the wrong place'
   : sh.tooMany || sh.unneeded || sh.stray || sh.extra ? 'there’s one stroke too many' : 'it doesn’t read clearly yet';
+const TRY_MISS = 1300;   // ms a wrong answer stays in red before the pad clears
+/* ilkem 2026-12-24: a wrong answer stayed on the pad and nothing seemed to happen. It turns red with the reason, then the ink goes
+   and the character is there in light grey to trace (on the from-memory page too). A tap on the pad clears it at once */
+function tryMiss(el, why) {
+  const T = S.ob.les, F = T.free, h = el.querySelector('#tlHint'), show = el.querySelector('[data-tl="show"]');
+  F.box.classList.add('judged-no'); haptic(55); buzz(); F.busy = true; F.tools();
+  inkPaint(F.box, F.box._ctx, F.box._strokes, boxPenW(F.box), css('--bad'), F.box._s);
+  if (h) h.innerHTML = `<span class="tl-miss">Not quite: ${why}.</span>`;
+  if (show) show.style.visibility = 'hidden';
+  let fade = 0, gone = 0;
+  const wipe = F.wipe = () => {
+    if (F.wipe !== wipe) return; F.wipe = null; clearTimeout(fade); clearTimeout(gone);
+    if (T.free !== F || !el.isConnected) return;
+    F.box._strokes = []; redraw(F.box); F.cv.style.transition = F.cv.style.opacity = '';
+    F.box.classList.remove('judged-no'); F.busy = false; F.tools();
+    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); }
+  };
+  fade = setTimeout(() => { F.cv.style.transition = 'opacity .3s'; F.cv.style.opacity = 0; gone = setTimeout(wipe, 300); }, TRY_MISS);
+}
 async function tryCheck(el) {   // Write's own judge (strokes and Google's reader), at most READ.wait
   const T = S.ob.les, F = T.free; if (!F || F.busy || T.ready || !F.box._strokes.length) return;
   const btn = el.querySelector('[data-tl="check"]'); F.busy = true; F.tools(); if (btn) btn.textContent = 'Checking…';
@@ -21353,11 +21394,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   if (!el.isConnected || S.ob?.les !== T) return;
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
   LOG.add('onboarding-try-free', { hz: F.hz, trace: F.trace || undefined, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
-  if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
-    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
-    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
-    return;
-  }
+  if (j?.ok === false) { tryMiss(el, tryWhy(j.shape)); return; }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
   btn?.remove(); el.querySelector('.tl-tools')?.classList.add('gone');
   F.box.querySelector(':scope > .tr-faint')?.remove();   // the trace page's light character gives way to the jade one
