@@ -138,6 +138,12 @@ for n in (5, 4, 3, 2, 1):
         JL.append((n, word, kana, en, furi(word, kana) if has_kanji(word) else ''))
         if w:
             JL_ID.setdefault(w['id'], (n, len(JL)))
+# Everyday words Waller's lists leave out altogether, with the level given by hand (2026-12-25)
+for n, word, kana, en in [(5, '父', 'ちち', 'father; dad'), (5, '母', 'はは', 'mother; mum'), (5, '顔', 'かお', 'face'), (4, '野球', 'やきゅう', 'baseball'),
+                          (4, '失礼', 'しつれい', 'rude; excuse me'), (4, '専門', 'せんもん', 'specialty; field of study'), (3, '迷う', 'まよう', 'to get lost; to hesitate')]:
+    if (word, kana) not in JL_SEEN:
+        JL_SEEN.add((word, kana))
+        JL.append((n, word, kana, en, furi(word, kana)))
 if 'jlpt' in what:
     with io.open(out('dict', 'jlpt.tsv'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('# JLPT word lists N5-N1 (5 = N5, the first level): Jonathan Waller\'s lists (tanos.co.uk, CC BY) matched to JMdict by yomitan-jlpt-vocab (CC BY-SA 4.0); readings and spellings JMdict (EDRDG, CC BY-SA 4.0); furigana JmdictFurigana. There is no official JLPT word list; these are the lists most learners use. Built by tools/build_data.py\n')
