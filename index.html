@@ -797,7 +797,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
    lesson's Word bank pile, bigger), so the card itself is flat. The tile trims its word to the character's own square
    (text-box), so it sits in the middle in any phone's Chinese font */
 .wbp.pl{padding-bottom:0}
-.wbp-pile{flex:none;position:relative;width:64px;height:62px}
+.wbp-pile{flex:none;position:relative;width:min(96px,max(64px,calc(var(--n,1) * 12.5px + 20px)));height:62px}   /* the card widens with the word (--n letters), so a long one stays inside it */
 .wbp-pile .e,.wbp-pile .f{position:absolute;left:3px;right:3px;top:2px;height:48px;border-radius:10px}
 .wbp-pile .e{background:#EEF1F5;box-shadow:0 0 0 1px rgba(60,78,115,.12);transform:translateY(calc(var(--k) * 4px))}
 .wbp-pile .e:nth-child(2){background:#E4E8EE}
@@ -809,7 +809,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .ink-b{display:inline-block;width:0;height:0;vertical-align:baseline}
 .wbp-pile .f.l2{font-size:22px;letter-spacing:-.02em}
 .wbp-pile .f.l3{font-size:16px;letter-spacing:-.02em}
-.wbp-pile .f.l4{font-size:12.5px;letter-spacing:-.03em}
+.wbp-pile .f.l4{font-size:min(12.5px,calc(80px / var(--n,4)));letter-spacing:-.03em}
 .wbp-pile .f.none{background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
 .wbp.pl .wbp-w b{font-size:19px;color:var(--ink)}
 @media (max-width:340px){.wbp.pl .wbp-w b{font-size:16px}.wbp-w small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}   /* 0.4.44: the smallest phones: the Word bank card's text fits, its small line on two lines at most */
@@ -3113,10 +3113,10 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .pf-tl-n{font:600 34px/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
 .pf-tl-l{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2)}
 /* 3.45.299 the newest proven word on a small pile (the Decks .wbp-pile, smaller), the +N today chip beside the count */
-.wbp-pile.pf-lvt-pile{width:48px;height:44px;margin:-2px 0 8px -3px}
+.wbp-pile.pf-lvt-pile{width:min(110px,max(48px,calc(var(--n,1) * 12px + 16px)));height:44px;margin:-2px 0 8px -3px}
 .pf-lvt-pile .e,.pf-lvt-pile .f{height:34px;border-radius:8px}
 .pf-lvt-pile .e{transform:translateY(calc(var(--k) * 3px))}
-.wbp-pile.pf-lvt-pile .f{font-size:22px}.wbp-pile.pf-lvt-pile .f.l2{font-size:16px}.wbp-pile.pf-lvt-pile .f.l3{font-size:12px}
+.wbp-pile.pf-lvt-pile .f{font-size:22px}.wbp-pile.pf-lvt-pile .f.l2{font-size:16px}.wbp-pile.pf-lvt-pile .f.l3{font-size:min(12px,calc(94px / var(--n,3)))}
 .pf-lvt-row{display:flex;align-items:center;gap:8px;width:100%}
 .pf-lvt-row .wbp-new{margin-left:auto}
 .pf-lvt-to{margin-top:auto;padding-top:10px;font-size:12px;font-weight:600;color:var(--muted)}
@@ -11340,7 +11340,7 @@ function pfLevelTile(lv, left, known, f) {
   const pr = db.bank.filter(x => x.pf?.at), w = pr.reduce((a, x) => !a || x.pf.at > a.pf.at ? x : a, null), t0 = dayStart();
   const today = pr.filter(x => x.pf.at >= t0).length, week = today ? 0 : pr.filter(x => x.pf.at >= t0 - 6 * 864e5).length;
   const len = w ? [...w.hanzi].length : 1, k = Math.min(3, Math.max(0, pv - 1));
-  const pile = `<span class="wbp-pile pf-lvt-pile" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="ja">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
+  const pile = `<span class="wbp-pile pf-lvt-pile" style="--n:${len}" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="ja">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
   const gain = today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : '';
   return `<button class="pf-lvt" data-act="open-bank" aria-label="${plural(pv, 'word')} learned${gain ? `, ${today || week} ${today ? 'today' : 'this week'}` : ''}, ${to}. Open your word bank">
       ${pile}<span class="pf-lvt-row"><b class="pf-tl-n">${pv.toLocaleString('en')}</b>${gain}</span><span class="pf-tl-l">${pv === 1 ? 'word' : 'words'} learned</span>
@@ -12713,7 +12713,7 @@ function BankPile() {
   const e = n >= 300 ? 4 : n >= 100 ? 3 : n >= 20 ? 2 : n ? 1 : 0, len = w ? [...w.hanzi].length : 1;
   const when = w ? (w.added >= t0 ? 'added today' : w.added >= t0 - 864e5 ? 'added yesterday' : w.added ? `added ${shortDate(w.added)}` : '') : '';
   const k = Math.min(3, Math.max(0, n - 1));   // the edges of up to three cards under the top one (inkFit centres its word)
-  const pile = `<span class="wbp-pile" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 4 ? ' l4' : len === 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="ja">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
+  const pile = `<span class="wbp-pile" style="--n:${len}" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 4 ? ' l4' : len === 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="ja">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
   const face = w ? `${pile}
       <span class="wbp-w"><b>${esc(kanaRoma(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
     : `${pile}<span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
@@ -19870,7 +19870,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.118';
+const APP_VERSION = '0.4.119';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
