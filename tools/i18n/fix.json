@@ -2472,5 +2472,6 @@
  "ShiKanji Plus": ["ShiKanji Plus", "ShiKanji Plus", "ShiKanji Plus", "ShiKanji Plus", "ShiKanji Plus"],
  "That’s <b>{0} hours</b> of Japanese.": ["Son <b>{0} horas</b> de japonés.", "Cela fait <b>{0} heures</b> de japonais.", "Das sind <b>{0} Stunden</b> Japanisch.", "São <b>{0} horas</b> de japonês.", "Sono <b>{0} ore</b> di giapponese."],
  "About <b>{0}</b> on each day you studied.": ["Unos <b>{0}</b> cada día que estudiaste.", "Environ <b>{0}</b> par jour d’étude.", "Etwa <b>{0}</b> an jedem Lerntag.", "Cerca de <b>{0}</b> em cada dia de estudo.", "Circa <b>{0}</b> per ogni giorno di studio."],
- "Small steps count.": ["Los pequeños pasos cuentan.", "Les petits pas comptent.", "Kleine Schritte zählen.", "Pequenos passos contam.", "Anche i piccoli passi contano."]
+ "Small steps count.": ["Los pequeños pasos cuentan.", "Les petits pas comptent.", "Kleine Schritte zählen.", "Pequenos passos contam.", "Anche i piccoli passi contano."],
+ "You’re new here! | Let’s set you up first.": ["¡Es tu primera vez aquí! | Primero vamos a prepararlo todo.", "Bienvenue ! | Commençons par tout préparer.", "Du bist neu hier! | Richten wir erst alles ein.", "É a sua primeira vez aqui! | Primeiro, vamos preparar tudo.", "È la tua prima volta qui! | Prima prepariamo tutto."]
 }
