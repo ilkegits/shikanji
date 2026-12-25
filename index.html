@@ -17817,6 +17817,12 @@ if (window.SHI_LANG) SHI_LANG.mine = x => {
   return ownSaid.has(x);
 };
 const ownText = r => r.t ? ' translate="yes"' : '';   // already in the phone's language: i18n.js must not read German "bald" as English "bald"
+/* the meanings in the phone's language made ready for the search a little at a time, so the first letter typed does not wait for them */
+function foldSoon(rows) {
+  let i = 0;
+  const go = () => { const end = performance.now() + 8; while (i < rows.length && performance.now() < end) { const r = rows[i++]; if (r.t) r.tl ||= foldOwn(r.t); } if (i < rows.length) setTimeout(go, 25); };
+  if (dlCode()) setTimeout(go, 200);
+}
 let dictP = null;
 function loadDict() {
   return dictP ||= Promise.all([fetch('dict/ja-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('words.tsv')]).then(([t, own]) => {
@@ -17829,6 +17835,7 @@ function loadDict() {
       const k = toHira(p), b = byP.get(k); if (b) b.push(row); else byP.set(k, [row]);
     }
     for (const l of own.split('\n')) { const [i, h, m] = l.split('\t'), row = m && rows[+i]; if (row && row.h === h) row.t = m; }
+    foldSoon(rows);
     return DCV.D = { rows, byHz, byP };
   }).catch(e => { dictP = null; throw e; });
 }
@@ -18187,13 +18194,29 @@ function dcLooksEnglish(D, q) {
   const hits = kanaFind(D, t);
   return !hits.length || (/\s$/.test(q) && toHira(hits[0].p) !== rk.kana);
 }
+/* letters that spell a word of the phone's language as well as a reading ("gato" is a cat in Portuguese, "ame" is âme and 雨):
+   both show, and the more common word decides which comes first */
+function ownAndReading(D, q, reads, same) {
+  const L = dlOwn(); if (!L) return reads;
+  const oq = foldOwn(q.trim()).replace(L.art, ''); if (oq.length < 3) return reads;
+  const own = [];
+  for (const r of D.rows) {
+    if (!r.t) continue; const e = r.tl ||= foldOwn(r.t); if (!e.includes(oq)) continue;
+    const ss = e.split('; ').map(m => m.split(/, (?![^()]*\))/).map(x => bareMeaning(x).replace(L.art, ''))), k = ss.findIndex(x => x.includes(oq));
+    if (k >= 0) own.push([k ? 1 : ss[0][0] === oq ? 0 : .4, r]);
+  }
+  if (!own.length) return reads;
+  own.sort((a, b) => a[0] - b[0] || a[1].r - b[1].r);
+  const mine = own.slice(0, 6).map(x => x[1]), exact = reads.filter(same), rest = reads.filter(r => !same(r));
+  return [...new Set(!exact.length || own[0][1].r < Math.min(...exact.map(r => r.r)) ? [...mine, ...reads] : [...exact, ...mine, ...rest])];
+}
 function dictFind(D, q, k) {
   q = q.trim(); if (!q) return [];
   if (k === 'en') return searchEnglish(D, q);
   const out = [], seen = new Set(), add = r => { const id = r.h + '|' + r.p; if (seen.has(id)) return; seen.add(id); out.push(r); };
   if (!HAN.test(q)) {
     if (KANA.test(q)) (D.byHz.get(q) || []).forEach(add);   // a word written in kana, as typed (コーヒー)
-    kanaFind(D, q).forEach(add);
+    const key = kanaKey(q); ownAndReading(D, q, kanaFind(D, q), r => (r.pk ??= toHira(r.p)) === key).forEach(add);
     return out.length || KANA.test(q) ? out : searchEnglish(D, q);
   }
   (D.byHz.get(q) || []).forEach(add);
@@ -19847,7 +19870,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.112';
+const APP_VERSION = '0.4.113';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
