@@ -13330,20 +13330,25 @@ function hdxTrace(el, H) {
   const cs = [...H.h], two = cs.length > 1, of = i => two ? `${cs[i]} (${i + 1} of ${cs.length}): ` : '';
   let writer = null, round = 0, miss = 0, arrow = null, fill = null;
   const start = (ci = 0) => {
-    writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
+    writer?.cancelQuiz?.(); q.innerHTML = ''; box.classList.remove('w-pulse'); if (!ci) { round++; miss = 0; }
     arrow?.done(); arrow = strokeArrow(box, zhT(cs[ci]), S3);   // ShiHanzi 3.45.365: the red arrow on the stroke to trace
     fill?.done(); fill = strokeFill(box, zhT(cs[ci]), S3, css('--ink'));   // the stroke fills in under your finger
     const me = round; cap.textContent = two ? `${of(ci)}follow the arrow, stroke by stroke` : 'Follow the arrow, stroke by stroke';
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
       showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: '#E6E9EF', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-      drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+      drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: false,
       charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
     writer.quiz({
       leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) { miss++; fill?.miss(); } },
       onCorrectStroke: d => { fill?.right(d.strokeNum); arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
-      onComplete: () => { arrow.done(); fill?.done();
+      onComplete: () => { arrow.done(); const drawn = fill; setTimeout(() => drawn?.done(), 500);   // the last stroke stays filled until it is drawn in: no blink
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
+        /* ilkem 2026-12-25 (all three apps: the jade blink per character "doesn't look clean"): only the last character turns
+           jade, once the whole word is written, stays jade, and then the Use page slides in */
+        setTimeout(() => { if (me !== round || !q.isConnected) return;
+          ['strokeColor', 'radicalColor'].forEach(k => writer.updateColor(k, css('--jade'), { duration: 350 })); box.classList.add('w-pulse'); }, 500);
+        setTimeout(() => { if (me === round && q.isConnected && el._page === 1) el._go(2); }, 1600);
         LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round }); writtenSfx();   // the bling: the word is written
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
         say(miss ? `いいね! You wrote ${H.h}. ${plural(miss, 'slip')}, so once more?` : `すごい! Every stroke of ${H.h} right.`, 'cheer'); },
@@ -19773,7 +19778,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.93';
+const APP_VERSION = '0.4.94';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
