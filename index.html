@@ -10932,7 +10932,7 @@ function wrSlides(st) {
     <p class="wr-t">${st.days >= 3 ? `<b>${WR_MONTH[st.bestMonth]}</b> was your biggest month, with ${plural(st.months[st.bestMonth], 'day')}. Your favourite day: <b>${WR_WD[st.bestWd]}</b>.` : st.first ? `It started on <b>${dm(st.first)}</b>.` : ''}</p>`, 7500);
   if (st.min >= 10) { const h = st.min / 60, per = Math.max(1, Math.round(st.min / Math.max(1, st.days)));
     add('min', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">${st.min}分練習しました</p>
-      <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Japanese. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
+      <p class="wr-t">${h >= 2 ? `<span>That’s <b>${Math.round(h)} hours</b> of Japanese.</span> ` : ''}<span>About <b>${plural(per, 'minute')}</b> on each day you studied.</span>${h < 2 ? ' <span>Small steps count.</span>' : ''}</p>`); }
   if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">新しい単語${st.words}語</p>
     ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
     <p class="wr-t">${st.chars ? `<b>${st.chars} different kanji</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
@@ -19870,7 +19870,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.115';
+const APP_VERSION = '0.4.116';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });

@@ -102,8 +102,11 @@
     else if (o && typeof o === 'object') Object.values(o).forEach(window.SHI_LANG.notes);
   };
   const noted = n => notes.has(n.nodeValue.trim().replace(/\s+/g, ' ')) && !!n.parentElement.closest('[class*="gr-"],[class*="hd-gram"]');
+  // the pieces of a line translated whole are done: "grátis do <em>ShiKanji Plus</em>" must not become "grátis fazer"
+  const settled = new WeakMap();
+  const settle = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) settled.set(n, n.nodeValue); };
   function text(n) {
-    if (skipped(n.parentElement) || n.parentElement.closest(READING) || noted(n)) return;
+    if (skipped(n.parentElement) || n.parentElement.closest(READING) || noted(n) || settled.get(n) === n.nodeValue) return;
     const out = translate(n.nodeValue);
     if (out != null) n.nodeValue = out;
   }
@@ -120,6 +123,7 @@
     if (!whole(el) || skipped(el) || el.closest(READING)) return;
     const out = translate(el.innerHTML);
     if (out != null) el.innerHTML = out;
+    if (out != null || ours.has(el.innerHTML.trim().replace(/\s+/g, ' ')) || Object.hasOwn(dict, el.innerHTML.trim())) settle(el);
   }
   function walk(root) {
     if (root.nodeType === 3) return text(root);
