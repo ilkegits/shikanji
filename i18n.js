@@ -63,9 +63,10 @@
     const out = alone ? say({ weekday: 'long' }) : say({ weekday: wd ? 'long' : undefined, day: d ? 'numeric' : undefined, month: 'long', year: y ? 'numeric' : undefined });
     return s === s.toUpperCase() ? out.toUpperCase() : out;
   }
+  let from = '';   // the translated line the last answer came from, with its {0} still in
   function look(s) {
     if (ours.has(s) || window.SHI_LANG.mine?.(s)) return null;   // mine: a card already written in this language (index.html)
-    if (Object.hasOwn(dict, s)) return dict[s];
+    if (Object.hasOwn(dict, s)) return from = dict[s];
     const meaning = (s.length > 1 || s === 'I');   // a lone letter is a button ("Aa"), not the word "a"
     if (meaning && Object.hasOwn(words, s)) return words[s];
     if (meaning && s.includes('; ')) { const m = s.split('; '); if (m.every(x => Object.hasOwn(words, x))) return m.map(x => words[x]).join('; '); }
@@ -74,7 +75,7 @@
     if (/[āáǎàēěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s)) return s.includes(' · ') ? part(s) : null;   // pinyin: "péng you" is not English "you", but "tài bàng le · Great job!" is half English
     for (const p of patterns) {
       const m = p.re.exec(s);
-      if (m) return p.to.replace(/\{(\d)\}/g, (_, n) => part(m[p.order.indexOf(n) + 1]));
+      if (m) { const out = p.to.replace(/\{(\d)\}/g, (_, n) => part(m[p.order.indexOf(n) + 1])); from = p.to; return out; }
     }
     if (s.includes(' · ') && s.split(' · ').some(x => Object.hasOwn(dict, x))) return part(s);
     if (/[A-Za-z]{2}/.test(s)) misses.add(s);
@@ -104,7 +105,11 @@
   const noted = n => notes.has(n.nodeValue.trim().replace(/\s+/g, ' ')) && !!n.parentElement.closest('[class*="gr-"],[class*="hd-gram"]');
   // the pieces of a line translated whole are done: "grátis do <em>ShiKanji Plus</em>" must not become "grátis fazer"
   const settled = new WeakMap();
-  const settle = el => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) settled.set(n, n.nodeValue); };
+  const settle = (el, to) => {   // only the pieces the translation itself wrote: what stands in for a {0} may still be English
+    const own = to.split(/<[^>]+>/).filter(x => /\p{L}/u.test(x.replace(/\{\d\}/g, ''))).map(x => new RegExp('^' + x.trim().replace(/\s+/g, ' ').split(/\{\d\}/).map(esc).join('.+?') + '$', 's'));
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) { const t = n.nodeValue.trim().replace(/\s+/g, ' '); if (own.some(r => r.test(t))) settled.set(n, n.nodeValue); }
+  };
   function text(n) {
     if (skipped(n.parentElement) || n.parentElement.closest(READING) || noted(n) || settled.get(n) === n.nodeValue) return;
     const out = translate(n.nodeValue);
@@ -121,9 +126,11 @@
   const whole = el => el.firstElementChild && [...el.children].every(c => /^(B|I|EM|STRONG|BR)$/.test(c.tagName) && !c.attributes.length && !c.firstElementChild);
   function line(el) {
     if (!whole(el) || skipped(el) || el.closest(READING)) return;
-    const out = translate(el.innerHTML);
+    const html = el.innerHTML, same = dict[html.trim()] === html.trim();   // same: a name such as <b>Shi</b>Hangul
+    from = '';
+    const out = translate(html), to = from;
     if (out != null) el.innerHTML = out;
-    if (out != null || ours.has(el.innerHTML.trim().replace(/\s+/g, ' ')) || Object.hasOwn(dict, el.innerHTML.trim())) settle(el);
+    if (out != null || same) settle(el, same ? html : to);
   }
   function walk(root) {
     if (root.nodeType === 3) return text(root);
