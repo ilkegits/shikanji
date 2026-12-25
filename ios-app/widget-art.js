@@ -5,6 +5,10 @@
    native.js for today's word; widget-before.mjs for the gold one, which never changes and is kept inside the app
    (android/app/src/main/res/drawable-nodpi/widget_before.png). Everything is measured on a 200-unit square. */
 const UI = '"Satoshi",system-ui,sans-serif', HZ = '"Noto Sans JP","Hiragino Sans",sans-serif', PYF = '"Satoshi","Noto Sans JP","Hiragino Sans",sans-serif';   // PYF: the reading line, kana or Hangul among Latin letters
+/* the pictures' own words in the app's other languages (the app's language, which i18n.js puts on <html>; the picture
+   scripts set SHI_WIDGET_LANG) */
+const SAY = { 'Kanji of the day': ['Kanji del día', 'Kanji du jour', 'Kanji des Tages', 'Kanji do dia', 'Kanji del giorno'], 'Tap to scratch': ['Toca y rasca', 'Touchez et grattez', 'Tippen und rubbeln', 'Toque e raspe', 'Tocca e gratta'], 'day streak': ['de racha', 'de série', 'Tage-Serie', 'de sequência', 'di fila'] };
+const tr = s => SAY[s]?.[['es', 'fr', 'de', 'pt', 'it'].indexOf((globalThis.SHI_WIDGET_LANG || document.documentElement.lang || '').slice(0, 2))] || s;
 const INK = '#171B24', INK2 = '#434B5A', MUTED = '#8790A0', CARD = '#FFFFFF', GOLD_INK = '#7A4A00', SEAL = '#27408B';
 
 function sheet(px, round = true) {   // a square of px pixels with the widget's round corners (Android); the corners stay see-through.
@@ -66,8 +70,8 @@ export async function widgetBefore(px = 480, round = true) {
   // the app's own script, 漢, engraved into the foil, so a home screen with ShiHanzi's 汉 and ShiHangul's 한 beside it shows
   // which gold is which (2026-12-12, ilkem picked option B of five in HANZI/widget-design/app-tell-apart, "graved in")
   engrave(c, SIGN, SIGN_FONT, 101);
-  line(c, 'Kanji of the day', 14, '700 #px ' + UI, 11.5, GOLD_INK, 'top', .01);
-  line(c, 'Tap to scratch', 186, '700 #px ' + UI, 12.5, GOLD_INK, 'bottom', .01);
+  line(c, tr('Kanji of the day'), 14, '700 #px ' + UI, 11.5, GOLD_INK, 'top', .01);
+  line(c, tr('Tap to scratch'), 186, '700 #px ' + UI, 12.5, GOLD_INK, 'bottom', .01);
   return cv;
 }
 
@@ -164,8 +168,8 @@ export async function streakArt(st, shape, scale = 4) {
 
   // "day streak", and in the wide one the same in the app's language
   const ly = m.py + m.num + m.lblGap + m.lbl / 2; c.textBaseline = 'middle';
-  c.font = `700 ${m.lbl}px ${UI}`; c.fillStyle = done ? 'rgba(255,255,255,.92)' : INK2; c.fillText('day streak', m.px, ly + .5);
-  if ((wide || square) && st.n) { const x = square ? m.px : m.px + c.measureText('day streak').width + 5;   // never a streak of 0
+  c.font = `700 ${m.lbl}px ${UI}`; c.fillStyle = done ? 'rgba(255,255,255,.92)' : INK2; c.fillText(tr('day streak'), m.px, ly + .5);
+  if ((wide || square) && st.n) { const x = square ? m.px : m.px + c.measureText(tr('day streak')).width + 5;   // never a streak of 0
     c.font = `900 ${m.lbl}px ${HZ}`; c.fillStyle = done ? '#FFD15C' : SEAL; c.fillText(`${n}日連続`, x, ly + .5 + (square ? m.lbl + 6 : 0)); }
 
   // this week

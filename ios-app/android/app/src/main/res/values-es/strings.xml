@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_name">Kanji del día</string>
+    <string name="widget_about">Un kanji nuevo cada día, bajo una lámina dorada hasta que lo rasques</string>
+    <string name="widget_streak_small_name">Racha</string>
+    <string name="widget_streak_small_about">Tu racha de días, con Shi Shi</string>
+    <string name="widget_streak_wide_name">Racha y esta semana</string>
+    <string name="widget_streak_wide_about">Tu racha y los días que practicaste esta semana</string>
+</resources>

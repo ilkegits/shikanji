@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="widget_name">Kanji del giorno</string>
+    <string name="widget_about">Un kanji nuovo ogni giorno, sotto la lamina d’oro finché non lo gratti</string>
+    <string name="widget_streak_small_name">Serie</string>
+    <string name="widget_streak_small_about">La tua serie di giorni, con Shi Shi</string>
+    <string name="widget_streak_wide_name">Serie e questa settimana</string>
+    <string name="widget_streak_wide_about">La tua serie e i giorni di studio di questa settimana</string>
+</resources>

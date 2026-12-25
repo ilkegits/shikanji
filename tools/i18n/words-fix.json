@@ -1,0 +1,394 @@
+{
+ "I": [
+  "yo",
+  "je",
+  "ich",
+  "eu",
+  "io"
+ ],
+ "I; me": [
+  "yo",
+  "je",
+  "ich",
+  "eu",
+  "io"
+ ],
+ "me": [
+  "me; mí",
+  "moi",
+  "mich; mir",
+  "me; mim",
+  "me; mi"
+ ],
+ "my": [
+  "mi",
+  "mon",
+  "mein",
+  "meu",
+  "mio"
+ ],
+ "we": [
+  "nosotros",
+  "nous",
+  "wir",
+  "nós",
+  "noi"
+ ],
+ "us": [
+  "nos",
+  "nous",
+  "uns",
+  "nos",
+  "ci; noi"
+ ],
+ "he": [
+  "él",
+  "il",
+  "er",
+  "ele",
+  "lui"
+ ],
+ "she": [
+  "ella",
+  "elle",
+  "sie",
+  "ela",
+  "lei"
+ ],
+ "you": [
+  "tú",
+  "tu",
+  "du",
+  "você",
+  "tu"
+ ],
+ "they": [
+  "ellos",
+  "ils",
+  "sie",
+  "eles",
+  "loro"
+ ],
+ "him": [
+  "él; lo",
+  "lui",
+  "ihn",
+  "ele; o",
+  "lui; lo"
+ ],
+ "her": [
+  "ella; su",
+  "elle; son",
+  "sie; ihr",
+  "ela; dela",
+  "lei; suo"
+ ],
+ "you (informal, as opposed to courteous 您)": [
+  "tú (informal, frente al cortés 您)",
+  "tu (familier, opposé au 您 poli)",
+  "du (informell, anders als das höfliche 您)",
+  "você (informal, ao contrário do cortês 您)",
+  "tu (informale, rispetto al cortese 您)"
+ ],
+ "right": [
+  "derecha; correcto",
+  "droite; juste",
+  "rechts; richtig",
+  "direita; certo",
+  "destra; giusto"
+ ],
+ "true": [
+  "verdadero",
+  "vrai",
+  "wahr",
+  "verdadeiro",
+  "vero"
+ ],
+ "no": [
+  "no",
+  "non",
+  "nein",
+  "não",
+  "no"
+ ],
+ "good": [
+  "bueno",
+  "bon",
+  "gut",
+  "bom",
+  "buono"
+ ],
+ "one": [
+  "uno",
+  "un",
+  "eins",
+  "um",
+  "uno"
+ ],
+ "single": [
+  "solo; soltero",
+  "seul; célibataire",
+  "einzeln; ledig",
+  "único; solteiro",
+  "singolo; celibe"
+ ],
+ "at": [
+  "en",
+  "à",
+  "in; bei",
+  "em",
+  "a; in"
+ ],
+ "to": [
+  "a",
+  "à",
+  "zu",
+  "para; a",
+  "a"
+ ],
+ "for": [
+  "para",
+  "pour",
+  "für",
+  "para",
+  "per"
+ ],
+ "can": [
+  "poder",
+  "pouvoir",
+  "können",
+  "poder",
+  "potere"
+ ],
+ "will": [
+  "voluntad; (futuro)",
+  "volonté; (futur)",
+  "Wille; werden",
+  "vontade; (futuro)",
+  "volontà; (futuro)"
+ ],
+ "may": [
+  "poder (quizá)",
+  "pouvoir (peut-être)",
+  "dürfen; vielleicht",
+  "poder (talvez)",
+  "potere (forse)"
+ ],
+ "still": [
+  "todavía",
+  "encore",
+  "noch",
+  "ainda",
+  "ancora"
+ ],
+ "last": [
+  "último",
+  "dernier",
+  "letzte",
+  "último",
+  "ultimo"
+ ],
+ "point": [
+  "punto",
+  "point",
+  "Punkt",
+  "ponto",
+  "punto"
+ ],
+ "drop": [
+  "gota; caer",
+  "goutte; tomber",
+  "Tropfen; fallen",
+  "gota; cair",
+  "goccia; cadere"
+ ],
+ "great": [
+  "genial; grande",
+  "super; grand",
+  "großartig; groß",
+  "ótimo; grande",
+  "ottimo; grande"
+ ],
+ "second": [
+  "segundo",
+  "deuxième; seconde",
+  "zweite; Sekunde",
+  "segundo",
+  "secondo"
+ ],
+ "to meet": [
+  "conocer; quedar con",
+  "rencontrer",
+  "treffen",
+  "encontrar",
+  "incontrare"
+ ],
+ "to like": [
+  "gustar",
+  "aimer",
+  "mögen",
+  "gostar de",
+  "piacere"
+ ],
+ "to hit": [
+  "golpear",
+  "frapper",
+  "schlagen",
+  "bater",
+  "colpire"
+ ],
+ "to see": [
+  "ver",
+  "voir",
+  "sehen",
+  "ver",
+  "vedere"
+ ],
+ "to read": [
+  "leer",
+  "lire",
+  "lesen",
+  "ler",
+  "leggere"
+ ],
+ "to study": [
+  "estudiar",
+  "étudier",
+  "lernen; studieren",
+  "estudar",
+  "studiare"
+ ],
+ "to leave": [
+  "irse; dejar",
+  "partir; laisser",
+  "weggehen; lassen",
+  "sair; deixar",
+  "partire; lasciare"
+ ],
+ "to go": [
+  "ir",
+  "aller",
+  "gehen",
+  "ir",
+  "andare"
+ ],
+ "to come": [
+  "venir",
+  "venir",
+  "kommen",
+  "vir",
+  "venire"
+ ],
+ "to be": [
+  "ser; estar",
+  "être",
+  "sein",
+  "ser; estar",
+  "essere"
+ ],
+ "to do": [
+  "hacer",
+  "faire",
+  "machen; tun",
+  "fazer",
+  "fare"
+ ],
+ "to have": [
+  "tener",
+  "avoir",
+  "haben",
+  "ter",
+  "avere"
+ ],
+ "thing": [
+  "cosa",
+  "chose",
+  "Ding; Sache",
+  "coisa",
+  "cosa"
+ ],
+ "time": [
+  "tiempo; vez",
+  "temps; fois",
+  "Zeit; Mal",
+  "tempo; vez",
+  "tempo; volta"
+ ],
+ "watch": [
+  "mirar; reloj",
+  "regarder; montre",
+  "ansehen; Uhr",
+  "assistir; relógio",
+  "guardare; orologio"
+ ],
+ "spring": [
+  "primavera",
+  "printemps",
+  "Frühling",
+  "primavera",
+  "primavera"
+ ],
+ "fall": [
+  "caer; otoño",
+  "tomber; automne",
+  "fallen; Herbst",
+  "cair; outono",
+  "cadere; autunno"
+ ],
+ "well": [
+  "bien",
+  "bien",
+  "gut",
+  "bem",
+  "bene"
+ ],
+ "kind": [
+  "amable; tipo",
+  "gentil; sorte",
+  "nett; Art",
+  "gentil; tipo",
+  "gentile; tipo"
+ ],
+ "like": [
+  "como; gustar",
+  "comme; aimer",
+  "wie; mögen",
+  "como; gostar",
+  "come; piacere"
+ ],
+ "back": [
+  "atrás; espalda",
+  "arrière; dos",
+  "zurück; Rücken",
+  "atrás; costas",
+  "dietro; schiena"
+ ],
+ "letter": [
+  "carta; letra",
+  "lettre",
+  "Brief; Buchstabe",
+  "carta; letra",
+  "lettera"
+ ],
+ "China": [
+  "China",
+  "Chine",
+  "China",
+  "China",
+  "Cina"
+ ],
+ "Turkey": [
+  "Turquía",
+  "Turquie",
+  "Türkei",
+  "Turquia",
+  "Turchia"
+ ],
+ "turkey": [
+  "pavo",
+  "dinde",
+  "Truthahn",
+  "peru",
+  "tacchino"
+ ]
+}

@@ -11,6 +11,7 @@ python -X utf8 tools/build_data.py C:/Users/ilkem/.shicards/kanji-src dict kanji
 | Source | What it gives | Licence |
 |---|---|---|
 | jmdict-simplified (JMdict with examples, KANJIDIC2), unzipped into `x/` | words, meanings, kanji readings, example sentences | EDRDG, CC BY-SA 4.0; sentences from Tatoeba, CC BY 2.0 FR |
+| `~/.shicards/dict-src/` (JMdict German, French, Spanish; KANJIDIC2) | meanings in those languages, the rest by Google Translate (`tools/build_dict_langs.py`) | EDRDG, CC BY-SA 4.0 |
 | `n1.csv` .. `n5.csv` (stephenmk/yomitan-jlpt-vocab) | JLPT level of each word | Jonathan Waller's lists, tanos.co.uk, CC BY |
 | `kanji-data.json` (davidluzgouveia/kanji-data) | JLPT level of each kanji | MIT |
 | `JmdictFurigana.json` (Doublevil/JmdictFurigana) | which kana belongs to which kanji | CC BY-SA 4.0 |

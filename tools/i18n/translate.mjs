@@ -99,10 +99,20 @@ function tidy(en, t) {
 }
 const spaced = s => s.replace(/\}\{(?=\w:)/g, '} {').replace(/(\p{Script=Latin})\{(?=\w:)/gu, '$1 {').replace(/(\{\w:[^}]*\})(?=\p{Script=Latin})/gu, '$1 ')
   .replace(/([\u3400-\u9fff])(?=\p{Script=Latin})/gu, '$1 ').replace(/:ICH\}/g, ':Ich}');
+// a verb's meaning is the plain verb: "to eat" came back as "in order to eat" (zu essen, per mangiare, para comer)
+const VERB = { es: /^(?:para|a) (?=\p{L}+(?:[aeií]r|[aeiáéí]r(?:se|te|le|la|lo))(?:\P{L}|$))/u, pt: /^(?:para|a) (?=(?:se )?\p{L}*(?:[aeiô]r|[aeiáêí](?:r-se|-l[ao]))(?:\P{L}|$))/u,
+  fr: /^(?:pour |à )(?=(?:se |s’|ne pas )?\p{L}+(?:er|ir|re|oir)(?:\P{L}|$))/u, it: /^(?:per|ad?) (?=\p{L}+(?:[aei]re|rre|[aei]r(?:si|ti|lo|la|gli))(?:\P{L}|$))/u, de: /^zu (?=[\p{L}]+n(?:\P{L}|$))/u };
+const SPLIT = 'auseinander|zusammen|zurück|weiter|heraus|hinaus|vorbei|kennen|herunter|hinunter|hinein|herein|fest|statt|fern|teil|auf|aus|ein|mit|vor|weg|nach|los|her|ab|an|zu|um|frei|bei|durch|wieder|stehen|spazieren|gut';
+function verb(en, t, lang) {
+  if (!/^to [a-z]/.test(en) || en.length > 70 || /[·{}.!?]/.test(en)) return t;
+  return t.split('; ').map((x, i) => { if (!/^to [a-z]/.test(en.split('; ')[i] || (i ? '' : en))) return x;
+    if (lang === 'de') x = x.replace(/^um ((?:[^,;]* )?)(?=(?:zu \p{L}+|\p{L}+)$)/u, (m, a) => / zu \p{L}+n$|^um zu |\p{L}zu\p{L}+n$/u.test(x) ? a : m).replace(/(^|.* )zu (\p{L}+n)$/u, '$1$2').replace(new RegExp(`(^|\\P{L})(${SPLIT})zu(\\p{Ll}+n)$`, 'u'), '$1$2$3');
+    return x.replace(VERB[lang], ''); }).join('; ');
+}
 const holes = s => (s.match(/\{\d\}/g) || []).sort().join();
 for (const [li, lang] of LANGS.entries()) {
   const file = `lang/${lang}.json`, dict = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-  const missing = all.filter(s => !(s in dict));
+  const missing = process.argv.includes('--grammar') ? [] : all.filter(s => !(s in dict));   // --grammar: only the grammar notes
   let bad = 0;
   for (let i = 0; i < missing.length;) {
     const batch = []; let size = 0;
@@ -112,7 +122,7 @@ for (const [li, lang] of LANGS.entries()) {
     await new Promise(ok => setTimeout(ok, 250));
   }
   delete dict['péng you'];   // pinyin from the sample words, not English: translating it wrote "Péng dich" on cards
-  for (const k in dict) dict[k] = tidy(k, dict[k]);
+  for (const k in dict) dict[k] = verb(k, tidy(k, dict[k]), lang);
   for (const k in dict) if (/^[A-Z]/.test(k)) dict[k] = dict[k].replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase());   // a heading keeps its capital
   for (const [k, v] of Object.entries(fix)) if (v[li]) dict[k] = v[li];
   writeFileSync(file, JSON.stringify(dict, null, 1));
@@ -125,25 +135,33 @@ const skipG = new Set(['id', 'sample']);
 const plain = s => (s.match(/\{\w:/g) || []).length > 1 ? s.replace(/\{\w:([^}]*)\}/g, '$1') : s;
 const marks = s => { const k = []; return [s.replace(/\{(\w):([^}]*)\}/g, (_, c, t) => { k.push(c); return `<z${k.length - 1}>${t}</z${k.length - 1}>`; }), k]; };
 const isEnglish = s => WORD.test(s.replace(/<[^>]*>|\{\w:/g, '')) && !(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s) && !/\b(the|a|to|is|you|of|and)\b/i.test(s)) && !(HAN.test(s) && !/[A-Za-z]{2,}/.test(s));
+// the words being taught travel as codes (KX1, KX2…), which the translator leaves alone; a line that comes back without one of them, or with them in a heap, is not used
+const RUN = /(?:[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\u1100-\u11ff\u3130-\u318f々〜～]+(?:\[[^\]]*\])?)+/g;
+const whole = (en, t) => (en.match(RUN) || []).every(w => t.split(w).length >= en.split(w).length) && (/<\/b>\s*<b>/.test(en) || !/<\/b>\s*<b>/.test(t));
+const hide = s => { let i = 0; return s.replace(RUN, () => `KX${++i}`); };
+const show = (en, t) => { const w = en.match(RUN) || []; return t.replace(/KX(\d+)/g, (_, n) => w[n - 1] ?? '').replace(/ +(?=[.,:;])/g, '').replace(/<\/b> +(?=[.,:;)])/g, '</b>'); };
+// the translator eats the space beside a bold word
+const seams = (en, t) => /[\p{L}\d]<b>|<\/b>[\p{L}\d]/u.test(en) ? t : t.replace(/([\p{L}\d.,;:!?)\]])<b>/gu, '$1 <b>').replace(/<\/b>(?=[\p{L}\d(])/gu, '</b> ');
 for (const lang of LANGS) {
   mkdirSync(`lang/${lang}/grammar`, { recursive: true });
   const memoFile = `lang/${lang}/grammar/memo.json`, memo = existsSync(memoFile) ? JSON.parse(readFileSync(memoFile, 'utf8')) : {};
   const files = readdirSync('grammar').filter(f => f.endsWith('.json')).map(f => [f, JSON.parse(readFileSync('grammar/' + f, 'utf8'))]);
   const each = (v, key, fn) => typeof v === 'string' ? (!skipG.has(key) && isEnglish(v) ? fn(v) : v)
-    : Array.isArray(v) ? v.map(x => each(x, key, fn)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, each(x, k, fn)])) : v;
-  const need = new Set(); files.forEach(([, j]) => each(j, '', s => (plain(s) in memo || need.add(plain(s)), s)));
+    : Array.isArray(v) ? v.map((x, i) => key === 'pattern' && i === 4 && typeof x === 'string' ? x : each(x, key, fn))   // a pattern's fifth part is how it sounds: "de" came back as Delaware
+     : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, each(x, k, fn)])) : v;
+  const need = new Set(); files.forEach(([, j]) => each(j, '', s => (plain(s) in memo && whole(plain(s), memo[plain(s)]) || need.add(plain(s)), s)));
   const missing = [...need];
   for (let i = 0; i < missing.length;) {
     const batch = []; let size = 0;
     while (i < missing.length && batch.length < 60 && size < 4000) { batch.push(missing[i]); size += missing[i++].length; }
     const m = batch.map(marks);
-    (await ask(lang === 'pt' ? 'pt-BR' : lang, m.map(x => x[0]))).forEach((t, j) => {
-      const k = m[j][1], out = t.replace(/<z(\d+)>\s*([\s\S]*?)\s*<\/z\1>/g, (_, n, x) => `{${k[n]}:${x}}`);
-      if ((out.match(/\{\w:/g) || []).length === k.length && !/<\/?z\d/.test(out)) memo[batch[j]] = out;
+    (await ask(lang === 'pt' ? 'pt-BR' : lang, m.map(x => hide(x[0])))).forEach((t, j) => {
+      const k = m[j][1], out = show(m[j][0], t).replace(/<z(\d+)>\s*([\s\S]*?)\s*<\/z\1>/g, (_, n, x) => `{${k[n]}:${x}}`);
+      if ((out.match(/\{\w:/g) || []).length === k.length && !/<\/?z\d|KX\d/.test(out) && whole(batch[j], out)) memo[batch[j]] = out; else delete memo[batch[j]];   // then the English line shows
     });
     writeFileSync(memoFile, JSON.stringify(memo, null, 1));
     await new Promise(ok => setTimeout(ok, 250));
   }
-  files.forEach(([f, j]) => writeFileSync(`lang/${lang}/grammar/${f}`, JSON.stringify(each(j, '', s => { const out = fix[s]?.[LANGS.indexOf(lang)] ?? spaced(memo[plain(s)] ?? s); return /^[A-Z]/.test(s) ? out.replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase()) : out; }))));
+  files.forEach(([f, j]) => writeFileSync(`lang/${lang}/grammar/${f}`, JSON.stringify(each(j, '', s => { const out = fix[s]?.[LANGS.indexOf(lang)] ?? seams(s, spaced(memo[plain(s)] ?? s)); return /^[A-Z]/.test(s) ? out.replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase()) : out; }))));
   console.log(lang, 'grammar lines', missing.length);
 }

@@ -2640,6 +2640,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dc-ldef{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px;font-size:14px;line-height:1.35;color:var(--ink-2)}
 .dc-ldef b{margin:0 4px 0 2px;font-weight:700;color:var(--ink)}
 .dc-ldef b:first-child{margin-left:0}
+.dc-len{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .dc-lnote{margin:18px 16px;font-size:15px;color:var(--muted)}
 .dc-write{position:absolute;right:16px;bottom:calc(var(--tabh) + 24px + env(safe-area-inset-bottom));width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--ink);color:var(--paper);box-shadow:0 10px 22px -10px rgba(15,22,40,.6)}
 .dc-write svg{width:24px;height:24px}
@@ -2661,6 +2662,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dcc .fc-ch{margin-top:4px}
 .dcc .fc-py{margin-top:4px}
 .dcc-en{font:500 calc(18px * var(--fcs,1))/1.35 var(--display);letter-spacing:0;color:var(--muted);padding:0 8px}
+.dcc-e2{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;padding:0 8px;font-size:13px;line-height:1.35;color:var(--muted);opacity:.8}
 .dcc-foot{position:absolute;bottom:14px;left:44px;right:44px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
 .dcc .hs-tabs{flex-wrap:wrap;margin:0 0 12px}
 .dcc .hs-tzg,.dcc .hs-tzg *{touch-action:pan-y}   /* a swipe on the box turns the card like anywhere else */
@@ -2901,7 +2903,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rpop-say:active{opacity:.5}
 .rpop-parts{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(241,243,246,.14);font-size:12.5px;color:rgba(241,243,246,.75)}
 .rpop-parts b{font-family:var(--hanzi);font-weight:600;font-size:15px;color:var(--paper);margin-right:7px}
-.rpop-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-top:9px;border-radius:9px;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);font-size:13.5px;font-weight:700}
+.rpop-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:0 12px;white-space:nowrap;height:36px;margin-top:9px;border-radius:9px;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);font-size:13.5px;font-weight:700}
 .rpop-add svg.i{width:15px;height:15px;stroke-width:2.4}
 
 /* ---------- side menu ---------- */
@@ -12805,7 +12807,7 @@ const hotdMean = H => {
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
-const widgetSync = H => NAT?.widget && Promise.resolve(NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d) })) : [])).then(n => { if (n != null) S.wgN = n; return n; });   // 0.4.80: how many widgets are on the home screen, for the widget tip
+const widgetSync = H => NAT?.widget && Promise.resolve(window.SHI_WORDS).then(() => NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d).map(window.SHI_T || String) })) : [])).then(n => { if (n != null) S.wgN = n; return n; });   // 0.4.80: how many widgets are on the home screen, for the widget tip
 function widgetTap() {
   if (!CLOUD.user || S.ob || cloudLock) return;   // the sign-in or welcome pages are up: the app just opens on them
   const today = dayKey(Date.now()), up = $('.hdx');
@@ -17559,7 +17561,7 @@ function cardSheet(cardId) {
           const r = rows()[E.reading], ms = r ? [...new Set(meanings(r).map(plainMeaning))] : [], h = S.H?.byHz.get(E.hanzi);
           if (h && !ms.length) ms.push(meanOf(h));
           if (!E.enDirty && ms[0]) { fen.value = ms[0]; E.autoEn = true; }
-          means.innerHTML = ms.length > 1 && !E.enFirst ? ms.slice(0, 8).map(m => `<button class="mean" data-m="${esc(m)}">${esc(m)}</button>`).join('') : '';
+          means.innerHTML = ms.length > 1 && !E.enFirst ? ms.slice(0, 8).map(m => `<button class="mean" data-m="${esc(m)}"${r ? ownText(r) : ''}>${esc(m)}</button>`).join('') : '';
           sugs.innerHTML = '';   // the word is chosen: its meanings show instead (the row stays as room)
           return;
         }
@@ -17723,7 +17725,7 @@ function cardSheet(cardId) {
         const pinyin = curPy();
         LOG.add(c ? 'card-edit' : 'card-add', { en, hz, pinyin });
         if (c) Object.assign(c, { en, hanzi: hz, pinyin });
-        else d.cards.push({ id: uid(), en, hanzi: hz, pinyin, created: Date.now(), hist: [] });
+        else d.cards.push({ id: uid(), en, hanzi: hz, pinyin, ...ownLang(), created: Date.now(), hist: [] });
         save(); return true;
       };
       if (c) btn.onclick = () => { if (commit()) { closeSheet(); render(); toast('Saved'); } };
@@ -17789,9 +17791,35 @@ function cardSheet(cardId) {
    dict/zh-en.tsv: CC-CEDICT (CC BY-SA 4.0, mdbg.net) ranked by word frequency (jieba, MIT); rebuild with tools/build_dict.py.
    One line per word, most common first: simplified <TAB> pinyin <TAB> meanings. Every CC-CEDICT word is in it, so quick add
    only takes real words. Loaded on first quick add, then kept offline. */
+/* The dictionary in the app's language (ilkem 2026-12-25: "if the phone is German and the app is German, then it should be German
+   to Japanese", and both that language and English show up in a search). dict/<lang>/words.tsv holds the common words' meanings
+   (tools/build_dict_langs.py): row.t, next to the English row.e. A word without one yet shows its English alone. The file is
+   looked up by the word's place in the English file, and the word itself must match, so a file from another build is left out
+   word by word instead of showing wrong meanings. English phones load nothing. */
+const DL = {
+  de: { name: 'German', type: 'Deutsches oder englisches Wort', art: /^(der|die|das|ein|eine|einen|zu|sich|etw\.|jmdn?\.) / },
+  fr: { name: 'French', type: 'Mot français ou anglais', art: /^(le|la|les|un|une|des|se|a|de) |^[ls]'/ },
+  it: { name: 'Italian', type: 'Parola italiana o inglese', art: /^(il|lo|la|i|gli|le|un|uno|una) |^(l|un)'/ },
+  es: { name: 'Spanish', type: 'Palabra en español o inglés', art: /^(el|la|los|las|un|una|unos|unas) / },
+  pt: { name: 'Portuguese', type: 'Palavra em português ou inglês', art: /^(o|a|os|as|um|uma|uns|umas) / },
+};
+const dlCode = () => DL[window.SHI_LANG?.now] ? SHI_LANG.now : '', dlOwn = () => DL[dlCode()] || null;
+const dlCredit = () => { const t = dlCode() && ('Meanings in your language: JMdict and machine translation'); return t ? `<p class="muted" style="font-size:11.5px;margin:4px 2px 0">${t}</p>` : ''; };   // who wrote the meanings in the app's language
+const loadOwn = file => dlCode() ? fetch(`dict/${dlCode()}/${file}`).then(r => r.ok ? r.text() : '').then(t => t.replace(/\r/g, '')).catch(() => '') : Promise.resolve('');   // not there: English alone
+const foldOwn = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/’/g, "'");   // "Tür", "tur" and "TÜR" find each other
+const rowMean = row => row.t || row.e;   // what a card made from this word says
+/* a word saved with a meaning in the phone's own language carries it in l. i18n.js asks before it changes a text on screen, so
+   a card that says "bald" (soon) stays that way instead of turning into "kahl", the German for the English word "bald" */
+const ownLang = () => dlCode() ? { l: dlCode() } : {};
+let ownSaid = null, ownAt = 0;
+if (window.SHI_LANG) SHI_LANG.mine = x => {
+  if (!ownSaid || Date.now() - ownAt > 1500) { ownAt = Date.now(); ownSaid = new Set(); for (const w of [...db.bank, ...db.decks.flatMap(d => d.cards || [])]) if (w.l && w.en) ownSaid.add(w.en.trim()); }
+  return ownSaid.has(x);
+};
+const ownText = r => r.t ? ' translate="yes"' : '';   // already in the phone's language: i18n.js must not read German "bald" as English "bald"
 let dictP = null;
 function loadDict() {
-  return dictP ||= fetch('dict/ja-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+  return dictP ||= Promise.all([fetch('dict/ja-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('words.tsv')]).then(([t, own]) => {
     const rows = [], byHz = new Map(), byP = new Map();   // byP: by reading, in hiragana (たべる finds 食べる)
     for (const l of t.split('\n')) {
       if (!l || l[0] === '#') continue;
@@ -17800,11 +17828,12 @@ function loadDict() {
       const a = byHz.get(h); if (a) a.push(row); else byHz.set(h, [row]);
       const k = toHira(p), b = byP.get(k); if (b) b.push(row); else byP.set(k, [row]);
     }
+    for (const l of own.split('\n')) { const [i, h, m] = l.split('\t'), row = m && rows[+i]; if (row && row.h === h) row.t = m; }
     return DCV.D = { rows, byHz, byP };
   }).catch(e => { dictP = null; throw e; });
 }
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const meanings = row => row.e.split('; ');
+const meanings = row => rowMean(row).split('; ');
 /* An abbreviation you typed, as the dictionary spells it for the word you picked: "Us" for 美国 becomes "USA" (not the word
    "us", which is 我们), "tv" for 电视 becomes "TV": the entry's longest abbreviation that starts the same. Other words stay as typed. */
 function dictSpelling(D, hz, typed) {
@@ -17814,21 +17843,40 @@ function dictSpelling(D, hz, typed) {
   return ms.filter(x => caps(x) && x.startsWith(m)).sort((a, b) => b.length - a.length)[0];
 }
 const plainMeaning = m => m.replace(/^(\([^)]*\)\s*)+/, '').trim() || m;   // "(bound form) to walk" -> "to walk"
+const bareMeaning = m => { let x = m, y; while ((y = x.replace(/\s*\([^()]*\)\s*/g, ' ')) !== x) x = y; return x.trim() || m; };   // for the search: "dog (Canis (lupus) familiaris)" -> "dog"
 /* English -> Chinese: exact meanings first ("eat" finds 吃 "to eat"), then words that mention it; common words first within each group */
-function searchEnglish(D, q) {
-  q = q.toLowerCase().trim().replace(/\s+/g, ' ').replace(/^(to|a|an|the) /, '');
+function searchEnglish(D, q, max = dlCode() ? 20 : 12) {
+  const typed = q.toLowerCase().trim().replace(/\s+/g, ' ');
+  q = typed.replace(/^(to|a|an|the) /, '');
   if (q.length < 2) return [];
   const re = new RegExp(`(^|[^a-z])${escRe(q)}($|[^a-z])`), hits = [];
   for (const row of D.rows) {
     const e = row.lc ||= row.e.toLowerCase();
     if (!e.includes(q) || !re.test(e)) continue;
-    const ms = e.split('; ').map(m => plainMeaning(m).replace(/^(to|a|an|the) /, ''));
+    const ms = e.split('; ').map(m => bareMeaning(m).replace(/^(to|a|an|the) /, ''));
     const k = ms.indexOf(q);
     hits.push([k === 0 ? 0 : k > 0 ? 1 : re.test(ms[0]) ? 2 : 3, row]);
   }
+  /* the phone's own language: a word it means exactly comes before an exact English one, and those before words that only
+     mention it, so "Hund" and "dog" both open with the same word, and "Gift" shows poison first and then the English gift */
+  const L = dlOwn();
+  if (L) {
+    const accents = /[\u0300-\u036f]/.test(typed.normalize('NFD'));   // typed with its accents, it has them: año (year) is not ano
+    const oq = foldOwn(typed).replace(L.art, ''), ore = new RegExp(`(^|[^a-z])${escRe(oq)}($|[^a-z])`);
+    for (const h of hits) h[0] = h[0] < 2 ? h[0] + 1.5 : h[0] + 3;
+    if (oq.length > 1) for (const row of D.rows) {
+      if (!row.t) continue;
+      const e = row.tl ||= foldOwn(row.t);
+      if (!e.includes(oq) || !ore.test(e)) continue;
+      const near = row.t.toLowerCase().includes(typed.replace(L.art, '')) ? 0 : .5;
+      if (near && accents) continue;   // "schon" is schon before it is schön
+      const ss = e.split('; ').map(m => m.split(/, (?![^()]*\))/).map(x => bareMeaning(x).replace(L.art, ''))), k = ss.findIndex(x => x.includes(oq));
+      hits.push([(k === 0 ? (ss[0][0] === oq ? 0 : .4) : k > 0 ? 1 : ore.test(e.split('; ')[0]) ? 4 : 5.2) + near, row]);
+    }
+  }
   hits.sort((a, b) => a[0] - b[0] || a[1].r - b[1].r);
   const seen = new Set(), out = [];
-  for (const [, row] of hits) { if (seen.has(row.h)) continue; seen.add(row.h); out.push(row); if (out.length >= 12) break; }
+  for (const [, row] of hits) { if (seen.has(row.h)) continue; seen.add(row.h); out.push(row); if (out.length >= max) break; }
   return out;
 }
 
@@ -17842,10 +17890,19 @@ function searchEnglish(D, q) {
    sound and "Add to word bank". 3.45.67 (ilkem): the flag switches only between the Chinese you learn (China, Taiwan or
    Hong Kong, the app's system) and English, and has no box around it. English is typed with the keyboard; the pad still
    reads Chinese, and writing on it, or typing Chinese characters, turns the flag back to Chinese (db.prefs.dictEn). Chinese here is drawn by the page itself in the flag's characters ([data-zh-keep]). */
-const DC = { jp: { name: 'Japanese', hw: 'ja' }, en: { name: 'English', hw: 'en' } };
+const DC = { jp: { name: 'Japanese', hw: 'ja' }, en: { name: dlOwn()?.name || 'English', hw: 'en' } };   // en: the language you know, the app's own
 FLAG_ART.en = '<rect width="30" height="20" fill="#2350B8"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4.2"/>'
   + '<path d="M0 0L30 20M30 0L0 20" stroke="#EE3B36" stroke-width="1.5"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6.4"/>'
   + '<path d="M15 0V20M0 10H30" stroke="#EE3B36" stroke-width="3.4"/>';
+/* and the flag of the app's language, for the same button (Portuguese is Brazil's, as the app's Portuguese is) */
+Object.assign(FLAG_ART, {
+  de: '<rect width="30" height="20" fill="#FFD43B"/><path d="M0 0H30V13.4H0z" fill="#EE3B36"/><path d="M0 0H30V6.7H0z" fill="#2B2B2B"/>',
+  fr: '<rect width="30" height="20" fill="#fff"/><path d="M0 0H10V20H0z" fill="#2350B8"/><path d="M20 0H30V20H20z" fill="#EE3B36"/>',
+  it: '<rect width="30" height="20" fill="#fff"/><path d="M0 0H10V20H0z" fill="#1E9E57"/><path d="M20 0H30V20H20z" fill="#EE3B36"/>',
+  es: '<rect width="30" height="20" fill="#EE3B36"/><path d="M0 5H30V15H0z" fill="#FFD43B"/>',
+  pt: '<rect width="30" height="20" fill="#1E9E57"/><path d="M15 2.4L27 10L15 17.6L3 10z" fill="#FFD43B" stroke="#FFD43B" stroke-linejoin="round"/><circle cx="15" cy="10" r="4.3" fill="#2350B8"/><path d="M10.9 9.2Q15.4 8.4 19 11.6" stroke="#fff" stroke-width="1.1" fill="none"/>',
+});
+if (dlCode()) FLAG_ART.en = FLAG_ART[dlCode()];
 const dcLang = () => db.prefs.dictEn ? 'en' : 'jp';   // the flag is Japanese or English, nothing else
 const DCV = { conv: {}, D: null };   // D: the dictionary once loaded
 const dcLibs = () => Promise.resolve(), dcT = s => s, dcS = s => s, dcRead = r => r.p;
@@ -17858,7 +17915,7 @@ function DictView() {
         <div class="dc-box" id="dcBox"><span class="dc-txt" id="dcTxt" role="button" tabindex="0" aria-label="Search" hidden></span>
           <input class="dc-q" id="dcIn" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search"></div>
         <button class="dc-clr" id="dcClr" aria-label="Clear" hidden>${I.close}</button>
-        <button class="dc-flag" id="dcFlag" aria-label="${DC[k].name}. Tap to switch to ${k === 'en' ? DC[sysK()].name : 'English'}">${flagSvg(k)}</button>
+        <button class="dc-flag" id="dcFlag" aria-label="${DC[k].name}. Tap to switch to ${k === 'en' ? DC[sysK()].name : DC.en.name}">${flagSvg(k)}</button>
       </div>
     </div>
     <div class="dc-pad" id="dcPad">
@@ -17889,7 +17946,7 @@ function mountDict() {
      and a blinking cursor after it, so it reads as the place the writing goes */
   const paintBox = () => {
     const pend = !!(st.strokes.length && st.cands[0]), show = st.mode !== 'list' && document.activeElement !== inp;
-    const ph = k() === 'en' ? 'Type an English word' : 'Write, or type kana or romaji';
+    const ph = k() === 'en' ? dlOwn()?.type || 'Type an English word' : 'Write, or type kana or romaji';
     txt.hidden = !show; inp.hidden = show;
     if (show) {
       txt.innerHTML = `${esc(st.text).replace(/\p{Script=Han}+/gu, m => `<span class="dc-th">${m}</span>`)}${pend ? `<mark>${esc(st.cands[0])}</mark>` : ''}<i class="dc-caret"></i>${st.text || pend ? '' : `<span class="dc-ph">${ph}</span>`}`;
@@ -17984,7 +18041,7 @@ function mountDict() {
   const setLang = (to, keep) => {
     const was = k(); if (was === to) return;
     db.prefs.dictEn = to === 'en' ? 1 : 0; save(); LOG.add('dict-lang', { to, auto: !!keep || undefined });
-    const f = $('#dcFlag'); f.innerHTML = flagSvg(to); f.setAttribute('aria-label', `${DC[to].name}. Tap to switch to ${to === 'en' ? DC[zh].name : 'English'}`);
+    const f = $('#dcFlag'); f.innerHTML = flagSvg(to); f.setAttribute('aria-label', `${DC[to].name}. Tap to switch to ${to === 'en' ? DC[zh].name : DC.en.name}`);
     if (!keep) { st.text = ''; setMode('pad'); }   // English words and characters don't mix in one search
     clearPad(); paintRow();
   };
@@ -18119,9 +18176,11 @@ function kanaFind(D, q) {
    "water"); a word that could be either waits for a space ("made" is まで until then). */
 let DC_GL = null;
 function dcLooksEnglish(D, q) {
-  const t = q.toLowerCase().trim();
+  if (dlCode() && /[āǎēěīǐōǒūǔǖǘǚǜ]/i.test(q)) return false;   // a tone mark no European word has
+  const t = dlCode() ? foldOwn(q).trim() : q.toLowerCase().trim();
   if (!/^[a-z][a-z' -]*$/.test(t) || t.replace(/[^a-z]/g, '').length < 2) return false;
-  if (!DC_GL) { DC_GL = new Set(); for (const r of D.rows) for (const m of r.e.toLowerCase().split('; ')) { const x = plainMeaning(m).replace(/^(to|a|an|the) /, '').trim(); if (x && x.length < 30) DC_GL.add(x); } }
+  if (!DC_GL) { DC_GL = new Set(); for (const r of D.rows) for (const m of r.e.toLowerCase().split('; ')) { const x = plainMeaning(m).replace(/^(to|a|an|the) /, '').trim(); if (x && x.length < 30) DC_GL.add(x); }
+    const L = dlOwn(); if (L) for (const r of D.rows) if (r.t) for (const m of (r.tl ||= foldOwn(r.t)).split(/[;,] /)) { const x = plainMeaning(m).replace(L.art, '').trim(); if (x && x.length < 30) DC_GL.add(x); } }
   const rk = romaKana(t.replace(/ /g, ''));
   if (!rk.ok && !(rk.rest.length <= 2 && /^[kgsztdnhbpmyrwjfc]+y?$/.test(rk.rest))) return true;   // a half-typed consonant is still romaji
   if (!DC_GL.has(t)) return false;
@@ -18165,10 +18224,10 @@ function dictGroups(D, q, k) {
 /* one word in the list: the word, its reading in kana, and the meanings numbered (three lines at most; the word's page
    has them all) */
 function dcRowHtml(r, i) {
-  const ms = r.e.split('; ');
+  const ms = meanings(r);
   return `<button class="dc-ent-row" data-i="${i}"><span class="dc-l1"><span class="dc-lhz">${esc(r.h)}</span>`
     + `${r.p && r.p !== r.h ? `<span class="dc-lpy">${esc(r.p)}</span>` : ''}</span>`
-    + `<span class="dc-ldef">${ms.length > 1 ? ms.map((m, j) => `<b>${j + 1}</b>${esc(m)}`).join(' ') : esc(ms[0])}</span></button>`;
+    + `<span class="dc-ldef"${ownText(r)}>${ms.length > 1 ? ms.map((m, j) => `<b>${j + 1}</b>${esc(m)}`).join(' ') : esc(ms[0])}</span>${r.t ? `<span class="dc-len" translate="yes" lang="en">${esc(r.e)}</span>` : ''}</button>`;
 }
 
 /* ---------- kanji ----------
@@ -18179,7 +18238,7 @@ function dcRowHtml(r, i) {
    and their meanings". So a kanji's page lists each reading with the everyday words that use it. */
 let kanjiP = null;
 function loadKanji() {
-  return kanjiP ||= fetch('dict/kanji.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
+  return kanjiP ||= Promise.all([fetch('dict/kanji.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('kanji.tsv')]).then(([t, own]) => {
     const by = new Map(), order = [];
     for (const l of t.split('\n')) {
       if (!l || l[0] === '#') continue;
@@ -18187,6 +18246,10 @@ function loadKanji() {
       const k = { ch: f[0], lv: +f[1] ? 6 - f[1] : 0, grade: +f[2], strokes: +f[3], freq: +f[4], on: f[5] ? f[5].split('、') : [], kun: f[6] ? f[6].split('、') : [], en: f[7],
         ex: f.slice(8).map(x => { const [key, w, r, en] = x.split('|'); return { key, w, r, en }; }) };
       by.set(k.ch, k); order.push(k);
+    }
+    for (const l of own.split('\n')) {   // the same in the phone's language: the kanji's meanings and its example words'
+      const [c, m, ex] = l.split('\t'), k = by.get(c); if (!k) continue;
+      if (m) k.t = m; const xs = (ex || '').split('|'); if (xs.length === k.ex.length) k.ex.forEach((x, i) => { if (xs[i]) x.t = xs[i]; });
     }
     return S.K = { by, order };
   }).catch(e => { kanjiP = null; throw e; });
@@ -18204,7 +18267,7 @@ const kanjiMain = k => { const R = kanjiReadings(k), kun = (R.kun.find(r => r.ex
 const kunHtml = r => { const [stem, tail] = r.replace(/-/g, '').split('.'); return `${esc(stem)}${tail ? `<i>${esc(tail)}</i>` : ''}`; };   // た.べる: the kanji's own part, then the kana written after it
 function KanjiRows(k) {
   const R = kanjiReadings(k);
-  const word = x => `<button class="kj-w" data-w="${esc(x.w)}" data-r="${esc(x.r)}"><span class="kj-wj">${ruby(x.w, x.r)}</span><span class="kj-we">${esc(x.en)}</span></button>`;
+  const word = x => `<button class="kj-w" data-w="${esc(x.w)}" data-r="${esc(x.r)}"><span class="kj-wj">${ruby(x.w, x.r)}</span><span class="kj-we"${ownText(x)}>${esc(x.t || x.en)}</span></button>`;
   const rd = (r, i) => `<div class="kj-rd${r.ex.length ? '' : ' rare'}"><button class="kj-r ${r.type}" data-act="say" data-h="${esc(r.key.replace(/[.\-]/g, ''))}" aria-label="Hear ${esc(r.key.replace(/[.\-]/g, ''))}">${r.type === 'on' ? esc(r.key) : kunHtml(r.key)}</button>`
     + `<div class="kj-ws">${r.ex.length ? r.ex.slice(0, 3).map(word).join('') : '<span class="kj-none">Rare. No everyday word uses it</span>'}</div></div>`;
   const sec = (cls, mark, name, what, rows) => rows.length ? `<section class="kj-sec ${cls}"><h4><span class="kj-mark">${mark}</span>${name}<small>${what}</small></h4>${rows.slice(0, 6).map(rd).join('')}</section>` : '';
@@ -18232,7 +18295,7 @@ function kanjiEntry(ch) {
       if (!e.target.closest('#kjAdd') || !K) return;
       const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
       deckPicker(sel, () => {
-        const w = { hanzi: ch, pinyin: kanjiMain(K), en: K.en.split('; ').slice(0, 2).join('; ') }, nb = sel.has('bank') && !has();
+        const w = { hanzi: ch, pinyin: kanjiMain(K), en: (K.t || K.en).split('; ').slice(0, 2).join('; '), ...(K.t ? ownLang() : {}) }, nb = sel.has('bank') && !has();
         if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: K.lv || 0, kj: 1 });
         const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
         if (!nb && !into.length) return;
@@ -18251,7 +18314,8 @@ function kanjiEntry(ch) {
       if (!sh.isConnected) return;
       K = by.get(ch);
       if (!K) { body.innerHTML = `<p class="dc-lnote">${esc(ch)} is not in the kanji list.</p>`; sh.querySelector('#kjEn').textContent = ''; return; }
-      sh.querySelector('#kjEn').textContent = K.en.split('; ').slice(0, 3).join(', ');
+      if (K.t) sh.querySelector('#kjEn').setAttribute('translate', 'yes');
+      sh.querySelector('#kjEn').textContent = (K.t || K.en).split('; ').slice(0, 3).join(', ');
       sh.querySelector('#kjMeta').innerHTML = [K.lv ? `<b>${HSK_NAME(K.lv)}</b>` : '', K.strokes ? plural(K.strokes, 'stroke') : '', K.grade && K.grade <= 6 ? `school year ${K.grade}` : ''].filter(Boolean).join(' · ');
       body.innerHTML = KanjiRows(K) || '<p class="dc-lnote">No readings listed.</p>';
     }, () => { if (sh.isConnected) body.innerHTML = '<p class="dc-lnote">The kanji list could not load. Check the internet and try again.</p>'; });
@@ -18263,7 +18327,7 @@ function dcKanjiRow(ch) {
   const k = S.K?.by.get(ch);
   const rd = k ? [k.kun.filter(x => !/^-|-$/.test(x)).slice(0, 2).map(x => x.replace('.', '')).join('、'), k.on.slice(0, 2).join('、')].filter(Boolean).join(' · ') : '';
   return `<button class="dc-kj-row" data-kj="${esc(ch)}"><span class="dc-kj-ch">${esc(ch)}</span><span class="dc-kj-main"><b>Kanji${k?.lv ? ` · ${HSK_NAME(k.lv)}` : ''}</b>`
-    + `<span>${k ? esc(k.en.split('; ').slice(0, 3).join(', ')) : 'Readings and words'}</span>${rd ? `<small>${esc(rd)}</small>` : ''}</span><span class="chev">${I.chev}</span></button>`;
+    + `<span${k ? ownText(k) : ''}>${k ? esc((k.t || k.en).split('; ').slice(0, 3).join(', ')) : 'Readings and words'}</span>${rd ? `<small>${esc(rd)}</small>` : ''}</span><span class="chev">${I.chev}</span></button>`;
 }
 /* 3.45.74 (ilkem): a word opens as a flashcard. Front: the word, its pronunciation beside it, the meanings under it.
    Swipe it (either way) and it turns over to the stroke order, which plays by itself; swipe again for the front.
@@ -18271,7 +18335,7 @@ function dcKanjiRow(ch) {
 function dictEntry(r) {
   const k = 'jp', hz = r.h, other = '';
   const lv = S.H?.byHz.get(r.h)?.lv, has = () => !!bankHas(r.h);
-  const ms = r.e.split('; '), n = [...hz].length;
+  const ms = meanings(r), n = [...hz].length;
   const F = { h: [...r.h].filter(c => ZH_HAN.test(c)).join('') };   // the stroke film: only the Chinese characters (卡拉OK: 卡拉)
   const fc = [...F.h], S2 = Math.round(Math.min(196, Math.min(innerWidth, 480) - 140, innerHeight * .3));
   const fs = (px, cap) => `font-size:min(calc(${px}px * var(--fcs,1)),${cap}px)`;   // the deck cards' sizes, and their Aa setting
@@ -18281,7 +18345,7 @@ function dictEntry(r) {
       <section class="dcc-face dcc-front" aria-label="The word">
         <div class="fc-ch" style="${fs(Math.round(hzSize(n) * .8), Math.floor(290 / n))}">${esc(hz)}</div>
         <span class="fc-py">${esc(dcRead(r, k))}<button class="icon-btn" id="dcSay" aria-label="Play the sound">${I.sound}</button></span>
-        <span class="fc-en dcc-en">${ms.map(esc).join('; ')}</span>
+        <span class="fc-en dcc-en"${ownText(r)}>${ms.map(esc).join('; ')}</span>${r.t ? `<span class="dcc-e2" translate="yes" lang="en">${esc(r.e)}</span>` : ''}
         <span class="dcc-foot">${esc(tags)}</span>
       </section>
       ${fc.length ? `<section class="dcc-face dcc-back" aria-label="Stroke order" inert>
@@ -18311,7 +18375,7 @@ function dictEntry(r) {
       if (!e.target.closest('#dcAdd')) return;
       const inBank = has(), sel = new Set(inBank ? [] : ['bank']);
       deckPicker(sel, () => {
-        const w = { hanzi: r.h, pinyin: r.p, en: shortMeaning(r.e) }, nb = sel.has('bank') && !has();
+        const w = { hanzi: r.h, pinyin: r.p, en: shortMeaning(rowMean(r)), ...(r.t ? ownLang() : {}) }, nb = sel.has('bank') && !has();
         if (nb) db.bank.unshift({ id: uid(), ...w, added: Date.now(), hsk: S.H ? S.H.byHz.get(r.h)?.lv || 0 : undefined });
         const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(d => d && addCardTo(d, w));
         if (!nb && !into.length) return;
@@ -18474,7 +18538,7 @@ const deckFull = d => !freeOff() && d && d.id !== 'bank' && !d.topic && d.cards.
 function addCardTo(d, w) {
   if (d.cards.some(c => c.hanzi === w.hanzi)) return false;
   if (deckFull(d)) { if (!$('#ob.pw')) setTimeout(() => paywall('deckCards'), 250); return false; }
-  d.cards.push({ id: uid(), en: w.en, hanzi: w.hanzi, pinyin: w.pinyin, created: Date.now(), hist: [] });
+  d.cards.push({ id: uid(), en: w.en, hanzi: w.hanzi, pinyin: w.pinyin, ...(w.l ? { l: w.l } : {}), created: Date.now(), hist: [] });
   return true;
 }
 function newDeckNamed(name) {
@@ -18581,7 +18645,7 @@ function quickAddSheet() {
       $q('#qaReads').innerHTML = R.length > 1 ? R.map((r, i) => `<button class="mean ${i === Q.reading ? 'on' : ''}" data-r="${i}">${esc(r.p)}</button>`).join('') : '';
       const ms = row ? meanings(row) : [];
       if (!Q.enDirty) enEl.value = ms[0] ? plainMeaning(ms[0]) : (bankHas(Q.word)?.en || '');
-      $q('#qaMeans').innerHTML = ms.length > 1 ? ms.map(m => `<button class="mean">${esc(plainMeaning(m))}</button>`).join('') : '';
+      $q('#qaMeans').innerHTML = ms.length > 1 ? ms.map(m => `<button class="mean"${ownText(row)}>${esc(plainMeaning(m))}</button>`).join('') : '';
       const lv = S.H?.byHz.get(Q.word)?.lv;
       $q('#qaNote').textContent = `${lv ? HSK_NAME(lv) : S.H ? 'not on the JLPT lists' : ''}${lv || S.H ? ' · ' : ''}editable`;
     };
@@ -18692,7 +18756,7 @@ function quickAddSheet() {
           if (seq !== Q.seq) return;
           const rows = searchEnglish(Q.D, q); res._rows = rows;
           res.innerHTML = rows.length ? rows.map((r, i) => `<button class="en-row" data-i="${i}"><span class="hz">${esc(r.h)}</span>
-              <span class="wm"><div class="wp">${esc(PY(r.h, r.p))}</div><div class="we">${esc(r.e)}</div></span></button>`).join('')
+              <span class="wm"><div class="wp">${esc(PY(r.h, r.p))}</div><div class="we"${ownText(r)}>${esc(rowMean(r))}</div></span></button>`).join('')
             : `<span class="msg">Nothing found for “${esc(q)}”. Try another word.</span>`;
         };
         inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 140); });
@@ -18719,9 +18783,9 @@ function quickAddSheet() {
       if (!hanChars(hz).length || !isWord()) return;
       if (sel.size && !en) { enEl.focus(); toast('Add a meaning — it goes on the back of the card'); return; }
       let w = bankHas(hz); const isNew = !w;
-      if (isNew) { w = { id: uid(), hanzi: hz, pinyin, en, added: Date.now(), hsk: S.H ? S.H.byHz.get(hz)?.lv || 0 : undefined }; db.bank.unshift(w); }
+      if (isNew) { w = { id: uid(), hanzi: hz, pinyin, en, ...ownLang(), added: Date.now(), hsk: S.H ? S.H.byHz.get(hz)?.lv || 0 : undefined }; db.bank.unshift(w); }
       else if (en && !w.en) w.en = en;
-      const card = { hanzi: hz, pinyin, en: en || w.en };
+      const card = { hanzi: hz, pinyin, en: en || w.en, ...(en ? ownLang() : w.l ? { l: w.l } : {}) };
       const into = [...sel].map(deckById).filter(Boolean).filter(d => addCardTo(d, card));
       save();
       LOG.add('quick-add', { hz, pinyin, en, via: Q.mode, new_in_bank: isNew, decks: into.map(d => d.name) });
@@ -18764,7 +18828,7 @@ function BankView() {
       <div id="bankWords">${groups.map(([lv, ws]) => `<section class="bk-sec">${byHsk ? `<h3 class="bk-gh">${lv ? HSK_NAME(lv) : 'Not in JLPT'}<span class="bk-gh-n">${ws.length}</span></h3>` : ''}
         <div class="hk-grid bk-grid">${ws.map(w => hkTile({ h: w.hanzi, p: w.pinyin }, w, `bk-t" data-act="bank-tile" data-id="${w.id}" data-st="${wStage(w)}" data-s="${esc((w.hanzi + ' ' + normPy(w.pinyin || '') + ' ' + (w.pinyin || '') + ' ' + (w.en || '')).toLowerCase())}`)).join('')}</div></section>`).join('')}</div>
       <p class="bk-none" id="bankNone" hidden></p>
-      <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from JMdict (edrdg.org, CC BY-SA 4.0)</p>
+      <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from JMdict (edrdg.org, CC BY-SA 4.0)</p>${dlCredit()}
       <div class="bk-fabgap"></div>`
     : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Words you add from stories and the word of the day land here. Already know some? Tick them in a JLPT level below, or tap + to add one.</p></div>${BankLadder()}`}
     <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
@@ -19326,7 +19390,7 @@ function HskView() {
       return `<button class="row" data-act="hsk-level" data-lv="${l}" style="--sep:68px">${ring(HSK_NAME(l), L.length ? k / L.length : 0)}
         <span class="row-main"><span class="row-t">${HSK_NAME(l)}</span><span class="row-s">${k ? `${k.toLocaleString('en')} of ${L.length.toLocaleString('en')} words known` : `${L.length.toLocaleString('en')} words`}</span></span><span class="chev">${I.chev}</span></button>`;
     }).join('')}</div>
-    <p class="group-foot">The JLPT has no official word lists. These follow Jonathan Waller’s widely used lists (tanos.co.uk, CC BY); meanings from JMdict (edrdg.org, CC BY-SA 4.0).</p>
+    <p class="group-foot">The JLPT has no official word lists. These follow Jonathan Waller’s widely used lists (tanos.co.uk, CC BY); meanings from JMdict (edrdg.org, CC BY-SA 4.0).</p>${dlCredit()}
   </div>`;
   const L = H.levels[lv] || [], k = L.filter(r => inBank.has(r.h)).length;
   return `<div class="screen fade-in">${head}
@@ -19783,7 +19847,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.101';
+const APP_VERSION = '0.4.112';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21784,9 +21848,13 @@ function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three st
 async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), shown a week in
   try {
     const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
-    const sm = await art(streakLook({ n: 7, mode: 'done' }), 'square', 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
+    for (let i = 1; ; i++) {   // an iPhone short of memory can hand back a broken picture: look at it, draw it again, and rather show no widget than a broken one
+      const sm = await art(streakLook({ n: 7, mode: 'done' }), 'square', 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
+      if (!el.isConnected) return false;
+      const im = el.querySelector('#wgSs img'); im.src = sm.toDataURL('image/png');
+      try { await im.decode(); if (!im.naturalWidth) throw new Error('empty'); break; } catch (e) { if (i > 2) throw e; im.removeAttribute('src'); await new Promise(ok => setTimeout(ok, 400 * i)); }
+    }
     if (!el.isConnected) return false;
-    el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
     return true;
   } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
 }
@@ -21985,7 +22053,7 @@ function weekDots(n, ice = [], o = {}) {   // this week, Monday first: practised
   const act = new Set([...practiceDays(), ...(o.on || [])]), iceS = new Set([...db.freeze.days, ...ice]), d = new Date(dayStart()), dow = (d.getDay() + 6) % 7, tk = dayKey(d);
   d.setDate(d.getDate() - dow);
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
-  return `<div class="mo-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const x = new Date(d); x.setDate(d.getDate() + i); const k = dayKey(x);
+  return `<div class="mo-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const x = new Date(d); x.setDate(d.getDate() + i); l = x.toLocaleDateString(document.documentElement.lang || 'en', { weekday: 'narrow' }); const k = dayKey(x);
     const c = act.has(k) ? (o.now && k === tk ? 'on now' : 'on') : iceS.has(k) ? 'ice' : ''; return `<span><i class="${c}">${c.startsWith('on') ? tick : c === 'ice' ? `<svg viewBox="0 0 24 24"><path d="${FLAKE_D}"/></svg>` : ''}</i>${l}</span>`; }).join('')}</div>`;
 }
 const lastDays = k => Array.from({ length: k }, (_, i) => dayKey(dayStart(Date.now(), -i)));   // today and the k-1 days before it

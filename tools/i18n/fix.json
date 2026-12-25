@@ -761,13 +761,7 @@
   "Sujeito",
   "Soggetto"
  ],
- "Add to my words": [
-  "Añadir a mis palabras",
-  "Ajouter à mes mots",
-  "Zu meinen Wörtern",
-  "Adicionar às minhas palavras",
-  "Aggiungi alle mie parole"
- ],
+ "Add to my words": ["Guardar palabra", "Garder le mot", "Wort merken", "Guardar palavra", "Salva parola"],
  "Did you know it?": [
   "¿Lo sabías?",
   "Tu le savais ?",
@@ -2300,5 +2294,154 @@
   "Etwa {0} Minuten. Dreh jede Karte um und sag, ob du sie wusstest.",
   "Cerca de {0} minutos. Vire cada cartão e diga se você sabia.",
   "Circa {0} minuti. Gira ogni carta e di’ se la sapevi."
- ]
+ ],
+ "The basic letters": [
+  "Las letras básicas",
+  "Les lettres de base",
+  "Die Grundbuchstaben",
+  "As letras básicas",
+  "Le lettere di base"
+ ],
+ "あります・います: there is, I have": [
+  "あります・います: hay, tengo",
+  "あります・います : il y a, j’ai",
+  "あります・います: es gibt, ich habe",
+  "あります・います: há, eu tenho",
+  "あります・います: c’è, ho"
+ ],
+ "Is there": [
+  "Hay",
+  "Il y a",
+  "Ist da",
+  "Há",
+  "C’è"
+ ],
+ "what is there": [
+  "qué hay",
+  "ce qu’il y a",
+  "was da ist",
+  "o que há",
+  "cosa c’è"
+ ],
+ "Where exactly": [
+  "Dónde exactamente",
+  "Où exactement",
+  "Wo genau",
+  "Onde exatamente",
+  "Dove esattamente"
+ ],
+ "on, above": [
+  "sobre, encima",
+  "sur, au-dessus",
+  "auf, über",
+  "em cima, acima",
+  "su, sopra"
+ ],
+ "under": [
+  "debajo",
+  "sous",
+  "unter",
+  "embaixo",
+  "sotto"
+ ],
+ "inside": [
+  "dentro",
+  "dans",
+  "in",
+  "dentro",
+  "dentro"
+ ],
+ "in front of": [
+  "delante de",
+  "devant",
+  "vor",
+  "em frente a",
+  "davanti a"
+ ],
+ "where": [
+  "dónde",
+  "où",
+  "wo",
+  "onde",
+  "dove"
+ ],
+ "Place": [
+  "Lugar",
+  "Lieu",
+  "Ort",
+  "Lugar",
+  "Luogo"
+ ],
+ "Meaning": [
+  "Significado",
+  "Sens",
+  "Bedeutung",
+  "Significado",
+  "Significato"
+ ],
+ "First words": ["Primeras palabras", "Premiers mots", "Erste Wörter", "Primeiras palavras", "Prime parole"],
+ "Lesson {0} of {1}": ["Lección {0} de {1}", "Leçon {0} sur {1}", "Lektion {0} von {1}", "Lição {0} de {1}", "Lezione {0} di {1}"],
+ "Lesson {0} of": ["Lección {0} de", "Leçon {0} sur", "Lektion {0} von", "Lição {0} de", "Lezione {0} di"],
+ "in a row": ["seguidas", "d’affilée", "in Folge", "seguidas", "di fila"],
+ "The s row": ["La fila s", "La rangée s", "Die s-Reihe", "A linha s", "La riga s"],
+ "The t row": ["La fila t", "La rangée t", "Die t-Reihe", "A linha t", "La riga t"],
+ "The n row": ["La fila n", "La rangée n", "Die n-Reihe", "A linha n", "La riga n"],
+ "The h row": ["La fila h", "La rangée h", "Die h-Reihe", "A linha h", "La riga h"],
+ "The m row": ["La fila m", "La rangée m", "Die m-Reihe", "A linha m", "La riga m"],
+ "The y row": ["La fila y", "La rangée y", "Die y-Reihe", "A linha y", "La riga y"],
+ "The r row": ["La fila r", "La rangée r", "Die r-Reihe", "A linha r", "La riga r"],
+ "{0} more days in a row": ["{0} días seguidos más", "{0} jours d’affilée de plus", "noch {0} Tage in Folge", "mais {0} dias seguidos", "altri {0} giorni di fila"],
+ "tomorrow": ["mañana", "demain", "morgen", "amanhã", "domani"],
+ "New week tomorrow": ["Mañana empieza otra semana", "Nouvelle semaine demain", "Morgen beginnt eine neue Woche", "Amanhã começa outra semana", "Domani inizia una nuova settimana"],
+ "Day {0} chest tomorrow": ["Mañana, el cofre del día {0}", "Demain, le coffre du jour {0}", "Morgen: die Truhe von Tag {0}", "Amanhã, o baú do dia {0}", "Domani, il forziere del giorno {0}"],
+ "Day {0} in a row": ["Día {0} seguido", "Jour {0} d’affilée", "Tag {0} in Folge", "Dia {0} seguido", "Giorno {0} di fila"],
+ "Nothing due tomorrow": ["Nada que repasar mañana", "Rien à réviser demain", "Morgen ist nichts zu wiederholen", "Nada para revisar amanhã", "Niente da ripassare domani"],
+ "Box {0}": ["Caja {0}", "Case {0}", "Kästchen {0}", "Quadro {0}", "Casella {0}"],
+ "Box {0} of {1}": ["Caja {0} de {1}", "Case {0} sur {1}", "Kästchen {0} von {1}", "Quadro {0} de {1}", "Casella {0} di {1}"],
+ "Box {0} of": ["Caja {0} de", "Case {0} sur", "Kästchen {0} von", "Quadro {0} de", "Casella {0} di"],
+ "Draw each stroke in order — wrong strokes bounce back.": ["Dibuja cada trazo en orden: los trazos mal hechos rebotan.", "Dessinez chaque trait dans l’ordre : les traits faux rebondissent.", "Zeichne jeden Strich der Reihe nach: Falsche Striche springen zurück.", "Desenhe cada traço em ordem: traço errado volta.", "Disegna ogni tratto in ordine: i tratti sbagliati rimbalzano."],
+ "Search": ["Buscar", "Rechercher", "Suchen", "Procurar", "Cerca"],
+ "Open a level and tick the words you already know. They go into your word bank as known. Get a word right on two different days and it is proven.": ["Abre un nivel y marca las palabras que ya sabes. Entran en tu banco de palabras como sabidas. Acierta una palabra en dos días distintos y quedará demostrada.", "Ouvrez un niveau et cochez les mots que vous connaissez déjà. Ils entrent dans votre banque de mots comme connus. Réussissez un mot deux jours différents et il est acquis.", "Öffne eine Stufe und hak die Wörter ab, die du schon kennst. Sie kommen als bekannt in deinen Wortschatz. Hast du ein Wort an zwei verschiedenen Tagen richtig, gilt es als bewiesen.", "Abra um nível e marque as palavras que você já sabe. Elas entram no seu banco de palavras como conhecidas. Acerte uma palavra em dois dias diferentes e ela está comprovada.", "Apri un livello e spunta le parole che sai già. Entrano nelle tue parole come conosciute. Indovina una parola in due giorni diversi ed è dimostrata."],
+ "The JLPT has no official word lists. These follow Jonathan Waller’s widely used lists (tanos.co.uk, CC BY); meanings from JMdict (edrdg.org, CC BY-SA 4.0).": ["El JLPT no tiene listas oficiales de palabras. Estas siguen las listas de Jonathan Waller, muy usadas (tanos.co.uk, CC BY); significados de JMdict (edrdg.org, CC BY-SA 4.0).", "Le JLPT n’a pas de listes de mots officielles. Celles-ci suivent les listes très utilisées de Jonathan Waller (tanos.co.uk, CC BY) ; sens tirés de JMdict (edrdg.org, CC BY-SA 4.0).", "Für den JLPT gibt es keine offiziellen Wortlisten. Diese folgen den viel genutzten Listen von Jonathan Waller (tanos.co.uk, CC BY); Bedeutungen aus JMdict (edrdg.org, CC BY-SA 4.0).", "O JLPT não tem listas oficiais de palavras. Estas seguem as listas muito usadas de Jonathan Waller (tanos.co.uk, CC BY); significados do JMdict (edrdg.org, CC BY-SA 4.0).", "Il JLPT non ha elenchi ufficiali di parole. Questi seguono gli elenchi molto usati di Jonathan Waller (tanos.co.uk, CC BY); significati da JMdict (edrdg.org, CC BY-SA 4.0)."],
+ "Pick a topic. The ring shows how much of it you have added.": ["Elige un tema. El anillo muestra cuánto has añadido.", "Choisissez un thème. L’anneau montre ce que vous avez déjà ajouté.", "Wähle ein Thema. Der Ring zeigt, wie viel davon du hinzugefügt hast.", "Escolha um tema. O anel mostra quanto você já adicionou.", "Scegli un tema. L’anello mostra quanto ne hai aggiunto."],
+ "Keep going!": ["¡Sigue adelante!", "Continue!", "Weitermachen!", "Continue!", "Continua così!"],
+ "So close. Keep going!": ["Tan cerca. ¡Sigue adelante!", "Si proche. Continue!", "So nah. Weitermachen!", "Tão perto. Continue!", "Ci sei quasi. Continua così!"],
+ "Keep going": ["Sigue adelante", "Continue", "Weitermachen", "Continue", "Continua"],
+ "Now write <b>{0}</b> from memory.": ["Ahora escribe<b> {0}</b> de la memoria.", "Maintenant écris<b> {0}</b> de mémoire.", "Jetzt schreibe<b> {0}</b> aus der Erinnerung.", "Agora escreva<b> {0}</b> da memória.", "Adesso scrivi <b>{0}</b> a memoria."],
+ "Now from memory": ["Ahora de memoria", "Maintenant de mémoire", "Jetzt aus der Erinnerung", "Agora de memória", "Ora a memoria"],
+ "{0} · trace {1} · write {2} from memory": ["{0}· rastro {1} · escribir {2} de memoria", "{0}· tracer {1} · écrire {2} de mémoire", "{0}· verfolgen {1} · schreiben {2} aus der Erinnerung", "{0}· rastrear {1} · escrever {2} da memória", "{0} · ricalca {1} · scrivi {2} a memoria"],
+ "· trace {0} · write {1} from memory": ["· rastro {0} · escribir {1} de memoria", "· tracer {0} · écrire {1} de mémoire", "· verfolgen {0} · schreiben {1} aus der Erinnerung", "· rastrear {0} · escrever {1} da memória", "· ricalca {0} · scrivi {1} a memoria"],
+ "Forgot password?": ["¿Has olvidado tu contraseña?", "Mot de passe oublié?", "Passwort vergessen?", "Esqueceu sua senha?", "Password dimenticata?"],
+ "Topic decks come with Plus": ["Los mazos de temas vienen con Plus", "Les decks thématiques sont livrés avec Plus", "Themendecks sind im Plus enthalten", "Os decks de tópicos vêm com Plus", "I mazzi a tema sono inclusi in Plus"],
+ "Story time": ["Hora del cuento", "L’heure du conte", "Zeit für Geschichten", "Hora da história", "L’ora della storia"],
+ "Story time: {0}": ["Hora del cuento: {0}", "L’heure du conte: {0}", "Zeit für die Geschichte: {0}", "Hora da história: {0}", "L’ora della storia: {0}"],
+ "Story time:": ["Hora del cuento:", "L’heure du conte:", "Zeit für die Geschichte:", "Hora da história:", "L’ora della storia:"],
+ "{0}Add to my words": ["{0}Guardar palabra", "{0}Garder le mot", "{0}Wort merken", "{0}Guardar palavra", "{0}Salva parola"],
+ "Each one right on two different days.": ["Cada una, acertada en dos días distintos.", "Chacun réussi deux jours différents.", "Jedes an zwei verschiedenen Tagen gewusst.", "Cada uma acertada em dois dias diferentes.", "Ognuna indovinata in due giorni diversi."],
+ "Each one right on two different days.{0}": ["Cada una, acertada en dos días distintos.{0}", "Chacun réussi deux jours différents.{0}", "Jedes an zwei verschiedenen Tagen gewusst.{0}", "Cada uma acertada em dois dias diferentes.{0}", "Ognuna indovinata in due giorni diversi.{0}"],
+ "A word is proven when you get it right on two different days, and mastered when you still know it three weeks later.": ["Una palabra queda demostrada cuando la aciertas en dos días distintos, y dominada cuando aún la sabes tres semanas después.", "Un mot est prouvé quand vous le réussissez deux jours différents, et maîtrisé quand vous le savez encore trois semaines plus tard.", "Ein Wort gilt als bewiesen, wenn du es an zwei verschiedenen Tagen weißt, und als gemeistert, wenn du es drei Wochen später noch kannst.", "Uma palavra é comprovada quando você a acerta em dois dias diferentes, e dominada quando ainda a sabe três semanas depois.", "Una parola è dimostrata quando la indovini in due giorni diversi, e padroneggiata quando la sai ancora tre settimane dopo."],
+ "Get a word right on two different days and it is proven": ["Acierta una palabra en dos días distintos y quedará demostrada", "Réussissez un mot deux jours différents et il est prouvé", "Hast du ein Wort an zwei verschiedenen Tagen richtig, ist es bewiesen", "Acerte uma palavra em dois dias diferentes e ela está comprovada", "Indovina una parola in due giorni diversi ed è dimostrata"],
+ "The parts characters are built from": ["", "", "Die Teile, aus denen Schriftzeichen bestehen", "", ""],
+ "I know characters!": ["", "", "Ich kenne Schriftzeichen!", "", ""],
+ "Wrote every character": ["", "", "Jedes Zeichen geschrieben", "", ""],
+ "Characters with {0}": ["", "", "Zeichen mit {0}", "", ""],
+ "Loading the characters…": ["", "", "Die Zeichen werden geladen …", "", ""],
+ "Offline: can’t look up characters right now.": ["", "", "Offline: Zeichen lassen sich gerade nicht nachschlagen.", "", ""],
+ "Draw one character. Matches show here.": ["", "", "Zeichne ein Zeichen. Treffer erscheinen hier.", "", ""],
+ "Cover the character again": ["", "", "Zeichen wieder verdecken", "", ""],
+ "Characters": ["", "", "Zeichen", "", ""],
+ "Characters with": ["", "", "Zeichen mit", "", ""],
+ "character; word": ["", "", "Schriftzeichen; Wort", "", ""],
+ "character; letter": ["", "", "Schriftzeichen; Buchstabe", "", ""],
+ "Deutsches oder englisches Wort": ["Deutsches oder englisches Wort", "Deutsches oder englisches Wort", "Deutsches oder englisches Wort", "Deutsches oder englisches Wort", "Deutsches oder englisches Wort"],
+ "Mot français ou anglais": ["Mot français ou anglais", "Mot français ou anglais", "Mot français ou anglais", "Mot français ou anglais", "Mot français ou anglais"],
+ "Parola italiana o inglese": ["Parola italiana o inglese", "Parola italiana o inglese", "Parola italiana o inglese", "Parola italiana o inglese", "Parola italiana o inglese"],
+ "Palabra en español o inglés": ["Palabra en español o inglés", "Palabra en español o inglés", "Palabra en español o inglés", "Palabra en español o inglés", "Palabra en español o inglés"],
+ "Palavra em português ou inglês": ["Palavra em português ou inglês", "Palavra em português ou inglês", "Palavra em português ou inglês", "Palavra em português ou inglês", "Palavra em português ou inglês"],
+ "Meanings in your language: JMdict and machine translation": ["Significados en español: JMdict y traducción automática", "Significations en français : JMdict et traduction automatique", "Bedeutungen auf Deutsch: JMdict und maschinelle Übersetzung", "Significados em português: JMdict e tradução automática", "Significati in italiano: JMdict e traduzione automatica"],
+ "How Japanese sounds and how characters are built. Good to know before N5.": ["", "", "Wie Japanisch klingt und wie Zeichen aufgebaut sind. Gut zu wissen vor N5.", "", ""],
+ "Every character is written in a fixed order. Learn the eight basic strokes and a few rules, and most characters follow.": ["", "", "Jedes Zeichen wird in einer festen Reihenfolge geschrieben. Lerne die acht Grundschläge und ein paar Regeln, und die meisten Zeichen befolgen sie.", "", ""],
+ "Today’s character is not picked yet (the JLPT list is still loading).": ["", "", "Das heutige Zeichen ist noch nicht ausgewählt (die JLPT-Liste wird noch geladen).", "", ""],
+ "Characters, sounds and stories follow your pick. Change it any time with the flag at the top.": ["", "", "Zeichen, Geräusche und Geschichten folgen deiner Wahl. Mit der Flagge oben kannst du es jederzeit ändern.", "", ""],
+ "I; me": ["yo", "je", "ich", "eu", "io"]
 }

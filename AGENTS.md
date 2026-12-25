@@ -117,4 +117,6 @@ Still ask before force-pushes, rewriting history, Supabase changes, or publishin
     `ACORN_DIR=C:/Users/ilkem/moka2/node_modules`), then commit `lang/`. Hand corrections: `tools/i18n/fix.json`.
     Romanised readings that must stay as they are: `tools/i18n/keep.json`. Longer words must still fit: check the
     screens in German and French at 320 and 390 wide before shipping.
-    
+
+- **Word meanings and example sentences** are translated too: after a change to `dict/`, run `node tools/i18n/words.mjs` and commit `lang/*/words.json` and `sentences.json`. Hand fixes go in `tools/i18n/words-fix.json`. Widget words live in `ios-app/widget-art.js`, `ShiWidgetViews.swift` and `res/values-*`; redraw with `node widget-before.mjs` and `node widget-streak.mjs`.
+- **The Dictionary in the app's language**: `dict/<lang>/` holds the meanings of the common words, one line per row of `dict/ja-en.tsv`, found by row number. After any change to `dict/ja-en.tsv` run `python -X utf8 tools/build_dict_langs.py C:/Users/ilkem/.shicards/dict-src` (add `--todo` first to list new lines, translate them there with `node <app>/tools/dict_mt.mjs <lang> todo-*.json`). Hand fixes go in the tables at the top of that script. Rare words stay English.
