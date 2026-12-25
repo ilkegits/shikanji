@@ -5,6 +5,8 @@ import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
 import android.animation.ValueAnimator;
 import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -37,12 +39,18 @@ import org.json.JSONObject;
     under it. Rubbing takes the gold off along the thumb, in a line a bit over a tenth of the card wide (the app's own
     scratch card uses a sixth). Once about half is off the gold falls away, the card gives a light pop and a light tap is
     felt, as in the app (index.html, hdxReveal); the widget under it is already showing the word, and the window goes.
+    A home screen may draw its widgets smaller than it says they are (Samsung's does, about 83%): the card then lay too low
+    and too far right (2026-12-25, ilkem's phone). It now sits on the widget's true middle and covers it on every side,
+    growing from the widget's size and going back to it.
     A tap beside the card, or Back, closes it with the gold still on. */
 public class ScratchActivity extends Activity {
+
+    static final String MIDDLE = "middle";   // MIDDLE: the tap came from a quarter (widget_word.xml), whose first corner is the widget's middle
 
     private FrameLayout root;
     private Card card;
     private boolean leaving;
+    private float drawn = 1f;   // how big the home screen draws the widget, next to the size it says it has
 
     @Override
     protected void onCreate(Bundle state) {
@@ -92,13 +100,19 @@ public class ScratchActivity extends Activity {
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> place());
     }
 
-    /** the card exactly where the widget's picture is: a square, as big as the widget's shorter side, in its middle */
+    /** the card where the widget's picture is: a square, as big as the widget's shorter side, in its middle. On a home screen
+        that draws the widget smaller than it says, the card is that much bigger, by the same on every side */
     private void place() {
         Rect b = getIntent().getSourceBounds();
         int[] at = new int[2];
         root.getLocationOnScreen(at);
         int side, x, y;
-        if (b != null && b.width() > 0 && b.height() > 0) {
+        if (b != null && b.width() > 0 && b.height() > 0 && getIntent().getBooleanExtra(MIDDLE, false)) {
+            side = 2 * Math.min(b.width(), b.height());   // of a quarter
+            x = b.left - side / 2 - at[0];
+            y = b.top - side / 2 - at[1];
+            drawn = drawnSize(2 * b.width());
+        } else if (b != null && b.width() > 0 && b.height() > 0) {
             side = Math.min(b.width(), b.height());
             x = b.left + (b.width() - side) / 2 - at[0];
             y = b.top + (b.height() - side) / 2 - at[1];
@@ -113,12 +127,32 @@ public class ScratchActivity extends Activity {
             card.setLayoutParams(lp);
             if (card.getVisibility() != View.VISIBLE) Log.i("ShiWidget", "word: scratch card at " + x + "," + y + " size " + side + (b == null ? " (no widget bounds)" : ""));
         }
+        if (card.getVisibility() == View.VISIBLE) return;
         card.setVisibility(View.VISIBLE);
+        if (drawn < 1f) {   // up from the widget, evenly to all sides
+            card.setScaleX(drawn); card.setScaleY(drawn);
+            card.animate().scaleX(1f).scaleY(1f).setDuration(180).setInterpolator(new DecelerateInterpolator()).start();
+        }
+    }
+
+    /** the width the home screen gives the widget, over the width it says the widget has: under 1 when it draws it smaller.
+        1 when they are about the same, or when the home screen does not say */
+    private float drawnSize(int says) {
+        AppWidgetManager m = AppWidgetManager.getInstance(this);
+        float px = 0f;
+        for (int id : m.getAppWidgetIds(new ComponentName(this, WordWidget.class))) {   // more than one on the home screen: the one nearest in size
+            float p = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) * getResources().getDisplayMetrics().density;
+            if (p > 0f && (px == 0f || Math.abs(p - says) < Math.abs(px - says))) px = p;
+        }
+        float s = px / says;
+        Log.i("ShiWidget", "word: the widget is given " + Math.round(px) + " px and says " + says);
+        return s > .6f && s < .95f ? s : 1f;
     }
 
     private void leave() {
         if (leaving) return;
         leaving = true;
+        if (drawn < 1f && card != null) card.animate().scaleX(drawn).scaleY(drawn).setDuration(140).start();   // back down onto the widget
         root.animate().alpha(0f).setDuration(140).withEndAction(() -> { finish(); quiet(false); }).start();
     }
 
