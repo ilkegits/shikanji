@@ -90,6 +90,11 @@
   await shot('3b-after-tour');   // Apple's or Android's own pop-up, over the home page with the tour gone
   if (AND) { console.log('ADB back'); await wait(3000); }
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !!NAT.restore && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
+  await shot('4f-language', async () => { closeSheet(); await wait(700); langSheet(); await wait(600);   // Menu > Language: six to pick, and every language's words are inside the app
+    await check('language', async () => {
+      must(document.querySelectorAll('[data-lang]').length === 6 && document.querySelector('[data-lang][aria-checked="true"]')?.dataset.lang === SHI_LANG.now, 'wrong list');
+      for (const [c] of SHI_LANG.list.slice(1)) { const r = await fetch(`lang/${c}.json`); must(r.ok && (await r.json()).Language, c + ' is not in the app'); }
+      return SHI_LANG.now; }); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
   await shot('4d-story', async () => { closeSheet(); await wait(700); nav('#/read'); await wait(1500); document.querySelector('[data-act="read-start"]')?.click(); });

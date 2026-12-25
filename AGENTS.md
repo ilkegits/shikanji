@@ -109,3 +109,12 @@ When a change is finished and verified, commit it and push it live. Do not ask f
    version. To test the published form locally: `node tools/build-site.mjs _site` and serve `_site`.
 
 Still ask before force-pushes, rewriting history, Supabase changes, or publishing anywhere other than this repo.
+
+    ## Other languages (since 2026-12-25)
+
+    Spanish, French, German, Brazilian Portuguese and Italian, picked from the phone's language or in Menu > Language (`i18n.js`, `lang/`).
+    New or changed text on screen: `node tools/i18n/translate.mjs` (needs `acorn`; moka2's copy works:
+    `ACORN_DIR=C:/Users/ilkem/moka2/node_modules`), then commit `lang/`. Hand corrections: `tools/i18n/fix.json`.
+    Romanised readings that must stay as they are: `tools/i18n/keep.json`. Longer words must still fit: check the
+    screens in German and French at 320 and 390 wide before shipping.
+    
