@@ -65,7 +65,6 @@
   }
   function look(s) {
     if (ours.has(s)) return null;
-    if (s.startsWith('to ') && Object.hasOwn(words, s)) return words[s];   // "to study": the word list's verb, not a sentence piece
     if (Object.hasOwn(dict, s)) return dict[s];
     const meaning = (s.length > 1 || s === 'I');   // a lone letter is a button ("Aa"), not the word "a"
     if (meaning && Object.hasOwn(words, s)) return words[s];
