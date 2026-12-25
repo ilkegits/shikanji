@@ -761,13 +761,7 @@
   "Sujeito",
   "Soggetto"
  ],
- "Add to my words": [
-  "Añadir a mis palabras",
-  "Ajouter à mes mots",
-  "Zu meinen Wörtern",
-  "Adicionar às minhas palavras",
-  "Aggiungi alle mie parole"
- ],
+ "Add to my words": ["Guardar palabra", "Garder le mot", "Wort merken", "Guardar palavra", "Salva parola"],
  "Did you know it?": [
   "¿Lo sabías?",
   "Tu le savais ?",
@@ -2421,5 +2415,6 @@
  "Topic decks come with Plus": ["Los mazos de temas vienen con Plus", "Les decks thématiques sont livrés avec Plus", "Themendecks sind im Plus enthalten", "Os decks de tópicos vêm com Plus", "I mazzi a tema sono inclusi in Plus"],
  "Story time": ["Hora del cuento", "L’heure du conte", "Zeit für Geschichten", "Hora da história", "L’ora della storia"],
  "Story time: {0}": ["Hora del cuento: {0}", "L’heure du conte: {0}", "Zeit für die Geschichte: {0}", "Hora da história: {0}", "L’ora della storia: {0}"],
- "Story time:": ["Hora del cuento:", "L’heure du conte:", "Zeit für die Geschichte:", "Hora da história:", "L’ora della storia:"]
+ "Story time:": ["Hora del cuento:", "L’heure du conte:", "Zeit für die Geschichte:", "Hora da história:", "L’ora della storia:"],
+ "{0}Add to my words": ["{0}Guardar palabra", "{0}Garder le mot", "{0}Wort merken", "{0}Guardar palavra", "{0}Salva parola"]
 }
