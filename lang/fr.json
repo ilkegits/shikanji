@@ -1351,8 +1351,8 @@
  "Time well spent": "Du temps bien dépensé",
  "minutes of practice": "minutes de pratique",
  "{0}About <b>{1}</b> on each day you studied.{2}": "{0}À propos<b> {1}</b> chaque jour où vous avez étudié. {2}",
- "About <b>{0}</b> on each day you studied.": "À propos<b> {0}</b> chaque jour où vous avez étudié.",
- "That’s <b>{0} hours</b> of Japanese.": "C’est <b> {0} heures</b> de japonais.",
+ "About <b>{0}</b> on each day you studied.": "Environ <b>{0}</b> par jour d’étude.",
+ "That’s <b>{0} hours</b> of Japanese.": "Cela fait <b>{0} heures</b> de japonais.",
  "Small steps count.": "Les petits pas comptent.",
  "Your word bank grew": "Votre banque de mots s’est agrandie",
  "new {0}": "nouveau {0}",
@@ -3199,7 +3199,7 @@
  "Characters appear here as you type.": "Les caractères apparaissent ici au fur et à mesure que vous tapez.",
  "Keep typing to add more.": "Continuez à taper pour en ajouter davantage.",
  "Offline — typing in romaji needs internet.": "Hors ligne : la saisie de romaji nécessite Internet.",
- "Type English — e.g. library": "Tapez anglais - par exemple, bibliothèque",
+ "Type English — e.g. library": "Écrivez en français ou en anglais, ex. bibliothèque",
  "Matching Japanese words appear here.": "Les mots japonais correspondants apparaissent ici.",
  "Couldn’t load the dictionary. Are you online?": "Impossible de charger le dictionnaire. Êtes-vous en ligne?",
  "Nothing found for “{0}”. Try another word.": "Rien trouvé pour \" {0} \". Essayez un autre mot.",
@@ -5900,5 +5900,6 @@
  "Portuguese": "Portugais",
  "Palavra em português ou inglês": "Palavra em português ou inglês",
  "Meanings in your language: JMdict and machine translation": "Significations en français : JMdict et traduction automatique",
- "Palabra en español o inglés": "Palabra en español o inglés"
+ "Palabra en español o inglés": "Palabra en español o inglés",
+ "You’re new here! | Let’s set you up first.": "Bienvenue ! | Commençons par tout préparer."
 }

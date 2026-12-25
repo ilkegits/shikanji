@@ -1351,9 +1351,9 @@
  "Time well spent": "Tempo ben speso",
  "minutes of practice": "minuti di pratica",
  "{0}About <b>{1}</b> on each day you studied.{2}": "{0}Di<b> {1}</b> in ogni giorno in cui hai studiato. {2}",
- "About <b>{0}</b> on each day you studied.": "Di<b> {0}</b> in ogni giorno in cui hai studiato.",
- "That’s <b>{0} hours</b> of Japanese.": "Questo è <b> {0} ore</b> di giapponese.",
- "Small steps count.": "I piccoli passi contano.",
+ "About <b>{0}</b> on each day you studied.": "Circa <b>{0}</b> per ogni giorno di studio.",
+ "That’s <b>{0} hours</b> of Japanese.": "Sono <b>{0} ore</b> di giapponese.",
+ "Small steps count.": "Anche i piccoli passi contano.",
  "Your word bank grew": "La tua banca delle parole è cresciuta",
  "new {0}": "nuovo {0}",
  "new": "nuovo",
@@ -3199,7 +3199,7 @@
  "Characters appear here as you type.": "I caratteri vengono visualizzati qui durante la digitazione.",
  "Keep typing to add more.": "Continua a digitare per aggiungerne altri.",
  "Offline — typing in romaji needs internet.": "Offline: per digitare romaji è necessario Internet.",
- "Type English — e.g. library": "Digita inglese: ad esempio biblioteca",
+ "Type English — e.g. library": "Scrivi in italiano o inglese, es. biblioteca",
  "Matching Japanese words appear here.": "Le parole giapponesi corrispondenti appaiono qui.",
  "Couldn’t load the dictionary. Are you online?": "Impossibile caricare il dizionario. Sei in linea?",
  "Nothing found for “{0}”. Try another word.": "Non è stato trovato nulla per “ {0} \". Prova un’altra parola.",
@@ -4907,7 +4907,7 @@
  "Chimes and buzzes. The voice stays on": "Suoni e ronzii. La voce resta attiva",
  "Vibration": "Vibrazione",
  "The little buzz when you tap and answer": "La piccola vibrazione quando tocchi e rispondi",
- "ShiKanji Plus": "Shi Kanji Plus",
+ "ShiKanji Plus": "ShiKanji Plus",
  "On · Manage your subscription": "Attivo · Gestisci l’abbonamento",
  "Free version · see what Plus opens": "Versione gratuita · guarda cosa si apre Plus",
  "Restore purchases": "Ripristina gli acquisti",
@@ -5899,5 +5899,6 @@
  "Portuguese": "Portoghese",
  "Palavra em português ou inglês": "Palavra em português ou inglês",
  "Meanings in your language: JMdict and machine translation": "Significati in italiano: JMdict e traduzione automatica",
- "Palabra en español o inglés": "Palabra en español o inglés"
+ "Palabra en español o inglés": "Palabra en español o inglés",
+ "You’re new here! | Let’s set you up first.": "È la tua prima volta qui! | Prima prepariamo tutto."
 }

@@ -10932,7 +10932,7 @@ function wrSlides(st) {
     <p class="wr-t">${st.days >= 3 ? `<b>${WR_MONTH[st.bestMonth]}</b> was your biggest month, with ${plural(st.months[st.bestMonth], 'day')}. Your favourite day: <b>${WR_WD[st.bestWd]}</b>.` : st.first ? `It started on <b>${dm(st.first)}</b>.` : ''}</p>`, 7500);
   if (st.min >= 10) { const h = st.min / 60, per = Math.max(1, Math.round(st.min / Math.max(1, st.days)));
     add('min', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">${st.min}分練習しました</p>
-      <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Japanese. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
+      <p class="wr-t">${h >= 2 ? `<span>That’s <b>${Math.round(h)} hours</b> of Japanese.</span> ` : ''}<span>About <b>${plural(per, 'minute')}</b> on each day you studied.</span>${h < 2 ? ' <span>Small steps count.</span>' : ''}</p>`); }
   if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">新しい単語${st.words}語</p>
     ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
     <p class="wr-t">${st.chars ? `<b>${st.chars} different kanji</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
@@ -11989,7 +11989,7 @@ const gramDb = () => { const g = db.gram ||= {}; g.side ||= 's'; g.read ||= {}; 
 const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5], GR_FILE = l => 'n' + (6 - l), GR_LAB = l => 'JLPT ' + HSK_NAME(l);
 function loadGram() {
   return GR.p ||= Promise.all(GR_LV.map(l => fetch(`${window.SHI_DIR || ''}grammar/${GR_FILE(l)}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
+    .then(d => { if (d && Array.isArray(d.notes)) { if (window.SHI_DIR) window.SHI_LANG.notes?.(d); GR.lv[l] = d; } }, () => {})))
     .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
 }
 const grHas = () => GR_LV.some(l => GR.lv[l]);
@@ -17817,6 +17817,12 @@ if (window.SHI_LANG) SHI_LANG.mine = x => {
   return ownSaid.has(x);
 };
 const ownText = r => r.t ? ' translate="yes"' : '';   // already in the phone's language: i18n.js must not read German "bald" as English "bald"
+/* the meanings in the phone's language made ready for the search a little at a time, so the first letter typed does not wait for them */
+function foldSoon(rows) {
+  let i = 0;
+  const go = () => { const end = performance.now() + 8; while (i < rows.length && performance.now() < end) { const r = rows[i++]; if (r.t) r.tl ||= foldOwn(r.t); } if (i < rows.length) setTimeout(go, 25); };
+  if (dlCode()) setTimeout(go, 200);
+}
 let dictP = null;
 function loadDict() {
   return dictP ||= Promise.all([fetch('dict/ja-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }), loadOwn('words.tsv')]).then(([t, own]) => {
@@ -17829,6 +17835,7 @@ function loadDict() {
       const k = toHira(p), b = byP.get(k); if (b) b.push(row); else byP.set(k, [row]);
     }
     for (const l of own.split('\n')) { const [i, h, m] = l.split('\t'), row = m && rows[+i]; if (row && row.h === h) row.t = m; }
+    foldSoon(rows);
     return DCV.D = { rows, byHz, byP };
   }).catch(e => { dictP = null; throw e; });
 }
@@ -18187,13 +18194,29 @@ function dcLooksEnglish(D, q) {
   const hits = kanaFind(D, t);
   return !hits.length || (/\s$/.test(q) && toHira(hits[0].p) !== rk.kana);
 }
+/* letters that spell a word of the phone's language as well as a reading ("gato" is a cat in Portuguese, "ame" is âme and 雨):
+   both show, and the more common word decides which comes first */
+function ownAndReading(D, q, reads, same) {
+  const L = dlOwn(); if (!L) return reads;
+  const oq = foldOwn(q.trim()).replace(L.art, ''); if (oq.length < 3) return reads;
+  const own = [];
+  for (const r of D.rows) {
+    if (!r.t) continue; const e = r.tl ||= foldOwn(r.t); if (!e.includes(oq)) continue;
+    const ss = e.split('; ').map(m => m.split(/, (?![^()]*\))/).map(x => bareMeaning(x).replace(L.art, ''))), k = ss.findIndex(x => x.includes(oq));
+    if (k >= 0) own.push([k ? 1 : ss[0][0] === oq ? 0 : .4, r]);
+  }
+  if (!own.length) return reads;
+  own.sort((a, b) => a[0] - b[0] || a[1].r - b[1].r);
+  const mine = own.slice(0, 6).map(x => x[1]), exact = reads.filter(same), rest = reads.filter(r => !same(r));
+  return [...new Set(!exact.length || own[0][1].r < Math.min(...exact.map(r => r.r)) ? [...mine, ...reads] : [...exact, ...mine, ...rest])];
+}
 function dictFind(D, q, k) {
   q = q.trim(); if (!q) return [];
   if (k === 'en') return searchEnglish(D, q);
   const out = [], seen = new Set(), add = r => { const id = r.h + '|' + r.p; if (seen.has(id)) return; seen.add(id); out.push(r); };
   if (!HAN.test(q)) {
     if (KANA.test(q)) (D.byHz.get(q) || []).forEach(add);   // a word written in kana, as typed (コーヒー)
-    kanaFind(D, q).forEach(add);
+    const key = kanaKey(q); ownAndReading(D, q, kanaFind(D, q), r => (r.pk ??= toHira(r.p)) === key).forEach(add);
     return out.length || KANA.test(q) ? out : searchEnglish(D, q);
   }
   (D.byHz.get(q) || []).forEach(add);
@@ -19847,7 +19870,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.112';
+const APP_VERSION = '0.4.118';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20094,7 +20117,7 @@ const CLOUD = (() => {
     localStorage.setItem(KEY, JSON.stringify(data));   // 3.45.154: no room for it: this stops here, and the sync says it failed (it used to carry on with the old save as if it were the new one)
     cloudLock = true; clearTimeout(timer);
     Object.assign(st, { rev, dirty: false, syncedAt: Date.now(), err: '' }); keep();
-    try { sessionStorage.setItem('shikanji.cloudNote', note); } catch (_) {}
+    try { if (note) sessionStorage.setItem('shikanji.cloudNote', note); } catch (_) {}
     LOG.add('cloud-take', { rev }); location.reload();
   }
   // upload this device's save, built on st.rev; true when it landed
@@ -20128,7 +20151,7 @@ const CLOUD = (() => {
           const full = await sb.from('saves_kanji').select('data, rev, updated_at').eq('user_id', me).single();
           same(); if (full.error) throw full.error;
           const mine = first ? used(db) : st.dirty;   // (swap() has already made sure this save is this account's)
-          if (!mine) { if (calm() || first) take(full.data.data, full.data.rev, 'Your progress is here from your other device'); else keep(); return; }
+          if (!mine) { if (calm() || first) take(full.data.data, full.data.rev, full.data.data.prefs?.ob || used(full.data.data) ? 'Your progress is here from your other device' : ''); else keep(); return; }
           // single values (coins, settings): the side changed last wins; on a first sign-in, the side with more progress
           const aNewer = first ? used(db) >= used(full.data.data) : (st.at || 0) > Date.parse(full.data.updated_at);
           const both = merge(db, full.data.data, aNewer);
@@ -20192,25 +20215,9 @@ const CLOUD = (() => {
     LOG.add('cloud-swap', { online: !!c, back: !!mine, put_aside: Object.keys(aside).length }); location.reload();
     return true;
   }
-  /* ShiHanzi 3.45.402: "I already use ShiKanji" lets existing accounts in only. Google and Apple make an account the moment they are
-     tapped, so a sign-in that came from there is checked: an account with no online save was never set up (no level, goal,
-     notifications or paywall), so it is signed out again and the person goes through Get started. The flag lives in
-     sessionStorage so it survives Google's page. */
-  const JO = 'shikanji.joinonly';
-  const joinOnly = on => { try { on ? sessionStorage.setItem(JO, '1') : sessionStorage.removeItem(JO); } catch (_) {} };
+  /* An account with nothing set up yet (Google and Apple make one the moment they are tapped) stays signed in and goes through the
+     welcome pages: see needIntro and acctGate. Before, it was signed out again with a short note, which looked as if nothing happened. */
   async function signedIn(user, first) {
-    let only = false; try { only = first && !!sessionStorage.getItem(JO); } catch (_) {}
-    if (only) {
-      joinOnly(false);
-      let has = true;
-      try { const r = await sb.from('saves_kanji').select('rev').eq('user_id', user.id).maybeSingle(); if (!r.error) has = !!r.data; } catch (_) {}   // can't tell (offline): let them in
-      if (!has) {
-        await sb.auth.signOut({ scope: 'local' }).catch(() => {}); st.user = null; keep();
-        LOG.add('join-no-account', { via: user.app_metadata?.provider });
-        setTimeout(() => toast('No ShiKanji account here yet. Tap Get started to make one'), 400);
-        return false;
-      }
-    }
     if (first) {
       if (busy) await busy;   // a sync of the account before finishes first
       try { if (await swap(user)) return; }
@@ -20227,7 +20234,7 @@ const CLOUD = (() => {
   const status = () => st.err || (st.dirty ? 'Syncing…' : st.syncedAt ? `Synced ${clock(st.syncedAt)}` : 'Synced');
   const line = () => st.user ? `${st.user.email} · ${status().toLowerCase()}` : 'Sign in to keep your progress on every device';
   return {
-    get user() { return ACCOUNTS ? st.user : { id: 'local', local: true }; }, get used() { return used(db) > 0; }, back, line, status, warm: () => lib().catch(() => {}),
+    get user() { return ACCOUNTS ? st.user : { id: 'local', local: true }; }, get used() { return used(db) > 0; }, get unsure() { return !!st.err; }, back, line, status, warm: () => lib().catch(() => {}),
     // at start-up: pick up a sign-in that just finished, or carry on one from before
     async start() {
       try { const n = sessionStorage.getItem('shikanji.cloudNote'); if (n) { sessionStorage.removeItem('shikanji.cloudNote'); setTimeout(() => toast(n), 700); } } catch (_) {}
@@ -20247,19 +20254,18 @@ const CLOUD = (() => {
         if (back) history.replaceState(history.state, '', location.pathname + (location.hash || '#/'));
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
-        const ok = await signedIn(session.user, first);
-        if (back && !cloudLock && ok !== false) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
+        await signedIn(session.user, first);
+        if (back && !cloudLock && (gErr || !inIntro())) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
-    async google(only) {
-      joinOnly(only);
+    async google() {
       const nonce = rndHex(), state = 'k-' + rndHex();
       sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
       location.assign(await googleAsk(nonce, state));
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
-    async native(how, only) {
-      joinOnly(only); await lib();
+    async native(how) {
+      await lib();
       let r, name = '', a = null;
       if (how === 'apple') {
         a = await NAT.apple(); if (!a) return false;
@@ -20275,14 +20281,14 @@ const CLOUD = (() => {
       if (r.error) throw r.error;
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
-      if ((await signedIn(user, true)) === false) return true;   // not an account yet: signed out again, the note is shown
+      await signedIn(user, true);
       if (how === 'apple' && a?.code) appleKeep(a.code);
       return true;
     },
     /* 0.3.3 (ilkem, from ShiHanzi 3.45.303): a new email account is only made once its 6-digit code, sent from the ShiHanzi Gmail, is typed back
        ('code'). Signing in to an account whose code was never typed sends a fresh code the same way. */
     async email(email, password, create) {
-      joinOnly(false); await lib();
+      await lib();
       const r = create ? await sb.auth.signUp({ email, password, options: { emailRedirectTo: MAIL_APP } }) : await sb.auth.signInWithPassword({ email, password });
       if (r.error) {
         if (!create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email, options: { emailRedirectTo: MAIL_APP } }).catch(() => {}); LOG.add('cloud-code-sent', { why: 'sign-in' }); return 'code'; }
@@ -20349,8 +20355,8 @@ const CLOUD = (() => {
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
 const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
-async function natSignIn(how, only) {
-  try { return await CLOUD.native(how, only); }
+async function natSignIn(how) {
+  try { return await CLOUD.native(how); }
   catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
 }
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
@@ -20370,7 +20376,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     return;
   }
   openSheet(`<div class="acct-hero">${shiFace(welcome ? 'happy' : 'cheer')}</div>
-    <h3 class="acct-h">${welcome ? 'Welcome back' : 'Keep your progress safe'}</h3>
+    <h3 class="acct-h">${welcome ? 'Sign in' : 'Keep your progress safe'}</h3>
     <p class="muted acct-p">${welcome ? 'Sign in to bring back your words, decks, streak and XP.' : 'Sign in and your words, decks, streak and XP are saved online. They follow you to every phone and computer.'}</p>
     ${NAT?.apple ? APPLE_BTN('id="acA"') : ''}
     <button class="btn btn-ghost acct-g wide" id="acG">${GOOGLE_G}<span>Continue with Google</span></button>
@@ -20387,11 +20393,11 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     let create = false;
     if (NAT) for (const [id, how] of [['#acA', 'apple'], ['#acG', 'google']].filter(([id]) => sh.querySelector(id))) sh.querySelector(id).onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      if (await natSignIn(how, welcome)) { closeSheet(); paintAcct(); if (!cloudLock && CLOUD.user) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
+      if (await natSignIn(how)) { closeSheet(); paintAcct(); if (!cloudLock && CLOUD.user && !inIntro()) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
     };
     else sh.querySelector('#acG').onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      try { await CLOUD.google(welcome); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
+      try { await CLOUD.google(); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
     };
     sh.querySelector('#acMail').onclick = e => { e.currentTarget.hidden = true; f.hidden = false; setTimeout(() => sh.querySelector('#acEm').focus(), 50); };
     sh.querySelector('#acNew').onclick = e => {
@@ -20420,7 +20426,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
         const r = await CLOUD.email(em, p, create);
         if (r === 'code' && welcome && !create) { err.textContent = 'No finished account with this email. New here? Close this and tap Get started'; return; }   // ShiHanzi 3.45.402: sign-in only
         if (r === 'code') { codeSheet(em); return; }
-        closeSheet(); paintAcct(); toast(create ? 'Account made. Your progress now syncs' : 'Signed in. Your progress now syncs');
+        closeSheet(); paintAcct(); if (!inIntro()) toast(create ? 'Account made. Your progress now syncs' : 'Signed in. Your progress now syncs');
       } catch (x) {
         const m = String(x?.message || '');
         err.textContent = /invalid login/i.test(m) ? (welcome && !create ? 'Wrong email or password, or no account yet. New here? Close this and tap Get started' : 'That email and password don’t match') : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
@@ -20862,8 +20868,12 @@ const obFine = plan => store() ? plusFine(plan, plusPrices()) : plan === 'year' 
 function obStart(replay, demo, night) {
   if (!plusProducts) plusLoad();   // 3.45.249: the App Store's prices are ready by the time the paywall page comes   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
   S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, prog: 0, night: !!night, sys: replay || demo || db.prefs.sys ? sysK() : null };
+  if (!S.ob.replay) {
+    if (!db.prefs.ob && !db.prefs.intro) { db.prefs.intro = 1; save(); }   // closing the app halfway, even after the first lesson, brings you back here
+    if (CLOUD.user) { S.ob.i = OB_STEPS.indexOf('hello'); S.ob.isNew = true; }   // signed in already: straight to Shi Shi, who says why
+  }
   loadHsk().catch(() => {});
-  LOG.add('onboarding', { step: 'hi', replay: !!replay });
+  LOG.add('onboarding', { step: OB_STEPS[S.ob.i], replay: !!replay });
   obShow();
 }
 function obGo(step) {
@@ -21061,7 +21071,7 @@ function obShow() {
       ${obTile()}
       <div class="ob2-wm ob2-in" style="--i:9">ShiKanji</div><h1 class="ob2-h1 ob2-in" style="--i:10">Read Japanese in a few minutes a day</h1>
       <p class="ob2-lead ob2-in" style="--i:11">Shi Shi brings each kanji back just before you forget it.</p></div>
-    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay || !ACCOUNTS ? '' : '<button class="ob-link" data-ob="skip">I already use ShiKanji</button>'}</div>`;
+    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay || CLOUD.user ? '' : '<button class="ob-link" data-ob="skip">I already use ShiKanji</button>'}</div>`;
   else if (step === 'hello') html = `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button></div>
     <div class="ob2-stage"><div class="ob2-bub" id="ob2Bub"></div><div class="ob2-shi ob2-hello ob2-pop">${shiFace('happy')}</div></div>
     <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
@@ -21733,7 +21743,7 @@ function obArc(el, path, done, fast) {   // the dashed arc draws from one review
 function obAnim(el, step) {
   const O = S.ob;
   if (step === 'hi') obTileGo(el);   // 3.45.254: the mahjong tile drops, turns over, 学 writes itself (the kanji is the same in Japanese), Shi Shi peeks out
-  if (step === 'hello') { obBuzz(el, 260, 18); el.querySelector('#ob2Bub').setAttribute('translate', 'yes'); obType(el, el.querySelector('#ob2Bub'), (window.SHI_T || String)('Thousands of kanji, not much time? | I’ll help you keep every one.')); }
+  if (step === 'hello') { obBuzz(el, 260, 18); el.querySelector('#ob2Bub').setAttribute('translate', 'yes'); obType(el, el.querySelector('#ob2Bub'), S.ob.isNew ? (window.SHI_T || String)('You’re new here! | Let’s set you up first.') : (window.SHI_T || String)('Thousands of kanji, not much time? | I’ll help you keep every one.')); }
   if (step === 'pay') pfAnim(el, O.pp || 0);
   if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
   if (step === 'plan') { obBuzz(el, 520, 10); obBuzz(el, 640, 12); obBuzz(el, 1650, OB_THUD, true); }   // 3.45.25: the card lands face up; 3.45.94: the two cards under it land first, and the landing is stronger
@@ -21858,12 +21868,16 @@ async function obStreakPics(el) {   // the streak widgets' pictures, from the wi
     return true;
   } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
 }
+/* Signed in, but the welcome pages were never finished (prefs.intro: they were begun): they come next, by themselves. If the online
+   save couldn't be read (CLOUD.unsure) it may be someone with progress, so they are let in. inIntro: those pages are on screen */
+const needIntro = () => !db.prefs.ob && (!!db.prefs.intro || !CLOUD.used);
+const inIntro = () => !!S.ob && !S.ob.gate && !S.ob.replay;
 function acctGate(end) {
   const O = S.ob, out = !CLOUD.user;
   if (out && !O) {
     S.ob = { i: OB_STEPS.indexOf('save'), hist: [], why: [], gate: end ? 'end' : 'open', prog: end ? OB_PROG.chart : 0 };
     LOG.add('account-page', { end: !!end }); obShow();
-  } else if (!out && (O?.gate || O?.join) && !cloudLock) obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
+  } else if (!out && (O?.gate || O?.join) && !cloudLock) needIntro() && !CLOUD.unsure ? obStart() : obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
   for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out || !!S.ob?.wall;   // the Tab key can't reach the app behind the page either
   if (!out && !cloudLock && (!S.ob || S.ob.gate)) plusGate();   // ShiHanzi 3.45.333: signed in without Plus: the paywall
 }
@@ -21955,7 +21969,7 @@ async function obClick(e) {
     $('#ob [data-ob="next"]').disabled = false; return;
   }
   let a = b.dataset.ob;
-  if (a === 'skip') { if (CLOUD.user) { obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
+  if (a === 'skip') { if (CLOUD.user) { needIntro() ? obGo('hello') : obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
   if (a === 'restore') {   // 3.45.249: the App Store's own restore; Plus found: on to the account page
     if (!store()) { toast('Preview only. There is nothing to restore'); return; }
     await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored';
@@ -21983,7 +21997,7 @@ async function obClick(e) {
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
     // 3.45.23: the page stays put (no home page in between) until Google's own page takes over
     b.disabled = true; b.classList.add('busy'); b.querySelector('span').textContent = 'Opening Google…';
-    try { await CLOUD.google(false); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
+    try { await CLOUD.google(); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
   if (a === 'email') { LOG.add('onboarding-save', { pick: 'email' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(false, true)); return; }   // 3.45.152: the page stays behind the pop-up, so closing it leads back here
   if (a === 'signin') { LOG.add('onboarding-save', { pick: 'sign-in' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(true)); return; }
   if (a === 'nodate') { O.exam = null; obGo(obNext()); return; }
@@ -23032,7 +23046,7 @@ if (NAT) NAT.onNotif = notifTap;   // also hears the tap that started the app
    in: the sign-in page. Signed in: the app opens at once, with or without internet */
 function begin() {
   if (cloudLock || S.ob && !S.ob.gate) return;
-  if (!db.prefs.ob && (FRESH || !CLOUD.used)) obStart();
+  if (!db.prefs.ob && FRESH || needIntro()) obStart();
   else if (plusGate()) {}   // ShiHanzi 3.45.333: the hard paywall comes first, then the account page (the order of the welcome pages)
   else if (!CLOUD.user) acctGate();
   else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
