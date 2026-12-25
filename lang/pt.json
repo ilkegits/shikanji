@@ -2087,7 +2087,7 @@
  "tired, and": "cansado, e",
  "if (she) hears": "se (ela) ouvir",
  "to be sad": "ficar triste",
- "I; me": "Eu",
+ "I; me": "eu",
  "is there": "existe",
  "leaving behind": "deixando para trás",
  "went home": "fui para casa",
@@ -5889,5 +5889,16 @@
  "Where exactly": "Onde exatamente",
  "on, above": "em cima, acima",
  "in front of": "em frente a",
- "Place": "Lugar"
+ "Place": "Lugar",
+ "German": "Alemão",
+ "Deutsches oder englisches Wort": "Deutsches oder englisches Wort",
+ "French": "Francês",
+ "Mot français ou anglais": "Mot français ou anglais",
+ "Italian": "Italiano",
+ "Parola italiana o inglese": "Parola italiana o inglese",
+ "Spanish": "Espanhol",
+ "Portuguese": "Português",
+ "Palavra em português ou inglês": "Palavra em português ou inglês",
+ "Meanings in your language: JMdict and machine translation": "Significados em português: JMdict e tradução automática",
+ "Palabra en español o inglés": "Palabra en español o inglés"
 }

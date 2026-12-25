@@ -2087,7 +2087,7 @@
  "tired, and": "stanco e",
  "if (she) hears": "se (lei) sente",
  "to be sad": "essere triste",
- "I; me": "Io",
+ "I; me": "io",
  "is there": "è lì",
  "leaving behind": "lasciandosi alle spalle",
  "went home": "è andato a casa",
@@ -5888,5 +5888,16 @@
  "Where exactly": "Dove esattamente",
  "on, above": "su, sopra",
  "in front of": "davanti a",
- "Place": "Luogo"
+ "Place": "Luogo",
+ "German": "Tedesco",
+ "Deutsches oder englisches Wort": "Deutsches oder englisches Wort",
+ "French": "Francese",
+ "Mot français ou anglais": "Mot français ou anglais",
+ "Italian": "Italiano",
+ "Parola italiana o inglese": "Parola italiana o inglese",
+ "Spanish": "Spagnolo",
+ "Portuguese": "Portoghese",
+ "Palavra em português ou inglês": "Palavra em português ou inglês",
+ "Meanings in your language: JMdict and machine translation": "Significati in italiano: JMdict e traduzione automatica",
+ "Palabra en español o inglés": "Palabra en español o inglés"
 }

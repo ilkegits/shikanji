@@ -64,7 +64,7 @@
     return s === s.toUpperCase() ? out.toUpperCase() : out;
   }
   function look(s) {
-    if (ours.has(s)) return null;
+    if (ours.has(s) || window.SHI_LANG.mine?.(s)) return null;   // mine: a card already written in this language (index.html)
     if (Object.hasOwn(dict, s)) return dict[s];
     const meaning = (s.length > 1 || s === 'I');   // a lone letter is a button ("Aa"), not the word "a"
     if (meaning && Object.hasOwn(words, s)) return words[s];
