@@ -82,6 +82,7 @@ public class WordWidget extends AppWidgetProvider {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_word);
         Intent open = new Intent(ctx, MainActivity.class).setAction(OPEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         PendingIntent tap = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        v.setViewVisibility(R.id.widget_taps, word == null && have ? View.VISIBLE : View.GONE);
         if (word != null) {
             v.setImageViewBitmap(R.id.widget_art, word);
             v.setViewVisibility(R.id.widget_shine, View.GONE);
@@ -91,6 +92,10 @@ public class WordWidget extends AppWidgetProvider {
             if (have) {   // the scratch card over the widget. Mutable, so the home screen can fill in where the widget is (getSourceBounds)
                 Intent scratch = new Intent(ctx, ScratchActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
                 tap = PendingIntent.getActivity(ctx, 1, scratch, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0));
+                // the same from the four quarters, which tell where the middle of the widget is (res/layout/widget_word.xml)
+                PendingIntent quarter = PendingIntent.getActivity(ctx, 2, new Intent(scratch).putExtra(ScratchActivity.MIDDLE, true),
+                    PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0));
+                for (int q : new int[] { R.id.widget_tap_1, R.id.widget_tap_2, R.id.widget_tap_3, R.id.widget_tap_4 }) v.setOnClickPendingIntent(q, quarter);
             }
         }
         v.setOnClickPendingIntent(R.id.widget_art, tap);

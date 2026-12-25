@@ -32,4 +32,64 @@
         android:maxWidth="2000dp"
         android:minHeight="0dp"
         android:minWidth="0dp" />
+
+    <!-- Where a tap on the gold lands while it can be scratched (WordWidget.java): four empty quarters. A home screen may
+         draw the widget smaller than it says it is (Samsung's does, about 83%), and then only the tapped view's first corner
+         is told truly, not its size. So each quarter is mirrored to have its first corner in the middle of the widget:
+         whichever one is tapped, ScratchActivity hears exactly where that middle is. -->
+    <LinearLayout
+        android:id="@+id/widget_taps"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:layoutDirection="ltr"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_tap_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:scaleX="-1"
+                android:scaleY="-1" />
+
+            <FrameLayout
+                android:id="@+id/widget_tap_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:scaleY="-1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_tap_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:scaleX="-1" />
+
+            <FrameLayout
+                android:id="@+id/widget_tap_4"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+    </LinearLayout>
 </FrameLayout>
