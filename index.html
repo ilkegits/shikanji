@@ -19783,7 +19783,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.105';
+const APP_VERSION = '0.4.106';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21784,9 +21784,13 @@ function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three st
 async function obStreakPics(el) {   // the streak widgets' pictures, from the widgets' own drawing (ios-app/widget-art.js), shown a week in
   try {
     const art = NAT?.streakArt || (await import('./ios-app/widget-art.js')).streakArt;
-    const sm = await art(streakLook({ n: 7, mode: 'done' }), 'square', 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
+    for (let i = 1; ; i++) {   // an iPhone short of memory can hand back a broken picture: look at it, draw it again, and rather show no widget than a broken one
+      const sm = await art(streakLook({ n: 7, mode: 'done' }), 'square', 3);   // ilkem: the widget lit, 7 days in (someone new has 0); one widget only
+      if (!el.isConnected) return false;
+      const im = el.querySelector('#wgSs img'); im.src = sm.toDataURL('image/png');
+      try { await im.decode(); if (!im.naturalWidth) throw new Error('empty'); break; } catch (e) { if (i > 2) throw e; im.removeAttribute('src'); await new Promise(ok => setTimeout(ok, 400 * i)); }
+    }
     if (!el.isConnected) return false;
-    el.querySelector('#wgSs img').src = sm.toDataURL('image/png');
     return true;
   } catch (e) { LOG.add('widget-page-error', String(e?.message || e).slice(0, 120)); el.querySelectorAll('.wg-st').forEach(x => x.remove()); return false; }
 }
