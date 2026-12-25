@@ -450,7 +450,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(15
 .gr-sec:first-of-type{margin-top:0}
 .gr-sec+.group{margin-bottom:0}
 .gr-list{padding-bottom:24px}
-.gr-row .row-t{font-size:19.5px;font-weight:600;line-height:1.15;letter-spacing:-.015em}   /* the title clearly bigger than the grey line under it (ilkem, ShiHanzi 3.45.318-319) */
+.gr-row .row-t{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em}   /* the title bigger than the grey line under it, but calm (ilkem, 0.4.98: 19.5px was too much; most titles now fit one line) */
 .gr-row .row-t,.gr-pn b,.gr-h1{font-family:var(--ui)}
 /* a title never breaks in the middle of a Japanese or Korean word: lines turn at spaces and after ・ */
 .gr-row .row-t,.gr-pn b,.gr-h1,.gr-keep .row-t,.gr-link span,.gr-tr span{word-break:keep-all;overflow-wrap:anywhere}
@@ -19778,7 +19778,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.97';
+const APP_VERSION = '0.4.98';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
