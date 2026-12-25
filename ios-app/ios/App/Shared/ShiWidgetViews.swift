@@ -72,10 +72,10 @@ struct WordView: View {
                     .transition(.asymmetric(insertion: .scale(scale: 1.07).combined(with: .opacity), removal: .opacity))
                     .widgetURL(URL(string: "shikanji-widget://word"))
             } else if entry.have {
-                Button(intent: RevealWord(day: entry.day)) { fill(Image("WordGold", bundle: ShiShared.art)) }
+                Button(intent: RevealWord(day: entry.day)) { fill(Image(shiArt("WordGold"), bundle: ShiShared.art)) }
                     .buttonStyle(.plain)
             } else {
-                fill(Image("WordGold", bundle: ShiShared.art))
+                fill(Image(shiArt("WordGold"), bundle: ShiShared.art))
                     .widgetURL(URL(string: "shikanji-widget://word"))
             }
         }
@@ -90,7 +90,7 @@ struct StreakView: View {
 
     var body: some View {
         let own = entry.preview ? nil : ShiShared.streakPicture(entry.day, wide: wide)
-        let name = (wide ? "StreakMedium" : "StreakSquare") + (entry.preview ? "" : "Empty")   // the gallery shows a 123-day streak
+        let name = shiArt((wide ? "StreakMedium" : "StreakSquare") + (entry.preview ? "" : "Empty"))   // the gallery shows a 123-day streak
         Group {
             if let own { fill(Image(uiImage: own)) } else { fill(Image(name, bundle: ShiShared.art)) }
         }
@@ -98,3 +98,16 @@ struct StreakView: View {
         .containerBackground(for: .widget) { shiCard }
     }
 }
+
+/// the widgets follow the phone's language, in the five the app speaks besides English
+private let shiLang = String((Locale.preferredLanguages.first ?? "en").prefix(2))
+private let shiWords: [String: [String: String]] = [
+    "es": ["Kanji of the day": "Kanji del día", "A new kanji every day. Tap the gold to uncover it.": "Un kanji nuevo cada día. Toca el dorado para descubrirlo.", "Streak": "Racha", "Your day streak, and whether you have practised today.": "Tu racha de días y si ya practicaste hoy."],
+    "fr": ["Kanji of the day": "Kanji du jour", "A new kanji every day. Tap the gold to uncover it.": "Un nouveau kanji chaque jour. Touchez l’or pour le découvrir.", "Streak": "Série", "Your day streak, and whether you have practised today.": "Votre série de jours, et si vous avez pratiqué aujourd’hui."],
+    "de": ["Kanji of the day": "Kanji des Tages", "A new kanji every day. Tap the gold to uncover it.": "Jeden Tag ein neues Kanji. Tippe auf das Gold, um es aufzudecken.", "Streak": "Serie", "Your day streak, and whether you have practised today.": "Deine Tage-Serie und ob du heute schon geübt hast."],
+    "pt": ["Kanji of the day": "Kanji do dia", "A new kanji every day. Tap the gold to uncover it.": "Um kanji novo todo dia. Toque no dourado para descobrir.", "Streak": "Sequência", "Your day streak, and whether you have practised today.": "Sua sequência de dias e se você já praticou hoje."],
+    "it": ["Kanji of the day": "Kanji del giorno", "A new kanji every day. Tap the gold to uncover it.": "Un kanji nuovo ogni giorno. Tocca l’oro per scoprirlo.", "Streak": "Serie", "Your day streak, and whether you have practised today.": "La tua serie di giorni e se hai già studiato oggi."],
+]
+func shiTr(_ english: String) -> String { shiWords[shiLang]?[english] ?? english }
+/// a picture with words on it has one copy per language (widget-streak.mjs draws them)
+func shiArt(_ name: String) -> String { shiWords[shiLang] == nil ? name : name + "_" + shiLang }

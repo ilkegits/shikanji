@@ -48,7 +48,9 @@ try {
   await pic(LIST, true, 'image/png');
   const missing = await run(`['600 46px Chillax', '700 12px Satoshi', '900 12px "Noto Sans JP"'].filter(f => !document.fonts.check(f, '日連続1')).join(', ')`);
   if (missing) throw new Error('fonts did not load: ' + missing);
-  const res = path.join(HERE, 'android/app/src/main/res/drawable-nodpi');
+  for (const l of ['', 'es', 'fr', 'de', 'pt', 'it']) {
+  await run(`window.SHI_WIDGET_LANG = '${l || 'en'}'`);
+  const res = path.join(HERE, 'android/app/src/main/res', l ? `drawable-${l}-nodpi` : 'drawable-nodpi'); await mkdir(res, { recursive: true });
   for (const [name, st] of [['', LIST], ['_empty', { ...EMPTY, began: false }]]) for (const wide of [false, true]) {
     const out = path.join(res, `widget_streak_${wide ? 'wide' : 'small'}${name}.webp`), b = await pic(st, wide, 'image/webp', wide ? 4 : 3);
     if (b.subarray(8, 12).toString() !== 'WEBP') throw new Error('this browser did not make a WebP picture');
@@ -61,8 +63,10 @@ try {
     await writeFile(path.join(dir, 'Contents.json'), JSON.stringify({ images: [{ filename: name + '.png', idiom: 'universal' }], info: { author: 'xcode', version: 1 } }, null, 2) + '\n');
     console.log('wrote', name, b.length); };
   for (const [name, st] of [['', LIST], ['Empty', { ...EMPTY, began: false }]]) for (const shape of ['square', 'medium'])
-    await image(`Streak${shape[0].toUpperCase() + shape.slice(1)}${name}`, await pic(st, shape, 'image/png', 3));
-  await image('WordGold', Buffer.from(await run(`widgetBefore(480, false).then(c => c.toDataURL('image/png').split(',')[1])`), 'base64'));
+    await image(`Streak${shape[0].toUpperCase() + shape.slice(1)}${name}${l ? '_' + l : ''}`, await pic(st, shape, 'image/png', 3));
+  await image('WordGold' + (l ? '_' + l : ''), Buffer.from(await run(`widgetBefore(480, false).then(c => c.toDataURL('image/png').split(',')[1])`), 'base64'));
+  }
+  await run(`window.SHI_WIDGET_LANG = 'en'`);
   if (LOOK) { for (const [name, st] of Object.entries(SAMPLES)) for (const wide of [false, true, 'square', 'medium']) await writeFile(path.join(LOOK, `${name}-${wide === true ? 'wide' : wide === false ? 'small' : wide}.png`), await pic(st, wide, 'image/png'));
     console.log('wrote samples to', LOOK); }
   await send('Browser.close').catch(() => {});

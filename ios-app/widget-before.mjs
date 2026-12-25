@@ -5,7 +5,7 @@
    With a folder as its argument it also saves a few "after" pictures there, to look at:  node widget-before.mjs <folder> */
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -75,8 +75,12 @@ try {
   const png = async js => Buffer.from((await run(`(async () => (await ${js}).toDataURL('image/png').split(',')[1])()`)), 'base64');
   const missing = await run(`(async () => { await widgetBefore(); const no = []; for (const [f, t] of [[SIGN_FONT, SIGN], ['700 12px Satoshi', 'Tap']]) if (!document.fonts.check(f, t)) no.push(f); return no.join(', '); })()`);
   if (missing) throw new Error('fonts did not load: ' + missing);
-  const out = path.join(HERE, 'android/app/src/main/res/drawable-nodpi/widget_before.png');
-  await writeFile(out, await png('widgetBefore(480)')); console.log('wrote', out);
+  for (const l of ['', 'es', 'fr', 'de', 'pt', 'it']) {
+    const dir = path.join(HERE, 'android/app/src/main/res', l ? `drawable-${l}-nodpi` : 'drawable-nodpi'); await mkdir(dir, { recursive: true });
+    await run(`window.SHI_WIDGET_LANG = '${l || 'en'}'`);
+    const out = path.join(dir, 'widget_before.png'); await writeFile(out, await png('widgetBefore(480)')); console.log('wrote', out);
+  }
+  await run(`window.SHI_WIDGET_LANG = 'en'`);
   await shine(run, png);
   if (LOOK) { await writeFile(path.join(LOOK, 'before.png'), await png('widgetBefore(480)'));
     for (const [i, w] of SAMPLES.entries()) await writeFile(path.join(LOOK, `after-${i + 1}.png`), await png(`widgetAfter(${JSON.stringify(w)}, 480)`)); console.log('wrote samples to', LOOK); }
