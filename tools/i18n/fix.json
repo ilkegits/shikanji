@@ -1,0 +1,2276 @@
+{
+ "Aa": [
+  "Aa",
+  "Aa",
+  "Aa",
+  "Aa",
+  "Aa"
+ ],
+ "Read": [
+  "Leer",
+  "Lire",
+  "Lesen",
+  "Ler",
+  "Leggi"
+ ],
+ "Your cards": [
+  "Tus tarjetas",
+  "Vos cartes",
+  "Deine Karten",
+  "Seus cartões",
+  "Le tue carte"
+ ],
+ "Escape": [
+  "Huida",
+  "Évasion",
+  "Flucht",
+  "Fuga",
+  "Fuga"
+ ],
+ "Clear": [
+  "Borrar",
+  "Effacer",
+  "Löschen",
+  "Limpar",
+  "Cancella"
+ ],
+ "Your account": [
+  "Tu cuenta",
+  "Votre compte",
+  "Dein Konto",
+  "Sua conta",
+  "Il tuo account"
+ ],
+ "Save note": [
+  "Guardar nota",
+  "Enregistrer la note",
+  "Notiz speichern",
+  "Salvar nota",
+  "Salva nota"
+ ],
+ "Back": [
+  "Atrás",
+  "Retour",
+  "Zurück",
+  "Voltar",
+  "Indietro"
+ ],
+ "Turn": [
+  "Giro",
+  "Virage",
+  "Knick",
+  "Virada",
+  "Svolta"
+ ],
+ "Done": [
+  "Listo",
+  "Terminé",
+  "Fertig",
+  "Pronto",
+  "Fine"
+ ],
+ "Next": [
+  "Siguiente",
+  "Suivant",
+  "Weiter",
+  "Próximo",
+  "Avanti"
+ ],
+ "Continue": [
+  "Continuar",
+  "Continuer",
+  "Weiter",
+  "Continuar",
+  "Continua"
+ ],
+ "Start": [
+  "Empezar",
+  "Commencer",
+  "Start",
+  "Começar",
+  "Inizia"
+ ],
+ "Got it": [
+  "Entendido",
+  "Compris",
+  "Verstanden",
+  "Entendi",
+  "Capito"
+ ],
+ "Trace it": [
+  "Calcar",
+  "Repasser",
+  "Nachspuren",
+  "Contornar",
+  "Ricalca"
+ ],
+ "Close": [
+  "Cerrar",
+  "Fermer",
+  "Schließen",
+  "Fechar",
+  "Chiudi"
+ ],
+ "Knew it": [
+  "La sabía",
+  "Je savais",
+  "Gewusst",
+  "Eu sabia",
+  "La sapevo"
+ ],
+ "Forgot": [
+  "La olvidé",
+  "Oublié",
+  "Vergessen",
+  "Esqueci",
+  "Dimenticata"
+ ],
+ "Almost": [
+  "Casi",
+  "Presque",
+  "Fast",
+  "Quase",
+  "Quasi"
+ ],
+ "Right!": [
+  "¡Correcto!",
+  "Juste !",
+  "Richtig!",
+  "Certo!",
+  "Giusto!"
+ ],
+ "Quit": [
+  "Salir",
+  "Quitter",
+  "Beenden",
+  "Sair",
+  "Esci"
+ ],
+ "Great ears!": [
+  "¡Qué buen oído!",
+  "Belle oreille !",
+  "Gutes Gehör!",
+  "Que ouvido!",
+  "Che orecchio!"
+ ],
+ "Wed": [
+  "Mié",
+  "Mer",
+  "Mi",
+  "Qua",
+  "Mer"
+ ],
+ "Sat": [
+  "Sáb",
+  "Sam",
+  "Sa",
+  "Sáb",
+  "Sab"
+ ],
+ "Sun": [
+  "Dom",
+  "Dim",
+  "So",
+  "Dom",
+  "Dom"
+ ],
+ "Mon": [
+  "Lun",
+  "Lun",
+  "Mo",
+  "Seg",
+  "Lun"
+ ],
+ "Tue": [
+  "Mar",
+  "Mar",
+  "Di",
+  "Ter",
+  "Mar"
+ ],
+ "Thu": [
+  "Jue",
+  "Jeu",
+  "Do",
+  "Qui",
+  "Gio"
+ ],
+ "Fri": [
+  "Vie",
+  "Ven",
+  "Fr",
+  "Sex",
+  "Ven"
+ ],
+ "May": [
+  "Mayo",
+  "Mai",
+  "Mai",
+  "Maio",
+  "Maggio"
+ ],
+ "Post": [
+  "Publicar",
+  "Publier",
+  "Posten",
+  "Postar",
+  "Pubblica"
+ ],
+ "Save": [
+  "Guardar",
+  "Enregistrer",
+  "Speichern",
+  "Salvar",
+  "Salva"
+ ],
+ "Travel": [
+  "Viajes",
+  "Voyage",
+  "Reisen",
+  "Viagem",
+  "Viaggi"
+ ],
+ "XP": [
+  "XP",
+  "XP",
+  "XP",
+  "XP",
+  "XP"
+ ],
+ "ShiKanji": [
+  "ShiKanji",
+  "ShiKanji",
+  "ShiKanji",
+  "ShiKanji",
+  "ShiKanji"
+ ],
+ "ShiKanji Wrapped": [
+  "ShiKanji Wrapped",
+  "ShiKanji Wrapped",
+  "ShiKanji Wrapped",
+  "ShiKanji Wrapped",
+  "ShiKanji Wrapped"
+ ],
+ "Wrapped": [
+  "Wrapped",
+  "Wrapped",
+  "Wrapped",
+  "Wrapped",
+  "Wrapped"
+ ],
+ "Meet": [
+  "Conocer",
+  "Découvrir",
+  "Kennenlernen",
+  "Conhecer",
+  "Conosci"
+ ],
+ "Use it": [
+  "Úsala",
+  "Utilisez-le",
+  "Benutze es",
+  "Use",
+  "Usala"
+ ],
+ "Write it": [
+  "Escríbela",
+  "Écrivez-le",
+  "Schreib es",
+  "Escreva",
+  "Scrivila"
+ ],
+ "Scratch me": [
+  "Ráscame",
+  "Grattez-moi",
+  "Rubbel mich frei",
+  "Raspe aqui",
+  "Grattami"
+ ],
+ "Not this": [
+  "Así no",
+  "Pas ça",
+  "Nicht so",
+  "Assim não",
+  "Non così"
+ ],
+ "Underlined": [
+  "Subrayado",
+  "Souligné",
+  "Unterstrichen",
+  "Sublinhado",
+  "Sottolineato"
+ ],
+ "Listen": [
+  "Escuchar",
+  "Écouter",
+  "Anhören",
+  "Ouvir",
+  "Ascolta"
+ ],
+ "Nice!": [
+  "¡Muy bien!",
+  "Bravo !",
+  "Super!",
+  "Muito bem!",
+  "Bravo!"
+ ],
+ "How": [
+  "Cómo",
+  "Comment",
+  "Wie",
+  "Como",
+  "Come"
+ ],
+ "Deck": [
+  "Mazo",
+  "Paquet",
+  "Deck",
+  "Baralho",
+  "Mazzo"
+ ],
+ "New deck": [
+  "Nuevo mazo",
+  "Nouveau paquet",
+  "Neues Deck",
+  "Novo baralho",
+  "Nuovo mazzo"
+ ],
+ "No. {0}": [
+  "N.º {0}",
+  "N° {0}",
+  "Nr. {0}",
+  "N.º {0}",
+  "Mazzo"
+ ],
+ "Today’s story": [
+  "Historia de hoy",
+  "L’histoire du jour",
+  "Geschichte des Tages",
+  "História de hoje",
+  "La storia di oggi"
+ ],
+ "Learn now": [
+  "Aprender ya",
+  "Apprendre",
+  "Jetzt lernen",
+  "Aprender",
+  "Impara ora"
+ ],
+ "Start reading": [
+  "Empezar a leer",
+  "Commencer à lire",
+  "Jetzt lesen",
+  "Começar a ler",
+  "Inizia a leggere"
+ ],
+ "{0}Start reading": [
+  "{0}Empezar a leer",
+  "{0}Commencer à lire",
+  "{0}Jetzt lesen",
+  "{0}Começar a ler",
+  "{0}Inizia a leggere"
+ ],
+ "{0} sentence": [
+  "{0} frase",
+  "{0} phrase",
+  "{0} Satz",
+  "{0} frase",
+  "{0} frase"
+ ],
+ "{0} sentences": [
+  "{0} frases",
+  "{0} phrases",
+  "{0} Sätze",
+  "{0} frases",
+  "{0} frasi"
+ ],
+ "{0} note": [
+  "{0} nota",
+  "{0} note",
+  "{0} Notiz",
+  "{0} nota",
+  "{0} nota"
+ ],
+ "{0} notes": [
+  "{0} notas",
+  "{0} notes",
+  "{0} Notizen",
+  "{0} notas",
+  "{0} note"
+ ],
+ "{0} card": [
+  "{0} tarjeta",
+  "{0} carte",
+  "{0} Karte",
+  "{0} cartão",
+  "{0} carta"
+ ],
+ "{0} cards": [
+  "{0} tarjetas",
+  "{0} cartes",
+  "{0} Karten",
+  "{0} cartões",
+  "{0} carte"
+ ],
+ "{0} day": [
+  "{0} día",
+  "{0} jour",
+  "{0} Tag",
+  "{0} dia",
+  "{0} giorno"
+ ],
+ "{0} days": [
+  "{0} días",
+  "{0} jours",
+  "{0} Tage",
+  "{0} dias",
+  "{0} giorni"
+ ],
+ "{0} word": [
+  "{0} palabra",
+  "{0} mot",
+  "{0} Wort",
+  "{0} palavra",
+  "{0} parola"
+ ],
+ "{0} words": [
+  "{0} palabras",
+  "{0} mots",
+  "{0} Wörter",
+  "{0} palavras",
+  "{0} parole"
+ ],
+ "Jan": [
+  "Ene",
+  "Janv.",
+  "Jan.",
+  "Jan",
+  "Gen"
+ ],
+ "Feb": [
+  "Feb",
+  "Févr.",
+  "Feb.",
+  "Fev",
+  "Feb"
+ ],
+ "Mar": [
+  "Mar",
+  "Mars",
+  "März",
+  "Mar",
+  "Mar"
+ ],
+ "Apr": [
+  "Abr",
+  "Avr.",
+  "Apr.",
+  "Abr",
+  "Apr"
+ ],
+ "Jun": [
+  "Jun",
+  "Juin",
+  "Juni",
+  "Jun",
+  "Giu"
+ ],
+ "Jul": [
+  "Jul",
+  "Juil.",
+  "Juli",
+  "Jul",
+  "Lug"
+ ],
+ "Aug": [
+  "Ago",
+  "Août",
+  "Aug.",
+  "Ago",
+  "Ago"
+ ],
+ "Sep": [
+  "Sep",
+  "Sept.",
+  "Sep.",
+  "Set",
+  "Set"
+ ],
+ "Sept": [
+  "Sep",
+  "Sept.",
+  "Sep.",
+  "Set",
+  "Set"
+ ],
+ "Oct": [
+  "Oct",
+  "Oct.",
+  "Okt.",
+  "Out",
+  "Ott"
+ ],
+ "Nov": [
+  "Nov",
+  "Nov.",
+  "Nov.",
+  "Nov",
+  "Nov"
+ ],
+ "Dec": [
+  "Dic",
+  "Déc.",
+  "Dez.",
+  "Dez",
+  "Dic"
+ ],
+ "since {0}": [
+  "desde {0}",
+  "depuis {0}",
+  "seit {0}",
+  "desde {0}",
+  "dal {0}"
+ ],
+ "Add your name": [
+  "Tu nombre",
+  "Votre nom",
+  "Dein Name",
+  "Seu nome",
+  "Il tuo nome"
+ ],
+ "since January 1970": [
+  "desde enero de 1970",
+  "depuis janvier 1970",
+  "seit Januar 1970",
+  "desde janeiro de 1970",
+  "da gennaio 1970"
+ ],
+ "{0} words to JLPT {1}": [
+  "{0} palabras para JLPT {1}",
+  "{0} mots avant JLPT {1}",
+  "{0} Wörter bis JLPT {1}",
+  "{0} palavras para JLPT {1}"
+ ],
+ "{0} to go": [
+  "Faltan {0}",
+  "Plus que {0}",
+  "Noch {0}",
+  "Faltam {0}",
+  "Ne mancano {0}"
+ ],
+ "Check": [
+  "Comprobar",
+  "Vérifier",
+  "Prüfen",
+  "Verificar",
+  "Verifica"
+ ],
+ "Hanzi": [
+  "Hanzi",
+  "Hanzi",
+  "Hanzi",
+  "Hanzi",
+  "Hanzi"
+ ],
+ "Shi": [
+  "Shi",
+  "Shi",
+  "Shi",
+  "Shi",
+  "Shi"
+ ],
+ "{0} in a row": [
+  "{0} seguidas",
+  "{0} d’affilée",
+  "{0} in Folge",
+  "{0} seguidas",
+  "{0} di fila"
+ ],
+ "Trace {0}: write over the light character.": [
+  "Calca {0}: escribe sobre el carácter claro.",
+  "Repassez {0} : écrivez sur le caractère clair.",
+  "Spur {0} nach: Schreib über das helle Zeichen.",
+  "Contorne {0}: escreva sobre o caractere claro.",
+  "Ricalca {0}: scrivi sopra il carattere chiaro."
+ ],
+ "Just for fun": [
+  "Solo por diversión",
+  "Juste pour le plaisir",
+  "Nur zum Spaß",
+  "Só por diversão",
+  "Per divertimento"
+ ],
+ "Thousands of characters, not much time? | I’ll help you keep every one.": [
+  "¿Miles de caracteres y poco tiempo? | Te ayudo a recordar cada uno.",
+  "Des milliers de caractères, peu de temps ? | Je vous aide à tous les retenir.",
+  "Tausende Zeichen, wenig Zeit? | Ich helfe dir, jedes zu behalten.",
+  "Milhares de caracteres e pouco tempo? | Eu ajudo você a guardar cada um.",
+  "Migliaia di caratteri e poco tempo? | Ti aiuto a ricordarli tutti."
+ ],
+ "<b>Shi</b>Kanji": [
+  "<b>Shi</b>Kanji",
+  "<b>Shi</b>Kanji",
+  "<b>Shi</b>Kanji",
+  "<b>Shi</b>Kanji",
+  "<b>Shi</b>Kanji"
+ ],
+ "Help & support": [
+  "Ayuda y soporte",
+  "Aide et assistance",
+  "Hilfe und Support",
+  "Ajuda e suporte",
+  "Assistenza"
+ ],
+ "What ShiKanji stores and how to delete it": [
+  "Qué guarda ShiKanji y cómo borrarlo",
+  "Ce que ShiKanji conserve et comment le supprimer",
+  "Was ShiKanji speichert und wie du es löschst",
+  "O que o ShiKanji guarda e como apagar",
+  "Cosa salva ShiKanji e come cancellarlo"
+ ],
+ "Colours": [
+  "Colores",
+  "Couleurs",
+  "Farben",
+  "Cores",
+  "Colori"
+ ],
+ "Practise": [
+  "Practicar",
+  "S’entraîner",
+  "Üben",
+  "Praticar",
+  "Ripassa"
+ ],
+ "Practise {0}": [
+  "Practicar {0}",
+  "Réviser {0}",
+  "{0} üben",
+  "Praticar {0}",
+  "Ripassa {0}"
+ ],
+ "Practise{0}": [
+  "Practicar {0}",
+  "Réviser {0}",
+  "{0} üben",
+  "Praticar {0}",
+  "Ripassa {0}"
+ ],
+ "starts your streak": [
+  "empieza tu racha",
+  "lance votre série",
+  "startet deine Serie",
+  "começa sua sequência",
+  "avvia la tua serie"
+ ],
+ "pick how": [
+  "elige cómo",
+  "choisissez comment",
+  "wähle wie",
+  "escolha como",
+  "scegli come"
+ ],
+ "tap to hear, hold to add": [
+  "toca para oír, mantén para añadir",
+  "touchez pour écouter, maintenez pour ajouter",
+  "tippen zum Hören, halten zum Hinzufügen",
+  "toque para ouvir, segure para adicionar",
+  "tocca per ascoltare, tieni premuto per aggiungere"
+ ],
+ "See the English, write the character": [
+  "Mira el significado y escribe el carácter",
+  "Voyez le sens, écrivez le caractère",
+  "Bedeutung sehen, Zeichen schreiben",
+  "Veja o significado e escreva o caractere",
+  "Leggi il significato e scrivi il carattere"
+ ],
+ "Decks are stored only in this browser until you sign in.": [
+  "Los mazos se guardan solo en este navegador hasta que inicies sesión.",
+  "Les paquets restent dans ce navigateur jusqu’à votre connexion.",
+  "Stapel bleiben nur in diesem Browser, bis du dich anmeldest.",
+  "Os baralhos ficam só neste navegador até você entrar.",
+  "I mazzi restano solo in questo browser finché non accedi."
+ ],
+ "in {0} days": [
+  "en {0} días",
+  "dans {0} jours",
+  "in {0} Tagen",
+  "em {0} dias",
+  "tra {0} giorni"
+ ],
+ "Trace": [
+  "Calcar",
+  "Repasser",
+  "Nachspuren",
+  "Contornar",
+  "Ricalca"
+ ],
+ "Free": [
+  "Libre",
+  "Libre",
+  "Frei",
+  "Livre",
+  "Libero"
+ ],
+ "Guided": [
+  "Guiado",
+  "Guidé",
+  "Geführt",
+  "Guiado",
+  "Guidato"
+ ],
+ "day streak": [
+  "días de racha",
+  "jours d’affilée",
+  "Tage in Folge",
+  "dias seguidos",
+  "giorni di fila"
+ ],
+ "{0} of {1} added": [
+  "{0} de {1} añadidas",
+  "{0} sur {1} ajoutés",
+  "{0} von {1} hinzugefügt",
+  "{0} de {1} adicionadas",
+  "{0} di {1} aggiunte"
+ ],
+ "who": [
+  "quién",
+  "qui",
+  "wer",
+  "quem",
+  "chi"
+ ],
+ "Who": [
+  "Quién",
+  "Qui",
+  "Wer",
+  "Quem",
+  "Chi"
+ ],
+ "Correct": [
+  "Correcto",
+  "Correct",
+  "Richtig",
+  "Correto",
+  "Giusto"
+ ],
+ "Subject": [
+  "Sujeto",
+  "Sujet",
+  "Subjekt",
+  "Sujeito",
+  "Soggetto"
+ ],
+ "Add to my words": [
+  "Añadir a mis palabras",
+  "Ajouter à mes mots",
+  "Zu meinen Wörtern",
+  "Adicionar às minhas palavras",
+  "Aggiungi alle mie parole"
+ ],
+ "Did you know it?": [
+  "¿Lo sabías?",
+  "Tu le savais ?",
+  "Hast du es gewusst?",
+  "Você sabia?",
+  "La sapevi?"
+ ],
+ "Correct ✓": [
+  "Correcto ✓",
+  "Correct ✓",
+  "Richtig ✓",
+  "Correto ✓",
+  "Giusto ✓"
+ ],
+ "Correct!": [
+  "¡Correcto!",
+  "Correct !",
+  "Richtig!",
+  "Correto!",
+  "Giusto!"
+ ],
+ "A new word under gold every morning, and your streak where you see it all day.": [
+  "Cada mañana, una palabra nueva bajo el dorado, y tu racha siempre a la vista.",
+  "Chaque matin, un nouveau mot sous la dorure, et votre série toujours sous les yeux.",
+  "Jeden Morgen ein neues Wort unter dem Gold, und deine Serie immer im Blick.",
+  "Toda manhã, uma palavra nova sob o dourado, e sua sequência sempre à vista.",
+  "Ogni mattina una parola nuova sotto l’oro, e la serie sempre in vista."
+ ],
+ "Get my widgets": [
+  "Añadir mis widgets",
+  "Ajouter mes widgets",
+  "Widgets hinzufügen",
+  "Adicionar meus widgets",
+  "Aggiungi i widget"
+ ],
+ "Add the streak widget too": [
+  "Añadir también el de racha",
+  "Ajouter aussi celui de la série",
+  "Auch das Serien-Widget",
+  "Adicionar também o da sequência",
+  "Aggiungi anche la serie"
+ ],
+ "Comes with ShiKanji Plus": [
+  "Incluido en ShiKanji Plus",
+  "Inclus dans ShiKanji Plus",
+  "In ShiKanji Plus enthalten",
+  "Incluído no ShiKanji Plus",
+  "Incluso in ShiKanji Plus"
+ ],
+ "We want you to try<br><em>ShiKanji Plus</em> for free.": [
+  "Prueba <em>ShiKanji Plus</em><br>gratis.",
+  "Essayez <em>ShiKanji Plus</em><br>gratuitement.",
+  "Teste <em>ShiKanji Plus</em><br>kostenlos.",
+  "Experimente o <em>ShiKanji Plus</em><br>de graça.",
+  "Prova <em>ShiKanji Plus</em><br>gratis."
+ ],
+ "Start your free week<br>of <em>ShiKanji Plus</em>.": [
+  "Empieza tu semana gratis<br>de <em>ShiKanji Plus</em>.",
+  "Commencez votre semaine gratuite<br>de <em>ShiKanji Plus</em>.",
+  "Starte deine Gratiswoche<br>mit <em>ShiKanji Plus</em>.",
+  "Comece sua semana grátis<br>do <em>ShiKanji Plus</em>.",
+  "Inizia la settimana gratis<br>di <em>ShiKanji Plus</em>."
+ ],
+ "Learn without limits<br>with <em>ShiKanji Plus</em>.": [
+  "Aprende sin límites<br>con <em>ShiKanji Plus</em>.",
+  "Apprenez sans limites<br>avec <em>ShiKanji Plus</em>.",
+  "Lerne ohne Limits<br>mit <em>ShiKanji Plus</em>.",
+  "Aprenda sem limites<br>com o <em>ShiKanji Plus</em>.",
+  "Impara senza limiti<br>con <em>ShiKanji Plus</em>."
+ ],
+ "We’ll remind you before<br>your free week ends.": [
+  "Te avisamos antes de que<br>acabe tu semana gratis.",
+  "Nous vous prévenons avant la fin<br>de la semaine gratuite.",
+  "Wir erinnern dich, bevor<br>die Gratiswoche endet.",
+  "Avisamos você antes de<br>a semana grátis acabar.",
+  "Ti avvisiamo prima<br>che finisca la prova."
+ ],
+ "Your free week ends in 2 days": [
+  "Tu semana gratis acaba en 2 días",
+  "Votre semaine gratuite se termine dans 2 jours",
+  "Deine Gratiswoche endet in 2 Tagen",
+  "Sua semana grátis acaba em 2 dias",
+  "La prova gratis finisce tra 2 giorni"
+ ],
+ "Then ShiKanji Plus is {0} a year. To cancel: {1}.": [
+  "Después, ShiKanji Plus cuesta {0} al año. Para cancelar: {1}.",
+  "Ensuite, ShiKanji Plus coûte {0} par an. Pour résilier : {1}.",
+  "Danach kostet ShiKanji Plus {0} pro Jahr. Kündigen: {1}.",
+  "Depois, o ShiKanji Plus custa {0} por ano. Para cancelar: {1}.",
+  "Poi ShiKanji Plus costa {0} l’anno. Per annullare: {1}."
+ ],
+ "One notification, 2 days before.<br>Cancel any time until then.": [
+  "Un aviso, 2 días antes.<br>Hasta entonces puedes cancelar cuando quieras.",
+  "Une notification, 2 jours avant.<br>Résiliable à tout moment d’ici là.",
+  "Eine Mitteilung, 2 Tage vorher.<br>Bis dahin jederzeit kündbar.",
+  "Um aviso, 2 dias antes.<br>Até lá, cancele quando quiser.",
+  "Un avviso, 2 giorni prima.<br>Puoi annullare quando vuoi."
+ ],
+ "No payment due now": [
+  "Hoy no pagas nada",
+  "Rien à payer aujourd’hui",
+  "Heute nichts zu zahlen",
+  "Nada a pagar hoje",
+  "Oggi non paghi nulla"
+ ],
+ "No commitment, cancel any time": [
+  "Sin compromiso, cancela cuando quieras",
+  "Sans engagement, résiliable à tout moment",
+  "Jederzeit kündbar",
+  "Sem compromisso, cancele quando quiser",
+  "Nessun vincolo, annulla quando vuoi"
+ ],
+ "Try for {0}": [
+  "Probar por {0}",
+  "Essayer pour {0}",
+  "Für {0} testen",
+  "Testar por {0}",
+  "Prova a {0}"
+ ],
+ "Subscribe for {0}": [
+  "Suscribirme por {0}",
+  "S’abonner pour {0}",
+  "Für {0} abonnieren",
+  "Assinar por {0}",
+  "Abbonati a {0}"
+ ],
+ "{0} days free, then {1} a year ({2} a month)": [
+  "{0} días gratis, luego {1} al año ({2} al mes)",
+  "{0} jours gratuits, puis {1} par an ({2} par mois)",
+  "{0} Tage gratis, dann {1} pro Jahr ({2} pro Monat)",
+  "{0} dias grátis, depois {1} por ano ({2} por mês)",
+  "{0} giorni gratis, poi {1} l’anno ({2} al mese)"
+ ],
+ "Free for {0} days, then {1} a year.": [
+  "Gratis {0} días, luego {1} al año.",
+  "Gratuit {0} jours, puis {1} par an.",
+  "{0} Tage gratis, dann {1} pro Jahr.",
+  "Grátis por {0} dias, depois {1} por ano.",
+  "Gratis {0} giorni, poi {1} l’anno."
+ ],
+ "{0} a year.": [
+  "{0} al año.",
+  "{0} par an.",
+  "{0} pro Jahr.",
+  "{0} por ano.",
+  "{0} l’anno."
+ ],
+ "{0} a month.": [
+  "{0} al mes.",
+  "{0} par mois.",
+  "{0} pro Monat.",
+  "{0} por mês.",
+  "{0} al mese."
+ ],
+ "Only {0} a month": [
+  "Solo {0} al mes",
+  "Seulement {0} par mois",
+  "Nur {0} pro Monat",
+  "Só {0} por mês",
+  "Solo {0} al mese"
+ ],
+ "Billed every month": [
+  "Se cobra cada mes",
+  "Facturé chaque mois",
+  "Monatliche Zahlung",
+  "Cobrado todo mês",
+  "Addebito mensile"
+ ],
+ "Save {0}%": [
+  "Ahorra un {0} %",
+  "−{0} %",
+  "{0} % sparen",
+  "Economize {0}%",
+  "Risparmi il {0}%"
+ ],
+ "{0} days free": [
+  "{0} días gratis",
+  "{0} jours gratuits",
+  "{0} Tage gratis",
+  "{0} dias grátis",
+  "{0} giorni gratis"
+ ],
+ "/mo": [
+  "/mes",
+  "/mois",
+  "/Monat",
+  "/mês",
+  "/mese"
+ ],
+ "/yr": [
+  "/año",
+  "/an",
+  "/Jahr",
+  "/ano",
+  "/anno"
+ ],
+ "Renews by itself until you cancel.": [
+  "Se renueva sola hasta que canceles.",
+  "Renouvellement automatique jusqu’à résiliation.",
+  "Verlängert sich automatisch, bis du kündigst.",
+  "Renova sozinha até você cancelar.",
+  "Si rinnova da solo finché non annulli."
+ ],
+ "Make as many as you like, plus 77 ready-made topic decks": [
+  "Crea los que quieras, y además 77 mazos temáticos listos",
+  "Créez-en autant que vous voulez, plus 77 paquets par thème",
+  "Erstelle so viele, wie du willst, plus 77 fertige Themenstapel",
+  "Crie quantos quiser, e mais 77 baralhos por tema",
+  "Creane quanti vuoi, più 77 mazzi a tema già pronti"
+ ],
+ "Unlimited decks": [
+  "Mazos ilimitados",
+  "Paquets illimités",
+  "Unbegrenzte Decks",
+  "Baralhos ilimitados",
+  "Mazzi illimitati"
+ ],
+ "A new story any time, made from your words": [
+  "Una historia nueva cuando quieras, con tus palabras",
+  "Une nouvelle histoire à tout moment, avec vos mots",
+  "Jederzeit eine neue Geschichte aus deinen Wörtern",
+  "Uma história nova quando quiser, com suas palavras",
+  "Una storia nuova quando vuoi, con le tue parole"
+ ],
+ "110 short lessons with examples you can hear": [
+  "110 lecciones cortas con ejemplos que puedes oír",
+  "110 courtes leçons avec des exemples à écouter",
+  "110 kurze Lektionen mit Beispielen zum Anhören",
+  "110 lições curtas com exemplos para ouvir",
+  "110 brevi lezioni con esempi da ascoltare"
+ ],
+ "Cards, writing and dictionary drawing, as much as you like": [
+  "Tarjetas, escritura y dibujo en el diccionario, sin tope",
+  "Cartes, écriture et dessin dans le dictionnaire, à volonté",
+  "Karten, Schreiben und Zeichnen im Wörterbuch, so viel du willst",
+  "Cartões, escrita e desenho no dicionário, à vontade",
+  "Carte, scrittura e disegno nel dizionario, senza limiti"
+ ],
+ "Restore": [
+  "Restaurar",
+  "Restaurer",
+  "Wiederherstellen",
+  "Restaurar",
+  "Ripristina"
+ ],
+ "Welcome to ShiKanji Plus": [
+  "Te damos la bienvenida a ShiKanji Plus",
+  "Bienvenue dans ShiKanji Plus",
+  "Willkommen bei ShiKanji Plus",
+  "Boas-vindas ao ShiKanji Plus",
+  "Ti diamo il benvenuto in ShiKanji Plus"
+ ],
+ "Your free week ends on {0}. We remind you 2 days before.": [
+  "Tu semana gratis acaba el {0}. Te avisamos 2 días antes.",
+  "Votre semaine gratuite se termine le {0}. Nous vous prévenons 2 jours avant.",
+  "Deine Gratiswoche endet am {0}. Wir erinnern dich 2 Tage vorher.",
+  "Sua semana grátis acaba em {0}. Avisamos você 2 dias antes.",
+  "La prova gratis finisce il {0}. Ti avvisiamo 2 giorni prima."
+ ],
+ "Plus is back on": [
+  "Plus vuelve a estar activo",
+  "Plus est de nouveau actif",
+  "Plus ist wieder aktiv",
+  "O Plus está ativo de novo",
+  "Plus è di nuovo attivo"
+ ],
+ "Settings › your name › Subscriptions": [
+  "Ajustes › tu nombre › Suscripciones",
+  "Réglages › votre nom › Abonnements",
+  "Einstellungen › dein Name › Abonnements",
+  "Ajustes › seu nome › Assinaturas",
+  "Impostazioni › il tuo nome › Abbonamenti"
+ ],
+ "the App Store": [
+  "el App Store",
+  "l’App Store",
+  "den App Store",
+  "a App Store",
+  "l’App Store"
+ ],
+ "Commit to my goal": [
+  "Este es mi objetivo",
+  "C’est mon objectif",
+  "Das ist mein Ziel",
+  "Essa é minha meta",
+  "È il mio obiettivo"
+ ],
+ "Estimates. One round a day keeps your streak; the goal is extra.": [
+  "Estimaciones. Una ronda al día mantiene tu racha; el objetivo es un extra.",
+  "Estimations. Une partie par jour garde votre série ; l’objectif est un plus.",
+  "Geschätzt. Eine Runde am Tag hält deine Serie, das Ziel ist ein Extra.",
+  "Estimativas. Uma rodada por dia mantém sua sequência; a meta é um extra.",
+  "Stime. Un giro al giorno tiene la serie; l’obiettivo è in più."
+ ],
+ "Your deck is ready": [
+  "Tu mazo está listo",
+  "Ton paquet est prêt",
+  "Dein Deck ist fertig",
+  "Seu baralho está pronto",
+  "Il tuo mazzo è pronto"
+ ],
+ "Turn a card, say how well you knew it, and ShiKanji picks the day it comes back.": [
+  "Gira una tarjeta, di qué tal la sabías y ShiKanji elige qué día vuelve.",
+  "Retournez une carte, dites si vous la saviez, et ShiKanji choisit le jour où elle revient.",
+  "Dreh eine Karte um, sag, wie gut du sie konntest, und ShiKanji wählt den Tag, an dem sie wiederkommt.",
+  "Vire um cartão, diga se você sabia, e o ShiKanji escolhe o dia em que ele volta.",
+  "Gira una carta, di’ quanto la sapevi e ShiKanji sceglie quando torna."
+ ],
+ "day streak!": [
+  "¡días de racha!",
+  "jours d’affilée !",
+  "Tage in Folge!",
+  "dias seguidos!",
+  "giorni di fila!"
+ ],
+ "strokes": [
+  "trazos",
+  "traits",
+  "Striche",
+  "traços",
+  "tratti"
+ ],
+ "Stroke": [
+  "Trazo",
+  "Trait",
+  "Strich",
+  "Traço",
+  "Tratto"
+ ],
+ "Stroke {0}": [
+  "Trazo {0}",
+  "Trait {0}",
+  "Strich {0}",
+  "Traço {0}",
+  "Tratto {0}"
+ ],
+ "{0} stroke": [
+  "{0} trazo",
+  "{0} trait",
+  "{0} Strich",
+  "{0} traço",
+  "{0} tratto"
+ ],
+ "{0} strokes": [
+  "{0} trazos",
+  "{0} traits",
+  "{0} Striche",
+  "{0} traços",
+  "{0} tratti"
+ ],
+ "Which stroke comes first": [
+  "Qué trazo va primero",
+  "Quel trait vient en premier",
+  "Welcher Strich zuerst kommt",
+  "Qual traço vem primeiro",
+  "Quale tratto viene prima"
+ ],
+ "a stroke is": [
+  "un trazo está",
+  "un trait est",
+  "ein Strich ist",
+  "um traço está",
+  "un tratto è"
+ ],
+ "strokes are": [
+  "trazos están",
+  "traits sont",
+  "Striche sind",
+  "traços estão",
+  "tratti sono"
+ ],
+ "there’s one stroke too many": [
+  "sobra un trazo",
+  "il y a un trait de trop",
+  "ein Strich ist zu viel",
+  "há um traço a mais",
+  "c’è un tratto di troppo"
+ ],
+ "there’s an extra stroke": [
+  "sobra un trazo",
+  "il y a un trait en trop",
+  "ein Strich ist zu viel",
+  "há um traço a mais",
+  "c’è un tratto in più"
+ ],
+ "strokes too many": [
+  "trazos de más",
+  "traits de trop",
+  "Striche zu viel",
+  "traços a mais",
+  "tratti di troppo"
+ ],
+ "extra strokes": [
+  "trazos de más",
+  "traits en trop",
+  "Striche zu viel",
+  "traços a mais",
+  "tratti in più"
+ ],
+ ", a few strokes": [
+  ", unos trazos",
+  ", quelques traits",
+  ", ein paar Striche",
+  ", alguns traços",
+  ", qualche tratto"
+ ],
+ "Next stroke": [
+  "Siguiente trazo",
+  "Trait suivant",
+  "Nächster Strich",
+  "Próximo traço",
+  "Tratto successivo"
+ ],
+ "Play the strokes": [
+  "Ver los trazos",
+  "Voir les traits",
+  "Striche abspielen",
+  "Ver os traços",
+  "Mostra i tratti"
+ ],
+ "Every stroke right!": [
+  "¡Todos los trazos bien!",
+  "Tous les traits sont bons !",
+  "Jeder Strich richtig!",
+  "Todos os traços certos!",
+  "Tutti i tratti giusti!"
+ ],
+ "Every stroke right ✓": [
+  "Todos los trazos bien ✓",
+  "Tous les traits sont bons ✓",
+  "Jeder Strich richtig ✓",
+  "Todos os traços certos ✓",
+  "Tutti i tratti giusti ✓"
+ ],
+ "Stroke by stroke. You learn with your hand.": [
+  "Trazo a trazo. Aprendes con la mano.",
+  "Trait par trait. Vous apprenez avec la main.",
+  "Strich für Strich. Du lernst mit der Hand.",
+  "Traço a traço. Você aprende com a mão.",
+  "Tratto dopo tratto. Impari con la mano."
+ ],
+ "The basic strokes": [
+  "Los trazos básicos",
+  "Les traits de base",
+  "Die Grundstriche",
+  "Os traços básicos",
+  "I tratti di base"
+ ],
+ "Watch the strokes, then grade yourself.": [
+  "Mira los trazos y luego califícate.",
+  "Regardez les traits, puis notez-vous.",
+  "Sieh dir die Striche an und bewerte dich dann selbst.",
+  "Veja os traços e depois se avalie.",
+  "Guarda i tratti, poi valutati."
+ ],
+ "Guided mode needs internet for stroke data.": [
+  "El modo guiado necesita internet para cargar los trazos.",
+  "Le mode guidé a besoin d’internet pour charger les traits.",
+  "Der geführte Modus braucht Internet für die Striche.",
+  "O modo guiado precisa de internet para carregar os traços.",
+  "La modalità guidata richiede internet per i tratti."
+ ],
+ "{0} lessons": [
+  "{0} lecciones",
+  "{0} leçons",
+  "{0} Lektionen",
+  "{0} lições",
+  "{0} lezioni"
+ ],
+ "{0} deck": [
+  "{0} mazo",
+  "{0} paquet",
+  "{0} Stapel",
+  "{0} baralho",
+  "{0} mazzo"
+ ],
+ "{0} decks": [
+  "{0} mazos",
+  "{0} paquets",
+  "{0} Stapel",
+  "{0} baralhos",
+  "{0} mazzi"
+ ],
+ "{0} character": [
+  "{0} carácter",
+  "{0} caractère",
+  "{0} Zeichen",
+  "{0} caractere",
+  "{0} carattere"
+ ],
+ "{0} characters": [
+  "{0} caracteres",
+  "{0} caractères",
+  "{0} Zeichen",
+  "{0} caracteres",
+  "{0} caratteri"
+ ],
+ "Character": [
+  "Carácter",
+  "Caractère",
+  "Zeichen",
+  "Caractere",
+  "Carattere"
+ ],
+ "{0}No payment due now": [
+  "{0}Hoy no pagas nada",
+  "{0}Rien à payer aujourd’hui",
+  "{0}Heute nichts zu zahlen",
+  "{0}Nada a pagar hoje",
+  "{0}Oggi non paghi nulla"
+ ],
+ "{0}Comes with ShiKanji Plus": [
+  "{0}Incluido en ShiKanji Plus",
+  "{0}Inclus dans ShiKanji Plus",
+  "{0}In ShiKanji Plus enthalten",
+  "{0}Incluído no ShiKanji Plus",
+  "{0}Incluso in ShiKanji Plus"
+ ],
+ "Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.": [
+  "Se renueva sola hasta que canceles. Cancela cuando quieras en los ajustes de tu cuenta de Apple, al menos un día antes de la renovación.",
+  "Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans les réglages de votre compte Apple, au moins un jour avant le renouvellement.",
+  "Verlängert sich automatisch, bis du kündigst. Jederzeit kündbar in den Einstellungen deines Apple-Accounts, spätestens einen Tag vor der Verlängerung.",
+  "Renova sozinha até você cancelar. Cancele quando quiser nos ajustes da sua conta Apple, pelo menos um dia antes da renovação.",
+  "Si rinnova da solo finché non annulli. Annulla quando vuoi nelle impostazioni del tuo account Apple, almeno un giorno prima del rinnovo."
+ ],
+ "{0} Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.": [
+  "{0} Se renueva sola hasta que canceles. Cancela cuando quieras en los ajustes de tu cuenta de Apple, al menos un día antes de la renovación.",
+  "{0} Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans les réglages de votre compte Apple, au moins un jour avant le renouvellement.",
+  "{0} Verlängert sich automatisch, bis du kündigst. Jederzeit kündbar in den Einstellungen deines Apple-Accounts, spätestens einen Tag vor der Verlängerung.",
+  "{0} Renova sozinha até você cancelar. Cancele quando quiser nos ajustes da sua conta Apple, pelo menos um dia antes da renovação.",
+  "{0} Si rinnova da solo finché non annulli. Annulla quando vuoi nelle impostazioni del tuo account Apple, almeno un giorno prima del rinnovo."
+ ],
+ "Then ShiKanji Plus is {0} a year. To cancel: Settings › your name › Subscriptions.": [
+  "Después, ShiKanji Plus cuesta {0} al año. Para cancelar: Ajustes › tu nombre › Suscripciones.",
+  "Ensuite, ShiKanji Plus coûte {0} par an. Pour résilier : Réglages › votre nom › Abonnements.",
+  "Danach kostet ShiKanji Plus {0} pro Jahr. Kündigen: Einstellungen › dein Name › Abonnements.",
+  "Depois, o ShiKanji Plus custa {0} por ano. Para cancelar: Ajustes › seu nome › Assinaturas.",
+  "Poi ShiKanji Plus costa {0} l’anno. Per annullare: Impostazioni › il tuo nome › Abbonamenti."
+ ],
+ "a stroke is missing or in the wrong place": [
+  "falta un trazo o está en el lugar equivocado",
+  "un trait manque ou est au mauvais endroit",
+  "ein Strich fehlt oder ist an der falschen Stelle",
+  "falta um traço ou ele está no lugar errado",
+  "un tratto manca o è al posto sbagliato"
+ ],
+ "Not quite: a stroke is missing or in the wrong place.": [
+  "No exactamente: falta un trazo o está en el lugar equivocado.",
+  "Pas tout à fait : un trait manque ou est au mauvais endroit.",
+  "Nicht ganz: ein Strich fehlt oder ist an der falschen Stelle.",
+  "Não exatamente: falta um traço ou ele está no lugar errado.",
+  "Non proprio: un tratto manca o è al posto sbagliato."
+ ],
+ "Streak": [
+  "Racha",
+  "Série",
+  "Serie",
+  "Sequência",
+  "Serie"
+ ],
+ "Your longest streak": [
+  "Tu racha más larga",
+  "Ta plus longue série",
+  "Deine längste Serie",
+  "Sua maior sequência",
+  "La tua serie più lunga"
+ ],
+ "Share your streak": [
+  "Comparte tu racha",
+  "Partage ta série",
+  "Teile deine Serie",
+  "Compartilhe sua sequência",
+  "Condividi la tua serie"
+ ],
+ "Share my streak": [
+  "Compartir mi racha",
+  "Partager ma série",
+  "Meine Serie teilen",
+  "Compartilhar sequência",
+  "Condividi la serie"
+ ],
+ "Streak saved": [
+  "Racha salvada",
+  "Série sauvée",
+  "Serie gerettet",
+  "Sequência salva",
+  "Serie salvata"
+ ],
+ "Decks": [
+  "Mazos",
+  "Paquets",
+  "Decks",
+  "Baralhos",
+  "Mazzi"
+ ],
+ "Your decks": [
+  "Tus mazos",
+  "Tes paquets",
+  "Deine Decks",
+  "Seus baralhos",
+  "I tuoi mazzi"
+ ],
+ "Create deck": [
+  "Crear mazo",
+  "Créer un paquet",
+  "Deck erstellen",
+  "Criar baralho",
+  "Crea mazzo"
+ ],
+ "Add deck": [
+  "Añadir mazo",
+  "Ajouter le paquet",
+  "Deck hinzufügen",
+  "Adicionar baralho",
+  "Aggiungi mazzo"
+ ],
+ "Add decks": [
+  "Añadir mazos",
+  "Ajouter des paquets",
+  "Decks hinzufügen",
+  "Adicionar baralhos",
+  "Aggiungi mazzi"
+ ],
+ "Delete deck": [
+  "Eliminar mazo",
+  "Supprimer le paquet",
+  "Deck löschen",
+  "Excluir baralho",
+  "Elimina mazzo"
+ ],
+ "Edit deck": [
+  "Editar mazo",
+  "Modifier le paquet",
+  "Deck bearbeiten",
+  "Editar baralho",
+  "Modifica mazzo"
+ ],
+ "Share deck": [
+  "Compartir mazo",
+  "Partager le paquet",
+  "Deck teilen",
+  "Compartilhar baralho",
+  "Condividi mazzo"
+ ],
+ "Show deck": [
+  "Ver mazo",
+  "Voir le paquet",
+  "Deck ansehen",
+  "Ver baralho",
+  "Vedi mazzo"
+ ],
+ "Topic decks": [
+  "Mazos temáticos",
+  "Paquets par thème",
+  "Themen-Decks",
+  "Baralhos por tema",
+  "Mazzi a tema"
+ ],
+ "FREE": [
+  "GRATIS",
+  "OFFERT",
+  "GRATIS",
+  "GRÁTIS",
+  "GRATIS"
+ ],
+ "Sign in": [
+  "Iniciar sesión",
+  "Se connecter",
+  "Anmelden",
+  "Entrar",
+  "Accedi"
+ ],
+ "Sign out": [
+  "Cerrar sesión",
+  "Se déconnecter",
+  "Abmelden",
+  "Sair",
+  "Esci"
+ ],
+ "Cancel": [
+  "Cancelar",
+  "Annuler",
+  "Abbrechen",
+  "Cancelar",
+  "Annulla"
+ ],
+ "Undo": [
+  "Deshacer",
+  "Annuler",
+  "Zurück",
+  "Desfazer",
+  "Annulla"
+ ],
+ "Set": [
+  "Elegir",
+  "Définir",
+  "Festlegen",
+  "Definir",
+  "Imposta"
+ ],
+ "Change": [
+  "Cambiar",
+  "Changer",
+  "Ändern",
+  "Mudar",
+  "Cambia"
+ ],
+ "Update": [
+  "Actualizar",
+  "Mettre à jour",
+  "Aktualisieren",
+  "Atualizar",
+  "Aggiorna"
+ ],
+ "Copy": [
+  "Copiar",
+  "Copier",
+  "Kopieren",
+  "Copiar",
+  "Copia"
+ ],
+ "Edit": [
+  "Editar",
+  "Modifier",
+  "Bearbeiten",
+  "Editar",
+  "Modifica"
+ ],
+ "Add": [
+  "Añadir",
+  "Ajouter",
+  "Hinzufügen",
+  "Adicionar",
+  "Aggiungi"
+ ],
+ "Create": [
+  "Crear",
+  "Créer",
+  "Erstellen",
+  "Criar",
+  "Crea"
+ ],
+ "Delete": [
+  "Eliminar",
+  "Supprimer",
+  "Löschen",
+  "Excluir",
+  "Elimina"
+ ],
+ "Rename": [
+  "Renombrar",
+  "Renommer",
+  "Umbenennen",
+  "Renomear",
+  "Rinomina"
+ ],
+ "Later": [
+  "Más tarde",
+  "Plus tard",
+  "Später",
+  "Depois",
+  "Più tardi"
+ ],
+ "Try": [
+  "Prueba",
+  "Essaie",
+  "Probier",
+  "Teste",
+  "Prova"
+ ],
+ "Shop": [
+  "Tienda",
+  "Boutique",
+  "Shop",
+  "Loja",
+  "Negozio"
+ ],
+ "Menu": [
+  "Menú",
+  "Menu",
+  "Menü",
+  "Menu",
+  "Menu"
+ ],
+ "Yours": [
+  "Tuyo",
+  "À toi",
+  "Deins",
+  "Seu",
+  "Tuo"
+ ],
+ "Profile": [
+  "Perfil",
+  "Profil",
+  "Profil",
+  "Perfil",
+  "Profilo"
+ ],
+ "Write": [
+  "Escribir",
+  "Écrire",
+  "Schreiben",
+  "Escrever",
+  "Scrivi"
+ ],
+ "Dictionary": [
+  "Diccionario",
+  "Dictionnaire",
+  "Wörterbuch",
+  "Dicionário",
+  "Dizionario"
+ ],
+ "Get started": [
+  "Empezar",
+  "Commencer",
+  "Los geht’s",
+  "Começar",
+  "Inizia"
+ ],
+ "Tap to flip": [
+  "Toca para girar",
+  "Touche pour retourner",
+  "Zum Umdrehen tippen",
+  "Toque para virar",
+  "Tocca per girare"
+ ],
+ "Lesson done!": [
+  "¡Lección completada!",
+  "Leçon terminée !",
+  "Lektion geschafft!",
+  "Lição concluída!",
+  "Lezione finita!"
+ ],
+ "Word bank": [
+  "Banco de palabras",
+  "Banque de mots",
+  "Wortschatz",
+  "Banco de palavras",
+  "Le tue parole"
+ ],
+ "Show first": [
+  "Primero",
+  "D’abord",
+  "Zuerst",
+  "Primeiro",
+  "Prima"
+ ],
+ "Proven": [
+  "Fijada",
+  "Acquis",
+  "Sicher",
+  "Firmada",
+  "Acquisita"
+ ],
+ "Basics": [
+  "Lo básico",
+  "Les bases",
+  "Grundlagen",
+  "Básico",
+  "Le basi"
+ ],
+ "Lessons": [
+  "Lecciones",
+  "Leçons",
+  "Lektionen",
+  "Lições",
+  "Lezioni"
+ ],
+ "Challenge": [
+  "Reto",
+  "Défi",
+  "Challenge",
+  "Desafio",
+  "Sfida"
+ ],
+ "Reading card": [
+  "Tarjeta de lectura",
+  "Carte de lecture",
+  "Lesekarte",
+  "Cartão de leitura",
+  "Carta di lettura"
+ ],
+ "New card": [
+  "Nueva tarjeta",
+  "Nouvelle carte",
+  "Neue Karte",
+  "Novo cartão",
+  "Nuova carta"
+ ],
+ "Turn the card": [
+  "Gira la tarjeta",
+  "Retourne la carte",
+  "Dreh die Karte um",
+  "Vire o cartão",
+  "Gira la carta"
+ ],
+ "Privacy": [
+  "Privacidad",
+  "Confidentialité",
+  "Datenschutz",
+  "Privacidade",
+  "Privacy"
+ ],
+ "Support": [
+  "Ayuda",
+  "Aide",
+  "Hilfe",
+  "Suporte",
+  "Assistenza"
+ ],
+ "Don’t allow": [
+  "No permitir",
+  "Refuser",
+  "Nicht erlauben",
+  "Não permitir",
+  "Non consentire"
+ ],
+ "Allow": [
+  "Permitir",
+  "Autoriser",
+  "Erlauben",
+  "Permitir",
+  "Consenti"
+ ],
+ "You are": [
+  "Tu nivel",
+  "Ton niveau",
+  "Dein Niveau",
+  "Seu nível",
+  "Il tuo livello"
+ ],
+ "Start over": [
+  "Empezar de nuevo",
+  "Recommencer",
+  "Neu anfangen",
+  "Recomeçar",
+  "Ricomincia"
+ ],
+ "Try again": [
+  "Reintentar",
+  "Réessayer",
+  "Nochmal",
+  "Tentar de novo",
+  "Riprova"
+ ],
+ "Test again": [
+  "Repetir la prueba",
+  "Refaire le test",
+  "Nochmal testen",
+  "Refazer o teste",
+  "Rifai il test"
+ ],
+ "Not now": [
+  "Ahora no",
+  "Pas maintenant",
+  "Nicht jetzt",
+  "Agora não",
+  "Non ora"
+ ],
+ "Show reading": [
+  "Ver lectura",
+  "Voir la lecture",
+  "Lesung zeigen",
+  "Ver leitura",
+  "Mostra lettura"
+ ],
+ "Hide reading": [
+  "Ocultar lectura",
+  "Masquer la lecture",
+  "Lesung ausblenden",
+  "Ocultar leitura",
+  "Nascondi lettura"
+ ],
+ "word": [
+  "palabra",
+  "mot",
+  "Wort",
+  "palavra",
+  "parola"
+ ],
+ "Your new word": [
+  "Tu palabra nueva",
+  "Ton nouveau mot",
+  "Dein neues Wort",
+  "Sua palavra nova",
+  "La tua nuova parola"
+ ],
+ "Your new kanji": [
+  "Tu nuevo kanji",
+  "Ton nouveau kanji",
+  "Dein neues Kanji",
+  "Seu kanji novo",
+  "Il tuo nuovo kanji"
+ ],
+ "Today’s word is hiding": [
+  "La palabra de hoy se esconde",
+  "Le mot du jour se cache",
+  "Das Wort von heute versteckt sich",
+  "A palavra de hoje está escondida",
+  "La parola di oggi si nasconde"
+ ],
+ "Today’s kanji is hiding": [
+  "El kanji de hoy se esconde",
+  "Le kanji du jour se cache",
+  "Das Kanji von heute versteckt sich",
+  "O kanji de hoje está escondido",
+  "Il kanji di oggi si nasconde"
+ ],
+ "{0} page": [
+  "{0} página",
+  "{0} page",
+  "{0} Seite",
+  "{0} página",
+  "{0} pagina"
+ ],
+ "{0} pages": [
+  "{0} páginas",
+  "{0} pages",
+  "{0} Seiten",
+  "{0} páginas",
+  "{0} pagine"
+ ],
+ "{0} day practised": [
+  "{0} día practicado",
+  "{0} jour pratiqué",
+  "{0} Tag geübt",
+  "{0} dia praticado",
+  "{0} giorno di pratica"
+ ],
+ "{0} days practised": [
+  "{0} días practicados",
+  "{0} jours pratiqués",
+  "{0} Tage geübt",
+  "{0} dias praticados",
+  "{0} giorni di pratica"
+ ],
+ "{0} of {1} remembered": [
+  "{0} de {1} recordadas",
+  "{0} sur {1} retenues",
+  "{0} von {1} gewusst",
+  "{0} de {1} lembradas",
+  "{0} di {1} ricordate"
+ ],
+ "{0} of {1}": [
+  "{0} de {1}",
+  "{0} sur {1}",
+  "{0} von {1}",
+  "{0} de {1}",
+  "{0} di {1}"
+ ],
+ "keeps your {0}-day streak": [
+  "mantiene tu racha de {0} días",
+  "garde ta série de {0} jours",
+  "hält deine {0}-Tage-Serie",
+  "mantém sua sequência de {0} dias",
+  "salva la serie di {0} giorni"
+ ],
+ "Finish it to keep your {0}-day streak": [
+  "Termínala y sigue tu racha de {0} días",
+  "Finis-la pour garder ta série de {0} jours",
+  "Lies zu Ende: {0}-Tage-Serie halten",
+  "Termine e mantenha a sequência de {0} dias",
+  "Finiscila e tieni la serie di {0} giorni"
+ ],
+ "{0}-day streak": [
+  "Racha de {0} días",
+  "Série de {0} jours",
+  "{0}-Tage-Serie",
+  "Sequência de {0} dias",
+  "Serie di {0} giorni"
+ ],
+ "{0} in a row!": [
+  "¡{0} seguidas!",
+  "{0} d’affilée !",
+  "{0} in Folge!",
+  "{0} seguidas!",
+  "{0} di fila!"
+ ],
+ "{0} days in a row!": [
+  "¡{0} días seguidos!",
+  "{0} jours d’affilée !",
+  "{0} Tage in Folge!",
+  "{0} dias seguidos!",
+  "{0} giorni di fila!"
+ ],
+ "{0} streak freeze": [
+  "{0} protector de racha",
+  "{0} gel de série",
+  "{0} Serienschutz",
+  "{0} proteção de sequência",
+  "{0} salva-serie"
+ ],
+ "{0} streak freezes": [
+  "{0} protectores de racha",
+  "{0} gels de série",
+  "{0}-mal Serienschutz",
+  "{0} proteções de sequência",
+  "{0} salva-serie"
+ ],
+ "{0} days in a row! You earned a streak freeze": [
+  "¡{0} días seguidos! Ganaste un protector de racha",
+  "{0} jours d’affilée ! Tu gagnes un gel de série",
+  "{0} Tage in Folge! Du bekommst einen Serienschutz",
+  "{0} dias seguidos! Você ganhou uma proteção de sequência",
+  "{0} giorni di fila! Hai un salva-serie"
+ ],
+ "Streak freezes come with Plus": [
+  "Los protectores de racha son de Plus",
+  "Les gels de série sont dans Plus",
+  "Serienschutz gibt es mit Plus",
+  "As proteções de sequência vêm no Plus",
+  "I salva-serie sono in Plus"
+ ],
+ "Streak last call": [
+  "Último aviso de racha",
+  "Dernier rappel de série",
+  "Letzter Serien-Aufruf",
+  "Última chamada da sequência",
+  "Ultima chiamata per la serie"
+ ],
+ "Add a shared deck": [
+  "Añadir mazo compartido",
+  "Ajouter un paquet reçu",
+  "Geteiltes Deck laden",
+  "Adicionar baralho recebido",
+  "Aggiungi mazzo ricevuto"
+ ],
+ "Add to word bank": [
+  "Guardar palabra",
+  "Garder le mot",
+  "Wort merken",
+  "Guardar palavra",
+  "Salva parola"
+ ],
+ "Write it again": [
+  "Escribir otra vez",
+  "Réécrire",
+  "Nochmal schreiben",
+  "Escrever de novo",
+  "Riscrivi"
+ ],
+ "again soon": [
+  "muy pronto",
+  "bientôt",
+  "gleich nochmal",
+  "já já",
+  "tra poco"
+ ],
+ "Delete account": [
+  "Borrar cuenta",
+  "Supprimer le compte",
+  "Konto löschen",
+  "Excluir conta",
+  "Elimina account"
+ ],
+ "Continue with email": [
+  "Seguir con correo",
+  "Continuer par e-mail",
+  "Weiter mit E-Mail",
+  "Continuar com e-mail",
+  "Continua con e-mail"
+ ],
+ "I finished this story": [
+  "Historia terminada",
+  "J’ai fini l’histoire",
+  "Fertig gelesen",
+  "Terminei a história",
+  "Storia finita"
+ ],
+ "Write, or type kana or romaji": [
+  "Escribe kana o romaji",
+  "Kana ou romaji",
+  "Kana oder Romaji tippen",
+  "Digite kana ou romaji",
+  "Scrivi kana o romaji"
+ ],
+ "Practise {0} cards": [
+  "Practicar {0} tarjetas",
+  "Réviser {0} cartes",
+  "{0} Karten üben",
+  "Praticar {0} cartões",
+  "Ripassa {0} carte"
+ ],
+ "{0} row": [
+  "Fila {0}",
+  "Rangée {0}",
+  "{0}-Reihe",
+  "Fileira {0}",
+  "Riga {0}"
+ ],
+ "N{0} starters": [
+  "N{0}: primeros pasos",
+  "N{0} : débuts",
+  "N{0}: Einstieg",
+  "N{0}: primeiros passos",
+  "N{0}: per iniziare"
+ ],
+ "N{0} essentials": [
+  "N{0}: lo esencial",
+  "N{0} : l’essentiel",
+  "N{0}: das Wichtigste",
+  "N{0}: o essencial",
+  "N{0}: l’essenziale"
+ ],
+ "{0} words to N{1}": [
+  "{0} palabras para N{1}",
+  "{0} mots avant N{1}",
+  "{0} Wörter bis N{1}",
+  "{0} palavras para N{1}",
+  "{0} parole per N{1}"
+ ],
+ "Your kanji and streak,<br>on your home screen": [
+  "Tu kanji y tu racha,<br>en tu pantalla de inicio",
+  "Ton kanji et ta série<br>sur l’écran d’accueil",
+  "Kanji und Serie<br>auf dem Startbildschirm",
+  "Seu kanji e sua sequência<br>na tela inicial",
+  "Kanji e serie<br>sulla schermata Home"
+ ],
+ "Your word and streak,<br>on your home screen": [
+  "Tu palabra y tu racha,<br>en tu pantalla de inicio",
+  "Ton mot et ta série<br>sur l’écran d’accueil",
+  "Wort und Serie<br>auf dem Startbildschirm",
+  "Sua palavra e sua sequência<br>na tela inicial",
+  "Parola e serie<br>sulla schermata Home"
+ ],
+ "Deleting your account doesn’t cancel ShiKanji Plus. To stop paying, cancel it in Settings › your name › Subscriptions.": [
+  "Borrar tu cuenta no cancela ShiKanji Plus. Para dejar de pagar, cancélalo en Ajustes › tu nombre › Suscripciones.",
+  "Supprimer ton compte n’annule pas ShiKanji Plus. Pour ne plus payer, annule dans Réglages › ton nom › Abonnements.",
+  "Das Löschen deines Kontos kündigt ShiKanji Plus nicht. Kündige unter Einstellungen › dein Name › Abos.",
+  "Excluir sua conta não cancela o ShiKanji Plus. Para parar de pagar, cancele em Ajustes › seu nome › Assinaturas.",
+  "Eliminare l’account non annulla ShiKanji Plus. Per non pagare più, annulla in Impostazioni › il tuo nome › Abbonamenti."
+ ],
+ "Deleting your account doesn’t cancel ShiKanji Plus. To stop paying, cancel it in Google Play › Subscriptions.": [
+  "Borrar tu cuenta no cancela ShiKanji Plus. Para dejar de pagar, cancélalo en Google Play › Suscripciones.",
+  "Supprimer ton compte n’annule pas ShiKanji Plus. Pour ne plus payer, annule dans Google Play › Abonnements.",
+  "Das Löschen deines Kontos kündigt ShiKanji Plus nicht. Kündige unter Google Play › Abos.",
+  "Excluir sua conta não cancela o ShiKanji Plus. Para parar de pagar, cancele em Google Play › Assinaturas.",
+  "Eliminare l’account non annulla ShiKanji Plus. Per non pagare più, annulla in Google Play › Abbonamenti."
+ ],
+ "Shi Shi brings each kanji back just before you forget it.": [
+  "",
+  "",
+  "Shi Shi holt jedes Kanji zurück, kurz bevor du es vergisst.",
+  "",
+  ""
+ ],
+ "Shi Shi brings each word back just before you forget it.": [
+  "",
+  "",
+  "Shi Shi holt jedes Wort zurück, kurz bevor du es vergisst.",
+  "",
+  ""
+ ],
+ "Pick as many as you like.": [
+  "",
+  "",
+  "Wähle so viele, wie du willst.",
+  "",
+  ""
+ ],
+ "Thousands of kanji, not much time? | I’ll help you keep every one.": [
+  "",
+  "",
+  "Tausende Kanji, wenig Zeit? | Ich helfe dir, jedes zu behalten.",
+  "",
+  ""
+ ],
+ "Thousands of words, not much time? | I’ll help you keep every one.": [
+  "",
+  "",
+  "Tausende Wörter, wenig Zeit? | Ich helfe dir, jedes zu behalten.",
+  "",
+  ""
+ ],
+ "Read Japanese in a few minutes a day": [
+  "",
+  "",
+  "Japanisch lesen in ein paar Minuten am Tag",
+  "",
+  ""
+ ],
+ "Read Korean in a few minutes a day": [
+  "",
+  "",
+  "Koreanisch lesen in ein paar Minuten am Tag",
+  "",
+  ""
+ ],
+ "More minutes means more new words each day, so you finish {0} sooner.": [
+  "",
+  "",
+  "Mehr Minuten, mehr neue Wörter pro Tag: So schaffst du {0} früher.",
+  "",
+  ""
+ ],
+ "Your first word. Tap the card to see what it means.": [
+  "",
+  "",
+  "Dein erstes Wort. Tippe auf die Karte, um die Bedeutung zu sehen.",
+  "",
+  ""
+ ],
+ "go into your word bank as known": [
+  "",
+  "",
+  "kommen als bekannt in deinen Wortschatz",
+  "",
+  ""
+ ],
+ "Get back what you bought with this {0}": [
+  "",
+  "",
+  "Stellt deine Käufe wieder her: {0}",
+  "",
+  ""
+ ],
+ "Get my streak card": [
+  "",
+  "",
+  "Meine Serienkarte",
+  "",
+  ""
+ ],
+ "Try for": [
+  "",
+  "",
+  "Testen für",
+  "",
+  ""
+ ],
+ "Each one saves your streak on a day you miss. You can hold 2.": [
+  "",
+  "",
+  "Jeder rettet deine Serie an einem verpassten Tag. Du kannst 2 haben.",
+  "",
+  ""
+ ],
+ "You practised today. Come back tomorrow to make it 2.": [
+  "",
+  "",
+  "Du hast heute geübt. Komm morgen wieder, dann sind es 2.",
+  "",
+  ""
+ ],
+ "You practised today, so your streak went up to {0}. Come back tomorrow for day {1}.": [
+  "",
+  "",
+  "Du hast heute geübt: Deine Serie steht bei {0}. Morgen kommt Tag {1}.",
+  "",
+  ""
+ ],
+ "Tap a word to see what it means.": [
+  "",
+  "",
+  "Tippe auf ein Wort, um die Bedeutung zu sehen.",
+  "",
+  ""
+ ],
+ "You have <b>{0} streak {1}</b>": [
+  "Protectores de racha: <b>{0}</b>",
+  "Gels de série : <b>{0}</b>",
+  "Serienschutz: <b>{0}</b>",
+  "Proteções de sequência: <b>{0}</b>",
+  "Salva-serie: <b>{0}</b>"
+ ],
+ "Show said as": [
+  "Ver pronunciación",
+  "Voir la prononciation",
+  "Aussprache zeigen",
+  "Ver pronúncia",
+  "Mostra pronuncia"
+ ],
+ "Hide said as": [
+  "Ocultar pronunciación",
+  "Masquer la prononciation",
+  "Aussprache ausblenden",
+  "Ocultar pronúncia",
+  "Nascondi pronuncia"
+ ],
+ "Said as": [
+  "Pronunciación",
+  "Prononciation",
+  "Aussprache",
+  "Pronúncia",
+  "Pronuncia"
+ ],
+ "A new word is waiting": [
+  "Palabra nueva",
+  "Nouveau mot",
+  "Neues Wort",
+  "Palavra nova",
+  "Parola nuova"
+ ],
+ "ABC": [
+  "ABC",
+  "ABC",
+  "ABC",
+  "ABC",
+  "ABC"
+ ],
+ "Korean, romanization or English": [
+  "Coreano o romanización",
+  "Coréen ou romanisation",
+  "Koreanisch oder Umschrift",
+  "Coreano ou romanização",
+  "Coreano o romanizzazione"
+ ],
+ "{0} done in": [
+  "{0} en",
+  "{0} en",
+  "{0} in",
+  "{0} em",
+  "{0} in"
+ ],
+ "Write <b>{0}</b>: follow the red arrow.": [
+  "Escribe <b>{0}</b>: sigue la flecha roja.",
+  "Écris <b>{0}</b> : suis la flèche rouge.",
+  "Schreib <b>{0}</b>: Folge dem roten Pfeil.",
+  "Escreva <b>{0}</b>: siga a seta vermelha.",
+  "Scrivi <b>{0}</b>: segui la freccia rossa."
+ ],
+ "On": [
+  "Activado",
+  "Activé",
+  "An",
+  "Ativado",
+  "Attivo"
+ ],
+ "Off": [
+  "Desactivado",
+  "Désactivé",
+  "Aus",
+  "Desativado",
+  "Disattivato"
+ ],
+ "A {0} {1} word. Scratch it off to see it.": [
+  "Una palabra {1}. Rasca para verla.",
+  "Un mot {1}. Gratte pour le voir.",
+  "Ein {1}-Wort. Rubbel es frei.",
+  "Uma palavra {1}. Raspe para ver.",
+  "Una parola {1}. Gratta per vederla."
+ ],
+ "A quick round keeps your Japanese warm.": [
+  "Una ronda corta y tu japonés sigue en forma.",
+  "Une petite partie et ton japonais reste frais.",
+  "Eine kurze Runde hält dein Japanisch frisch.",
+  "Uma rodada rápida mantém seu japonês em dia.",
+  "Un giro veloce tiene allenato il tuo giapponese."
+ ],
+ "That’s how characters stick. Today’s cards are ready.": [
+  "Así se quedan los caracteres. Tus tarjetas de hoy están listas.",
+  "C’est ainsi que les caractères restent. Les cartes du jour sont prêtes.",
+  "So bleiben die Zeichen im Kopf. Deine Karten für heute sind bereit.",
+  "É assim que os caracteres ficam. Os cartões de hoje estão prontos.",
+  "Così i caratteri restano. Le carte di oggi sono pronte."
+ ],
+ "Chimes and buzzes. The voice stays on": [
+  "Sonidos y zumbidos. La voz sigue activa",
+  "Sons et vibrations. La voix reste active",
+  "Töne und Summen. Die Stimme bleibt an",
+  "Sons e zumbidos. A voz continua ativa",
+  "Suoni e ronzii. La voce resta attiva"
+ ],
+ "The little buzz when you tap and answer": [
+  "El pequeño zumbido al tocar y responder",
+  "La petite vibration quand tu touches et réponds",
+  "Das kurze Summen beim Tippen und Antworten",
+  "O pequeno zumbido ao tocar e responder",
+  "La piccola vibrazione quando tocchi e rispondi"
+ ],
+ "Answers, and how to reach us": [
+  "Respuestas y cómo contactarnos",
+  "Réponses et comment nous joindre",
+  "Antworten und Kontakt",
+  "Respostas e como falar conosco",
+  "Risposte e come contattarci"
+ ],
+ "On · Manage your subscription": [
+  "Activo · Gestiona tu suscripción",
+  "Actif · Gère ton abonnement",
+  "Aktiv · Abo verwalten",
+  "Ativo · Gerencie sua assinatura",
+  "Attivo · Gestisci l’abbonamento"
+ ],
+ "On · once a day, if you haven’t practised": [
+  "Activado · una vez al día, si no has practicado",
+  "Activé · une fois par jour, si tu n’as pas pratiqué",
+  "An · einmal am Tag, wenn du noch nicht geübt hast",
+  "Ativado · uma vez por dia, se você não praticou",
+  "Attivo · una volta al giorno, se non hai ripassato"
+ ],
+ "On · last sent {0}{1}": [
+  "Activado · último envío {0}{1}",
+  "Activé · dernier envoi {0}{1}",
+  "An · zuletzt gesendet {0}{1}",
+  "Ativado · último envio {0}{1}",
+  "Attivo · ultimo invio {0}{1}"
+ ],
+ "Scratch the gold to see today’s word": [
+  "Rasca el dorado para ver la palabra de hoy",
+  "Gratte l’or pour voir le mot du jour",
+  "Rubbel das Gold frei: das Wort von heute",
+  "Raspe o dourado para ver a palavra de hoje",
+  "Gratta l’oro per vedere la parola di oggi"
+ ]
+}

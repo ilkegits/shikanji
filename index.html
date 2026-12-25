@@ -23,6 +23,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
+<script src="i18n.js"></script>
 <script>/* ShiKanji has one look and one language, so there is nothing to set before the first paint */
 </script>
 <style>
@@ -998,7 +999,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .dk-flip{flex:1;flex-direction:column;gap:3px;min-width:0}
 .dk-ft{display:flex;align-items:center;gap:8px;font-size:18px}
 .dk-ft svg.i{width:22px;height:22px}
-.dk-flip small{font:500 12.5px/1 var(--ui);opacity:.88;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dk-flip small{font:500 12.5px/1.25 var(--ui);opacity:.88;text-shadow:none;text-align:center;max-width:100%}
 .dk-left{font-weight:600;color:var(--accent,var(--seal))}
 .fab.fab-ink{width:56px;height:56px;bottom:calc(12px + var(--tabh) + 16px + 62px + env(safe-area-inset-bottom));background:linear-gradient(#343B52,var(--ink) 60%);color:var(--paper);
   box-shadow:inset 0 -4px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(15,22,40,.6),0 3px 8px -3px rgba(15,22,40,.3)}
@@ -2504,7 +2505,7 @@ div#sAcct{cursor:default}div#sAcct:active{background:none}   /* 3.45.248: signed
 .copy-row span{flex:1;min-width:0;font-size:14px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .copy-row .btn{height:40px;padding:0 14px;border-radius:10px}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:14px;font-size:14px;
-  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;white-space:nowrap;max-width:90%}
+  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;width:max-content;max-width:90%;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 /* UX 5: a toast with an Undo button (deletes happen at once instead of asking first) */
 #toast.act{display:flex;align-items:center;gap:6px;padding:0 4px 0 18px}
@@ -4349,6 +4350,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-ftz span{position:relative;font:400 76px/1 var(--hanzi);letter-spacing:.08em;margin-right:-.08em}
 .ob2-pile .py{margin-top:18px;font:500 20px var(--ui);color:var(--ink-2)} .ob2-pile .en{color:var(--muted);font-size:15px;text-align:center;padding:0 20px}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
+@media (max-height:720px){.ob2-pile{height:276px;margin-top:18px} .ob2-pile .pc{height:250px} .ob2-note{margin-top:8px}}   /* short phones: the line under the card stays clear of the button, in every language */
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#E6ECF7;--jade:#27408B} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#3A5BB5,#1F3272 55%,#0E1634);color:#fff}
 /* 3.45.254: the ShiKanji Plus pages, look A "Soft paper" (see pfOffer) */
@@ -11159,9 +11161,11 @@ function trialRemindOn() {   // 3.45.249: the trial reminder needs notifications
   setTimeout(async () => { const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, trial: true });
     if (!NAT.rem.on) NAT.setRem(ok, NAT.rem.hour || 19, { asked: Date.now() }); natPlan(); }, 900);
 }
+/* a note's words in the phone's language: the whole line, else sentence by sentence (i18n.js; English keeps it as it is) */
+const noteT = s => { const t = window.SHI_T; if (!t || !s) return s; const w = t(s); return w !== s ? w : s.split(/(?<=[.!?]) /).map(x => t(x)).join(' '); };
 const natPlan = () => {
   if (!NAT) return;
-  const go = () => NAT.planReminders(notifPlan()).catch(e => LOG.add('reminder-error', String(e?.message || e)));
+  const go = () => NAT.planReminders(notifPlan().map(n => ({ ...n, title: noteT(n.title), body: noteT(n.body) }))).catch(e => LOG.add('reminder-error', String(e?.message || e)));
   return S.H || !CLOUD.user ? go() : loadHsk().then(go, go);   // Word of the day needs the word lists
 };
 if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: the plan is made again with today's numbers
@@ -11981,7 +11985,7 @@ function shelfOpen(zh) {   // a book on the shelf: the story, or the list of the
 const gramDb = () => { const g = db.gram ||= {}; g.side ||= 's'; g.read ||= {}; return g; };
 const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5], GR_FILE = l => 'n' + (6 - l), GR_LAB = l => 'JLPT ' + HSK_NAME(l);
 function loadGram() {
-  return GR.p ||= Promise.all(GR_LV.map(l => fetch(`grammar/${GR_FILE(l)}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
+  return GR.p ||= Promise.all(GR_LV.map(l => fetch(`${window.SHI_DIR || ''}grammar/${GR_FILE(l)}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
     .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
     .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
 }
@@ -12128,7 +12132,7 @@ function grLinks() {
   }
   for (const [i, id] of [...s.gl].reverse()) {
     const g = !G.read[id] && grNote(id), el = g && pars.find(p => p.dataset.l.split(',').includes(String(i))); if (!el) continue;
-    el.insertAdjacentHTML('afterend', `<button class="gr-link" data-act="gr-note" data-id="${esc(id)}" aria-label="Grammar note: ${esc(grBare(g.n.title))}">${GR_LINES}<span lang="ja"><em>Grammar</em>${esc(grBare(g.n.title))}</span><small>›</small></button>`);
+    el.insertAdjacentHTML('afterend', `<button class="gr-link" data-act="gr-note" data-id="${esc(id)}" aria-label="Grammar note: ${esc(grBare(g.n.title))}">${GR_LINES}<span lang="ja"><em>${(window.SHI_T || String)('Grammar')}</em>${esc(grBare(g.n.title))}</span><small>›</small></button>`);
   }
 }
 function ReadView() {
@@ -19778,7 +19782,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.98';
+const APP_VERSION = '0.4.99';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21646,12 +21650,12 @@ function obArc(el, path, done, fast) {   // the dashed arc draws from one review
 function obAnim(el, step) {
   const O = S.ob;
   if (step === 'hi') obTileGo(el);   // 3.45.254: the mahjong tile drops, turns over, 学 writes itself (the kanji is the same in Japanese), Shi Shi peeks out
-  if (step === 'hello') { obBuzz(el, 260, 18); obType(el, el.querySelector('#ob2Bub'), 'Thousands of kanji, not much time? | I’ll help you keep every one.'); }
+  if (step === 'hello') { obBuzz(el, 260, 18); el.querySelector('#ob2Bub').setAttribute('translate', 'yes'); obType(el, el.querySelector('#ob2Bub'), (window.SHI_T || String)('Thousands of kanji, not much time? | I’ll help you keep every one.')); }
   if (step === 'pay') pfAnim(el, O.pp || 0);
   if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
   if (step === 'plan') { obBuzz(el, 520, 10); obBuzz(el, 640, 12); obBuzz(el, 1650, OB_THUD, true); }   // 3.45.25: the card lands face up; 3.45.94: the two cards under it land first, and the landing is stronger
   if (step === 'plan-old') {   // 3.45.24: the stamped deck is gone (the new page has no animation)
-    obType(el, el.querySelector('#ob2Bub'), 'Got it! | Building your plan now', 90);
+    el.querySelector('#ob2Bub').setAttribute('translate', 'yes'); obType(el, el.querySelector('#ob2Bub'), (window.SHI_T || String)('Got it! | Building your plan now'), 90);
     const deck = el.querySelector('#ob2Deck');
     el.querySelectorAll('.ob2-stamp').forEach((s, k) => obLater(el, 1100 + k * 620, () => { s.classList.add('on'); deck.classList.remove('jolt'); void deck.offsetWidth; obLater(el, 150, () => deck.classList.add('jolt')); }));
   }
