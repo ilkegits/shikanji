@@ -19778,7 +19778,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.94';
+const APP_VERSION = '0.4.95';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -21212,15 +21212,20 @@ function tryPage(el) {
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, tryFit(el, body, s)); return;
     }
-    // ShiHanzi 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
-    // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
-    body.innerHTML = say('happy', `Trace <b>${esc(hz)}</b>: write over the light ${[...hz].length === 1 && HAN.test(hz) ? 'kanji' : 'word'}.`)
+    // ilkem 2026-12-25: the first writing page is Guided, as in Write (tryGuided): the red arrow, each stroke filling in,
+    // no Check. It was Trace from 3.45.372
+    body.innerHTML = say('happy', `Write <b>${esc(hz)}</b>: follow the red arrow.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(PYR(w.h, w.p))}</span></div>
       <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
-      <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
-      <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
-    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
-    tryFree(el, hz, tryFit(el, body, s), true); };
+      <div class="tl-tools gone ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+      <p class="tl-hint" id="tlHint">Follow the arrow, stroke by stroke</p>`;
+    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled hidden>Check</button>${next()}</div>`;
+    T.free = null; const z = tryFit(el, body, s);
+    tryGuided(el, hz, z, () => {   // no stroke data (offline): the Trace pad, so nobody is stuck here
+      el.querySelector('.tl-tools').classList.remove('gone'); el.querySelector('[data-tl="check"]').hidden = false;
+      el.querySelector('#tlHint').textContent = 'Write over it with your finger, then tap Check.';
+      el.querySelector('.tl-say').innerHTML = obSay('happy', `Trace <b>${esc(hz)}</b>: write over the light ${[...hz].length === 1 && HAN.test(hz) ? 'kanji' : 'word'}.`);
+      tryFree(el, hz, z, true); }); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -21373,6 +21378,33 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
   const up = e => { if (!cur || e.pointerId !== pid) return; pid = null; cur.done = true; cur = null; redraw(box); haptic(8); F.tools(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
+/* ilkem 2026-12-25: "in the onboarding, it should not be on trace mode, but on guided mode". The welcome pages' writing is Guided,
+   as in Write: the light character, the red arrow on the stroke you are on, that stroke filling in under your finger, each stroke
+   judged as you lift (no Check). The pad under it (Trace) stays only for when the stroke data can't be had: fail() then */
+function tryGuided(el, hz, s, fail) {
+  const T = S.ob.les, box = el.querySelector('#tlBox'), live = () => S.ob?.les === T && el.isConnected && box.isConnected && !T.ready;
+  const no = () => { if (live()) fail(); };
+  if (!window.HanziWriter) return no();
+  loadRef(hz).then(() => {
+    if (!live()) return;
+    const cv = box.querySelector('canvas'), q = box.querySelector('.quiz'); let slips = 0;
+    box.querySelector(':scope > .tr-faint')?.remove(); cv.hidden = true; q.innerHTML = '';
+    el.querySelector('.tl-tools')?.classList.add('gone'); const c = el.querySelector('[data-tl="check"]'); if (c) c.hidden = true;
+    const w = HanziWriter.create(q, hz, writerOpts(s, { showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: '#E6E9EF',
+      drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'), drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: false,
+      charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
+    const arrow = strokeArrow(box, hz, s), fill = strokeFill(box, hz, s, css('--ink'));
+    w.quiz({ leniency: 1.6, markStrokeCorrectAfterMisses: 3,
+      onMistake: () => { slips++; fill.miss(); },
+      onCorrectStroke: d => { fill.right(d.strokeNum); arrow.show(d.strokeNum + 1); },
+      onComplete: () => { arrow.done(); fill.done(); if (!live()) return;
+        // the whole character turns jade and stays (radicalColor: the radical has its own colour in HanziWriter)
+        w.updateColor('strokeColor', css('--jade'), { duration: 350 }); w.updateColor('radicalColor', css('--jade'), { duration: 350 });
+        box.classList.add('judged-ok'); T.ready = true;
+        LOG.add('onboarding-try-guided', { hz, mistakes: slips });
+        tryRight(el, 'Nice strokes.'); } });
+  }, no);
+}
 const tryWhy = sh => !sh ? 'it doesn’t read clearly yet' : sh.badPart || sh.leftOut || sh.thin || sh.missing || sh.misplaced ? 'a stroke is missing or in the wrong place'
   : sh.tooMany || sh.unneeded || sh.stray || sh.extra ? 'there’s one stroke too many' : 'it doesn’t read clearly yet';
 const TRY_MISS = 1300;   // ms a wrong answer stays in red before the pad clears
@@ -21390,7 +21422,7 @@ function tryMiss(el, why) {
     if (T.free !== F || !el.isConnected) return;
     F.box._strokes = []; redraw(F.box); F.cv.style.transition = F.cv.style.opacity = '';
     F.box.classList.remove('judged-no'); F.busy = false; F.tools();
-    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); }
+    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); tryGuided(el, F.hz, F.s, () => {}); }   // Guided; the light character stays if it can't
   };
   fade = setTimeout(() => { F.cv.style.transition = 'opacity .3s'; F.cv.style.opacity = 0; gone = setTimeout(wipe, 300); }, TRY_MISS);
 }
