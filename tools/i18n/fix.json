@@ -2286,5 +2286,19 @@
   "Diese Sprache konnte nicht geladen werden. Bist du online?",
   "Não foi possível carregar esse idioma. Você está online?",
   "Impossibile caricare questa lingua. Sei online?"
+ ],
+ "Start your first {0}": [
+  "Empieza con {0}",
+  "Commencez avec {0}",
+  "Starte mit {0}",
+  "Comece com {0}",
+  "Inizia con {0}"
+ ],
+ "About {0} minutes. Flip each card and say if you knew it.": [
+  "Unos {0} minutos. Gira cada tarjeta y di si la sabías.",
+  "Environ {0} minutes. Retournez chaque carte et dites si vous la saviez.",
+  "Etwa {0} Minuten. Dreh jede Karte um und sag, ob du sie wusstest.",
+  "Cerca de {0} minutos. Vire cada cartão e diga se você sabia.",
+  "Circa {0} minuti. Gira ogni carta e di’ se la sapevi."
  ]
 }
