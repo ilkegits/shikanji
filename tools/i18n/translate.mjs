@@ -99,6 +99,16 @@ function tidy(en, t) {
 }
 const spaced = s => s.replace(/\}\{(?=\w:)/g, '} {').replace(/(\p{Script=Latin})\{(?=\w:)/gu, '$1 {').replace(/(\{\w:[^}]*\})(?=\p{Script=Latin})/gu, '$1 ')
   .replace(/([\u3400-\u9fff])(?=\p{Script=Latin})/gu, '$1 ').replace(/:ICH\}/g, ':Ich}');
+// a verb's meaning is the plain verb: "to eat" came back as "in order to eat" (zu essen, per mangiare, para comer)
+const VERB = { es: /^(?:para|a) (?=\p{L}+(?:[aeií]r|[aeiáéí]r(?:se|te|le|la|lo))(?:\P{L}|$))/u, pt: /^(?:para|a) (?=(?:se )?\p{L}*(?:[aeiô]r|[aeiáêí](?:r-se|-l[ao]))(?:\P{L}|$))/u,
+  fr: /^(?:pour |à )(?=(?:se |s’|ne pas )?\p{L}+(?:er|ir|re|oir)(?:\P{L}|$))/u, it: /^(?:per|ad?) (?=\p{L}+(?:[aei]re|rre|[aei]r(?:si|ti|lo|la|gli))(?:\P{L}|$))/u, de: /^zu (?=[\p{L}]+n(?:\P{L}|$))/u };
+const SPLIT = 'auseinander|zusammen|zurück|weiter|heraus|hinaus|vorbei|kennen|herunter|hinunter|hinein|herein|fest|statt|fern|teil|auf|aus|ein|mit|vor|weg|nach|los|her|ab|an|zu|um|frei|bei|durch|wieder|stehen|spazieren|gut';
+function verb(en, t, lang) {
+  if (!/^to [a-z]/.test(en) || en.length > 70 || /[·{}.!?]/.test(en)) return t;
+  return t.split('; ').map((x, i) => { if (!/^to [a-z]/.test(en.split('; ')[i] || (i ? '' : en))) return x;
+    if (lang === 'de') x = x.replace(/^um ((?:[^,;]* )?)(?=(?:zu \p{L}+|\p{L}+)$)/u, (m, a) => / zu \p{L}+n$|^um zu |\p{L}zu\p{L}+n$/u.test(x) ? a : m).replace(/(^|.* )zu (\p{L}+n)$/u, '$1$2').replace(new RegExp(`(^|\\P{L})(${SPLIT})zu(\\p{Ll}+n)$`, 'u'), '$1$2$3');
+    return x.replace(VERB[lang], ''); }).join('; ');
+}
 const holes = s => (s.match(/\{\d\}/g) || []).sort().join();
 for (const [li, lang] of LANGS.entries()) {
   const file = `lang/${lang}.json`, dict = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
@@ -112,7 +122,7 @@ for (const [li, lang] of LANGS.entries()) {
     await new Promise(ok => setTimeout(ok, 250));
   }
   delete dict['péng you'];   // pinyin from the sample words, not English: translating it wrote "Péng dich" on cards
-  for (const k in dict) dict[k] = tidy(k, dict[k]);
+  for (const k in dict) dict[k] = verb(k, tidy(k, dict[k]), lang);
   for (const k in dict) if (/^[A-Z]/.test(k)) dict[k] = dict[k].replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase());   // a heading keeps its capital
   for (const [k, v] of Object.entries(fix)) if (v[li]) dict[k] = v[li];
   writeFileSync(file, JSON.stringify(dict, null, 1));
