@@ -2901,7 +2901,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rpop-say:active{opacity:.5}
 .rpop-parts{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(241,243,246,.14);font-size:12.5px;color:rgba(241,243,246,.75)}
 .rpop-parts b{font-family:var(--hanzi);font-weight:600;font-size:15px;color:var(--paper);margin-right:7px}
-.rpop-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-top:9px;border-radius:9px;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);font-size:13.5px;font-weight:700}
+.rpop-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:0 12px;white-space:nowrap;height:36px;margin-top:9px;border-radius:9px;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);font-size:13.5px;font-weight:700}
 .rpop-add svg.i{width:15px;height:15px;stroke-width:2.4}
 
 /* ---------- side menu ---------- */
@@ -19783,7 +19783,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.107';
+const APP_VERSION = '0.4.108';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
