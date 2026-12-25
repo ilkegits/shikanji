@@ -32,6 +32,11 @@
   window.SHI_DIR = `lang/${code}/`;   // whole translated files (grammar notes)
   document.documentElement.lang = code === 'pt' ? 'pt-BR' : code;
 
+  // word meanings and example sentences (tools/i18n/words.mjs): large, so they arrive just after the first screen
+  const words = {};
+  window.SHI_WORDS = Promise.all(['words', 'sentences'].map(f => fetch(`lang/${code}/${f}.json`).then(r => r.ok ? r.json() : {}).then(o => Object.assign(words, o)).catch(() => {})))
+    .then(() => { if (document.body) walk(document.body); });
+
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const patterns = Object.keys(dict).filter(k => /\{\d\}/.test(k) && k.replace(/<[^>]*>|\{\d\}|[^A-Za-z]/g, '').length >= 3 && !/\}(ing|ed|ly)\b/.test(k))   // never one that would match anything
     .sort((a, b) => b.replace(/\{\d\}/g, '').length - a.replace(/\{\d\}/g, '').length)   // the most exact one first
@@ -60,10 +65,14 @@
   }
   function look(s) {
     if (ours.has(s)) return null;
+    if (s.startsWith('to ') && Object.hasOwn(words, s)) return words[s];   // "to study": the word list's verb, not a sentence piece
     if (Object.hasOwn(dict, s)) return dict[s];
+    const meaning = (s.length > 1 || s === 'I');   // a lone letter is a button ("Aa"), not the word "a"
+    if (meaning && Object.hasOwn(words, s)) return words[s];
+    if (meaning && s.includes('; ')) { const m = s.split('; '); if (m.every(x => Object.hasOwn(words, x))) return m.map(x => words[x]).join('; '); }
     const when = date(s);
     if (when) return when;
-    if (/[āáǎàēěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s)) return null;   // pinyin: "péng you" is not English "you"
+    if (/[āáǎàēěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s)) return s.includes(' · ') ? part(s) : null;   // pinyin: "péng you" is not English "you", but "tài bàng le · Great job!" is half English
     for (const p of patterns) {
       const m = p.re.exec(s);
       if (m) return p.to.replace(/\{(\d)\}/g, (_, n) => part(m[p.order.indexOf(n) + 1]));
@@ -72,6 +81,8 @@
     if (/[A-Za-z]{2}/.test(s)) misses.add(s);
     return null;
   }
+  // readings in Latin letters (pinyin, romaji) can spell English words ("he", "made"): where they stand, nothing is translated
+  const READING = '.wp,.ry,.rm,.qb-top,.py,.qb-py,.crow-py,.wr-py,.tk-py,.rpop-py,.les-py,.hkw-py,.hk-py,.hdx-wpy,.hdx-py,.fc-py,.compose-py,[class*="hdx-ro"],rt';
   function translate(s) {
     const t = s.trim().replace(/\s+/g, ' ');
     if (!t) return null;
@@ -86,7 +97,7 @@
   const SKIP = 'script,style,textarea,[lang^="ja"],[lang^="zh"],[lang^="yue"],[translate="yes"],[contenteditable="true"],[role="textbox"]';
   const skipped = el => !el || !!el.closest(SKIP);
   function text(n) {
-    if (skipped(n.parentElement)) return;
+    if (skipped(n.parentElement) || n.parentElement.closest(READING)) return;
     const out = translate(n.nodeValue);
     if (out != null) n.nodeValue = out;
   }
@@ -100,7 +111,7 @@
   // a line with bold or italic in it is one sentence, so it is looked up whole
   const whole = el => el.firstElementChild && [...el.children].every(c => /^(B|I|EM|STRONG|BR)$/.test(c.tagName) && !c.attributes.length && !c.firstElementChild);
   function line(el) {
-    if (!whole(el) || skipped(el)) return;
+    if (!whole(el) || skipped(el) || el.closest(READING)) return;
     const out = translate(el.innerHTML);
     if (out != null) el.innerHTML = out;
   }

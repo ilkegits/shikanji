@@ -117,4 +117,5 @@ Still ask before force-pushes, rewriting history, Supabase changes, or publishin
     `ACORN_DIR=C:/Users/ilkem/moka2/node_modules`), then commit `lang/`. Hand corrections: `tools/i18n/fix.json`.
     Romanised readings that must stay as they are: `tools/i18n/keep.json`. Longer words must still fit: check the
     screens in German and French at 320 and 390 wide before shipping.
-    
+
+- **Word meanings and example sentences** are translated too: after a change to `dict/`, run `node tools/i18n/words.mjs` and commit `lang/*/words.json` and `sentences.json`. Hand fixes go in `tools/i18n/words-fix.json`. The full dictionaries stay English. Widget words live in `ios-app/widget-art.js`, `ShiWidgetViews.swift` and `res/values-*`; redraw with `node widget-before.mjs` and `node widget-streak.mjs`.

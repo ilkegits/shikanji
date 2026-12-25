@@ -12805,7 +12805,7 @@ const hotdMean = H => {
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
-const widgetSync = H => NAT?.widget && Promise.resolve(NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d) })) : [])).then(n => { if (n != null) S.wgN = n; return n; });   // 0.4.80: how many widgets are on the home screen, for the widget tip
+const widgetSync = H => NAT?.widget && Promise.resolve(window.SHI_WORDS).then(() => NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d).map(window.SHI_T || String) })) : [])).then(n => { if (n != null) S.wgN = n; return n; });   // 0.4.80: how many widgets are on the home screen, for the widget tip
 function widgetTap() {
   if (!CLOUD.user || S.ob || cloudLock) return;   // the sign-in or welcome pages are up: the app just opens on them
   const today = dayKey(Date.now()), up = $('.hdx');
@@ -21989,7 +21989,7 @@ function weekDots(n, ice = [], o = {}) {   // this week, Monday first: practised
   const act = new Set([...practiceDays(), ...(o.on || [])]), iceS = new Set([...db.freeze.days, ...ice]), d = new Date(dayStart()), dow = (d.getDay() + 6) % 7, tk = dayKey(d);
   d.setDate(d.getDate() - dow);
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
-  return `<div class="mo-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const x = new Date(d); x.setDate(d.getDate() + i); const k = dayKey(x);
+  return `<div class="mo-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const x = new Date(d); x.setDate(d.getDate() + i); l = x.toLocaleDateString(document.documentElement.lang || 'en', { weekday: 'narrow' }); const k = dayKey(x);
     const c = act.has(k) ? (o.now && k === tk ? 'on now' : 'on') : iceS.has(k) ? 'ice' : ''; return `<span><i class="${c}">${c.startsWith('on') ? tick : c === 'ice' ? `<svg viewBox="0 0 24 24"><path d="${FLAKE_D}"/></svg>` : ''}</i>${l}</span>`; }).join('')}</div>`;
 }
 const lastDays = k => Array.from({ length: k }, (_, i) => dayKey(dayStart(Date.now(), -i)));   // today and the k-1 days before it
