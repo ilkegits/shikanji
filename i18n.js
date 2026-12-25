@@ -95,8 +95,15 @@
   const ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
   const SKIP = 'script,style,textarea,[lang^="ja"],[lang^="zh"],[lang^="yue"],[translate="yes"],[contenteditable="true"],[role="textbox"]';
   const skipped = el => !el || !!el.closest(SKIP);
+  // grammar notes come already translated: a piece between two bold words (Spanish "van", romaji "made") can spell an English one
+  const notes = new Set();
+  window.SHI_LANG.notes = o => {
+    if (typeof o === 'string') o.split(/<[^>]+>|\{[a-z]:|\}/).forEach(x => (x = x.trim().replace(/\s+/g, ' ')) && notes.add(x));
+    else if (o && typeof o === 'object') Object.values(o).forEach(window.SHI_LANG.notes);
+  };
+  const noted = n => notes.has(n.nodeValue.trim().replace(/\s+/g, ' ')) && !!n.parentElement.closest('[class*="gr-"],[class*="hd-gram"]');
   function text(n) {
-    if (skipped(n.parentElement) || n.parentElement.closest(READING)) return;
+    if (skipped(n.parentElement) || n.parentElement.closest(READING) || noted(n)) return;
     const out = translate(n.nodeValue);
     if (out != null) n.nodeValue = out;
   }
