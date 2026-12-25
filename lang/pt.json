@@ -5880,5 +5880,7 @@
  "Write <b>{0}</b>: follow the red arrow.": "Escreva <b>{0}</b>: siga a seta vermelha.",
  "On": "Ativado",
  "That’s how characters stick. Today’s cards are ready.": "É assim que os caracteres ficam. Os cartões de hoje estão prontos.",
- "Scratch the gold to see today’s word": "Raspe o dourado para ver a palavra de hoje"
+ "Scratch the gold to see today’s word": "Raspe o dourado para ver a palavra de hoje",
+ "Language": "Idioma",
+ "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?"
 }

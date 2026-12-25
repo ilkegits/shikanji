@@ -9,6 +9,19 @@
   let code = new URLSearchParams(location.search).get('lang');
   if (code) localStorage.setItem('shikanji.lang', code);
   code = localStorage.getItem('shikanji.lang') || (navigator.language || 'en').slice(0, 2).toLowerCase();
+  /* Menu > Language (langSheet in index.html): what can be picked, what is on now, and changing it. The choice is kept on
+     this device and wins over the phone's own language. The words are swapped once, before the app draws, so it restarts */
+  window.SHI_LANG = {
+    list: [['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português (Brasil)']],
+    now: LANGS.includes(code) ? code : 'en',
+    async set(c) {
+      if (c !== 'en' && !(await fetch(`lang/${c}.json`)).ok) throw new Error('lang ' + c);   // offline: stay as it is instead of coming back in English
+      localStorage.setItem('shikanji.lang', c);
+      const u = new URL(location.href);
+      if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); }   // a ?lang= link would win again
+      location.reload();
+    },
+  };
   if (!LANGS.includes(code)) return;
   let dict = null;
   try {   // read before the app draws, so no English flashes first

@@ -1083,7 +1083,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .32s cubic-bezier(.2,1.25,.4,1)}
 #dlg-root.open .dlg{opacity:1;transform:none}
 /* v4.20 the deck's options: a panel that slides in from the right */
-.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display:flex;flex-direction:column;gap:2px;padding:calc(22px + env(safe-area-inset-top)) 12px 20px;
+aside.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display:flex;flex-direction:column;gap:2px;padding:calc(22px + env(safe-area-inset-top)) 12px 20px;
   background:var(--paper);border-radius:26px 0 0 26px;box-shadow:-24px 0 50px -20px rgba(15,22,40,.45);transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
 #dlg-root.open .side{transform:none}
 /* 3.45.59 (ilkem: "the 3 dots shouldn't open a whole side bar, more of a side pop-up"): deck and group options open as a
@@ -1106,7 +1106,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .side-row:active{background:var(--paper-deep);transition:none}
 .side-row svg.i{flex:none;width:21px;height:21px;stroke-width:2;color:var(--muted)}
 .side-del,.side-del svg.i{color:var(--seal)}
-@media (prefers-reduced-motion:reduce){.side{transition:none}}
+@media (prefers-reduced-motion:reduce){aside.side{transition:none}}
 .dlg-top{display:flex;align-items:center;gap:14px;margin:0 2px 16px}
 .dlg-top h3{margin:0;font:600 18px/1.2 var(--display);letter-spacing:-.005em}
 .dlg-mark{flex:none}
@@ -5431,6 +5431,7 @@ const I = {
   flip: ic('<rect x="4" y="4.5" width="11" height="15" rx="2.2"/><path d="M18 8c1.5 1 2.2 2.4 2.2 4 0 2.6-2.4 4.6-5.7 5.1"/><path d="M16 15.3l-1.6 1.8 1.9 1.5"/>'),
   undo: ic('<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
   trash: ic('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
+  globe: ic('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/>'),   // Menu > Language
   signout: ic('<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>'),   // 3.45.248
   check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
   sort: ic('<path d="M7.5 4v16M4 16.5l3.5 3.5 3.5-3.5M16.5 20V4M13 7.5 16.5 4 20 7.5"/>'),
@@ -19782,7 +19783,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.99';
+const APP_VERSION = '0.4.100';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
@@ -20573,6 +20574,7 @@ function settingsRows(dr) {
     NAT || !own ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     own ? row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>') : '',
     own ? row('', I.upload, 'Import backup', '<small>Replaces everything on this device</small>', undefined, 'label', '<input type="file" id="sImp" accept="application/json,.json" hidden>') : '',
+    window.SHI_LANG ? row('sLang', I.globe, 'Language', `<small translate="yes">${langName()}</small>`) : '',   // ilkem 2026-12-25: pick the app's language (i18n.js)
     // ShiHanzi 3.45.351 (ilkem): switches for the sound effects and the buzzes. Spoken words are not sound effects, so they stay
     row('sSfx', I.sound, 'Sound effects', '<small class="opt">Chimes and buzzes. The voice stays on</small>', `<span class="switch${db.prefs.noSfx ? '' : ' on'}"></span>`),
     row('sBuzz', I.buzz, 'Vibration', '<small class="opt">The little buzz when you tap and answer</small>', `<span class="switch${db.prefs.noBuzz ? '' : ' on'}"></span>`),
@@ -20601,6 +20603,7 @@ function bindSettings(sh, dr) {
   const sub = sh.querySelector('#sUpdSub'), side = sh.querySelector('#sUpdR');
   sh.querySelector('#sPriv').onclick = () => webPage('privacy.html');
   sh.querySelector('#sHelp').onclick = () => webPage('support.html');
+  if (sh.querySelector('#sLang')) sh.querySelector('#sLang').onclick = leave(langSheet);
   sh.querySelector('#sRep').onclick = leave(() => reportSheet());
   if (store()) sh.querySelector('#sRest').onclick = e => plusRestore(e.currentTarget);
   else if (NAT?.restore) sh.querySelector('#sRest').onclick = e => restorePurchases(e.currentTarget);
@@ -20640,6 +20643,22 @@ function bindSettings(sh, dr) {
     try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'trace', outline: true, wmTrace: 1 }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
     catch (_) { toast('That file isn’t a ShiKanji backup'); }
   };
+}
+/* the app's language, each by its own name so you can find yours again (translate="yes" keeps i18n.js off the names) */
+const langName = () => window.SHI_LANG.list.find(([c]) => c === window.SHI_LANG.now)[1];
+function langSheet() {
+  const L = window.SHI_LANG;
+  openSheet(`<h3>Language</h3><div class="list-group" role="radiogroup" aria-label="Language">${L.list.map(([c, n]) =>
+    `<button class="list-btn" role="radio" aria-checked="${c === L.now}" data-lang="${c}" lang="${c}"><span translate="yes">${n}</span><span class="side ok">${c === L.now ? I.check : ''}</span></button>`).join('')}</div>`, sh => {
+    const rows = [...sh.querySelectorAll('[data-lang]')], mark = (c, html) => rows.forEach(b => { b.setAttribute('aria-checked', b.dataset.lang === c); b.querySelector('.side').innerHTML = b.dataset.lang === c ? html : ''; });
+    let busy = false;
+    rows.forEach(b => b.onclick = async () => {
+      const c = b.dataset.lang; if (busy) return;
+      if (c === L.now) { closeSheet(); return; }
+      busy = true; mark(c, '<span class="spin"></span>'); save(); LOG.add('language', c);
+      try { await L.set(c); } catch (_) { busy = false; mark(L.now, I.check); toast('Couldn’t load that language. Are you online?'); }
+    });
+  });
 }
 function settingsSheet() {
   openSheet(`<h3>Menu</h3><div class="list-group">${settingsRows(false)}</div>
@@ -22405,7 +22424,7 @@ async function plusRestore(btn) {
 }
 function plusWelcome(then) {   // after buying: one calm page, then back to what you were doing
   const end = db.prefs.trialEnd && db.prefs.trialEnd > Date.now() ? new Date(db.prefs.trialEnd) : null;
-  const when = end && end.toLocaleDateString(navigator.language || 'en', { day: 'numeric', month: 'long' });
+  const when = end && end.toLocaleDateString(window.SHI_LANG && !(navigator.language || '').startsWith(window.SHI_LANG.now) ? window.SHI_LANG.now : navigator.language || 'en', { day: 'numeric', month: 'long' });
   const el = layer(`<div class="pw-welcome"><div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Welcome to ShiKanji Plus</h2>
       <p class="ob2-ps ob2-in" style="--i:3">Everything is open: every word to write, all your cards, a new story every day and all 62 topic decks.</p>

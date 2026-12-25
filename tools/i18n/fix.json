@@ -2272,5 +2272,19 @@
   "Rubbel das Gold frei: das Wort von heute",
   "Raspe o dourado para ver a palavra de hoje",
   "Gratta l’oro per vedere la parola di oggi"
+ ],
+ "Language": [
+  "Idioma",
+  "Langue",
+  "Sprache",
+  "Idioma",
+  "Lingua"
+ ],
+ "Couldn’t load that language. Are you online?": [
+  "No se pudo cargar ese idioma. ¿Tienes conexión a internet?",
+  "Impossible de charger cette langue. Êtes-vous connecté à Internet ?",
+  "Diese Sprache konnte nicht geladen werden. Bist du online?",
+  "Não foi possível carregar esse idioma. Você está online?",
+  "Impossibile caricare questa lingua. Sei online?"
  ]
 }

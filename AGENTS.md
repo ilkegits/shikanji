@@ -112,7 +112,7 @@ Still ask before force-pushes, rewriting history, Supabase changes, or publishin
 
     ## Other languages (since 2026-12-25)
 
-    Spanish, French, German, Brazilian Portuguese and Italian, picked from the phone's language (`i18n.js`, `lang/`).
+    Spanish, French, German, Brazilian Portuguese and Italian, picked from the phone's language or in Menu > Language (`i18n.js`, `lang/`).
     New or changed text on screen: `node tools/i18n/translate.mjs` (needs `acorn`; moka2's copy works:
     `ACORN_DIR=C:/Users/ilkem/moka2/node_modules`), then commit `lang/`. Hand corrections: `tools/i18n/fix.json`.
     Romanised readings that must stay as they are: `tools/i18n/keep.json`. Longer words must still fit: check the
