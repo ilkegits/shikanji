@@ -45,11 +45,20 @@ async function each(lang, lines, take) {
     await new Promise(ok => setTimeout(ok, 150));
   }
 }
-// what machine translation does to a word on its own: "to X" read as a purpose, a lone word shouted or capitalised
-const LEAD = { de: /^(um )?zu (?=\p{Ll}\S*(en|ln|rn)$)/u, fr: /^(à|de|pour) (?=\S+(er|ir|re)$)/u, it: /^(da|a|di|per) (?=\S+(are|ere|ire|rsi|rre)$)/u };
+// what machine translation does to a word on its own. A verb is the plain verb ("to eat" came back as "in order to eat"):
+// verb() is translate.mjs's own, kept in step with it
+const VERB = { es: /^(?:para|a) (?=\p{L}+(?:[aeií]r|[aeiáéí]r(?:se|te|le|la|lo))(?:\P{L}|$))/u, pt: /^(?:para|a) (?=(?:se )?\p{L}*(?:[aeiô]r|[aeiáêí](?:r-se|-l[ao]))(?:\P{L}|$))/u,
+  fr: /^(?:pour |à )(?=(?:se |s’|ne pas )?\p{L}+(?:er|ir|re|oir)(?:\P{L}|$))/u, it: /^(?:per|ad?) (?=\p{L}+(?:[aei]re|rre|[aei]r(?:si|ti|lo|la|gli))(?:\P{L}|$))/u, de: /^zu (?=[\p{L}]+n(?:\P{L}|$))/u };
+const SPLIT = 'auseinander|zusammen|zurück|weiter|heraus|hinaus|vorbei|kennen|herunter|hinunter|hinein|herein|fest|statt|fern|teil|auf|aus|ein|mit|vor|weg|nach|los|her|ab|an|zu|um|frei|bei|durch|wieder|stehen|spazieren|gut';
+function verb(en, t, lang) {
+  if (!/^to [a-z]/.test(en) || en.length > 70 || /[·{}.!?]/.test(en)) return t;
+  return t.split('; ').map((x, i) => { if (!/^to [a-z]/.test(en.split('; ')[i] || (i ? '' : en))) return x;
+    if (lang === 'de') x = x.replace(/^um ((?:[^,;]* )?)(?=(?:zu \p{L}+|\p{L}+)$)/u, (m, a) => / zu \p{L}+n$|^um zu |\p{L}zu\p{L}+n$/u.test(x) ? a : m).replace(/(^|.* )zu (\p{L}+n)$/u, '$1$2').replace(new RegExp(`(^|\\P{L})(${SPLIT})zu(\\p{Ll}+n)$`, 'u'), '$1$2$3');
+    return x.replace(VERB[lang], ''); }).join('; ');
+}
 const BOUND = { es: [/\(forma encuadernada\)/g, '(forma ligada)'], fr: [/\((forme reliée|formulaire relié)\)/g, '(forme liée)'], pt: [/\(forma encadernada\)/g, '(forma presa)'], it: [/\(forma rilegata\)/g, '(forma legata)'] };
 function tidy(lang, en, t) {
-  if (/^to /.test(en) && LEAD[lang]) t = t.replace(LEAD[lang], '');
+  t = verb(en.replace(/\([^)]*\)/g, '').replace(/[.{}!?·].*$/, '').trim().slice(0, 70), t, lang);   // "(e.g. …)" doesn't stop it
   if (BOUND[lang]) t = t.replace(...BOUND[lang]);
   if (/\p{Ll}/u.test(en) && /^\p{Lu}{2,}\b/u.test(t) && !/\p{Lu}{2,}/u.test(en)) t = t.toLowerCase();
   if (lang !== 'de' && /^\p{Ll}/u.test(en) && /^\p{Lu}\p{Ll}/u.test(t)) t = t[0].toLowerCase() + t.slice(1);

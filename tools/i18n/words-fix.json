@@ -369,5 +369,26 @@
   "Brief; Buchstabe",
   "carta; letra",
   "lettera"
+ ],
+ "China": [
+  "China",
+  "Chine",
+  "China",
+  "China",
+  "Cina"
+ ],
+ "Turkey": [
+  "Turquía",
+  "Turquie",
+  "Türkei",
+  "Turquia",
+  "Turchia"
+ ],
+ "turkey": [
+  "pavo",
+  "dinde",
+  "Truthahn",
+  "peru",
+  "tacchino"
  ]
 }
