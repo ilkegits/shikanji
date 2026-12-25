@@ -80,9 +80,22 @@ def bare(m):
 ask = lambda en: '; '.join(bare(m)[0] for m in en.split('; '))   # what the machine is given
 LEAD = {'de': r'^zu (?=\w+e?n$)', 'fr': r'^pour (?=\w+(?:er|ir|re)\b)', 'it': r'^per (?=\w+(?:are|ere|ire)\b)', 'es': r'^para (?=\w+(?:ar|er|ir|ír)(?:se)?\b)', 'pt': r'^para (?=\w+(?:ar|er|ir|or)\b)'}
 ORDER = ['de', 'fr', 'it', 'es', 'pt']
+# "to be decided" read as "in order to be decided" (pt "a ser decidido"): the plain verb (the same rule as verb() in tools/i18n/translate.mjs)
+TO = {'es': r'^(?:para|a) (?=\w+(?:[aeií]r|[aeiáéí]r(?:se|te|le|la|lo))(?!\w))', 'pt': r'^(?:para|a) (?=(?:se )?\w*(?:[aeiô]r|[aeiáêí](?:r-se|-l[ao]))(?!\w))',
+    'fr': r"^(?:pour |à )(?=(?:se |s[’']|ne pas )?\w+(?:er|ir|re|oir)(?!\w))", 'it': r'^(?:per|ad?) (?=\w+(?:[aei]re|rre|[aei]r(?:si|ti|lo|la|gli))(?!\w))', 'de': r'^zu (?=[a-zäöüß]+n(?!\w))'}
+SPLIT = 'auseinander|zusammen|zurück|weiter|heraus|hinaus|vorbei|kennen|herunter|hinunter|hinein|herein|fest|statt|fern|teil|auf|aus|ein|mit|vor|weg|nach|los|her|ab|an|zu|um|frei|bei|durch|wieder|stehen|spazieren|gut'
+KEEPS = {'den', 'einen', 'jemanden', 'ihn', 'in', 'an', 'von', 'sich', 'ihnen', 'seinen', 'gegen', 'dagegen', 'davon', 'daran', 'darin'}   # may stand before "zu"; any other word in -n there is a verb that needs it ("anfangen zu reden")
+def plain_verb(l, g):
+    def one(x, first):
+        if l != 'de': return re.sub(TO[l], '', x)
+        m = re.match(rf'^((?:[\wäöüß]+ ){{0,4}}?)(?:zu ([a-zäöüß]+n)|({SPLIT})zu(?!ck)([a-zäöüß]+n))$', x)
+        if not m or (m[1] and not first) or any(w.endswith('n') and w[0].islower() and w not in KEEPS or w.lower() in ('um', 'ohne', 'schwer', 'leicht', 'bereit') for w in m[1].split()): return x
+        return m[1] + (m[2] or m[3] + m[4])
+    ps = re.split(r', (?![^()]*\))', g); r = [one(ps[0], True)]
+    return ', '.join(r + [one(x, False) if r[0] != ps[0] else x for x in ps[1:]])   # a later part only when the first was one too
 # small words the machine gets wrong on their own, written by hand (by the English meaning) ...
 GLOSS = {k: dict(zip(ORDER, v.split('|'))) for k, v in {
-    'un-': 'un-|in-|non, in-|in-, no|in-, não', 'non-': 'nicht-|non-|non-|no|não', 'I': 'ich|je|io|yo|eu', 'me': 'mich, mir|moi|me|me, mí|me, mim', 'we': 'wir|nous|noi|nosotros|nós', 'he': 'er|il|lui|él|ele', 'she': 'sie|elle|lei|ella|ela', 'no': 'nein|non|no|no|não', 'yes': 'ja|oui|sì|sí|sim', 'not': 'nicht|ne … pas|non|no|não',
+    'Turkey': 'Türkei|Turquie|Turchia|Turquía|Turquia', 'un-': 'un-|in-|non, in-|in-, no|in-, não', 'non-': 'nicht-|non-|non-|no|não', 'I': 'ich|je|io|yo|eu', 'me': 'mich, mir|moi|me|me, mí|me, mim', 'we': 'wir|nous|noi|nosotros|nós', 'he': 'er|il|lui|él|ele', 'she': 'sie|elle|lei|ella|ela', 'no': 'nein|non|no|no|não', 'yes': 'ja|oui|sì|sí|sim', 'not': 'nicht|ne … pas|non|no|não',
     'a.m.': 'vormittags|du matin|di mattina|de la mañana|da manhã', 'p.m.': 'nachmittags|de l’après-midi|di pomeriggio|de la tarde|da tarde', 'China': 'China|Chine|Cina|China|China', 'belly': 'Bauch|ventre|pancia|vientre|barriga',
     'sake': 'Sake|saké|sakè|sake|saquê', 'gloomy': 'düster|sombre|cupo|sombrío|sombrio', 'marriage': 'Ehe|mariage|matrimonio|matrimonio|casamento', 'near': 'nah|proche|vicino|cerca|perto', 'hey': 'hey|hé|ehi|oye|ei',
     'spring (season)': 'Frühling|printemps|primavera|primavera|primavera', 'to like': 'mögen|aimer|piacere|gustar|gostar de', 'and': 'und|et|e|y|e', 'who': 'wer|qui|chi|quién|quem', 'when': 'wann|quand|quando|cuándo|quando', 'where': 'wo|où|dove|dónde|onde',
@@ -260,6 +273,7 @@ def machine(l, en):
         if l in VERB and re.match(VERB[l], g) and re.fullmatch(r"[A-Za-z][A-Za-z' -]*", e) and not e.startswith('to '):
             the[l][e] = 1; n = re.sub(ART[l], '', TM[l].get('the ' + e, ''), flags=re.I)
             if n: g = n
+        if e.startswith('to '): g = plain_verb(l, g)
         if e in GLOSS: g = GLOSS[e][l]
         for c, inn, out_, v in CONTEXT:
             if e == c and (not inn or re.search(inn, en)) and not (out_ and re.search(out_, en)): g = v.split('|')[ORDER.index(l)]
