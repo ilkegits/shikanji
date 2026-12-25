@@ -2064,7 +2064,7 @@
  "got (from someone)": "recebi (de alguém)",
  "precious": "precioso",
  "bed": "cama",
- "under": "sob",
+ "under": "embaixo",
  "looked for": "procurei",
  "behind": "atrás",
  "found": "encontrado",
@@ -5882,5 +5882,12 @@
  "That’s how characters stick. Today’s cards are ready.": "É assim que os caracteres ficam. Os cartões de hoje estão prontos.",
  "Scratch the gold to see today’s word": "Raspe o dourado para ver a palavra de hoje",
  "Language": "Idioma",
- "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?"
+ "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?",
+ "あります・います: there is, I have": "あります・います: há, eu tenho",
+ "Is there": "Há",
+ "what is there": "o que há",
+ "Where exactly": "Onde exatamente",
+ "on, above": "em cima, acima",
+ "in front of": "em frente a",
+ "Place": "Lugar"
 }

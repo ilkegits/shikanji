@@ -1007,7 +1007,7 @@
  "desk": "bureau",
  "weather": "météo",
  "thread": "fil",
- "inside": "à l’intérieur",
+ "inside": "dans",
  "crab": "crabe",
  "cloth": "tissu",
  "horn": "corne",
@@ -3062,7 +3062,7 @@
  "Delete last character": "Supprimer le dernier caractère",
  "Draw a kanji": "Dessine un kanji",
  "Swap front and back": "Intervertir l’avant et l’arrière",
- "Meaning": "Signification",
+ "Meaning": "Sens",
  "{0}Draw": "{0}Dessiner",
  "Draw": "Dessiner",
  "Edit card": "Modifier la carte",
@@ -5882,5 +5882,12 @@
  "That’s how characters stick. Today’s cards are ready.": "C’est ainsi que les caractères restent. Les cartes du jour sont prêtes.",
  "Scratch the gold to see today’s word": "Gratte l’or pour voir le mot du jour",
  "Language": "Langue",
- "Couldn’t load that language. Are you online?": "Impossible de charger cette langue. Êtes-vous connecté à Internet ?"
+ "Couldn’t load that language. Are you online?": "Impossible de charger cette langue. Êtes-vous connecté à Internet ?",
+ "あります・います: there is, I have": "あります・います : il y a, j’ai",
+ "Is there": "Il y a",
+ "what is there": "ce qu’il y a",
+ "Where exactly": "Où exactement",
+ "on, above": "sur, au-dessus",
+ "in front of": "devant",
+ "Place": "Lieu"
 }

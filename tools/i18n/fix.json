@@ -2300,5 +2300,89 @@
   "Etwa {0} Minuten. Dreh jede Karte um und sag, ob du sie wusstest.",
   "Cerca de {0} minutos. Vire cada cartão e diga se você sabia.",
   "Circa {0} minuti. Gira ogni carta e di’ se la sapevi."
+ ],
+ "The basic letters": [
+  "Las letras básicas",
+  "Les lettres de base",
+  "Die Grundbuchstaben",
+  "As letras básicas",
+  "Le lettere di base"
+ ],
+ "あります・います: there is, I have": [
+  "あります・います: hay, tengo",
+  "あります・います : il y a, j’ai",
+  "あります・います: es gibt, ich habe",
+  "あります・います: há, eu tenho",
+  "あります・います: c’è, ho"
+ ],
+ "Is there": [
+  "Hay",
+  "Il y a",
+  "Ist da",
+  "Há",
+  "C’è"
+ ],
+ "what is there": [
+  "qué hay",
+  "ce qu’il y a",
+  "was da ist",
+  "o que há",
+  "cosa c’è"
+ ],
+ "Where exactly": [
+  "Dónde exactamente",
+  "Où exactement",
+  "Wo genau",
+  "Onde exatamente",
+  "Dove esattamente"
+ ],
+ "on, above": [
+  "sobre, encima",
+  "sur, au-dessus",
+  "auf, über",
+  "em cima, acima",
+  "su, sopra"
+ ],
+ "under": [
+  "debajo",
+  "sous",
+  "unter",
+  "embaixo",
+  "sotto"
+ ],
+ "inside": [
+  "dentro",
+  "dans",
+  "in",
+  "dentro",
+  "dentro"
+ ],
+ "in front of": [
+  "delante de",
+  "devant",
+  "vor",
+  "em frente a",
+  "davanti a"
+ ],
+ "where": [
+  "dónde",
+  "où",
+  "wo",
+  "onde",
+  "dove"
+ ],
+ "Place": [
+  "Lugar",
+  "Lieu",
+  "Ort",
+  "Lugar",
+  "Luogo"
+ ],
+ "Meaning": [
+  "Significado",
+  "Sens",
+  "Bedeutung",
+  "Significado",
+  "Significato"
  ]
 }

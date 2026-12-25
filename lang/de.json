@@ -433,7 +433,7 @@
  "Sunday": "Sonntag",
  "here": "Hier",
  "there": "Dort",
- "where": "Wo",
+ "where": "wo",
  "daytime": "Tageszeit",
  "to cook": "kochen",
  "tasty": "lecker",
@@ -1007,7 +1007,7 @@
  "desk": "Schreibtisch",
  "weather": "Wetter",
  "thread": "Faden",
- "inside": "innen",
+ "inside": "in",
  "crab": "Krabbe",
  "cloth": "Tuch",
  "horn": "Horn",
@@ -5885,5 +5885,12 @@
  "That’s how characters stick. Today’s cards are ready.": "So bleiben die Zeichen im Kopf. Deine Karten für heute sind bereit.",
  "Scratch the gold to see today’s word": "Rubbel das Gold frei: das Wort von heute",
  "Language": "Sprache",
- "Couldn’t load that language. Are you online?": "Diese Sprache konnte nicht geladen werden. Bist du online?"
+ "Couldn’t load that language. Are you online?": "Diese Sprache konnte nicht geladen werden. Bist du online?",
+ "あります・います: there is, I have": "あります・います: es gibt, ich habe",
+ "Is there": "Ist da",
+ "what is there": "was da ist",
+ "Where exactly": "Wo genau",
+ "on, above": "auf, über",
+ "in front of": "vor",
+ "Place": "Ort"
 }
