@@ -4699,7 +4699,7 @@ html:not([lang^="en"]) .pf-h{font-size:clamp(22px,6.9vw,27px)}   /* the other la
 /* 3.45.249 the first lesson in the onboarding (tryHTML): the real lesson bar, card, writing box and grade buttons */
 .tl-top{display:flex;align-items:center;gap:10px;height:60px;margin-top:14px;flex:none}   /* room above the bar for "N in a row" (3.45.348: the other onboarding pages' bar sits as low, .ob-top:has(.ob-prog)) */
 .tl-dock [hidden]{display:none!important}
-.tl-tzg.judged-ok .quiz svg path{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
+.tl-tzg.judged-ok .quiz svg path[clip-path]{stroke:var(--jade)!important;transition:stroke .4s}
 .tl-top .les-bar{height:14px;--c1:linear-gradient(var(--seal-btn-top),var(--seal-btn) 60%)}   /* the same red as the bar on the other onboarding pages */
 .tl-body{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
 .tl-say{width:100%}
@@ -5275,7 +5275,8 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kw-ans{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);color:var(--jade);line-height:1}
 /* 0.4.55 (ilkem: "it should turn green for hiragana and katakana also ... only in the guided version ... you already do it in the
    traceable version"): a letter finished in Guided turns jade and stays, as a right Trace does (judged-ok) */
-.kw-box.lw-done .quiz svg path,.kw-box.lw-done .sk-fill *{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
+/* only the letter's own strokes (they are clipped): your unseen finger line is a path too, and painting it made it flash up */
+.kw-box.lw-done .quiz svg path[clip-path],.kw-box.lw-done .sk-fill .skf-ink{stroke:var(--jade)!important;transition:stroke .4s}.kw-box.lw-done .sk-fill .skf-done{fill:var(--jade)!important;transition:fill .4s}
 .kw-cap{margin:16px 0 0;text-align:center;font-size:15px;font-weight:700;color:var(--ink-2)}
 .kw-show{display:flex;align-items:center;gap:6px;margin:4px auto 0;padding:8px 12px;font-size:14.5px;font-weight:700;color:var(--kc)}
 .kw-show svg{width:17px;height:17px}
@@ -19862,7 +19863,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.122';
+const APP_VERSION = '0.4.123';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
