@@ -4906,7 +4906,7 @@ html:not([lang^="en"]) .obs-widget .ob2-q{font-size:clamp(20px,6.1vw,24px)}
   #side-nav{position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--navw);flex-direction:column;gap:4px;padding:calc(22px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     border-right:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,var(--card))}
   .sn-brand{display:flex;align-items:center;gap:10px;height:48px;padding:0 10px;margin-bottom:18px;color:var(--ink);text-decoration:none;border-radius:14px}
-  .sn-brand img{width:38px;height:38px}
+  .sn-brand img{width:38px;height:38px;border-radius:9px}
   .sn-brand b{font:800 21px/1 var(--display);letter-spacing:-.025em}
   .sn-brand b span{color:var(--seal)}
   .sn-item{display:flex;align-items:center;gap:13px;height:50px;padding:0 14px;border-radius:14px;color:var(--ink-2);font-size:16px;font-weight:600;text-align:left;transition:background .15s,color .15s}
@@ -6060,7 +6060,7 @@ function paintSide(on) {
   // 3.45.145: both side columns were rebuilt on every page change, so on a computer they blinked as if the app reloaded.
   // Now a part is drawn again only when its content changed; the menu just moves its red highlight
   const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
-  put(nv, `<button class="sn-brand" data-act="tab" data-h="#/" aria-label="ShiKanji, go to Decks"><img src="icons/seal.svg" alt=""><b>Shi<span>Kanji</span></b></button>`
+  put(nv, `<button class="sn-brand" data-act="tab" data-h="#/" aria-label="ShiKanji, go to Decks"><img src="icons/app-icon.svg" alt=""><b>Shi<span>Kanji</span></b></button>`
     + TABS.map(([k, label, h]) => `<button class="sn-item" data-act="tab" data-h="${h}">${I[k].replace('class="i"', 'class="i i-off"')}${IF[k]}<span>${label}</span><i lang="ja">${SIDE_ZH[k]}</i></button>`).join('')
     + `<div class="sn-foot"></div>`);
   $$('.sn-item', nv).forEach((b, j) => { b.classList.toggle('on', j === on); if (j === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -19870,7 +19870,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.119';
+const APP_VERSION = '0.4.120';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
