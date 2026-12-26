@@ -1059,7 +1059,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
    each other join into one shape and the lines round them fade out. The first press is a lighter version of the same shape; while
    picking, a tap is one fade with no press colour. Solid colour so joined rows can overlap by 1px without a seam */
 .lib-li{isolation:isolate}
-.lib-li::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border-radius:18px;corner-shape:squircle;background:#F1DCD5;opacity:0;pointer-events:none;
+.lib-li::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border-radius:18px;corner-shape:squircle;background:#DDE2F1;opacity:0;pointer-events:none;
   transition:opacity .2s,inset .2s,border-radius .2s}
 .lib-li.on::after{opacity:1}
 .lib-li.on:has(+ .on)::after{bottom:-1px;border-bottom-left-radius:0;border-bottom-right-radius:0}
@@ -19862,7 +19862,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.121';
+const APP_VERSION = '0.4.122';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
