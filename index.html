@@ -5180,7 +5180,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kp-grid{position:absolute;inset:0;margin:auto;height:86%;aspect-ratio:1;   /* a writing-practice square: a dashed cross (0.4.41, ilkem: no frame round it) */
   background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/100% 1.5px no-repeat,
     repeating-linear-gradient(0deg,color-mix(in srgb,var(--kc) 22%,transparent) 0 7px,transparent 7px 14px) center/1.5px 100% no-repeat}
-.kp-snd{position:absolute;right:6px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--seal-soft);color:var(--seal)}
+.kp-snd{position:absolute;right:6px;bottom:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--kc,var(--seal)) 10%,transparent);color:var(--kc,var(--seal))}
 .kp-snd svg{width:18px;height:18px}
 .kp-big.w{height:min(250px,31vh)}
 .kp-big.w>span{font-size:min(62px,14vw);font-weight:600;color:var(--ink)}
@@ -5245,7 +5245,7 @@ rt{font-family:var(--ui);font-weight:500;font-size:.46em;letter-spacing:0;color:
 .kc-mx{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:400px;margin:10px auto auto}
 .kc-mx .tqs-opts{margin-top:0}
 .kc-tq .tqs-opt b[lang]{font:500 30px/1 var(--hanzi)}.kc-tq .tqs-opt.long b[lang]{font-size:21px}.kc-tq .tqs-opt.r.long b{font-size:16px}
-.kc-tq .tqs-opt.hsel{box-shadow:0 0 0 2.5px var(--ink-2),0 3px 0 2.5px color-mix(in srgb,var(--ink-2) 40%,#DDE2E9)}
+.kc-tq .tqs-opt.hsel{background:#E9ECF1;box-shadow:0 0 0 2.5px #A8AEB9,0 3px 0 2.5px color-mix(in srgb,#A8AEB9 55%,#DDE2E9)}   /* ilkem: picked is grey, never near black */
 .kc-tq .kc-qt{align-self:center}
 @media (prefers-reduced-motion:reduce){.kc-tq .qb-card.yes{animation:none}}
 @media (prefers-reduced-motion:reduce){.kc-mt.no{animation:none}}
@@ -10075,27 +10075,19 @@ async function kcFreeCheck() {
      on, and the letter comes back to write a few questions later (twice at most), as Duolingo does */
   if (j?.ok === false) {
     haptic([45, 40, 45]); buzz();
-    if (F.q.page) { F.box._strokes = []; redraw(F.box); F.box.classList.add('judged-no'); F.tools(); cap.textContent = `Not quite: ${tryWhy(j.shape)}. Try again over the light letter.`; return; }
-    /* 0.4.89 (ilkem, as in ShiHangul 0.1.79: "it doesn't really show the correct one. So in the space where you wrote the wrong
-       one, just have a moment to show the correct one ... and then manually click continue"; this replaces 0.4.50's light letter to
-       trace): the box and your ink go red for a moment, then the right letter writes itself there in dark ink, and Continue waits
-       for you. It doesn't count, and it comes back to write from memory a few questions later (twice at most) */
+    if (F.q.page || F.redo) { F.box._strokes = []; redraw(F.box); F.box.classList.add('judged-no'); F.tools(); cap.textContent = `Not quite: ${tryWhy(j.shape)}. Try again over the light letter.`; return; }
+    /* 0.4.121 (ilkem: "I want to trace it again, not just look at it"; this replaces 0.4.89's letter writing itself): the box and
+       your ink go red for a moment, then the right letter comes up light in the box and you trace it, then Check. Continue comes
+       after that. It doesn't count, and it comes back to write from memory a few questions later (twice at most) */
     const q = F.q, again = (q.again || 0) < 2;
     if (again) G.Q.splice(Math.min(G.Q.length, G.qi + 3), 0, { t: 'free', h: q.h, ro: q.ro, again: (q.again || 0) + 1 });
     inkPaint(F.box, F.box._ctx, F.box._strokes, boxPenW(F.box), css('--bad'), F.box._s); F.box._bk = null;
     F.box.classList.add('judged-no'); F.busy = true; F.tools(); $('.kp-free .tl-show')?.style.setProperty('visibility', 'hidden');
     cap.textContent = `Not quite: ${tryWhy(j.shape)}.`;
     setTimeout(() => { if (G.free !== F || !F.box.isConnected) return;
-      F.box._strokes = []; redraw(F.box); F.cv.classList.add('gone'); $('.kc-pg .tl-tools')?.classList.add('gone');
-      const txt = () => { F.host.innerHTML = `<span class="ans-fallback">${esc(q.h)}</span>`; };
-      F.host.innerHTML = '';
-      if (window.HanziWriter) { const w = HanziWriter.create(F.host, q.h, writerOpts(F.s, { showCharacter: false, showOutline: true, outlineColor: '#E2E6EC',
-        strokeColor: css('--ink'), strokeAnimationSpeed: 1.2, delayBetweenStrokes: 150, onLoadCharDataError: txt }));
-        if (stillMotion()) w.showCharacter(); else w.animateCharacter(); }
-      else txt();
-      G.ans = 'free'; kcSay(q.h);
-      cap.innerHTML = `The right one is <b lang="ja">${esc(q.h)}</b>.${again ? ' You’ll write it again soon.' : ''}`;
-      $('#kfDock').innerHTML = kcGo(G, true); }, 750);
+      F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); traceFaint(F.box, q.h, F.s);
+      F.redo = true; F.busy = false; F.tools(); kcSay(q.h);
+      cap.innerHTML = `The right one is <b lang="ja">${esc(q.h)}</b>. Trace it, then tap Check.`; }, 750);
     return;
   }
   F.box.querySelector(':scope > .tr-faint')?.remove(); $('.kc-pg .tl-tools')?.classList.add('gone');
@@ -19870,7 +19862,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.120';
+const APP_VERSION = '0.4.121';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
