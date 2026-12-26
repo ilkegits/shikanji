@@ -12276,13 +12276,15 @@ function finishSheet() {
       paint();
     });
   };
+  /* the reading under the word: kana and romaji next to each other, the same before and after the answer */
+  const reading = Q => { const k = Q.p || Q.h; return [toHira(k) === toHira(Q.h) ? '' : k, rdRoma(Q.h, Q.p)].filter(Boolean).join(' · '); };
   const go = () => {
     const Qs = storyChecks(s); let i = 0;
     if (!Qs.length) { wordsStep(); return; }
     const ask = () => {
       const Q = Qs[i];
       openSheet(`<h3>${Q.again ? 'Once more' : 'Quick check'}${Qs.length > 1 ? `<span class="rc-n">${i + 1} of ${Qs.length}</span>` : ''}</h3>
-        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(rdRoma(Q.h, Q.p)) : ''}</span></div>
+        <div class="rc-card rc-in"><span class="rc-hz">${esc(Q.h)}</span><span class="rc-py" id="rcPy">${db.prefs.readPy ? esc(reading(Q)) : ''}</span></div>
         <p class="rc-ask">What does it mean in this story?</p>
         <div class="les-opts list rc-in" id="rcOpts">${Q.opts.map((m, k) => `<button class="les-opt" data-k="${k}"><span class="lo-en">${esc(m)}</span></button>`).join('')}</div>
         <p class="rc-fb" id="rcFb" aria-live="polite"></p>
@@ -12293,7 +12295,7 @@ function finishSheet() {
           const pick = +b.dataset.k, right = pick === Q.ok;
           box.classList.add('answered');
           box.querySelectorAll('.les-opt').forEach((o, k) => { o.disabled = true; if (k === Q.ok) o.classList.add('ok', right ? 'pick' : 'reveal'); else if (k === pick) o.classList.add('no'); });
-          sh.querySelector('#rcPy').textContent = PY(Q.h, Q.p);
+          sh.querySelector('#rcPy').textContent = reading(Q);
           fb.textContent = right ? 'Right!' : `Not quite: ${Q.h} is ${Q.en}.`; fb.classList.toggle('no', !right);
           right ? chime() : buzz();
           if (!right) { const o = shuffle(Q.opts.slice()); Qs.push({ ...Q, opts: o, ok: o.indexOf(Q.en), again: true }); }   // a miss comes back once the others are done, until you get it right
@@ -19863,7 +19865,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '0.4.123';
+const APP_VERSION = '0.4.124';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiKanji is on your home screen'); });
